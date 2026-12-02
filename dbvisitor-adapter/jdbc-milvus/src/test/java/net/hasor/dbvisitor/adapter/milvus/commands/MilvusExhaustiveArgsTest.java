@@ -21,6 +21,7 @@ import io.milvus.orm.iterator.QueryIterator;
 import io.milvus.orm.iterator.SearchIteratorV2;
 import io.milvus.v2.client.MilvusClientV2;
 import io.milvus.v2.service.vector.request.*;
+import net.hasor.cobble.logging.Logger;
 import net.hasor.dbvisitor.adapter.milvus.AbstractJdbcTest;
 import net.hasor.dbvisitor.adapter.milvus.MilvusCommandInterceptor;
 import net.hasor.dbvisitor.adapter.milvus.MilvusCustomClient;
@@ -28,12 +29,10 @@ import net.hasor.dbvisitor.adapter.milvus.MilvusKeys;
 import net.hasor.dbvisitor.driver.JdbcDriver;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import static net.hasor.dbvisitor.adapter.milvus.MilvusTestResponses.v2Response;
 
 public class MilvusExhaustiveArgsTest extends AbstractJdbcTest {
-    private static final Logger logger = LoggerFactory.getLogger(MilvusExhaustiveArgsTest.class);
+    private static final Logger logger = Logger.getLogger(MilvusExhaustiveArgsTest.class);
 
     private Connection getConnection() throws SQLException {
         Properties prop = new Properties();

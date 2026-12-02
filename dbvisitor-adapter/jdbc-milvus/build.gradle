@@ -24,7 +24,6 @@ dependencies {
     compileOnly "org.antlr:antlr4-runtime:${property('lib.antlr')}"
     shaded "org.antlr:antlr4-runtime:${property('lib.antlr')}"
     testImplementation "org.antlr:antlr4-runtime:${property('lib.antlr')}"
-    testCompileOnly 'org.slf4j:slf4j-api:1.7.36'
     testImplementation "org.mockito:mockito-core:${property('lib.mockito')}"
 }
 
