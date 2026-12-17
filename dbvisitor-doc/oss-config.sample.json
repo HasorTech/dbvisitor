@@ -6,14 +6,14 @@
     }
   },
   "sites": {
-    "site-id": {
+    "dbvisitor": {
       "credential": "oss",
       "endpoint": "https://oss-endpoint.example.invalid",
       "bucketName": "your-bucket",
-      "prefix": "your-prefix",
-      "cdnUrl": "https://cdn.example.invalid/your-refresh-directory/",
+      "prefix": "docs/",
+      "cdnUrl": "https://docs.example.invalid/docs/",
       "publicUrl": "https://docs.example.invalid",
-      "baseUrl": "/your-public-path/"
+      "baseUrl": "/docs/"
     },
     "portal": {
       "credential": "oss",
