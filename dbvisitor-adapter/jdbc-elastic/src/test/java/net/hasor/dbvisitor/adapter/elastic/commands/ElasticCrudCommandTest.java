@@ -6,25 +6,21 @@
  * https://www.apache.org/licenses/LICENSE-2.0
  */
 package net.hasor.dbvisitor.adapter.elastic.commands;
-import static org.junit.jupiter.api.Assertions.*;
-
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.Statement;
 import java.util.Properties;
-
-import org.junit.jupiter.api.Test;
-import org.elasticsearch.client.ResponseException;
-
 import net.hasor.dbvisitor.adapter.elastic.ElasticKeys;
+import org.elasticsearch.client.ResponseException;
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
 
 public class ElasticCrudCommandTest extends AbstractElasticCommandTest {
     @Test
     public void typedDeleteByQueryReturnsDeletedCountRatherThanResponseRowCount() throws Exception {
         respondWith("{\"deleted\":3,\"failures\":[]}");
-        try (Connection connection = elasticConnection(); PreparedStatement statement = connection.prepareStatement(
-                "POST /books/_doc/_delete_by_query?refresh=true {\"query\":{\"term\":{\"category\":?}}}")) {
+        try (Connection connection = elasticConnection(); PreparedStatement statement = connection.prepareStatement("POST /books/_doc/_delete_by_query?refresh=true {\"query\":{\"term\":{\"category\":?}}}")) {
             statement.setString(1, "old");
             assertEquals(3, statement.executeUpdate());
             assertNull(statement.getResultSet());
@@ -35,8 +31,7 @@ public class ElasticCrudCommandTest extends AbstractElasticCommandTest {
     @Test
     public void typedUpdateByQueryReturnsZeroWhenNothingMatches() throws Exception {
         respondWith("{\"updated\":0,\"failures\":[]}");
-        try (Connection connection = elasticConnection(); PreparedStatement statement = connection.prepareStatement(
-                "POST /books/book/_update_by_query?refresh=true {\"query\":{\"term\":{\"id\":?}}}")) {
+        try (Connection connection = elasticConnection(); PreparedStatement statement = connection.prepareStatement("POST /books/book/_update_by_query?refresh=true {\"query\":{\"term\":{\"id\":?}}}")) {
             statement.setInt(1, 99);
             assertEquals(0, statement.executeUpdate());
             assertNull(statement.getResultSet());
@@ -47,8 +42,7 @@ public class ElasticCrudCommandTest extends AbstractElasticCommandTest {
     @Test
     public void updateConflictStrategyUsesPartialUpsertWithoutUnspecifiedFields() throws Exception {
         respondWith("{\"_id\":\"42\",\"result\":\"updated\"}");
-        try (Connection connection = elasticConnection(); PreparedStatement statement = connection.prepareStatement(
-                "/*+document_id_column=1,duplicate_strategy=Update*/ POST /books/_doc {\"id\":?,\"name\":?}")) {
+        try (Connection connection = elasticConnection(); PreparedStatement statement = connection.prepareStatement("/*+document_id_column=1,duplicate_strategy=Update*/ POST /books/_doc {\"id\":?,\"name\":?}")) {
             statement.setInt(1, 42);
             statement.setString(2, "updated");
             assertEquals(1, statement.executeUpdate());
@@ -59,8 +53,7 @@ public class ElasticCrudCommandTest extends AbstractElasticCommandTest {
     @Test
     public void documentIdParameterIsEncodedAsOnePathSegment() throws Exception {
         respondWith(201, "{\"_id\":\"a/b ?c\",\"result\":\"created\"}");
-        try (Connection connection = elasticConnection(); PreparedStatement statement = connection.prepareStatement(
-                "POST /books/_doc/{?}?op_type=create {\"id\": ?}")) {
+        try (Connection connection = elasticConnection(); PreparedStatement statement = connection.prepareStatement("POST /books/_doc/{?}?op_type=create {\"id\": ?}")) {
             statement.setString(1, "a/b ?c");
             statement.setString(2, "a/b ?c");
             assertEquals(1, statement.executeUpdate());

@@ -188,58 +188,58 @@ public class ConvertUtilsExtraTest {
     // ==================== toFloat — Number subtypes ====================
     @Test
     public void toFloat_short() {
-        assertEquals(5.0f, (float) ConvertUtils.toFloat((short) 5, false), 0.01);
+        assertEquals(5.0f, ConvertUtils.toFloat((short) 5, false), 0.01);
     }
 
     @Test
     public void toFloat_byte() {
-        assertEquals(3.0f, (float) ConvertUtils.toFloat((byte) 3, false), 0.01);
+        assertEquals(3.0f, ConvertUtils.toFloat((byte) 3, false), 0.01);
     }
 
     @Test
     public void toFloat_long() {
-        assertEquals(42.0f, (float) ConvertUtils.toFloat(42L, false), 0.01);
+        assertEquals(42.0f, ConvertUtils.toFloat(42L, false), 0.01);
     }
 
     @Test
     public void toFloat_bigDecimal() {
-        assertEquals(3.14f, (float) ConvertUtils.toFloat(BigDecimal.valueOf(3.14), false), 0.01);
+        assertEquals(3.14f, ConvertUtils.toFloat(BigDecimal.valueOf(3.14), false), 0.01);
     }
 
     @Test
     public void toFloat_bigInteger() {
-        assertEquals(10.0f, (float) ConvertUtils.toFloat(BigInteger.TEN, false), 0.01);
+        assertEquals(10.0f, ConvertUtils.toFloat(BigInteger.TEN, false), 0.01);
     }
 
     // ==================== toDouble — Number subtypes ====================
     @Test
     public void toDouble_short() {
-        assertEquals(5.0, (double) ConvertUtils.toDouble((short) 5, false), 0.01);
+        assertEquals(5.0, ConvertUtils.toDouble((short) 5, false), 0.01);
     }
 
     @Test
     public void toDouble_byte() {
-        assertEquals(3.0, (double) ConvertUtils.toDouble((byte) 3, false), 0.01);
+        assertEquals(3.0, ConvertUtils.toDouble((byte) 3, false), 0.01);
     }
 
     @Test
     public void toDouble_long() {
-        assertEquals(42.0, (double) ConvertUtils.toDouble(42L, false), 0.01);
+        assertEquals(42.0, ConvertUtils.toDouble(42L, false), 0.01);
     }
 
     @Test
     public void toDouble_float() {
-        assertEquals(1.5, (double) ConvertUtils.toDouble(1.5f, false), 0.01);
+        assertEquals(1.5, ConvertUtils.toDouble(1.5f, false), 0.01);
     }
 
     @Test
     public void toDouble_bigDecimal() {
-        assertEquals(3.14, (double) ConvertUtils.toDouble(BigDecimal.valueOf(3.14), false), 0.01);
+        assertEquals(3.14, ConvertUtils.toDouble(BigDecimal.valueOf(3.14), false), 0.01);
     }
 
     @Test
     public void toDouble_bigInteger() {
-        assertEquals(10.0, (double) ConvertUtils.toDouble(BigInteger.TEN, false), 0.01);
+        assertEquals(10.0, ConvertUtils.toDouble(BigInteger.TEN, false), 0.01);
     }
 
     // ==================== toChar — Number subtypes ====================

@@ -20,7 +20,7 @@ import net.hasor.dbvisitor.types.NoCache;
 @NoCache
 public class JsonTypeHandler extends AbstractJsonTypeHandler<Object> {
     private static final Logger                  logger = Logger.getLogger(JsonTypeHandler.class);
-    private              AbstractJsonTypeHandler jsonTypeHandler;
+    private final        AbstractJsonTypeHandler jsonTypeHandler;
 
     private static final Map<String, EFunction<Class<?>, AbstractJsonTypeHandler<?>, ClassNotFoundException>> CREATOR = new LinkedHashMap<>();
 

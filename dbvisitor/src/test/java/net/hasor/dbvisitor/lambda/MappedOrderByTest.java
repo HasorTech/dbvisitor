@@ -26,8 +26,7 @@ public class MappedOrderByTest {
     public void repeatedMappedColumn_shouldPreserveBothNullStrategies() throws SQLException {
         String first = new LambdaTemplate().query(SortRow.class).asc(OrderNullsStrategy.FIRST, SortRow::getAge).getBoundSql().getSqlString();
         String second = new LambdaTemplate().query(SortRow.class).desc(OrderNullsStrategy.LAST, SortRow::getAge).getBoundSql().getSqlString();
-        var actual = new LambdaTemplate().query(SortRow.class).asc(OrderNullsStrategy.FIRST, SortRow::getAge)
-                .desc(OrderNullsStrategy.LAST, SortRow::getAge).getBoundSql();
+        var actual = new LambdaTemplate().query(SortRow.class).asc(OrderNullsStrategy.FIRST, SortRow::getAge).desc(OrderNullsStrategy.LAST, SortRow::getAge).getBoundSql();
         assertEquals(first + ", " + second.substring(second.indexOf("ORDER BY ") + "ORDER BY ".length()), actual.getSqlString());
     }
 
@@ -85,9 +84,10 @@ public class MappedOrderByTest {
         @Column("sort_age")
         private Integer age;
         @Column("name")
-        private String name;
+        private String  name;
         @Column(value = "random_order", orderByColTemplate = "random()")
-        private Double randomOrder;
+        private Double  randomOrder;
+
         public Integer getAge() {
             return this.age;
         }

@@ -13,10 +13,10 @@ import java.util.Properties;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
 import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
-import org.junit.jupiter.api.Assertions;
 
 /** Tests targeting AdapterConnection (unwrap, timer, features) and AdapterContainer (package-private). */
 public class AdapterConnectionContainerTest {
@@ -400,7 +400,7 @@ public class AdapterConnectionContainerTest {
             container.waitFor(50, TimeUnit.MILLISECONDS);
             fail("expected SQLException");
         } catch (SQLException e) {
-            assertTrue(e instanceof SQLTimeoutException);
+            assertInstanceOf(SQLTimeoutException.class, e);
         }
     }
 

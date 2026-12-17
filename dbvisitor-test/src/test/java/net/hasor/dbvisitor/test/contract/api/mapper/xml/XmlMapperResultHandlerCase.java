@@ -112,7 +112,7 @@ public abstract class XmlMapperResultHandlerCase extends AbstractNxnContractTest
     @SuppressWarnings("unchecked")
     public void resultHandler_shouldSupportResultSetExtractors() throws Exception {
         Object columnMapResult = ResultHandlerProbe.verify(1, () -> this.session.queryStatement("xmltest.ResultHandlerMapper.selectByColumnMapExtractor", null));
-        assertTrue(columnMapResult instanceof List);
+        assertInstanceOf(List.class, columnMapResult);
         List<Map<String, Object>> rows = (List<Map<String, Object>>) columnMapResult;
         assertEquals(3, rows.size());
         assertMaps(rows);
@@ -121,7 +121,7 @@ public abstract class XmlMapperResultHandlerCase extends AbstractNxnContractTest
 
         List<Object> pairsWrappedAsList = this.session.queryStatement("xmltest.ResultHandlerMapper.selectIdNamePairs", null);
         assertEquals(1, pairsWrappedAsList.size());
-        assertTrue(pairsWrappedAsList.get(0) instanceof Map);
+        assertInstanceOf(Map.class, pairsWrappedAsList.get(0));
         Map<Object, Object> pairs = (Map<Object, Object>) pairsWrappedAsList.get(0);
         assertEquals(3, pairs.size());
         for (Map.Entry<Object, Object> entry : expectedPairs().entrySet()) {

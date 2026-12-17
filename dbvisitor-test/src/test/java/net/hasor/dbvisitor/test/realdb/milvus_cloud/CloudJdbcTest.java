@@ -30,8 +30,7 @@ public class CloudJdbcTest extends CloudTestSupport {
             insert.setObject(3, new double[] { 0, 1 });
             assertEquals(1, insert.executeUpdate());
         }
-        try (Statement statement = this.connection.createStatement();
-                ResultSet row = statement.executeQuery("SELECT name,age,tags,doc,v FROM " + table + " WHERE id=1 LIMIT 1")) {
+        try (Statement statement = this.connection.createStatement(); ResultSet row = statement.executeQuery("SELECT name,age,tags,doc,v FROM " + table + " WHERE id=1 LIMIT 1")) {
             assertTrue(row.next());
             assertNull(row.getString("name"));
             assertTrue(row.wasNull());

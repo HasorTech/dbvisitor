@@ -28,12 +28,12 @@ import org.junit.jupiter.api.io.TempDir;
 import static org.junit.jupiter.api.Assertions.*;
 
 public class NxnDocumentationTest {
-    private static final Gson            JSON         = new Gson();
+    private static final Gson       JSON         = new Gson();
     @TempDir
-    public Path temporary;
-    private              Path            documents;
-    private              Path            runDirectory;
-    private final        List<Path>      observations = new ArrayList<>();
+    public               Path       temporary;
+    private              Path       documents;
+    private              Path       runDirectory;
+    private final        List<Path> observations = new ArrayList<>();
 
     @BeforeEach
     public void prepareSyntheticRun() throws Exception {

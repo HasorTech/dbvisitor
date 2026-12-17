@@ -40,10 +40,10 @@ public class PostgreSqlVectorDialectTest {
 
         assertEquals("SELECT * FROM vector_item ORDER BY embedding " + operator + " ?", boundSql.getSqlString());
         assertEquals(1, boundSql.getArgs().length);
-        assertTrue(boundSql.getArgs()[0] instanceof SqlArg);
+        assertInstanceOf(SqlArg.class, boundSql.getArgs()[0]);
         SqlArg vectorArg = (SqlArg) boundSql.getArgs()[0];
         assertSame(vector, vectorArg.getValue());
-        assertTrue(vectorArg.getTypeHandler() instanceof PgVectorTypeHandler);
+        assertInstanceOf(PgVectorTypeHandler.class, vectorArg.getTypeHandler());
     }
 
     @Table("vector_item")

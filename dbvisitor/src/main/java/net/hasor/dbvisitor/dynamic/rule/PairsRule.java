@@ -43,14 +43,12 @@ public class PairsRule implements SqlRule {
 
         PlanDynamicSql pairTemplate = DynamicParsed.getParsedSql(ruleValue);
         Object argValue = args[0] instanceof SqlArg ? ((SqlArg) args[0]).getValue() : args[0];
-        if (argValue instanceof java.util.Map) {
-            java.util.Map<?, ?> map = (java.util.Map<?, ?>) argValue;
+        if (argValue instanceof java.util.Map<?, ?> map) {
             int index = 0;
             for (java.util.Map.Entry<?, ?> entry : map.entrySet()) {
                 this.buildPair(sqlBuilder, pairTemplate, data, context, entry.getKey(), entry.getValue(), index++);
             }
-        } else if (argValue instanceof Iterable<?>) {
-            Iterable<?> it = (Iterable<?>) argValue;
+        } else if (argValue instanceof Iterable<?> it) {
             Iterator<?> iterator = it.iterator();
             int index = 0;
             while (iterator.hasNext()) {

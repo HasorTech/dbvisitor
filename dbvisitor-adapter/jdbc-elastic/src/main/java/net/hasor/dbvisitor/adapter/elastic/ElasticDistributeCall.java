@@ -6,23 +6,15 @@
  * https://www.apache.org/licenses/LICENSE-2.0
  */
 package net.hasor.dbvisitor.adapter.elastic;
+import java.io.InputStream;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
-import java.io.InputStream;
 import java.sql.SQLException;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.atomic.AtomicInteger;
-
-import org.antlr.v4.runtime.tree.ParseTree;
-import org.antlr.v4.runtime.tree.TerminalNode;
-import org.apache.http.StatusLine;
-import org.elasticsearch.client.Response;
-import org.elasticsearch.client.ResponseException;
-
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
-
 import net.hasor.cobble.StringUtils;
 import net.hasor.cobble.concurrent.future.Future;
 import net.hasor.cobble.ref.LinkedCaseInsensitiveMap;
@@ -33,6 +25,11 @@ import net.hasor.dbvisitor.adapter.elastic.parser.ElasticParser.HintCommandConte
 import net.hasor.dbvisitor.adapter.elastic.parser.ElasticParser.HintContext;
 import net.hasor.dbvisitor.driver.AdapterReceive;
 import net.hasor.dbvisitor.driver.AdapterRequest;
+import org.antlr.v4.runtime.tree.ParseTree;
+import org.antlr.v4.runtime.tree.TerminalNode;
+import org.apache.http.StatusLine;
+import org.elasticsearch.client.Response;
+import org.elasticsearch.client.ResponseException;
 
 class ElasticDistributeCall {
     public static Future<?> execElasticCmd(Future<Object> sync, ElasticCmd elasticCmd, HintCommandContext c, AdapterRequest request, AdapterReceive receive, int startArgIdx, ElasticConn conn) throws SQLException {
@@ -180,8 +177,7 @@ class ElasticDistributeCall {
                 op.setUseRefresh(((ElasticRequest) request).isIndexRefresh());
                 Object jsonBody = resolveJson(h.generic().json(), argIndex, request);
 
-                if ((method == ElasticHttpMethod.POST || method == ElasticHttpMethod.PUT)
-                        && op.getQueryPath().endsWith("/_bulk")) {
+                if ((method == ElasticHttpMethod.POST || method == ElasticHttpMethod.PUT) && op.getQueryPath().endsWith("/_bulk")) {
                     return ElasticCommandsForCrud.execBulk(sync, elasticCmd, op, jsonBody, receive);
                 } else if (method == ElasticHttpMethod.GET) {
                     return ElasticCommandsForGeneric.execGeneric(sync, elasticCmd, op, jsonBody, receive);

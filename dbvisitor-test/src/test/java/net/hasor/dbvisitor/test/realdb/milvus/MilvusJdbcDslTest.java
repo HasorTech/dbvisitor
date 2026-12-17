@@ -113,7 +113,7 @@ public class MilvusJdbcDslTest extends AdapterCase {
         Object v = row.get("v");
 
         assertNotNull(v, "Vector value should not be null");
-        assertTrue(v instanceof java.util.List, "Vector value should be instance of List, but was " + v.getClass().getName());
+        assertInstanceOf(List.class, v, "Vector value should be instance of List, but was " + v.getClass().getName());
 
         List<?> list = (List<?>) v;
         assertEquals(2, list.size());

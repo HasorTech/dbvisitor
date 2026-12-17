@@ -35,14 +35,14 @@ import net.hasor.dbvisitor.spring.adapter.SpringDsAdapter;
  * @see Mapper
  */
 public class SessionBean extends AbstractSupportBean<Session> {
-    private Configuration configuration;
+    private Configuration     configuration;
     // - dsAdapter
     private AbstractDsAdapter dsAdapter;
     private Class<?>          dsAdapterClass;
     private String            dsAdapterName;
     private DataSource        dataSource;
     //
-    private Session session;
+    private Session           session;
 
     @Override
     public void afterPropertiesSet() throws Exception {

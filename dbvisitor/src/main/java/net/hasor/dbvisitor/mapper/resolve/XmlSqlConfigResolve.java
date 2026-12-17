@@ -225,11 +225,10 @@ public class XmlSqlConfigResolve implements SqlConfigResolve<Node>, ConfigKeys {
 
     /** passer &lt;when&gt; xmlNode */
     protected void parseWhenSqlNode(String namespace, ArrayDynamicSql parentSqlNode, Node curXmlNode) {
-        if (!(parentSqlNode instanceof ChooseDynamicSql)) {
+        if (!(parentSqlNode instanceof ChooseDynamicSql chooseSqlNode)) {
             throw new UnsupportedOperationException("the tag `<when>` parent tag must be `<choose>`");
         }
         String test = getNodeAttributeValue(curXmlNode, "test");
-        ChooseDynamicSql chooseSqlNode = (ChooseDynamicSql) parentSqlNode;
 
         ArrayDynamicSql parent = new ArrayDynamicSql();
         chooseSqlNode.addThen(test, parent);
@@ -238,10 +237,9 @@ public class XmlSqlConfigResolve implements SqlConfigResolve<Node>, ConfigKeys {
 
     /** passer &lt;otherwise&gt; xmlNode */
     protected void parseOtherwiseSqlNode(String namespace, ArrayDynamicSql parentSqlNode, Node curXmlNode) {
-        if (!(parentSqlNode instanceof ChooseDynamicSql)) {
+        if (!(parentSqlNode instanceof ChooseDynamicSql chooseSqlNode)) {
             throw new UnsupportedOperationException("the tag `<otherwise>` parent tag must be `<choose>`");
         }
-        ChooseDynamicSql chooseSqlNode = (ChooseDynamicSql) parentSqlNode;
 
         ArrayDynamicSql parent = new ArrayDynamicSql();
         chooseSqlNode.setDefaultNode(parent);

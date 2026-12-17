@@ -255,7 +255,7 @@ public final class MilvusCommandsForTable extends MilvusCommands {
             DataType type = field.getDataType();
             String dim = "";
             for (io.milvus.grpc.KeyValuePair kv : field.getTypeParamsList()) {
-                if (MilvusCommandKeys.DIMENSION.equalsIgnoreCase(kv.getKey()) || MilvusCommandKeys.MAX_LENGTH.equalsIgnoreCase(kv.getKey())) {
+                if (StringUtils.equalsAnyIgnoreCase(kv.getKey(), MilvusCommandKeys.DIMENSION, MilvusCommandKeys.MAX_LENGTH)) {
                     dim = kv.getValue();
                     break;
                 }

@@ -100,8 +100,8 @@ public class OffsetTimeTypeHandlerTest {
         try (Connection conn = DsUtils.pgConn()) {
             JdbcTemplate jdbcTemplate = new JdbcTemplate(conn);
             jdbcTemplate.execute("drop procedure if exists proc_timestamptz;");
-            jdbcTemplate.execute(""//
-                    + "CREATE OR REPLACE PROCEDURE proc_timestamptz(p_out INOUT timestamptz)\n" //
+            //
+            jdbcTemplate.execute("CREATE OR REPLACE PROCEDURE proc_timestamptz(p_out INOUT timestamptz)\n" //
                     + "LANGUAGE plpgsql AS $$\n" //
                     + "BEGIN\n"//
                     + "  p_out := '2013-10-15T17:18:28-06:00'::timestamptz;\n" //
@@ -293,8 +293,8 @@ public class OffsetTimeTypeHandlerTest {
         try (Connection conn = DsUtils.pgConn()) {
             JdbcTemplate jdbcTemplate = new JdbcTemplate(conn);
             jdbcTemplate.execute("drop procedure if exists proc_timestamptz;");
-            jdbcTemplate.execute(""//
-                    + "CREATE OR REPLACE PROCEDURE proc_timestamptz(p_out INOUT timestamptz)\n" //
+            //
+            jdbcTemplate.execute("CREATE OR REPLACE PROCEDURE proc_timestamptz(p_out INOUT timestamptz)\n" //
                     + "LANGUAGE plpgsql AS $$\n" //
                     + "BEGIN\n"//
                     + "  p_out := '2013-10-15T17:18:28-06:00'::timestamptz;\n" //
@@ -485,8 +485,8 @@ public class OffsetTimeTypeHandlerTest {
         try (Connection conn = DsUtils.pgConn()) {
             JdbcTemplate jdbcTemplate = new JdbcTemplate(conn);
             jdbcTemplate.execute("drop procedure if exists proc_timestamptz;");
-            jdbcTemplate.execute(""//
-                    + "CREATE OR REPLACE PROCEDURE proc_timestamptz(p_out INOUT timestamptz)\n" //
+            //
+            jdbcTemplate.execute("CREATE OR REPLACE PROCEDURE proc_timestamptz(p_out INOUT timestamptz)\n" //
                     + "LANGUAGE plpgsql AS $$\n" //
                     + "BEGIN\n"//
                     + "  p_out := '2013-10-15T17:18:28-06:00'::timestamptz;\n" //

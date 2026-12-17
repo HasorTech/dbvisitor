@@ -22,8 +22,8 @@ import net.hasor.dbvisitor.test.nxn.config.OneApiDataSourceManager;
 import net.hasor.dbvisitor.test.nxn.env.DataSourceId;
 import net.hasor.dbvisitor.test.nxn.junit.NxnConcurrent;
 import net.hasor.dbvisitor.test.nxn.junit.NxnSelectionCondition;
-import org.junit.jupiter.params.ParameterizedClass;
 import net.hasor.dbvisitor.test.nxn.report.NxnDocumentation;
+import org.junit.jupiter.params.ParameterizedClass;
 import org.junit.platform.engine.FilterResult;
 import org.junit.platform.engine.TestDescriptor;
 import org.junit.platform.engine.support.descriptor.ClassSource;
@@ -293,17 +293,14 @@ public final class NxnRunner {
     }
 
     private static Class<?> testClass(TestPlan tests) {
-        return tests.getRoots().stream().flatMap(root -> tests.getDescendants(root).stream())
-                .map(TestIdentifier::getSource).flatMap(Optional::stream)
-                .filter(ClassSource.class::isInstance).map(ClassSource.class::cast)
-                .map(ClassSource::getJavaClass).findFirst().orElseThrow();
+        return tests.getRoots().stream().flatMap(root -> tests.getDescendants(root).stream()).map(TestIdentifier::getSource).flatMap(Optional::stream).filter(ClassSource.class::isInstance).map(ClassSource.class::cast).map(ClassSource::getJavaClass).findFirst().orElseThrow();
     }
 
     private final class DatasourcePlan {
-        final    String        env;
-        final    NxnReport     report;
+        final    String          env;
+        final    NxnReport       report;
         final    Deque<TestPlan> pending = new ArrayDeque<>();
-        volatile String        error;
+        volatile String          error;
         int     active;
         boolean exclusive;
         boolean started;
@@ -332,8 +329,7 @@ public final class NxnRunner {
             if (Thread.currentThread().isInterrupted()) {
                 throw new InterruptedException("Datasource planning interrupted");
             }
-            var request = LauncherDiscoveryRequestBuilder.request().selectors(selectClass(testClass))
-                    .configurationParameter("junit.jupiter.extensions.autodetection.enabled", "true");
+            var request = LauncherDiscoveryRequestBuilder.request().selectors(selectClass(testClass)).configurationParameter("junit.jupiter.extensions.autodetection.enabled", "true");
             if (!filters.isEmpty()) {
                 request.filters((PostDiscoveryFilter) this::select);
             }
@@ -354,10 +350,7 @@ public final class NxnRunner {
         if (descriptor.getSource().orElse(null) instanceof MethodSource method) {
             String className = method.getClassName();
             String simpleName = className.substring(className.lastIndexOf('.') + 1);
-            boolean selected = filters.stream().anyMatch(pattern -> pattern.matcher(className).matches()
-                    || pattern.matcher(simpleName).matches()
-                    || pattern.matcher(className + "." + method.getMethodName()).matches()
-                    || pattern.matcher(simpleName + "." + method.getMethodName()).matches());
+            boolean selected = filters.stream().anyMatch(pattern -> pattern.matcher(className).matches() || pattern.matcher(simpleName).matches() || pattern.matcher(className + "." + method.getMethodName()).matches() || pattern.matcher(simpleName + "." + method.getMethodName()).matches());
             // Constructor vectors are created during execution; their names are filtered by the condition.
             boolean parameterized = method.getJavaClass().isAnnotationPresent(ParameterizedClass.class);
             return FilterResult.includedIf(selected || parameterized);

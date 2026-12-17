@@ -6,8 +6,6 @@
  * https://www.apache.org/licenses/LICENSE-2.0
  */
 package net.hasor.dbvisitor.adapter.milvus.commands;
-import static org.junit.jupiter.api.Assertions.*;
-
 import java.lang.reflect.Field;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -16,19 +14,16 @@ import java.nio.file.Paths;
 import java.util.*;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
-
 import javax.tools.JavaCompiler;
 import javax.tools.StandardJavaFileManager;
 import javax.tools.ToolProvider;
-
-import org.junit.jupiter.api.Test;
-
 import com.sun.source.tree.*;
 import com.sun.source.util.JavacTask;
 import com.sun.source.util.TreeScanner;
-
 import net.hasor.dbvisitor.adapter.milvus.MilvusConnFactory;
 import net.hasor.dbvisitor.adapter.milvus.MilvusKeys;
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
 
 /** Keep parameter spelling stable and prevent new string-based key references in production code. */
 public class MilvusKeysTest {
@@ -131,7 +126,7 @@ public class MilvusKeysTest {
                             call.getArguments().forEach(this::checkKey);
                         }
                         if (select instanceof MemberSelectTree member) {
-                            if (member.getIdentifier().contentEquals("equals") || member.getIdentifier().contentEquals("equalsIgnoreCase")) {
+                            if ("equals".equals(method) || "equalsIgnoreCase".equals(method) || "equalsAnyIgnoreCase".equals(method)) {
                                 checkKey(member.getExpression());
                                 call.getArguments().forEach(this::checkKey);
                             }

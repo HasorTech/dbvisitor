@@ -17,13 +17,12 @@ import net.hasor.dbvisitor.mapper.def.SqlConfig;
 import net.hasor.dbvisitor.mapper.resolve.XmlSqlConfigResolve;
 import org.junit.jupiter.api.Test;
 import org.xml.sax.InputSource;
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class XmlCommandWhitespaceTest {
     private SqlBuilder build(String body, Map<String, Object> values) throws Exception {
         String xml = "<select id='test'>" + body + "</select>";
-        SqlConfig config = new XmlSqlConfigResolve().parseSqlConfig("test", DocumentBuilderFactory.newInstance().newDocumentBuilder()
-                .parse(new InputSource(new StringReader(xml))).getDocumentElement());
+        SqlConfig config = new XmlSqlConfigResolve().parseSqlConfig("test", DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(new InputSource(new StringReader(xml))).getDocumentElement());
         return config.buildQuery(values, new JdbcQueryContext());
     }
 
@@ -42,8 +41,7 @@ public class XmlCommandWhitespaceTest {
 
     @Test
     public void spacesSeparateAdjacentForeachGroups() throws Exception {
-        SqlBuilder result = build("CMD <foreach collection='items' item='item' separator=' '>#{item}</foreach> "
-                + "<foreach collection='items' item='item' separator=' '>#{item}</foreach>", Map.of("items", List.of("a", "b")));
+        SqlBuilder result = build("CMD <foreach collection='items' item='item' separator=' '>#{item}</foreach> " + "<foreach collection='items' item='item' separator=' '>#{item}</foreach>", Map.of("items", List.of("a", "b")));
         assertEquals("CMD ? ? ? ?", result.getSqlString());
         assertEquals(4, result.getArgs().length);
     }
@@ -62,8 +60,7 @@ public class XmlCommandWhitespaceTest {
 
     @Test
     public void emptyConditionalClausesRemainEmpty() throws Exception {
-        SqlBuilder result = build("SELECT 1<where> <if test='false'>id=#{id}</if> </where><set> <if test='false'>name=#{name}</if> </set>"
-                + "<foreach collection='items' item='item'> #{item} </foreach>", Map.of("items", Collections.emptyList()));
+        SqlBuilder result = build("SELECT 1<where> <if test='false'>id=#{id}</if> </where><set> <if test='false'>name=#{name}</if> </set>" + "<foreach collection='items' item='item'> #{item} </foreach>", Map.of("items", Collections.emptyList()));
         assertEquals("SELECT 1", result.getSqlString());
         assertEquals(0, result.getArgs().length);
     }

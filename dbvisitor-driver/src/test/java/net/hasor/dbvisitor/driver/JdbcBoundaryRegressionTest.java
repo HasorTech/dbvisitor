@@ -333,11 +333,8 @@ public class JdbcBoundaryRegressionTest {
 
     @Test
     public void namedGeneratedKeysAreOrderedAndDoNotLeakToNextExecution() throws Exception {
-        List<JdbcColumn> columns = Arrays.asList(
-                new JdbcColumn("id", AdapterType.Long, "", "", "", ResultSetMetaData.columnNoNulls, true, AdapterType.Array),
-                new JdbcColumn("token", AdapterType.String, "", "", "", ResultSetMetaData.columnNoNulls, true, AdapterType.Array));
-        script = (request, receive) -> receive.responseUpdateCount(request, 2,
-                new AdapterMemoryCursor(columns, new Object[][] { { 11L, "a" }, { 12L, "b" } }));
+        List<JdbcColumn> columns = Arrays.asList(new JdbcColumn("id", AdapterType.Long, "", "", "", ResultSetMetaData.columnNoNulls, true, AdapterType.Array), new JdbcColumn("token", AdapterType.String, "", "", "", ResultSetMetaData.columnNoNulls, true, AdapterType.Array));
+        script = (request, receive) -> receive.responseUpdateCount(request, 2, new AdapterMemoryCursor(columns, new Object[][] { { 11L, "a" }, { 12L, "b" } }));
         try (Statement statement = connection.createStatement()) {
             assertFalse(statement.execute("INSERT", new String[] { "TOKEN", "id" }));
             assertTrue(lastRequest.isGeneratedKeys());

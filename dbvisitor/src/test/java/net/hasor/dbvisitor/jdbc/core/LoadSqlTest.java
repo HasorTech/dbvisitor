@@ -65,9 +65,7 @@ public class LoadSqlTest extends AbstractDbTest {
 
             assert !hasTable(jdbcTemplate, null, MYSQL_SCHEMA_NAME, "user_info");
             InputStream asStream = ResourcesUtils.getResourceAsStream("/dbvisitor_coverage/user_info_for_mysql.sql");
-            if (asStream == null) {
-                assert false;
-            }
+            assert asStream != null;
             jdbcTemplate.loadSQL(new InputStreamReader(asStream));
             assert hasTable(jdbcTemplate, null, MYSQL_SCHEMA_NAME, "user_info");
         }
@@ -125,9 +123,7 @@ public class LoadSqlTest extends AbstractDbTest {
 
             assert !hasTable(jdbcTemplate, null, MYSQL_SCHEMA_NAME, "user_info");
             InputStream asStream = ResourcesUtils.getResourceAsStream("/dbvisitor_coverage/user_info_for_mysql.sql");
-            if (asStream == null) {
-                assert false;
-            }
+            assert asStream != null;
             jdbcTemplate.loadSplitSQL(";", new InputStreamReader(asStream));
             assert hasTable(jdbcTemplate, null, MYSQL_SCHEMA_NAME, "user_info");
         }

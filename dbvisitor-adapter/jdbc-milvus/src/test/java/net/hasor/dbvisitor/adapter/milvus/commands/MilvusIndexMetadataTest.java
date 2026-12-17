@@ -92,7 +92,7 @@ public class MilvusIndexMetadataTest {
             assertFalse(result.next());
         }
         assertEquals(3, this.requests.size());
-        assertTrue(this.requests.get(0) instanceof ListIndexesReq);
+        assertInstanceOf(ListIndexesReq.class, this.requests.get(0));
     }
 
     @Test
@@ -104,7 +104,7 @@ public class MilvusIndexMetadataTest {
                 assertFalse(result.next());
             }
             assertEquals(1, this.requests.size());
-            assertTrue(this.requests.get(0) instanceof DescribeIndexReq);
+            assertInstanceOf(DescribeIndexReq.class, this.requests.get(0));
             try (ResultSet result = statement.executeQuery("SHOW PROGRESS OF INDEX ON books")) {
                 assertTrue(result.next());
                 assertEquals(6_000_000_000L, result.getLong("TOTAL"));
@@ -147,6 +147,6 @@ public class MilvusIndexMetadataTest {
             }
         }
         assertEquals(4, this.requests.size());
-        assertTrue(this.requests.get(3) instanceof DescribeIndexReq);
+        assertInstanceOf(DescribeIndexReq.class, this.requests.get(3));
     }
 }

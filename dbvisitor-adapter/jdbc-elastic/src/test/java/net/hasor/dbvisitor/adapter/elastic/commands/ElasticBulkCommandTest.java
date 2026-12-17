@@ -7,12 +7,7 @@
  */
 package net.hasor.dbvisitor.adapter.elastic.commands;
 import java.nio.charset.StandardCharsets;
-import java.sql.BatchUpdateException;
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
-import java.sql.Statement;
+import java.sql.*;
 import java.util.Properties;
 import net.hasor.dbvisitor.adapter.elastic.ElasticKeys;
 import org.apache.http.util.EntityUtils;

@@ -545,12 +545,11 @@ class DefaultBaseMapper implements BaseMapper<Object> {
         }
 
         EntityQuery<Object> query = this.query();
-        if (refData instanceof Map) {
+        if (refData instanceof Map<?, ?> refMap) {
             boolean missingPrimary = false;
             for (ColumnMapping pk : pks) {
-                Map<?, ?> refMap = (Map<?, ?>) refData;
                 if (refMap.containsKey(pk.getProperty())) {
-                    query.eq(pk.getProperty(), ((Map<?, ?>) refData).get(pk.getProperty()));
+                    query.eq(pk.getProperty(), refMap.get(pk.getProperty()));
                 } else {
                     missingPrimary = true;
                     break;
@@ -606,12 +605,11 @@ class DefaultBaseMapper implements BaseMapper<Object> {
             }
 
             query.or(c -> {
-                if (refData instanceof Map) {
-                    Map<?, ?> refMap = (Map<?, ?>) refData;
+                if (refData instanceof Map<?, ?> refMap) {
                     boolean missingPrimary = false;
                     for (ColumnMapping pk : pks) {
                         if (refMap.containsKey(pk.getProperty())) {
-                            c.eq(pk.getProperty(), ((Map<?, ?>) refData).get(pk.getProperty()));
+                            c.eq(pk.getProperty(), refMap.get(pk.getProperty()));
                         } else {
                             missingPrimary = true;
                             break;
@@ -656,8 +654,7 @@ class DefaultBaseMapper implements BaseMapper<Object> {
         }
 
         EntityQuery<Object> query = this.query();
-        if (sample instanceof Map) {
-            Map<?, ?> refMap = (Map<?, ?>) sample;
+        if (sample instanceof Map<?, ?> refMap) {
             if (!refMap.isEmpty()) {
                 for (ColumnMapping mapping : this.getMapping().getProperties()) {
                     if (refMap.containsKey(mapping.getProperty())) {

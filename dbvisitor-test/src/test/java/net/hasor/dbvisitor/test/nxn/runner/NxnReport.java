@@ -27,14 +27,14 @@ import org.junit.platform.launcher.TestPlan;
 
 /** Execution state plus standard JUnit XML and a small browsable report, one directory per datasource. */
 final class NxnReport {
-    final         Path                directory;
-    private final Map<String, Object> state   = new LinkedHashMap<>();
-    private final List<TestEntry>     entries = new ArrayList<>();
-    private volatile boolean reportingFailed;
-    private       long                startedNanos;
-    private       long                finishedNanos;
-    private       long                testNanos;
-    private final Map<Long, Activity> current = new LinkedHashMap<>();
+    final            Path                directory;
+    private final    Map<String, Object> state   = new LinkedHashMap<>();
+    private final    List<TestEntry>     entries = new ArrayList<>();
+    private volatile boolean             reportingFailed;
+    private          long                startedNanos;
+    private          long                finishedNanos;
+    private          long                testNanos;
+    private final    Map<Long, Activity> current = new LinkedHashMap<>();
 
     NxnReport(Path directory, String env, String runId, boolean filtered, boolean update) throws IOException {
         this.directory = directory;
@@ -181,7 +181,7 @@ final class NxnReport {
     TestExecutionListener listener() {
         return new TestExecutionListener() {
             private final Map<String, TestEntry> executions = new LinkedHashMap<>();
-            private TestPlan plan;
+            private       TestPlan               plan;
 
             private TestEntry entry(TestIdentifier identifier) {
                 return executions.computeIfAbsent(identifier.getUniqueId(), ignored -> new TestEntry(identifier));
@@ -315,29 +315,27 @@ final class NxnReport {
 
     private static final class TestEntry {
         final TestIdentifier identifier;
-        final String className;
-        final String name;
-        final long started = System.nanoTime();
-        String outcome = "passed";
-        String trace = "";
-        long nanos;
+        final String         className;
+        final String         name;
+        final long           started = System.nanoTime();
+        String  outcome = "passed";
+        String  trace   = "";
+        long    nanos;
         boolean completed;
 
         TestEntry(TestIdentifier identifier) {
             this.identifier = identifier;
             Object source = identifier.getSource().orElse(null);
-            this.className = source instanceof MethodSource method ? method.getClassName()
-                    : source instanceof ClassSource type ? type.getClassName() : identifier.getDisplayName();
+            this.className = source instanceof MethodSource method ? method.getClassName() : source instanceof ClassSource type ? type.getClassName() : identifier.getDisplayName();
             // Legacy reporting names include invocation indexes for parameterized methods/classes.
             String reportingName = identifier.getLegacyReportingName();
-            this.name = reportingName.endsWith("()")
-                    ? reportingName.substring(0, reportingName.length() - 2) : reportingName;
+            this.name = reportingName.endsWith("()") ? reportingName.substring(0, reportingName.length() - 2) : reportingName;
         }
     }
 
     private static final class Activity {
         final String name;
-        final long started;
+        final long   started;
 
         Activity(String name, long started) {
             this.name = name;

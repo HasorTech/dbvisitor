@@ -6,19 +6,10 @@
  * https://www.apache.org/licenses/LICENSE-2.0
  */
 package net.hasor.dbvisitor.adapter.milvus.commands;
-import static net.hasor.dbvisitor.adapter.milvus.MilvusTestResponses.v2Response;
-import static org.junit.jupiter.api.Assertions.*;
-
 import java.sql.*;
 import java.util.*;
 import java.util.concurrent.*;
 import java.util.concurrent.atomic.AtomicInteger;
-
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
-import org.mockito.Mockito;
-
 import io.milvus.grpc.CollectionSchema;
 import io.milvus.grpc.DataType;
 import io.milvus.grpc.DescribeCollectionResponse;
@@ -36,14 +27,20 @@ import net.hasor.dbvisitor.adapter.milvus.MilvusCommandInterceptor;
 import net.hasor.dbvisitor.adapter.milvus.MilvusCustomClient;
 import net.hasor.dbvisitor.adapter.milvus.MilvusKeys;
 import net.hasor.dbvisitor.driver.JdbcDriver;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.mockito.Mockito;
+import static net.hasor.dbvisitor.adapter.milvus.MilvusTestResponses.v2Response;
+import static org.junit.jupiter.api.Assertions.*;
 
 public class MilvusRetryTest {
-    private final AtomicInteger writes   = new AtomicInteger();
-    private final List<Long>    attempts = new ArrayList<>();
-    private QueryIterator       iterator;
-    private Exception           writeFailure;
-    private int                 failuresRemaining;
-    private CountDownLatch      firstAttempt;
+    private final AtomicInteger  writes   = new AtomicInteger();
+    private final List<Long>     attempts = new ArrayList<>();
+    private       QueryIterator  iterator;
+    private       Exception      writeFailure;
+    private       int            failuresRemaining;
+    private       CountDownLatch firstAttempt;
 
     @BeforeEach
     public void install() {
@@ -239,7 +236,7 @@ public class MilvusRetryTest {
         try (Connection connection = connect(100); Statement statement = connection.createStatement()) {
             statement.setQueryTimeout(1);
             SQLException result = failed(statement, "DELETE FROM t WHERE id > 0");
-            assertTrue(result instanceof SQLTimeoutException, result.toString());
+            assertInstanceOf(SQLTimeoutException.class, result, result.toString());
             assertTrue(writes.get() < 10);
         }
     }

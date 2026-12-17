@@ -79,7 +79,7 @@ public abstract class AbstractDbTest {
         for (Map<String, String> row : newValues) {
             //1.Title
             if (first) {
-                StringBuffer sb = new StringBuffer("");
+                StringBuffer sb = new StringBuffer();
                 for (Entry<String, Integer> titleEnt : titleConfig.entrySet()) {
                     String title = StringUtils.rightPad(titleEnt.getKey(), titleEnt.getValue(), ' ');
                     sb.append(String.format("| %s ", title));
@@ -92,14 +92,14 @@ public abstract class AbstractDbTest {
                 output.append(String.format("|%s|\n", StringUtils.center("", titleLength - 2, "-")));
             }
             //2.Body
-            StringBuffer sb = new StringBuffer("");
+            StringBuffer sb = new StringBuffer();
             for (String colKey : titleConfig.keySet()) {
                 String val = row.get(colKey);
                 String valueStr = StringUtils.rightPad(val, AbstractDbTest.fixLength(val, titleConfig.get(colKey)), ' ');
                 sb.append(String.format("| %s ", valueStr));
             }
             sb.append("|");
-            output.append(sb.toString() + "\n");
+            output.append(sb + "\n");
         }
         output.append(String.format("\\%s/", StringUtils.center("", titleLength - 2, "-")));
         if (out != null) {

@@ -82,14 +82,12 @@ public class BsonListTypeHandler extends AbstractBsonTypeHandler {
             return null;
         }
 
-        if (obj instanceof List) {
-            List<?> src = (List<?>) obj;
+        if (obj instanceof List<?> src) {
             Object result = ClassUtils.newInstance(this.fieldType);
             for (Object item : src) {
                 if (item == null || this.elementType == null || this.elementType == Object.class || this.elementType.isInstance(item)) {
                     addItem(result, item);
-                } else if (item instanceof Document) {
-                    Document doc = (Document) item;
+                } else if (item instanceof Document doc) {
                     BsonDocument bsonDoc = doc.toBsonDocument(this.elementType, CODEC_REGISTRY);
                     Codec<?> codec = CODEC_REGISTRY.get(elementType);
                     Object decoded = codec.decode(new BsonDocumentReader(bsonDoc), DecoderContext.builder().build());

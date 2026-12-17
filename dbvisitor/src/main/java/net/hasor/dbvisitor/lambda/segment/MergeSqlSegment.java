@@ -51,7 +51,7 @@ public final class MergeSqlSegment implements Segment {
     }
 
     private String getSqlSegment(boolean delimited, SqlDialect dialect, List<Segment> dataList) throws SQLException {
-        StringBuilder strBuilder = new StringBuilder("");
+        StringBuilder strBuilder = new StringBuilder();
         boolean first = true;
         for (Segment segment : dataList) {
             String str = segment.getSqlSegment(delimited, dialect);

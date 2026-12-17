@@ -7,10 +7,7 @@
  */
 package net.hasor.dbvisitor.dynamic;
 import java.sql.SQLException;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.Map;
+import java.util.*;
 import net.hasor.cobble.CollectionUtils;
 import net.hasor.dbvisitor.dynamic.rule.AndRule;
 import net.hasor.dbvisitor.dynamic.segment.PlanDynamicSql;
@@ -441,7 +438,7 @@ public class AndRuleTest {
         String sql1 = "SELECT * FROM tb_user @{ifand, idList != null, id IN @{in, :idList}}";
         PlanDynamicSql seg1 = DynamicParsed.getParsedSql(sql1);
         Map<String, Object> ctx = new HashMap<>();
-        ctx.put("idList", Arrays.asList(1));
+        ctx.put("idList", List.of(1));
 
         SqlBuilder sb1 = seg1.buildQuery(ctx, new TestQueryContext());
         // Expect: ... where id IN (?)

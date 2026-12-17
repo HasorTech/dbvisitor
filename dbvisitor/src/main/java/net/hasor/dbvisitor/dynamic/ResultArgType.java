@@ -25,5 +25,5 @@ public enum ResultArgType {
     ResultUpdate,
 
     /** 默认返回类型 */
-    Default;
+    Default
 }

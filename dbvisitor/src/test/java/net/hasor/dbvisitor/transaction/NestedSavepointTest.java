@@ -18,7 +18,8 @@ import net.hasor.dbvisitor.jdbc.core.JdbcTemplate;
 import net.hasor.dbvisitor.transaction.support.LocalTransactionManager;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
-import static org.mockito.Mockito.*;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.when;
 
 /** Nested transaction behavior when the driver cannot release savepoints. */
 public class NestedSavepointTest {
@@ -170,12 +171,12 @@ public class NestedSavepointTest {
     }
 
     private static class Fixture implements AutoCloseable {
-        private final Connection observer;
+        private final Connection              observer;
         private final LocalTransactionManager manager;
-        private final JdbcTemplate jdbc;
-        private int releaseAttempts;
-        private int isolationChanges;
-        private int lastIsolation;
+        private final JdbcTemplate            jdbc;
+        private       int                     releaseAttempts;
+        private       int                     isolationChanges;
+        private       int                     lastIsolation;
 
         private Fixture(SQLException releaseFailure) throws Exception {
             String url = "jdbc:h2:mem:nested_" + UUID.randomUUID();

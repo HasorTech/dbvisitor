@@ -8,7 +8,6 @@
 package net.hasor.dbvisitor.spring.support;
 import java.util.Map;
 import java.util.Objects;
-import org.springframework.core.io.Resource;
 import net.hasor.cobble.ClassUtils;
 import net.hasor.cobble.StringUtils;
 import net.hasor.dbvisitor.dialect.SqlDialect;
@@ -23,6 +22,7 @@ import net.hasor.dbvisitor.mapping.Options;
 import net.hasor.dbvisitor.session.Configuration;
 import net.hasor.dbvisitor.types.TypeHandler;
 import net.hasor.dbvisitor.types.TypeHandlerRegistry;
+import org.springframework.core.io.Resource;
 
 /**
  * BeanFactory that enables injection of DalRegistry.
@@ -48,18 +48,18 @@ public class ConfigurationBean extends AbstractSupportBean<Configuration> {
     private RuleRegistry          ruleRegistry;
     private Map<String, Object>   ruleHandlerMap;
     // options
-    private Boolean    autoMapping;
-    private Boolean    camelCase;
-    private Boolean    caseInsensitive;
-    private Boolean    useDelimited;
-    private String     dialectName;
-    private SqlDialect dialect;
-    private Boolean    ignoreNonExistStatement;
+    private Boolean               autoMapping;
+    private Boolean               camelCase;
+    private Boolean               caseInsensitive;
+    private Boolean               useDelimited;
+    private String                dialectName;
+    private SqlDialect            dialect;
+    private Boolean               ignoreNonExistStatement;
     // mappers
-    private Resource[] mapperResources;
-    private Class<?>[] mapperInterfaces;
+    private Resource[]            mapperResources;
+    private Class<?>[]            mapperInterfaces;
     //
-    private Configuration configuration;
+    private Configuration         configuration;
 
     private void initDialect() {
         if (this.dialect == null && StringUtils.isNotBlank(this.dialectName)) {

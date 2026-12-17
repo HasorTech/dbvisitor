@@ -1315,11 +1315,11 @@ class JdbcResultSet implements ResultSet, Closeable {
 
     @Override
     public String toString() {
-        return String.format(Locale.ROOT, "%s:row %d:cursor size %d:%s", new Object[] {//
+        return String.format(Locale.ROOT, "%s:row %d:cursor size %d:%s", //
                 getClass().getSimpleName(), //
                 this.rowNumber,             //
                 this.cursor.batchSize(),    //
                 this.cursor.columns()       //
-        });
+        );
     }
 }

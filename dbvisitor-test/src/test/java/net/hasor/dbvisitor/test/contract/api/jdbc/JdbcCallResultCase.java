@@ -48,13 +48,13 @@ public abstract class JdbcCallResultCase extends AbstractNxnContractTest {
     public void callShouldCollectReturnedResultSet() throws SQLException {
         Map<String, Object> result = jdbcTemplate.call(callCommand(), callParameters());
         assertNotNull(result);
-        assertTrue(result.get("#result-set-1") instanceof List);
+        assertInstanceOf(List.class, result.get("#result-set-1"));
         List<?> users = (List<?>) result.get("#result-set-1");
         assertEquals(1, users.size());
-        assertTrue(users.get(0) instanceof Map);
+        assertInstanceOf(Map.class, users.get(0));
         Map<?, ?> user = (Map<?, ?>) users.get(0);
         assertEquals("ProcAlice", rowValue(user, nameColumn()));
-        assertTrue(rowValue(user, ageColumn()) instanceof Number);
+        assertInstanceOf(Number.class, rowValue(user, ageColumn()));
         assertEquals(25.0, ((Number) rowValue(user, ageColumn())).doubleValue(), 0.0);
     }
 

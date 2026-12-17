@@ -6,20 +6,21 @@
  * https://www.apache.org/licenses/LICENSE-2.0
  */
 package net.hasor.dbvisitor.driver;
-import static org.junit.jupiter.api.Assertions.*;
 import java.io.ByteArrayInputStream;
 import java.io.StringReader;
 import java.math.BigDecimal;
 import java.net.URL;
+import java.nio.charset.StandardCharsets;
 import java.sql.*;
 import java.util.Calendar;
 import java.util.Properties;
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
 import net.hasor.dbvisitor.driver.lob.JdbcBob;
 import net.hasor.dbvisitor.driver.lob.JdbcCob;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
 
 /** Comprehensive tests for JdbcPreparedStatement — covers all setXxx, execute, clearing, and metadata. */
 public class JdbcPreparedStatementTest {
@@ -229,8 +230,7 @@ public class JdbcPreparedStatementTest {
             Calendar calendar = Calendar.getInstance();
             ps.setTime(1, value, calendar);
             assertEquals(1, ps.executeUpdate());
-            assertEquals(java.time.OffsetTime.ofInstant(java.time.Instant.ofEpochMilli(value.getTime()), calendar.getTimeZone().toZoneId()),
-                    ps.container.getRequest().getArgMap().get("arg1").getValue());
+            assertEquals(java.time.OffsetTime.ofInstant(java.time.Instant.ofEpochMilli(value.getTime()), calendar.getTimeZone().toZoneId()), ps.container.getRequest().getArgMap().get("arg1").getValue());
         }
     }
 
@@ -471,7 +471,7 @@ public class JdbcPreparedStatementTest {
     @Test
     public void setUnicodeStream_test() throws Exception {
         PreparedStatement ps = conn.prepareStatement("INSERT INTO test VALUES (?)");
-        ps.setUnicodeStream(1, new ByteArrayInputStream("hello".getBytes("UTF-8")), 5);
+        ps.setUnicodeStream(1, new ByteArrayInputStream("hello".getBytes(StandardCharsets.UTF_8)), 5);
         ps.executeUpdate();
         ps.close();
     }

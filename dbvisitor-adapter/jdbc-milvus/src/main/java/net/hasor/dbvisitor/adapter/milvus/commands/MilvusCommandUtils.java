@@ -99,8 +99,7 @@ public final class MilvusCommandUtils {
             return numberValue.longValue() != 0;
         }
 
-        String text = value.toString();
-        return StringUtils.equalsIgnoreCase(text, "true") || StringUtils.equalsIgnoreCase(text, "yes") || StringUtils.equalsIgnoreCase(text, "on") || "1".equals(text);
+        return StringUtils.equalsAnyIgnoreCase(value.toString(), "true", "yes", "on", "1");
     }
 
     public static long hintAsLong(Map<String, Object> hints, String key, long defaultValue) throws SQLException {
@@ -150,7 +149,7 @@ public final class MilvusCommandUtils {
                 value = getArg(argIndex, request);
             } else if (text.startsWith("\"") || text.startsWith("'")) {
                 value = getIdentifier(text);
-            } else if ("true".equalsIgnoreCase(text) || "false".equalsIgnoreCase(text)) {
+            } else if (StringUtils.equalsAnyIgnoreCase(text, "true", "false")) {
                 value = Boolean.valueOf(text);
             } else if (property.INTEGER() != null || property.FLOAT_LITERAL() != null) {
                 value = new BigDecimal(text);

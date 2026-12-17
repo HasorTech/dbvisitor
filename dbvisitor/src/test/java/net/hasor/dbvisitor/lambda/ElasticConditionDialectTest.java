@@ -6,6 +6,7 @@
  * https://www.apache.org/licenses/LICENSE-2.0
  */
 package net.hasor.dbvisitor.lambda;
+import java.util.Collections;
 import net.hasor.dbvisitor.dialect.BoundSql;
 import net.hasor.dbvisitor.dialect.SqlCommandBuilder.ConditionLogic;
 import net.hasor.dbvisitor.dialect.SqlCommandBuilder.ConditionType;
@@ -13,9 +14,8 @@ import net.hasor.dbvisitor.dialect.SqlDialect.SqlLike;
 import net.hasor.dbvisitor.dialect.provider.AbstractElasticDialect;
 import net.hasor.dbvisitor.dialect.provider.Elastic6Dialect;
 import net.hasor.dbvisitor.dialect.provider.Elastic7Dialect;
-import net.hasor.dbvisitor.types.SqlArg;
 import net.hasor.dbvisitor.lambda.core.OrderType;
-import java.util.Collections;
+import net.hasor.dbvisitor.types.SqlArg;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -123,8 +123,7 @@ public class ElasticConditionDialectTest {
     @Test
     public void negatedGroupsRetainTheirNegation() throws Exception {
         for (AbstractElasticDialect dialect : dialects()) {
-            dialect.addConditionGroup(ConditionLogic.AND_NOT, group ->
-                    group.addCondition(ConditionLogic.AND, "age", null, ConditionType.EQ, 30, null, null));
+            dialect.addConditionGroup(ConditionLogic.AND_NOT, group -> group.addCondition(ConditionLogic.AND, "age", null, ConditionType.EQ, 30, null, null));
             BoundSql query = dialect.buildSelect(false);
             assertTrue(query.getSqlString().contains("\"must_not\""));
             assertArrayEquals(new Object[] { 30 }, query.getArgs());

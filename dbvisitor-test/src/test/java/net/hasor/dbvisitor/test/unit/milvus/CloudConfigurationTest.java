@@ -10,8 +10,8 @@ import java.util.Map;
 import java.util.Properties;
 import net.hasor.dbvisitor.adapter.milvus.MilvusKeys;
 import net.hasor.dbvisitor.test.realdb.milvus_cloud.CloudTestSupport;
-import org.opentest4j.TestAbortedException;
 import org.junit.jupiter.api.Test;
+import org.opentest4j.TestAbortedException;
 import static net.hasor.dbvisitor.test.realdb.milvus_cloud.CloudTestSupport.*;
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -27,10 +27,8 @@ public class CloudConfigurationTest {
 
     @Test
     public void unsafeEndpointsShouldFailWithoutEchoingTheirContents() {
-        for (String endpoint : new String[] { "http://cluster.example", "https://secret@cluster.example", "https://cluster.example/path",
-                "https://cluster.example?token=secret", "https://cluster.example/#secret", "https://cluster.example:70000", "not a uri secret" }) {
-            IllegalArgumentException failure = assertThrows(IllegalArgumentException.class,
-                    () -> jdbcUrl(Map.of(ENDPOINT, endpoint, DATABASE, "db")));
+        for (String endpoint : new String[] { "http://cluster.example", "https://secret@cluster.example", "https://cluster.example/path", "https://cluster.example?token=secret", "https://cluster.example/#secret", "https://cluster.example:70000", "not a uri secret" }) {
+            IllegalArgumentException failure = assertThrows(IllegalArgumentException.class, () -> jdbcUrl(Map.of(ENDPOINT, endpoint, DATABASE, "db")));
             assertFalse(failure.getMessage().contains("secret"));
             assertNull(failure.getCause());
         }

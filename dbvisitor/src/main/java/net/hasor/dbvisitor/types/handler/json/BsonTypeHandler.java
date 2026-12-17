@@ -43,8 +43,7 @@ public class BsonTypeHandler extends AbstractBsonTypeHandler {
             return null;
         }
 
-        if (obj instanceof Document && !List.class.isAssignableFrom(this.fieldType)) {
-            Document doc = (Document) obj;
+        if (obj instanceof Document doc && !List.class.isAssignableFrom(this.fieldType)) {
             BsonDocument bsonDoc = doc.toBsonDocument(this.fieldType, CODEC_REGISTRY);
             Codec<?> codec = CODEC_REGISTRY.get(this.fieldType);
             return codec.decode(new BsonDocumentReader(bsonDoc), DecoderContext.builder().build());

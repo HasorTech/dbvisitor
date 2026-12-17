@@ -50,7 +50,7 @@ public class Elastic6XmlMapperGeneratedKeysTest extends XmlMapperGeneratedKeysCa
 
     @Override
     protected void assertGeneratedKey(Object id) {
-        assertTrue(id instanceof String);
+        assertInstanceOf(String.class, id);
         assertFalse(((String) id).isEmpty());
     }
 

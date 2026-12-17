@@ -79,7 +79,7 @@ public abstract class AnnotationMapperProjectionResultCase extends AnnotationMap
         for (Map.Entry<String, Object> entry : expected.entrySet()) {
             Object result = value(actual, entry.getKey());
             if (entry.getValue() instanceof Number) {
-                assertTrue(result instanceof Number);
+                assertInstanceOf(Number.class, result);
                 assertEquals(((Number) entry.getValue()).doubleValue(), ((Number) result).doubleValue(), 0.0);
             } else {
                 assertEquals(entry.getValue(), result);

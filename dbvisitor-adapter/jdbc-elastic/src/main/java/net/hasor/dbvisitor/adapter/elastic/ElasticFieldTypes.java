@@ -22,10 +22,10 @@ import org.elasticsearch.client.Response;
 
 /** Mapping and conversions for one explicitly projected search result. */
 final class ElasticFieldTypes {
-    private final ObjectMapper mapper;
-    private final Map<String, JsonNode> definitions = new LinkedHashMap<>();
-    private final Set<String> normalizedDates = new HashSet<>();
-    private final Set<String> scriptFields = new LinkedHashSet<>();
+    private final ObjectMapper          mapper;
+    private final Map<String, JsonNode> definitions     = new LinkedHashMap<>();
+    private final Set<String>           normalizedDates = new HashSet<>();
+    private final Set<String>           scriptFields    = new LinkedHashSet<>();
 
     private ElasticFieldTypes(ObjectMapper mapper) {
         this.mapper = mapper;
@@ -94,9 +94,7 @@ final class ElasticFieldTypes {
                 continue;
             }
             JsonNode previous = definitions.get(field);
-            if (previous != null && (!previous.path("type").equals(definition.path("type"))
-                    || !previous.path("format").equals(definition.path("format"))
-                    || !previous.path("doc_values").equals(definition.path("doc_values")))) {
+            if (previous != null && (!previous.path("type").equals(definition.path("type")) || !previous.path("format").equals(definition.path("format")) || !previous.path("doc_values").equals(definition.path("doc_values")))) {
                 throw new SQLException("Conflicting Elasticsearch mappings for projected field '" + field + "'");
             }
             definitions.put(field, definition);
@@ -248,10 +246,7 @@ final class ElasticFieldTypes {
         if (definition != null && "binary".equals(definition.path("type").asText())) {
             return AdapterType.Bytes;
         }
-        return value instanceof Boolean ? AdapterType.Boolean : value instanceof Byte ? AdapterType.Byte
-                : value instanceof Short ? AdapterType.Short : value instanceof Integer ? AdapterType.Int
-                : value instanceof Long ? AdapterType.Long : value instanceof Float ? AdapterType.Float
-                : value instanceof Number ? AdapterType.Double : AdapterType.String;
+        return value instanceof Boolean ? AdapterType.Boolean : value instanceof Byte ? AdapterType.Byte : value instanceof Short ? AdapterType.Short : value instanceof Integer ? AdapterType.Int : value instanceof Long ? AdapterType.Long : value instanceof Float ? AdapterType.Float : value instanceof Number ? AdapterType.Double : AdapterType.String;
     }
 
     String elementType(String field) {
@@ -260,17 +255,27 @@ final class ElasticFieldTypes {
             return AdapterType.Unknown;
         }
         switch (definition.path("type").asText()) {
-            case "byte": return AdapterType.Byte;
-            case "short": return AdapterType.Short;
-            case "integer": return AdapterType.Int;
-            case "long": return AdapterType.Long;
-            case "float": return AdapterType.Float;
-            case "double": return AdapterType.Double;
-            case "boolean": return AdapterType.Boolean;
+            case "byte":
+                return AdapterType.Byte;
+            case "short":
+                return AdapterType.Short;
+            case "integer":
+                return AdapterType.Int;
+            case "long":
+                return AdapterType.Long;
+            case "float":
+                return AdapterType.Float;
+            case "double":
+                return AdapterType.Double;
+            case "boolean":
+                return AdapterType.Boolean;
             case "date":
-            case "date_nanos": return AdapterType.SqlTimestamp;
-            case "binary": return AdapterType.Bytes;
-            default: return AdapterType.String;
+            case "date_nanos":
+                return AdapterType.SqlTimestamp;
+            case "binary":
+                return AdapterType.Bytes;
+            default:
+                return AdapterType.String;
         }
     }
 

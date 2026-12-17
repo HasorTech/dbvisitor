@@ -12,8 +12,8 @@ import org.junit.platform.engine.UniqueId;
 
 /** Selects parameterized invocations after Jupiter has supplied their display names. */
 public final class NxnSelectionCondition implements ExecutionCondition {
-    public static final String FILTERED = "NxN filter: invocation not selected";
-    private static final ThreadLocal<List<Pattern>> FILTERS = new ThreadLocal<>();
+    public static final  String                     FILTERED = "NxN filter: invocation not selected";
+    private static final ThreadLocal<List<Pattern>> FILTERS  = new ThreadLocal<>();
 
     public static void filters(List<Pattern> filters) {
         if (filters == null || filters.isEmpty()) {
@@ -45,11 +45,7 @@ public final class NxnSelectionCondition implements ExecutionCondition {
         String className = context.getRequiredTestClass().getName();
         String simpleName = className.substring(className.lastIndexOf('.') + 1);
         String name = method;
-        boolean selected = filters.stream().anyMatch(pattern -> pattern.matcher(className).matches()
-                || pattern.matcher(simpleName).matches()
-                || pattern.matcher(className + "." + name).matches()
-                || pattern.matcher(simpleName + "." + name).matches());
-        return selected ? ConditionEvaluationResult.enabled("Selected NxN invocation")
-                : ConditionEvaluationResult.disabled(FILTERED);
+        boolean selected = filters.stream().anyMatch(pattern -> pattern.matcher(className).matches() || pattern.matcher(simpleName).matches() || pattern.matcher(className + "." + name).matches() || pattern.matcher(simpleName + "." + name).matches());
+        return selected ? ConditionEvaluationResult.enabled("Selected NxN invocation") : ConditionEvaluationResult.disabled(FILTERED);
     }
 }

@@ -226,8 +226,8 @@ public class ListCommandTest extends AbstractJdbcTest {
                         r1.add(rs.getString(1));
                         r2.add(rs.getString("ELEMENT"));
                     }
-                    assert r1.equals(Arrays.asList("abc"));
-                    assert r2.equals(Arrays.asList("abc"));
+                    assert r1.equals(List.of("abc"));
+                    assert r2.equals(List.of("abc"));
                 }
             }
 
@@ -289,8 +289,8 @@ public class ListCommandTest extends AbstractJdbcTest {
                         r1.add(rs.getString(1));
                         r2.add(rs.getString("ELEMENT"));
                     }
-                    assert r1.equals(Arrays.asList("abc"));
-                    assert r2.equals(Arrays.asList("abc"));
+                    assert r1.equals(List.of("abc"));
+                    assert r2.equals(List.of("abc"));
                 }
             }
 
@@ -517,7 +517,7 @@ public class ListCommandTest extends AbstractJdbcTest {
             }
 
             assert argList.size() == 1;
-            assert argList.equals(Arrays.asList("myKey1"));
+            assert argList.equals(List.of("myKey1"));
         } catch (SQLException e) {
             assert false;
         }

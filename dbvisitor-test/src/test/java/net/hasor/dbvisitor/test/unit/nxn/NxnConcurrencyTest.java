@@ -17,17 +17,20 @@ import com.google.gson.JsonParser;
 import net.hasor.dbvisitor.test.nxn.config.NxnContext;
 import net.hasor.dbvisitor.test.nxn.junit.NxnConcurrent;
 import net.hasor.dbvisitor.test.nxn.runner.NxnRunner;
-import org.junit.jupiter.api.*;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 import static org.junit.jupiter.api.Assertions.*;
 
 public class NxnConcurrencyTest {
     @TempDir
-    public Path temporary;
-    private static final AtomicInteger              ACTIVE    = new AtomicInteger();
-    private static final AtomicInteger              PEAK      = new AtomicInteger();
-    private static final Map<String, AtomicInteger> METHODS   = new ConcurrentHashMap<>();
-    private static final List<String>               EVENTS    = new CopyOnWriteArrayList<>();
+    public               Path                       temporary;
+    private static final AtomicInteger              ACTIVE  = new AtomicInteger();
+    private static final AtomicInteger              PEAK    = new AtomicInteger();
+    private static final Map<String, AtomicInteger> METHODS = new ConcurrentHashMap<>();
+    private static final List<String>               EVENTS  = new CopyOnWriteArrayList<>();
     private static       CyclicBarrier              rendezvous;
     private static       CountDownLatch             progressReady;
     private static       CountDownLatch             progressRelease;

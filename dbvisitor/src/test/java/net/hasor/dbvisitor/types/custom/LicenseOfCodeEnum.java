@@ -24,8 +24,8 @@ public enum LicenseOfCodeEnum implements EnumOfCode<LicenseOfCodeEnum> {
     Other(999, "其它"),//
     ;
     //
-    private int    type;
-    private String desc;
+    private final int    type;
+    private final String desc;
 
     LicenseOfCodeEnum(int type, String desc) {
         this.type = type;

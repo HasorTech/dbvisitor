@@ -22,10 +22,10 @@ import net.hasor.dbvisitor.test.nxn.env.MilvusProfile;
 
 /** Owns one isolated database on the configured endpoint; callers own their collection schemas. */
 final class MilvusDatabaseFixture implements AutoCloseable {
-    private String database;
+    private String     database;
     private Connection admin;
     private Connection connection;
-    private boolean databaseCreated;
+    private boolean    databaseCreated;
 
     Connection open() throws SQLException {
         if (this.connection != null) {

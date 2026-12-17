@@ -6,12 +6,12 @@
  * https://www.apache.org/licenses/LICENSE-2.0
  */
 package net.hasor.dbvisitor.driver;
-import static org.junit.jupiter.api.Assertions.*;
 import java.sql.*;
 import java.util.Properties;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
 
 /** Comprehensive tests for JdbcDatabaseMetaData — covers all methods returning defaults, empty results, and feature queries. */
 public class JdbcDatabaseMetaDataTest {
@@ -230,8 +230,7 @@ public class JdbcDatabaseMetaDataTest {
     @Test
     public void resultSetDeclarationsMatchConnectionAndActualCursor() throws Exception {
         conn.setAutoCommit(false);
-        try (Statement statement = conn.createStatement(ResultSet.TYPE_FORWARD_ONLY, ResultSet.CONCUR_READ_ONLY,
-                ResultSet.HOLD_CURSORS_OVER_COMMIT); ResultSet result = statement.executeQuery("SELECT * FROM multi")) {
+        try (Statement statement = conn.createStatement(ResultSet.TYPE_FORWARD_ONLY, ResultSet.CONCUR_READ_ONLY, ResultSet.HOLD_CURSORS_OVER_COMMIT); ResultSet result = statement.executeQuery("SELECT * FROM multi")) {
             assertEquals(ResultSet.TYPE_FORWARD_ONLY, result.getType());
             assertEquals(ResultSet.CONCUR_READ_ONLY, result.getConcurrency());
             assertEquals(md.getResultSetHoldability(), conn.getHoldability());
@@ -243,14 +242,10 @@ public class JdbcDatabaseMetaDataTest {
             assertTrue(result.next());
             assertEquals(2, result.getInt("id"));
         }
-        assertThrows(SQLFeatureNotSupportedException.class,
-                () -> conn.createStatement(ResultSet.TYPE_SCROLL_INSENSITIVE, ResultSet.CONCUR_READ_ONLY));
-        assertThrows(SQLFeatureNotSupportedException.class,
-                () -> conn.prepareStatement("SELECT 1", ResultSet.TYPE_FORWARD_ONLY, ResultSet.CONCUR_UPDATABLE));
-        assertThrows(SQLFeatureNotSupportedException.class,
-                () -> conn.prepareCall("CALL p", ResultSet.TYPE_SCROLL_SENSITIVE, ResultSet.CONCUR_READ_ONLY));
-        assertThrows(SQLFeatureNotSupportedException.class,
-                () -> conn.createStatement(ResultSet.TYPE_FORWARD_ONLY, ResultSet.CONCUR_READ_ONLY, ResultSet.CLOSE_CURSORS_AT_COMMIT));
+        assertThrows(SQLFeatureNotSupportedException.class, () -> conn.createStatement(ResultSet.TYPE_SCROLL_INSENSITIVE, ResultSet.CONCUR_READ_ONLY));
+        assertThrows(SQLFeatureNotSupportedException.class, () -> conn.prepareStatement("SELECT 1", ResultSet.TYPE_FORWARD_ONLY, ResultSet.CONCUR_UPDATABLE));
+        assertThrows(SQLFeatureNotSupportedException.class, () -> conn.prepareCall("CALL p", ResultSet.TYPE_SCROLL_SENSITIVE, ResultSet.CONCUR_READ_ONLY));
+        assertThrows(SQLFeatureNotSupportedException.class, () -> conn.createStatement(ResultSet.TYPE_FORWARD_ONLY, ResultSet.CONCUR_READ_ONLY, ResultSet.CLOSE_CURSORS_AT_COMMIT));
     }
 
     @Test

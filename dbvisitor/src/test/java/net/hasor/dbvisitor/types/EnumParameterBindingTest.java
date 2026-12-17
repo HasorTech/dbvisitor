@@ -6,12 +6,7 @@
  * https://www.apache.org/licenses/LICENSE-2.0
  */
 package net.hasor.dbvisitor.types;
-import java.sql.CallableStatement;
-import java.sql.Connection;
-import java.sql.DriverManager;
-import java.sql.PreparedStatement;
-import java.sql.SQLException;
-import java.sql.Types;
+import java.sql.*;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
@@ -22,9 +17,7 @@ import net.hasor.dbvisitor.types.custom.LicenseOfValueEnum;
 import net.hasor.dbvisitor.types.handler.string.EnumTypeHandler;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.verify;
-import static org.mockito.Mockito.verifyNoMoreInteractions;
+import static org.mockito.Mockito.*;
 
 public class EnumParameterBindingTest {
     @Test
@@ -138,8 +131,7 @@ public class EnumParameterBindingTest {
         try (Connection connection = DriverManager.getConnection("jdbc:h2:mem:enum_parameters_" + UUID.randomUUID())) {
             JdbcTemplate jdbc = new JdbcTemplate(connection);
             jdbc.executeUpdate("create table enum_parameters (id integer, enum_name varchar(30), enum_code varchar(30), enum_value integer)");
-            assertEquals(1, jdbc.executeUpdate("insert into enum_parameters values (?, ?, ?, ?)",
-                    new Object[] { 1, PlainEnum.ACTIVE, LicenseOfCodeEnum.Apache2, LicenseOfValueEnum.Apache2 }));
+            assertEquals(1, jdbc.executeUpdate("insert into enum_parameters values (?, ?, ?, ?)", new Object[] { 1, PlainEnum.ACTIVE, LicenseOfCodeEnum.Apache2, LicenseOfValueEnum.Apache2 }));
 
             Map<String, Object> parameters = new HashMap<>();
             parameters.put("id", 2);

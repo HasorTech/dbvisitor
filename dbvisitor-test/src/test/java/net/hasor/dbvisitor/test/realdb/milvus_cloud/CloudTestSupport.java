@@ -11,28 +11,24 @@ import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Map;
-import java.util.Properties;
-import java.util.UUID;
+import java.util.*;
 import net.hasor.dbvisitor.adapter.milvus.MilvusKeys;
 import net.hasor.dbvisitor.jdbc.core.JdbcTemplate;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Assumptions;
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.BeforeEach;
 
 /** Optional Cloud checks; no NxN profile, database creation or capability export. */
 public abstract class CloudTestSupport {
     public static final String ENDPOINT = "MILVUS_CLOUD_ENDPOINT";
     public static final String DATABASE = "MILVUS_CLOUD_DATABASE";
-    public static final String TOKEN = "MILVUS_CLOUD_TOKEN";
-    public static final String USER = "MILVUS_CLOUD_USER";
+    public static final String TOKEN    = "MILVUS_CLOUD_TOKEN";
+    public static final String USER     = "MILVUS_CLOUD_USER";
     public static final String PASSWORD = "MILVUS_CLOUD_PASSWORD";
 
-    protected Connection connection;
-    protected JdbcTemplate jdbc;
+    protected     Connection   connection;
+    protected     JdbcTemplate jdbc;
     private final List<String> collections = new ArrayList<>();
 
     @BeforeAll
@@ -57,9 +53,7 @@ public abstract class CloudTestSupport {
             throw new IllegalArgumentException(ENDPOINT + " must be an HTTPS endpoint without credentials or a database path.");
         }
         String path = endpoint.getRawPath();
-        if (!"https".equalsIgnoreCase(endpoint.getScheme()) || endpoint.getHost() == null || endpoint.getUserInfo() != null
-                || endpoint.getRawQuery() != null || endpoint.getRawFragment() != null
-                || (path != null && !path.isEmpty() && !"/".equals(path)) || endpoint.getPort() == 0) {
+        if (!"https".equalsIgnoreCase(endpoint.getScheme()) || endpoint.getHost() == null || endpoint.getUserInfo() != null || endpoint.getRawQuery() != null || endpoint.getRawFragment() != null || (path != null && !path.isEmpty() && !"/".equals(path)) || endpoint.getPort() == 0) {
             throw new IllegalArgumentException(ENDPOINT + " must be an HTTPS endpoint without credentials or a database path.");
         }
         String database = required(env, DATABASE);

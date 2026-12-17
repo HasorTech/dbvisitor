@@ -16,16 +16,14 @@ public class EmptyInConditionTest {
     @Test
     public void emptyIn_shouldFailWhileBuildingCondition() throws Exception {
         EntityQuery<AnnoUserInfoDTO> query = new LambdaTemplate().query(AnnoUserInfoDTO.class);
-        IllegalArgumentException error = assertThrows(IllegalArgumentException.class,
-                () -> query.in("uid", Collections.emptyList()));
+        IllegalArgumentException error = assertThrows(IllegalArgumentException.class, () -> query.in("uid", Collections.emptyList()));
         assertEquals("Assertion failed: build in failed, value is empty.", error.getMessage());
     }
 
     @Test
     public void emptyNotIn_shouldFailWhileBuildingCondition() throws Exception {
         EntityQuery<AnnoUserInfoDTO> query = new LambdaTemplate().query(AnnoUserInfoDTO.class);
-        IllegalArgumentException error = assertThrows(IllegalArgumentException.class,
-                () -> query.notIn("uid", Collections.emptyList()));
+        IllegalArgumentException error = assertThrows(IllegalArgumentException.class, () -> query.notIn("uid", Collections.emptyList()));
         assertEquals("Assertion failed: build notIn failed, value is empty.", error.getMessage());
     }
 

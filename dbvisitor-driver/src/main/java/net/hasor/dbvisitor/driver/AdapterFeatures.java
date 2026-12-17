@@ -11,7 +11,7 @@ import java.util.Map;
 
 public class AdapterFeatures {
 
-    private Map<AdapterFeatureKey, Boolean> boolFeatures = new HashMap<>();
+    private final Map<AdapterFeatureKey, Boolean> boolFeatures = new HashMap<>();
 
     AdapterFeatures() {
     }

@@ -109,7 +109,7 @@ public class Elastic8Dialect extends AbstractElasticDialect implements VectorSql
 
         String originalSql = boundSql.getSqlString();
         int jsonStart = originalSql.indexOf('{');
-        String newSql = originalSql.substring(0, jsonStart + 1) + knnJson.toString() + originalSql.substring(jsonStart + 1);
+        String newSql = originalSql.substring(0, jsonStart + 1) + knnJson + originalSql.substring(jsonStart + 1);
 
         List<Object> allArgs = new ArrayList<>(knnArgs);
         Collections.addAll(allArgs, boundSql.getArgs());

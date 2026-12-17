@@ -54,7 +54,7 @@ public class ClickHouseDialectTest {
             assertEquals("SELECT * FROM vector_item ORDER BY " + functions[i] + "(embedding, ?)", sql.getSqlString());
             SqlArg arg = (SqlArg) sql.getArgs()[0];
             assertSame(vector, arg.getValue());
-            assertTrue(arg.getTypeHandler() instanceof ChVectorTypeHandler);
+            assertInstanceOf(ChVectorTypeHandler.class, arg.getTypeHandler());
         }
         BoundSql range = template().query(VectorItem.class).eq(VectorItem::getName, "item").vectorByL2(VectorItem::getEmbedding, vector, 0.5).getBoundSql();
         assertEquals("SELECT * FROM vector_item WHERE name = ? AND L2Distance(embedding, ?) < ?", range.getSqlString());

@@ -13,7 +13,6 @@ import net.hasor.dbvisitor.page.PageObject;
 import net.hasor.dbvisitor.page.PageResult;
 import net.hasor.dbvisitor.session.Configuration;
 import net.hasor.dbvisitor.session.Session;
-import net.hasor.dbvisitor.test.contract.AbstractOneApiTest;
 import net.hasor.dbvisitor.test.contract.material.dao.XmlRefMapperDao;
 import net.hasor.dbvisitor.test.contract.material.dao.XmlRefPageMapper;
 import net.hasor.dbvisitor.test.contract.material.dao.XmlRefPageResultMapper;

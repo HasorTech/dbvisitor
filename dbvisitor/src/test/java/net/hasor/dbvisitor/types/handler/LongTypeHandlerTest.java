@@ -27,7 +27,7 @@ public class LongTypeHandlerTest {
             List<Long> dat = jdbcTemplate.queryForList("select c_bigint from tb_h2_types where c_bigint is not null limit 1;", (rs, rowNum) -> {
                 return new LongTypeHandler().getResult(rs, 1);
             });
-            assert dat.get(0) == 123l;
+            assert dat.get(0) == 123L;
         }
     }
 
@@ -40,7 +40,7 @@ public class LongTypeHandlerTest {
             List<Long> dat = jdbcTemplate.queryForList("select c_bigint from tb_h2_types where c_bigint is not null limit 1;", (rs, rowNum) -> {
                 return new LongTypeHandler().getResult(rs, "c_bigint");
             });
-            assert dat.get(0) == 123l;
+            assert dat.get(0) == 123L;
         }
     }
 
@@ -49,17 +49,17 @@ public class LongTypeHandlerTest {
         try (Connection c = DsUtils.h2Conn()) {
             JdbcTemplate jdbcTemplate = new JdbcTemplate(c);
 
-            long dat1 = jdbcTemplate.queryForObject("select ?", new Object[] { 123l }, long.class);
-            Long dat2 = jdbcTemplate.queryForObject("select ?", new Object[] { 123l }, Long.class);
-            assert dat1 == 123l;
-            assert dat2 == 123l;
+            long dat1 = jdbcTemplate.queryForObject("select ?", new Object[] { 123L }, long.class);
+            Long dat2 = jdbcTemplate.queryForObject("select ?", new Object[] { 123L }, Long.class);
+            assert dat1 == 123L;
+            assert dat2 == 123L;
 
             List<Long> dat = jdbcTemplate.queryForList("select ?", ps -> {
-                new LongTypeHandler().setParameter(ps, 1, 123l, JDBCType.BIGINT.getVendorTypeNumber());
+                new LongTypeHandler().setParameter(ps, 1, 123L, JDBCType.BIGINT.getVendorTypeNumber());
             }, (rs, rowNum) -> {
                 return new LongTypeHandler().getNullableResult(rs, 1);
             });
-            assert dat.get(0) == 123l;
+            assert dat.get(0) == 123L;
         }
     }
 

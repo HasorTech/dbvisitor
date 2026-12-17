@@ -10,6 +10,11 @@ import java.lang.annotation.Annotation;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
+import net.hasor.cobble.ClassUtils;
+import net.hasor.cobble.ExceptionUtils;
+import net.hasor.dbvisitor.session.Session;
+import net.hasor.dbvisitor.spring.annotation.MapperScan;
+import net.hasor.dbvisitor.spring.support.MapperBean;
 import org.springframework.beans.PropertyValues;
 import org.springframework.beans.factory.BeanCreationException;
 import org.springframework.beans.factory.InitializingBean;
@@ -22,11 +27,6 @@ import org.springframework.beans.factory.support.BeanNameGenerator;
 import org.springframework.beans.factory.support.DefaultListableBeanFactory;
 import org.springframework.context.ConfigurableApplicationContext;
 import org.springframework.util.StringUtils;
-import net.hasor.cobble.ClassUtils;
-import net.hasor.cobble.ExceptionUtils;
-import net.hasor.dbvisitor.session.Session;
-import net.hasor.dbvisitor.spring.annotation.MapperScan;
-import net.hasor.dbvisitor.spring.support.MapperBean;
 
 /**
  * A resource load for {@link MapperScan}.

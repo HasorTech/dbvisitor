@@ -58,10 +58,10 @@ public class JdbcResultSetTest {
 
         Array array = rs.getArray(1);
         assertNotNull(array);
-        assertTrue(array instanceof JdbcArray);
+        assertInstanceOf(JdbcArray.class, array);
 
         Object arrayData = array.getArray();
-        assertTrue(arrayData instanceof Object[]);
+        assertInstanceOf(Object[].class, arrayData);
         Object[] actual = (Object[]) arrayData;
 
         assertEquals(3, actual.length);
@@ -81,7 +81,7 @@ public class JdbcResultSetTest {
         assertNotNull(array);
 
         Object arrayData = array.getArray();
-        assertTrue(arrayData instanceof Object[]);
+        assertInstanceOf(Object[].class, arrayData);
         Object[] actual = (Object[]) arrayData;
 
         assertEquals(2, actual.length);
@@ -99,7 +99,7 @@ public class JdbcResultSetTest {
         assertNotNull(array);
 
         Object arrayData = array.getArray();
-        assertTrue(arrayData instanceof Object[]);
+        assertInstanceOf(Object[].class, arrayData);
         Object[] actual = (Object[]) arrayData;
 
         assertEquals(2, actual.length);
@@ -117,7 +117,7 @@ public class JdbcResultSetTest {
         assertNotNull(array);
 
         Object arrayData = array.getArray();
-        assertTrue(arrayData instanceof Object[]);
+        assertInstanceOf(Object[].class, arrayData);
         Object[] actual = (Object[]) arrayData;
 
         // Note: primitives are wrapped
@@ -151,48 +151,48 @@ public class JdbcResultSetTest {
     private record MockAdapterCursor(Object returnValue) implements AdapterCursor {
 
         @Override
-            public List<JdbcColumn> columns() {
-                return Collections.singletonList(new JdbcColumn("col", "ARRAY", "", "", "", ResultSetMetaData.columnNullableUnknown, false, AdapterType.Array));
-            }
-
-            @Override
-            public boolean next() throws SQLException {
-                return true;
-            }
-
-            @Override
-            public Object column(int column) throws IOException, SQLException {
-                return returnValue;
-            }
-
-            @Override
-            public int batchSize() {
-                return 0;
-            }
-
-            @Override
-            public void close() throws IOException {
-            }
-
-            @Override
-            public List<String> warnings() {
-                return Collections.emptyList();
-            }
-
-            @Override
-            public void clearWarnings() {
-            }
-
-            @Override
-            public boolean isPending() {
-                return false;
-            }
-
-            @Override
-            public boolean isClose() {
-                return false;
-            }
+        public List<JdbcColumn> columns() {
+            return Collections.singletonList(new JdbcColumn("col", "ARRAY", "", "", "", ResultSetMetaData.columnNullableUnknown, false, AdapterType.Array));
         }
+
+        @Override
+        public boolean next() throws SQLException {
+            return true;
+        }
+
+        @Override
+        public Object column(int column) throws IOException, SQLException {
+            return returnValue;
+        }
+
+        @Override
+        public int batchSize() {
+            return 0;
+        }
+
+        @Override
+        public void close() throws IOException {
+        }
+
+        @Override
+        public List<String> warnings() {
+            return Collections.emptyList();
+        }
+
+        @Override
+        public void clearWarnings() {
+        }
+
+        @Override
+        public boolean isPending() {
+            return false;
+        }
+
+        @Override
+        public boolean isClose() {
+            return false;
+        }
+    }
 
     // Mock AdapterFactory, AdapterConnection, TypeSupport
     private static class MockAdapterFactory implements AdapterFactory {

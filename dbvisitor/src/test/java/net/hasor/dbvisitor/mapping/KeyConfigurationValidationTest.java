@@ -10,16 +10,13 @@ import java.sql.SQLException;
 import net.hasor.dbvisitor.dialect.provider.MySqlDialect;
 import net.hasor.dbvisitor.mapping.def.ColumnMapping;
 import org.junit.jupiter.api.Test;
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNull;
-import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.*;
 
 public class KeyConfigurationValidationTest {
     @Test
     public void emptySequenceName_shouldFailBeforeDialectOrDatabaseAccess() {
         MappingRegistry registry = new MappingRegistry(null, Options.of().dialect(new MySqlDialect()));
-        IllegalArgumentException error = assertThrows(IllegalArgumentException.class,
-                () -> registry.loadEntityToSpace(EmptySequence.class));
+        IllegalArgumentException error = assertThrows(IllegalArgumentException.class, () -> registry.loadEntityToSpace(EmptySequence.class));
         assertEquals("@KeySeq config failed, no name specified.", error.getMessage());
     }
 
@@ -28,8 +25,7 @@ public class KeyConfigurationValidationTest {
         WrongUuid32 entity = new WrongUuid32();
         MappingRegistry registry = new MappingRegistry();
         ColumnMapping column = registry.loadEntityToSpace(WrongUuid32.class).getPropertyByName("id");
-        SQLException error = assertThrows(SQLException.class,
-                () -> column.getKeySeqHolder().beforeApply(null, entity, column));
+        SQLException error = assertThrows(SQLException.class, () -> column.getKeySeqHolder().beforeApply(null, entity, column));
         assertEquals("UUID32 key holder requires String target property, but was java.lang.Integer", error.getMessage());
         assertNull(entity.getId());
     }
@@ -39,8 +35,7 @@ public class KeyConfigurationValidationTest {
         WrongUuid36 entity = new WrongUuid36();
         MappingRegistry registry = new MappingRegistry();
         ColumnMapping column = registry.loadEntityToSpace(WrongUuid36.class).getPropertyByName("id");
-        SQLException error = assertThrows(SQLException.class,
-                () -> column.getKeySeqHolder().beforeApply(null, entity, column));
+        SQLException error = assertThrows(SQLException.class, () -> column.getKeySeqHolder().beforeApply(null, entity, column));
         assertEquals("UUID36 key holder requires String target property, but was java.lang.Integer", error.getMessage());
         assertNull(entity.getId());
     }

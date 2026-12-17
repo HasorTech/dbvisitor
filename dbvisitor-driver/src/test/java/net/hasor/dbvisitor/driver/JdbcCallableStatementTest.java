@@ -6,7 +6,6 @@
  * https://www.apache.org/licenses/LICENSE-2.0
  */
 package net.hasor.dbvisitor.driver;
-import static org.junit.jupiter.api.Assertions.assertEquals;
 import java.io.ByteArrayInputStream;
 import java.io.StringReader;
 import java.math.BigDecimal;
@@ -18,9 +17,11 @@ import java.sql.Types;
 import java.util.Calendar;
 import java.util.Properties;
 import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.Assertions;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
 /** Comprehensive tests for JdbcCallableStatement — covers callable execution, OUT parameters, named set/get methods. */
 public class JdbcCallableStatementTest {
 
@@ -977,8 +978,7 @@ public class JdbcCallableStatementTest {
             Calendar calendar = Calendar.getInstance();
             cs.setTime("arg1", value, calendar);
             cs.execute();
-            assertEquals(java.time.OffsetTime.ofInstant(java.time.Instant.ofEpochMilli(value.getTime()), calendar.getTimeZone().toZoneId()),
-                    cs.container.getRequest().getArgMap().get("arg1").getValue());
+            assertEquals(java.time.OffsetTime.ofInstant(java.time.Instant.ofEpochMilli(value.getTime()), calendar.getTimeZone().toZoneId()), cs.container.getRequest().getArgMap().get("arg1").getValue());
         }
     }
 

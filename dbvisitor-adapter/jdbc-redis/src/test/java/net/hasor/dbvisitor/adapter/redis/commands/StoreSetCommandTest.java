@@ -315,8 +315,8 @@ public class StoreSetCommandTest extends AbstractJdbcTest {
                         r1.add(rs.getString(1));
                         r2.add(rs.getString(2));
                     }
-                    assert r1.equals(Arrays.asList("v1"));
-                    assert r2.equals(Arrays.asList("123.0"));
+                    assert r1.equals(List.of("v1"));
+                    assert r2.equals(List.of("123.0"));
                 }
             }
 
@@ -381,8 +381,8 @@ public class StoreSetCommandTest extends AbstractJdbcTest {
                         r1.add(rs.getString(1));
                         r2.add(rs.getString(2));
                     }
-                    assert r1.equals(Arrays.asList("v1"));
-                    assert r2.equals(Arrays.asList("123.0"));
+                    assert r1.equals(List.of("v1"));
+                    assert r2.equals(List.of("123.0"));
                 }
             }
 
@@ -414,9 +414,9 @@ public class StoreSetCommandTest extends AbstractJdbcTest {
                         r2.add(rs.getString(2));
                         r3.add(rs.getString(3));
                     }
-                    assert r1.equals(Arrays.asList("key"));
-                    assert r2.equals(Arrays.asList("v1"));
-                    assert r3.equals(Arrays.asList("123.0"));
+                    assert r1.equals(List.of("key"));
+                    assert r2.equals(List.of("v1"));
+                    assert r3.equals(List.of("123.0"));
                 }
             }
 
@@ -449,9 +449,9 @@ public class StoreSetCommandTest extends AbstractJdbcTest {
                         r2.add(rs.getString(2));
                         r3.add(rs.getString(3));
                     }
-                    assert r1.equals(Arrays.asList("key"));
-                    assert r2.equals(Arrays.asList("v1"));
-                    assert r3.equals(Arrays.asList("123.0"));
+                    assert r1.equals(List.of("key"));
+                    assert r2.equals(List.of("v1"));
+                    assert r3.equals(List.of("123.0"));
                 }
             }
 
@@ -1164,8 +1164,8 @@ public class StoreSetCommandTest extends AbstractJdbcTest {
                         r1.add(rs.getString(1));
                         r2.add(rs.getString("ELEMENT"));
                     }
-                    assert r1.equals(Arrays.asList("v1"));
-                    assert r2.equals(Arrays.asList("v1"));
+                    assert r1.equals(List.of("v1"));
+                    assert r2.equals(List.of("v1"));
                 }
             }
 

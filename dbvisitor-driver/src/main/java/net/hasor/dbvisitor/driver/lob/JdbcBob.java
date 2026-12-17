@@ -122,8 +122,7 @@ public class JdbcBob implements Blob, JdbcOutputStreamWatcher {
         try {
             bytesOut.write(bytes, offset, length);
         } catch (IOException ioEx) {
-            SQLException sqlEx = new SQLException("IO Error while writing bytes to blob", JdbcErrorCode.SQL_STATE_GENERAL_ERROR);
-            sqlEx.initCause(ioEx);
+            SQLException sqlEx = new SQLException("IO Error while writing bytes to blob", JdbcErrorCode.SQL_STATE_GENERAL_ERROR, ioEx);
             throw sqlEx;
         } finally {
             try {

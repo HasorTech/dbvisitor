@@ -21,7 +21,7 @@ import net.hasor.dbvisitor.dynamic.*;
  * @version 2024-09-25
  */
 public class PlanDynamicSql implements Cloneable, DynamicSql {
-    private final StringBuilder    queryStringOri  = new StringBuilder("");
+    private final StringBuilder    queryStringOri  = new StringBuilder();
     private final List<SqlSegment> queryStringPlan = new LinkedList<>();
     private       boolean          haveInjection   = false;
 

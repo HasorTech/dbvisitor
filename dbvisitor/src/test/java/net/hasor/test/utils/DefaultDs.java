@@ -30,15 +30,15 @@ import net.hasor.cobble.io.IOUtils;
 import net.hasor.dbvisitor.transaction.ConnectionProxy;
 
 public class DefaultDs implements DataSource, Closeable {
-    private String                              url;
-    private String                              driverClassName;
-    private String                              username;
-    private String                              password;
-    private List<String>                        initSql;
-    private EConsumer<Connection, SQLException> consumer;
-    private Lock                                syncLock = new ReentrantLock();
-    private Queue<Connection>                   freeConn = new LinkedList<>();
-    private Queue<Connection>                   usedConn = new LinkedList<>();
+    private       String                              url;
+    private       String                              driverClassName;
+    private       String                              username;
+    private       String                              password;
+    private       List<String>                        initSql;
+    private       EConsumer<Connection, SQLException> consumer;
+    private final Lock                                syncLock = new ReentrantLock();
+    private final Queue<Connection>                   freeConn = new LinkedList<>();
+    private final Queue<Connection>                   usedConn = new LinkedList<>();
 
     /** Returns 0, indicating the default system timeout is to be used. */
     @Override

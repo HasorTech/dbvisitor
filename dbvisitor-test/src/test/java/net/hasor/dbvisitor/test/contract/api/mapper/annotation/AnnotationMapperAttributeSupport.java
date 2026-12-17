@@ -15,8 +15,7 @@ import net.hasor.dbvisitor.test.contract.material.dao.declarative.AnnotationAttr
 import net.hasor.dbvisitor.test.contract.material.model.UserInfo;
 import net.hasor.dbvisitor.test.nxn.junit.AbstractNxnContractTest;
 import org.junit.jupiter.api.BeforeEach;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.*;
 
 public abstract class AnnotationMapperAttributeSupport extends AbstractNxnContractTest {
     protected static final String PATTERN = "AttrNxn%";
@@ -107,7 +106,7 @@ public abstract class AnnotationMapperAttributeSupport extends AbstractNxnContra
 
     protected void assertGeneratedKey(Object id) {
         assertNotNull(id);
-        assertTrue(id instanceof Number);
+        assertInstanceOf(Number.class, id);
         assertTrue(((Number) id).longValue() > 0);
     }
 

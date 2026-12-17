@@ -38,7 +38,7 @@ public class JulianDayTypeHandler extends AbstractTypeHandler<LocalDate> {
         int y2 = y + 4800 - a;
         int m2 = m + 12 * a - 3;
 
-        return d + (153 * m2 + 2) / 5 + 365 * y2 + y2 / 4 - y2 / 100 + y2 / 400 - 32045;
+        return d + (153 * m2 + 2) / 5 + 365L * y2 + y2 / 4 - y2 / 100 + y2 / 400 - 32045;
     }
 
     /**

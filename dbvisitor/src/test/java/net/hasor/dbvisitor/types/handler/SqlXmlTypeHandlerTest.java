@@ -32,8 +32,8 @@ public class SqlXmlTypeHandlerTest {
             /**/
         }
 
-        jdbcTemplate.execute(""                                         //
-                + "CREATE OR REPLACE PROCEDURE proc_xmltype(p_out INOUT xml) "//
+        //
+        jdbcTemplate.execute("CREATE OR REPLACE PROCEDURE proc_xmltype(p_out INOUT xml) "//
                 + "LANGUAGE plpgsql AS $$ "                                 //
                 + "BEGIN "                                                  //
                 + "  p_out := '<xml>abc</xml>'::xml; "                      //

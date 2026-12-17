@@ -30,8 +30,7 @@ public class CloudConnectionTest extends CloudTestSupport {
         // When both credentials are provided, verify password authentication independently of token precedence.
         if (properties.containsKey(MilvusKeys.TOKEN) && properties.containsKey(MilvusKeys.USERNAME)) {
             properties.remove(MilvusKeys.TOKEN);
-            try (Connection passwordConnection = DriverManager.getConnection(jdbcUrl(env), properties);
-                    Statement statement = passwordConnection.createStatement(); ResultSet result = statement.executeQuery("SHOW TABLES")) {
+            try (Connection passwordConnection = DriverManager.getConnection(jdbcUrl(env), properties); Statement statement = passwordConnection.createStatement(); ResultSet result = statement.executeQuery("SHOW TABLES")) {
                 assertEquals(this.connection.getCatalog(), passwordConnection.getCatalog());
                 assertNotNull(result.getMetaData());
             }
@@ -64,8 +63,7 @@ public class CloudConnectionTest extends CloudTestSupport {
         config.setConnectionTestQuery("SHOW TABLES");
         config.setMaximumPoolSize(1);
         config.setMinimumIdle(0);
-        try (HikariDataSource pool = new HikariDataSource(config); Connection pooled = pool.getConnection();
-                Statement statement = pooled.createStatement(); ResultSet result = statement.executeQuery("SHOW TABLES")) {
+        try (HikariDataSource pool = new HikariDataSource(config); Connection pooled = pool.getConnection(); Statement statement = pooled.createStatement(); ResultSet result = statement.executeQuery("SHOW TABLES")) {
             assertEquals(this.connection.getCatalog(), pooled.getCatalog());
             assertNotNull(result.getMetaData());
         }

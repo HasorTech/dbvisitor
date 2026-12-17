@@ -30,16 +30,11 @@ public class LongExpirationCommandTest extends AbstractJdbcTest {
     private static final long EXPIRATION = 4_294_967_296L;
 
     public static Collection<Object[]> expirationOptions() {
-        return Arrays.asList(new Object[][] {
-                { "EX", new SetParams().ex(EXPIRATION), new GetExParams().ex(EXPIRATION) },
-                { "PX", new SetParams().px(EXPIRATION), new GetExParams().px(EXPIRATION) },
-                { "EXAT", new SetParams().exAt(EXPIRATION), new GetExParams().exAt(EXPIRATION) },
-                { "PXAT", new SetParams().pxAt(EXPIRATION), new GetExParams().pxAt(EXPIRATION) }
-        });
+        return Arrays.asList(new Object[][] { { "EX", new SetParams().ex(EXPIRATION), new GetExParams().ex(EXPIRATION) }, { "PX", new SetParams().px(EXPIRATION), new GetExParams().px(EXPIRATION) }, { "EXAT", new SetParams().exAt(EXPIRATION), new GetExParams().exAt(EXPIRATION) }, { "PXAT", new SetParams().pxAt(EXPIRATION), new GetExParams().pxAt(EXPIRATION) } });
     }
 
-    private final String option;
-    private final SetParams expectedSet;
+    private final String      option;
+    private final SetParams   expectedSet;
     private final GetExParams expectedGetEx;
 
     public LongExpirationCommandTest(String option, SetParams expectedSet, GetExParams expectedGetEx) {
@@ -90,8 +85,7 @@ public class LongExpirationCommandTest extends AbstractJdbcTest {
     @Test
     public void setBoundValuePreservesLongExpiration() throws Exception {
         AtomicInteger calls = interceptSet();
-        try (Connection connection = redisConnection();
-             PreparedStatement statement = connection.prepareStatement("SET ? ? " + this.option + " ?")) {
+        try (Connection connection = redisConnection(); PreparedStatement statement = connection.prepareStatement("SET ? ? " + this.option + " ?")) {
             statement.setString(1, "expiry-key");
             statement.setString(2, "value");
             statement.setLong(3, EXPIRATION);
@@ -103,8 +97,7 @@ public class LongExpirationCommandTest extends AbstractJdbcTest {
     @Test
     public void getExLiteralPreservesLongExpiration() throws Exception {
         AtomicInteger calls = interceptGetEx();
-        try (Connection connection = redisConnection(); Statement statement = connection.createStatement();
-             ResultSet result = statement.executeQuery("GETEX expiry-key " + this.option + " " + EXPIRATION)) {
+        try (Connection connection = redisConnection(); Statement statement = connection.createStatement(); ResultSet result = statement.executeQuery("GETEX expiry-key " + this.option + " " + EXPIRATION)) {
             assertTrue(result.next());
             assertEquals("value", result.getString(1));
             assertFalse(result.next());
@@ -115,8 +108,7 @@ public class LongExpirationCommandTest extends AbstractJdbcTest {
     @Test
     public void getExBoundValuePreservesLongExpiration() throws Exception {
         AtomicInteger calls = interceptGetEx();
-        try (Connection connection = redisConnection();
-             PreparedStatement statement = connection.prepareStatement("GETEX ? " + this.option + " ?")) {
+        try (Connection connection = redisConnection(); PreparedStatement statement = connection.prepareStatement("GETEX ? " + this.option + " ?")) {
             statement.setString(1, "expiry-key");
             statement.setLong(2, EXPIRATION);
             try (ResultSet result = statement.executeQuery()) {

@@ -75,7 +75,7 @@ public final class MilvusTls {
         if (value == null && !properties.containsKey(MilvusKeys.SECURE)) {
             return configured;
         }
-        if (!"true".equalsIgnoreCase(value) && !"false".equalsIgnoreCase(value)) {
+        if (!StringUtils.equalsAnyIgnoreCase(value, "true", "false")) {
             throw new SQLException("Milvus connection property '" + MilvusKeys.SECURE + "' must be true or false.");
         }
         boolean enabled = Boolean.parseBoolean(value);

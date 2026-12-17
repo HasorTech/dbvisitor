@@ -130,7 +130,7 @@ public abstract class XmlMapperResultMapCase extends AbstractNxnContractTest {
         for (Map.Entry<String, Object> entry : expectedColumnLabels().entrySet()) {
             Object actual = value(row, entry.getKey());
             if (entry.getValue() instanceof Number) {
-                assertTrue(actual instanceof Number);
+                assertInstanceOf(Number.class, actual);
                 assertEquals(((Number) entry.getValue()).longValue(), ((Number) actual).longValue());
             } else {
                 assertEquals(entry.getValue(), actual);

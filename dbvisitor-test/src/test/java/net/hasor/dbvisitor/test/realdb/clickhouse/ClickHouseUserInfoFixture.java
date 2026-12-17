@@ -23,10 +23,10 @@ import org.junit.jupiter.api.extension.ExtensionContext;
 
 /** One numbered database per class; only UserInfo scenarios may use this fixture. */
 public final class ClickHouseUserInfoFixture implements BeforeAllCallback, AfterAllCallback {
-    private String database;
-    private Connection admin;
+    private String           database;
+    private Connection       admin;
     private HikariDataSource pool;
-    private DataSource observed;
+    private DataSource       observed;
 
     @Override
     public void beforeAll(ExtensionContext context) throws Exception {

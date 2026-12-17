@@ -7,15 +7,14 @@
  */
 package net.hasor.dbvisitor.driver;
 import java.sql.ResultSetMetaData;
-
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
-import org.junit.jupiter.api.Assertions;
 
 /** Tests for AdapterResultCursor — 42 lines, currently 0% coverage. */
 public class AdapterResultCursorTest {

@@ -12,8 +12,8 @@ import java.util.Collections;
 import java.util.Locale;
 import java.util.Map;
 import net.hasor.cobble.CollectionUtils;
-import net.hasor.dbvisitor.dynamic.dto.LicenseOfValueEnum;
 import net.hasor.dbvisitor.dynamic.args.MapSqlArgSource;
+import net.hasor.dbvisitor.dynamic.dto.LicenseOfValueEnum;
 import net.hasor.dbvisitor.dynamic.dto.ResourceType;
 import net.hasor.dbvisitor.dynamic.dto.UserFutures;
 import net.hasor.dbvisitor.dynamic.rule.ArgRule;
@@ -30,9 +30,7 @@ import static org.junit.jupiter.api.Assertions.*;
 public class ArgRuleTest {
     @Test
     public void configurationKeysAreRecognizedIgnoringCase() {
-        String[] keys = { ArgRule.CFG_KEY_MODE, ArgRule.CFG_KEY_JDBC_TYPE, ArgRule.CFG_KEY_JAVA_TYPE,
-                ArgRule.CFG_KEY_TYPE_HANDLER, ArgRule.CFG_KEY_NAME, ArgRule.CFG_KEY_TYPE_NAME, ArgRule.CFG_KEY_SCALE,
-                ArgRule.CFG_KEY_EXTRACTOR, ArgRule.CFG_KEY_ROW_HANDLER, ArgRule.CFG_KEY_ROW_MAPPER };
+        String[] keys = { ArgRule.CFG_KEY_MODE, ArgRule.CFG_KEY_JDBC_TYPE, ArgRule.CFG_KEY_JAVA_TYPE, ArgRule.CFG_KEY_TYPE_HANDLER, ArgRule.CFG_KEY_NAME, ArgRule.CFG_KEY_TYPE_NAME, ArgRule.CFG_KEY_SCALE, ArgRule.CFG_KEY_EXTRACTOR, ArgRule.CFG_KEY_ROW_HANDLER, ArgRule.CFG_KEY_ROW_MAPPER };
         for (String key : keys) {
             assertTrue(ArgRule.isConfigEntry(key + "=value"), key);
             assertTrue(ArgRule.isConfigEntry(" " + key.toUpperCase(Locale.ROOT) + " = value"), key);
@@ -163,8 +161,7 @@ public class ArgRuleTest {
 
     @Test
     public void expressionCanBeFollowedByConfiguration() throws SQLException {
-        SqlBuilder result = DynamicParsed.getParsedSql("#{age >= 18 ? age : 18,jdbcType=INTEGER,javaType=java.lang.Integer}")
-                .buildQuery(Map.of("age", 20), new TestQueryContext());
+        SqlBuilder result = DynamicParsed.getParsedSql("#{age >= 18 ? age : 18,jdbcType=INTEGER,javaType=java.lang.Integer}").buildQuery(Map.of("age", 20), new TestQueryContext());
         SqlArg arg = (SqlArg) result.getArgs()[0];
         assertEquals(20, arg.getValue());
         assertEquals(Integer.valueOf(Types.INTEGER), arg.getJdbcType());

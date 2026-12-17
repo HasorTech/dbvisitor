@@ -9,25 +9,25 @@ package net.hasor.dbvisitor.adapter.elastic;
 import java.io.InputStream;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
-import java.sql.SQLIntegrityConstraintViolationException;
-import java.sql.Statement;
 import java.sql.BatchUpdateException;
 import java.sql.SQLException;
+import java.sql.SQLIntegrityConstraintViolationException;
+import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.Map;
 import java.util.List;
+import java.util.Map;
 import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.SerializationFeature;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.SerializationFeature;
 import net.hasor.cobble.concurrent.future.Future;
 import net.hasor.dbvisitor.driver.AdapterReceive;
 import net.hasor.dbvisitor.driver.AdapterResultCursor;
+import org.apache.http.entity.ByteArrayEntity;
+import org.apache.http.entity.ContentType;
 import org.elasticsearch.client.Request;
 import org.elasticsearch.client.Response;
 import org.elasticsearch.client.ResponseException;
-import org.apache.http.entity.ContentType;
-import org.apache.http.entity.ByteArrayEntity;
 
 class ElasticCommandsForCrud extends ElasticCommands {
     public static Future<?> execBulk(Future<Object> sync, ElasticCmd cmd, ElasticOperation o, Object jsonBody, AdapterReceive receive) throws Exception {
@@ -62,8 +62,7 @@ class ElasticCommandsForCrud extends ElasticCommands {
             boolean missingDelete = "delete".equals(action) && status == 404 && "not_found".equals(outcome);
             if (item.hasNonNull("error") || (status >= 300 && !missingDelete) || status < 200) {
                 counts[i] = Statement.EXECUTE_FAILED;
-                SQLException error = new SQLException("Bulk item " + (i + 1) + " (" + action + "): " + item,
-                        status == 409 ? "23505" : "E" + status, status);
+                SQLException error = new SQLException("Bulk item " + (i + 1) + " (" + action + "): " + item, status == 409 ? "23505" : "E" + status, status);
                 if (failure == null) {
                     failure = error;
                 } else {
@@ -81,8 +80,7 @@ class ElasticCommandsForCrud extends ElasticCommands {
             }
         }
         if (failure != null || result.path("errors").asBoolean(false)) {
-            BatchUpdateException error = new BatchUpdateException("Bulk write failed; inspect update counts and chained errors",
-                    failure == null ? null : failure.getSQLState(), counts);
+            BatchUpdateException error = new BatchUpdateException("Bulk write failed; inspect update counts and chained errors", failure == null ? null : failure.getSQLState(), counts);
             if (failure != null) {
                 error.setNextException(failure);
             } else {
@@ -96,10 +94,9 @@ class ElasticCommandsForCrud extends ElasticCommands {
     }
 
     private static String bulkBody(ObjectMapper mapper, Object body, List<String> actions) throws Exception {
-        if (!(body instanceof List) || ((List<?>) body).isEmpty()) {
+        if (!(body instanceof List<?> lines) || lines.isEmpty()) {
             throw new SQLException("Bulk body must be a nonempty JSON array of action and document objects");
         }
-        List<?> lines = (List<?>) body;
         StringBuilder ndjson = new StringBuilder();
         for (int i = 0; i < lines.size(); i++) {
             Object line = lines.get(i);
@@ -108,8 +105,7 @@ class ElasticCommandsForCrud extends ElasticCommands {
             }
             Map.Entry<?, ?> entry = ((Map<?, ?>) line).entrySet().iterator().next();
             String action = String.valueOf(entry.getKey());
-            if (!(entry.getValue() instanceof Map) || !("index".equals(action) || "create".equals(action)
-                    || "update".equals(action) || "delete".equals(action))) {
+            if (!(entry.getValue() instanceof Map) || !("index".equals(action) || "create".equals(action) || "update".equals(action) || "delete".equals(action))) {
                 throw new SQLException("Invalid bulk action at array position " + (i + 1));
             }
             actions.add(action);
@@ -188,8 +184,7 @@ class ElasticCommandsForCrud extends ElasticCommands {
         try {
             response = cmd.getClient().performRequest(esRequest);
         } catch (ResponseException error) {
-            if (error.getResponse().getStatusLine().getStatusCode() == 409
-                    && assignedKey && "Ignore".equals(strategy)) {
+            if (error.getResponse().getStatusLine().getStatusCode() == 409 && assignedKey && "Ignore".equals(strategy)) {
                 receive.responseUpdateCount(o.getRequest(), 0);
                 return completed(sync);
             }

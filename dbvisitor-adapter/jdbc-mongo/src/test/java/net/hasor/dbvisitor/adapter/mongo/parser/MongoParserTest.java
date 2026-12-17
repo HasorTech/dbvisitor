@@ -76,7 +76,7 @@ public class MongoParserTest {
             }
 
             StringBuilder content = new StringBuilder();
-            try (Scanner scanner = new Scanner(inputStream, StandardCharsets.UTF_8.name())) {
+            try (Scanner scanner = new Scanner(inputStream, StandardCharsets.UTF_8)) {
                 while (scanner.hasNextLine()) {
                     content.append(scanner.nextLine()).append("\n");
                 }

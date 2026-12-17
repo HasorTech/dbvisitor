@@ -28,7 +28,7 @@ public class AnnotationTypeHandlerTest {
 
         ColumnMapping name = mapping.getPropertyByName("name");
         assertNotNull(name);
-        assertTrue(name.getTypeHandler() instanceof UpperCaseTypeHandler);
+        assertInstanceOf(UpperCaseTypeHandler.class, name.getTypeHandler());
     }
 
     @Test

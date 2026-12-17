@@ -293,7 +293,7 @@ public abstract class AnnotationMapperResultMappingCase extends AnnotationMapper
         for (Map.Entry<String, Object> field : expected.entrySet()) {
             Object actualValue = value(actual, field.getKey());
             if (field.getValue() instanceof Number) {
-                assertTrue(actualValue instanceof Number);
+                assertInstanceOf(Number.class, actualValue);
                 assertEquals(((Number) field.getValue()).longValue(), ((Number) actualValue).longValue());
             } else {
                 assertEquals(field.getValue(), actualValue, field.getKey());

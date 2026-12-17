@@ -41,8 +41,8 @@ import net.hasor.dbvisitor.types.TypeHandlerRegistry;
  * @version 2021-07-20
  */
 public abstract class AbstractStatementExecute {
-    protected static final Logger logger = LoggerFactory.getLogger(AbstractStatementExecute.class);
-    protected final Configuration registry;
+    protected static final Logger        logger = LoggerFactory.getLogger(AbstractStatementExecute.class);
+    protected final        Configuration registry;
 
     public AbstractStatementExecute(Configuration registry) {
         this.registry = registry;
@@ -125,8 +125,7 @@ public abstract class AbstractStatementExecute {
             Object result = this.fetchResult(retVal, stat, def, oriSql, dataCtx, pageInfo, resultCount, pageResult);
 
             // useGeneratedKeys：将生成的键值从 MergedMap 回写到原始参数 Map（MergedMap 不污染源，需显式拷贝）
-            if (!(data instanceof MergedMap) && data != null && def.getConfig() instanceof InsertConfig) {
-                InsertConfig ic = (InsertConfig) def.getConfig();
+            if (!(data instanceof MergedMap) && data != null && def.getConfig() instanceof InsertConfig ic) {
                 if (ic.isUseGeneratedKeys() && ic.getKeyProperty() != null && !ic.getKeyProperty().isEmpty()) {
                     for (String prop : ic.getKeyProperty().split(",")) {
                         String key = prop.trim();
@@ -202,8 +201,7 @@ public abstract class AbstractStatementExecute {
 
             if (def.getConfig() instanceof DmlConfig) {
                 int updateCount = stat.getUpdateCount();
-                if (def.getConfig() instanceof InsertConfig) {
-                    InsertConfig c = (InsertConfig) def.getConfig();
+                if (def.getConfig() instanceof InsertConfig c) {
                     if (c.isUseGeneratedKeys() && c.getKeyProperty() != null && !c.getKeyProperty().isEmpty()) {
                         int affectedRows = this.fillGeneratedKeys(stat, c, ctx, retVal, c.getGeneratedKeySource());
                         if (updateCount < 0 && affectedRows > 0) {

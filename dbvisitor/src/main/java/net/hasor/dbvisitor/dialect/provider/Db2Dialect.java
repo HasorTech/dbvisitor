@@ -75,7 +75,7 @@ public class Db2Dialect extends AbstractSqlDialect implements PageSqlDialect, Se
         System.arraycopy(paramArray, 0, destArgs, 0, paramArray.length);
         destArgs[paramArray.length] = start + 1;
         destArgs[paramArray.length + 1] = start + limit;
-        return new BoundSql.BoundSqlObj(sb.toString(), destArgs);
+        return new BoundSql.BoundSqlObj(sb, destArgs);
     }
 
     // --- InsertSqlDialect impl ---

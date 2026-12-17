@@ -142,11 +142,11 @@ public abstract class XmlMapperCallableCase extends AbstractNxnContractTest {
         });
 
         assertEquals("found:XmlCallableCursorMatch", single.get("p_out"));
-        assertTrue(single.get("res1") instanceof List);
+        assertInstanceOf(List.class, single.get("res1"));
         assertEquals(1, ((List<?>) single.get("res1")).size());
         assertEquals("query:XmlCallableCursorMatch", multi.get("p_out_msg"));
-        assertTrue(multi.get("res_matched") instanceof List);
-        assertTrue(multi.get("res_unmatched") instanceof List);
+        assertInstanceOf(List.class, multi.get("res_matched"));
+        assertInstanceOf(List.class, multi.get("res_unmatched"));
         assertEquals(1, ((List<?>) multi.get("res_matched")).size());
         assertEquals(2, ((List<?>) multi.get("res_unmatched")).size());
     }
@@ -183,7 +183,7 @@ public abstract class XmlMapperCallableCase extends AbstractNxnContractTest {
             });
             assertTrue(full.size() > 1);
             assertEquals("found:XmlCallableFullMap", full.get("p_out"));
-            assertTrue(full.get("res1") instanceof List);
+            assertInstanceOf(List.class, full.get("res1"));
             assertEquals(1, ((List<?>) full.get("res1")).size());
         }
     }
@@ -202,7 +202,7 @@ public abstract class XmlMapperCallableCase extends AbstractNxnContractTest {
     private Map<String, Object> executeForMap(String statementId, Map<String, Object> params) throws Exception {
         Object result = this.session.executeStatement(statementId, params);
         assertNotNull(result);
-        assertTrue(result instanceof Map, "Expected result Map from " + statementId);
+        assertInstanceOf(Map.class, result, "Expected result Map from " + statementId);
         return (Map<String, Object>) result;
     }
 

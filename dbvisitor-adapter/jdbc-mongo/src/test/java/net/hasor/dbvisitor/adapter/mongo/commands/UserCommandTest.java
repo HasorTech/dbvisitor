@@ -11,6 +11,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.Arrays;
+import java.util.Collections;
 import com.mongodb.client.MongoDatabase;
 import net.hasor.dbvisitor.adapter.mongo.AbstractJdbcTest;
 import net.hasor.dbvisitor.adapter.mongo.MongoCommandInterceptor;
@@ -165,9 +166,9 @@ public class UserCommandTest extends AbstractJdbcTest {
             }
             assert doc.getInt32("usersInfo").getValue() == 1;
 
-            Document userDoc = new Document("_id", "mydb.myUser").append("user", "myUser").append("db", "mydb").append("roles", Arrays.asList(new Document("role", "read").append("db", "mydb")));
+            Document userDoc = new Document("_id", "mydb.myUser").append("user", "myUser").append("db", "mydb").append("roles", Collections.singletonList(new Document("role", "read").append("db", "mydb")));
 
-            return new Document("users", Arrays.asList(userDoc)).append("ok", 1.0);
+            return new Document("users", Collections.singletonList(userDoc)).append("ok", 1.0);
         }));
 
         try (Connection conn = redisConnection(); Statement stmt = conn.createStatement()) {
@@ -195,9 +196,9 @@ public class UserCommandTest extends AbstractJdbcTest {
             }
             assert doc.getInt32("rolesInfo").getValue() == 1;
 
-            Document roleDoc = new Document("role", "myRole").append("db", "mydb").append("isBuiltin", false).append("roles", Arrays.asList(new Document("role", "read").append("db", "mydb")));
+            Document roleDoc = new Document("role", "myRole").append("db", "mydb").append("isBuiltin", false).append("roles", Collections.singletonList(new Document("role", "read").append("db", "mydb")));
 
-            return new Document("roles", Arrays.asList(roleDoc)).append("ok", 1.0);
+            return new Document("roles", Collections.singletonList(roleDoc)).append("ok", 1.0);
         }));
 
         try (Connection conn = redisConnection(); Statement stmt = conn.createStatement()) {

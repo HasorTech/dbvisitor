@@ -69,7 +69,7 @@ public class MapperMapGeneratedKeysTest {
             assertEquals(item.getName(), session.jdbc().queryForString("SELECT name FROM items WHERE id=?", item.getId()));
             Map<String, Object> values = values("named map");
             assertEquals(1, mapper.namedMap(values));
-            assertTrue(values.get("id") instanceof Long);
+            assertInstanceOf(Long.class, values.get("id"));
             assertEquals("named map", session.jdbc().queryForString("SELECT name FROM items WHERE id=?", values.get("id")));
         }
     }
@@ -80,11 +80,11 @@ public class MapperMapGeneratedKeysTest {
             KeysMapper mapper = session.createMapper(KeysMapper.class);
             Map<String, Object> missing = values("missing");
             assertEquals(1, mapper.insert(missing));
-            assertTrue(missing.get("id") instanceof Long);
+            assertInstanceOf(Long.class, missing.get("id"));
             Map<String, Object> existing = values("existing");
             existing.put("id", null);
             assertEquals(1, mapper.namedColumn(existing));
-            assertTrue(existing.get("id") instanceof Long);
+            assertInstanceOf(Long.class, existing.get("id"));
             assertNotEquals(missing.get("id"), existing.get("id"));
             assertEquals("missing", session.jdbc().queryForString("SELECT name FROM items WHERE id=?", missing.get("id")));
             assertEquals("existing", session.jdbc().queryForString("SELECT name FROM items WHERE id=?", existing.get("id")));

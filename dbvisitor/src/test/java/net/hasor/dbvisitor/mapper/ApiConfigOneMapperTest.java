@@ -6,10 +6,14 @@
  * https://www.apache.org/licenses/LICENSE-2.0
  */
 package net.hasor.dbvisitor.mapper;
-import org.junit.jupiter.api.Test;
 import net.hasor.dbvisitor.jdbc.mapper.BeanMappingRowMapper;
-import net.hasor.dbvisitor.mapper.def.*;
+import net.hasor.dbvisitor.mapper.def.InsertConfig;
+import net.hasor.dbvisitor.mapper.def.QueryType;
+import net.hasor.dbvisitor.mapper.def.SelectConfig;
+import net.hasor.dbvisitor.mapper.def.SelectKeyConfig;
 import net.hasor.dbvisitor.mapper.dto.*;
+import org.junit.jupiter.api.Test;
+
 /**
  * @author 赵永春 (zyc@hasor.net)
  * @version 2013-12-10
@@ -28,9 +32,9 @@ public class ApiConfigOneMapperTest {
         assert def.getResultExtractor() == null;
         assert def.getResultRowCallback() == null;
         assert def.getResultRowMapper() instanceof BeanMappingRowMapper;
-        assert ((SelectConfig) def.getConfig()).getType() == QueryType.Select;
-        assert ((SelectConfig) def.getConfig()).getStatementType() == StatementType.Callable;
-        assert ((SelectConfig) def.getConfig()).getTimeout() == 123;
+        assert def.getConfig().getType() == QueryType.Select;
+        assert def.getConfig().getStatementType() == StatementType.Callable;
+        assert def.getConfig().getTimeout() == 123;
         assert ((SelectConfig) def.getConfig()).getFetchSize() == 512;
         assert ((SelectConfig) def.getConfig()).getResultSetType() == ResultSetType.FORWARD_ONLY;
         assert ((SelectConfig) def.getConfig()).getResultMapSpace().equals("net.hasor.dbvisitor.mapper.dto.ApiBasicConfigOneMapper");
@@ -56,9 +60,9 @@ public class ApiConfigOneMapperTest {
         assert def.getResultExtractor() == null;
         assert def.getResultRowCallback() == null;
         assert def.getResultRowMapper() instanceof BeanMappingRowMapper;
-        assert ((SelectConfig) def.getConfig()).getType() == QueryType.Select;
-        assert ((SelectConfig) def.getConfig()).getStatementType() == StatementType.Callable;
-        assert ((SelectConfig) def.getConfig()).getTimeout() == 123;
+        assert def.getConfig().getType() == QueryType.Select;
+        assert def.getConfig().getStatementType() == StatementType.Callable;
+        assert def.getConfig().getTimeout() == 123;
         assert ((SelectConfig) def.getConfig()).getFetchSize() == 512;
         assert ((SelectConfig) def.getConfig()).getResultSetType() == ResultSetType.FORWARD_ONLY;
         assert ((SelectConfig) def.getConfig()).getResultMapSpace().equals("net.hasor.dbvisitor.mapper.dto.ApiBasicConfigOneMapper");
@@ -84,9 +88,9 @@ public class ApiConfigOneMapperTest {
         assert def.getResultExtractor() instanceof UserNameResultSetExtractor;
         assert def.getResultRowCallback() == null;
         assert def.getResultRowMapper() == null;
-        assert ((SelectConfig) def.getConfig()).getType() == QueryType.Select;
-        assert ((SelectConfig) def.getConfig()).getStatementType() == StatementType.Callable;
-        assert ((SelectConfig) def.getConfig()).getTimeout() == 123;
+        assert def.getConfig().getType() == QueryType.Select;
+        assert def.getConfig().getStatementType() == StatementType.Callable;
+        assert def.getConfig().getTimeout() == 123;
         assert ((SelectConfig) def.getConfig()).getFetchSize() == 512;
         assert ((SelectConfig) def.getConfig()).getResultSetType() == ResultSetType.FORWARD_ONLY;
         assert ((SelectConfig) def.getConfig()).getResultMapSpace().equals("net.hasor.dbvisitor.mapper.dto.ApiBasicConfigOneMapper");
@@ -112,9 +116,9 @@ public class ApiConfigOneMapperTest {
         assert def.getResultExtractor() == null;
         assert def.getResultRowCallback() instanceof UserNameRowCallback;
         assert def.getResultRowMapper() == null;
-        assert ((SelectConfig) def.getConfig()).getType() == QueryType.Select;
-        assert ((SelectConfig) def.getConfig()).getStatementType() == StatementType.Callable;
-        assert ((SelectConfig) def.getConfig()).getTimeout() == 123;
+        assert def.getConfig().getType() == QueryType.Select;
+        assert def.getConfig().getStatementType() == StatementType.Callable;
+        assert def.getConfig().getTimeout() == 123;
         assert ((SelectConfig) def.getConfig()).getFetchSize() == 512;
         assert ((SelectConfig) def.getConfig()).getResultSetType() == ResultSetType.FORWARD_ONLY;
         assert ((SelectConfig) def.getConfig()).getResultMapSpace().equals("net.hasor.dbvisitor.mapper.dto.ApiBasicConfigOneMapper");
@@ -140,9 +144,9 @@ public class ApiConfigOneMapperTest {
         assert def.getResultExtractor() == null;
         assert def.getResultRowCallback() == null;
         assert def.getResultRowMapper() instanceof UserNameRowMapper;
-        assert ((SelectConfig) def.getConfig()).getType() == QueryType.Select;
-        assert ((SelectConfig) def.getConfig()).getStatementType() == StatementType.Callable;
-        assert ((SelectConfig) def.getConfig()).getTimeout() == 123;
+        assert def.getConfig().getType() == QueryType.Select;
+        assert def.getConfig().getStatementType() == StatementType.Callable;
+        assert def.getConfig().getTimeout() == 123;
         assert ((SelectConfig) def.getConfig()).getFetchSize() == 512;
         assert ((SelectConfig) def.getConfig()).getResultSetType() == ResultSetType.FORWARD_ONLY;
         assert ((SelectConfig) def.getConfig()).getResultMapSpace().equals("net.hasor.dbvisitor.mapper.dto.ApiBasicConfigOneMapper");
@@ -164,9 +168,9 @@ public class ApiConfigOneMapperTest {
         assert def != null;
         assert def.getConfigNamespace().equals(ApiBasicConfigOneMapper.class.getName());
         assert def.getResultType() == long.class;
-        assert ((InsertConfig) def.getConfig()).getType() == QueryType.Insert;
-        assert ((InsertConfig) def.getConfig()).getStatementType() == StatementType.Callable;
-        assert ((InsertConfig) def.getConfig()).getTimeout() == 123;
+        assert def.getConfig().getType() == QueryType.Insert;
+        assert def.getConfig().getStatementType() == StatementType.Callable;
+        assert def.getConfig().getTimeout() == 123;
         assert ((InsertConfig) def.getConfig()).isUseGeneratedKeys();
         assert ((InsertConfig) def.getConfig()).getKeyProperty().equals("numId");
         assert ((InsertConfig) def.getConfig()).getKeyColumn().equals("num_id");
@@ -183,9 +187,9 @@ public class ApiConfigOneMapperTest {
         assert def != null;
         assert def.getConfigNamespace().equals(ApiBasicConfigOneMapper.class.getName());
         assert def.getResultType() == long.class;
-        assert ((InsertConfig) def.getConfig()).getType() == QueryType.Insert;
-        assert ((InsertConfig) def.getConfig()).getStatementType() == StatementType.Callable;
-        assert ((InsertConfig) def.getConfig()).getTimeout() == 123;
+        assert def.getConfig().getType() == QueryType.Insert;
+        assert def.getConfig().getStatementType() == StatementType.Callable;
+        assert def.getConfig().getTimeout() == 123;
         assert ((InsertConfig) def.getConfig()).isUseGeneratedKeys();
         assert ((InsertConfig) def.getConfig()).getKeyProperty().equals("numId");
         assert ((InsertConfig) def.getConfig()).getKeyColumn().equals("num_id");
@@ -211,9 +215,9 @@ public class ApiConfigOneMapperTest {
         assert def != null;
         assert def.getConfigNamespace().equals(ApiBasicConfigOneMapper.class.getName());
         assert def.getResultType() == long.class;
-        assert ((UpdateConfig) def.getConfig()).getType() == QueryType.Update;
-        assert ((UpdateConfig) def.getConfig()).getStatementType() == StatementType.Callable;
-        assert ((UpdateConfig) def.getConfig()).getTimeout() == 123;
+        assert def.getConfig().getType() == QueryType.Update;
+        assert def.getConfig().getStatementType() == StatementType.Callable;
+        assert def.getConfig().getTimeout() == 123;
     }
 
     @Test
@@ -225,9 +229,9 @@ public class ApiConfigOneMapperTest {
         assert def != null;
         assert def.getConfigNamespace().equals(ApiBasicConfigOneMapper.class.getName());
         assert def.getResultType() == long.class;
-        assert ((DeleteConfig) def.getConfig()).getType() == QueryType.Delete;
-        assert ((DeleteConfig) def.getConfig()).getStatementType() == StatementType.Callable;
-        assert ((DeleteConfig) def.getConfig()).getTimeout() == 123;
+        assert def.getConfig().getType() == QueryType.Delete;
+        assert def.getConfig().getStatementType() == StatementType.Callable;
+        assert def.getConfig().getTimeout() == 123;
     }
 
     @Test
@@ -239,8 +243,8 @@ public class ApiConfigOneMapperTest {
         assert def != null;
         assert def.getConfigNamespace().equals(ApiBasicConfigOneMapper.class.getName());
         assert def.getResultType() == null;
-        assert ((ExecuteConfig) def.getConfig()).getType() == QueryType.Execute;
-        assert ((ExecuteConfig) def.getConfig()).getStatementType() == StatementType.Callable;
-        assert ((ExecuteConfig) def.getConfig()).getTimeout() == 123;
+        assert def.getConfig().getType() == QueryType.Execute;
+        assert def.getConfig().getStatementType() == StatementType.Callable;
+        assert def.getConfig().getTimeout() == 123;
     }
 }

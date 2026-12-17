@@ -15,16 +15,15 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedClass;
 import org.junit.jupiter.params.provider.MethodSource;
 import static net.hasor.dbvisitor.lambda.GeneratedKeyStrategy.*;
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.*;
 
 @ParameterizedClass(name = "{0}", autoCloseArguments = false, quoteTextArguments = false)
 @MethodSource("dialects")
 public class InsertDialectStrategyTest {
-    private final String dialectName;
-    private final Expected expected;
-    private final List<String> primaryKey = List.of("id");
-    private final List<String> columns = List.of("id", "name", "age");
+    private final String       dialectName;
+    private final Expected     expected;
+    private final List<String> primaryKey    = List.of("id");
+    private final List<String> columns       = List.of("id", "name", "age");
     private final List<String> returnColumns = List.of("id");
 
     public InsertDialectStrategyTest(String dialectName, Expected expected) {
@@ -85,12 +84,10 @@ public class InsertDialectStrategyTest {
 
     private InsertSqlDialect insertDialect() {
         SqlDialect dialect = SqlDialectRegister.findOrCreate(this.dialectName);
-        assertTrue(dialect instanceof InsertSqlDialect, "Dialect '" + this.dialectName + "' must implement InsertSqlDialect.");
+        assertInstanceOf(InsertSqlDialect.class, dialect, "Dialect '" + this.dialectName + "' must implement InsertSqlDialect.");
         return (InsertSqlDialect) dialect;
     }
 
-    public record Expected(GeneratedKeyStrategy noReturn, GeneratedKeyStrategy into, GeneratedKeyStrategy ignore,
-            GeneratedKeyStrategy update, boolean ignoreSupported, boolean updateSupported, boolean ignoreWithoutKey,
-            boolean updateWithoutKey, boolean updateKeyOnly) {
+    public record Expected(GeneratedKeyStrategy noReturn, GeneratedKeyStrategy into, GeneratedKeyStrategy ignore, GeneratedKeyStrategy update, boolean ignoreSupported, boolean updateSupported, boolean ignoreWithoutKey, boolean updateWithoutKey, boolean updateKeyOnly) {
     }
 }

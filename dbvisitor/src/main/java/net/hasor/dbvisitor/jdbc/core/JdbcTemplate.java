@@ -233,7 +233,7 @@ public class JdbcTemplate extends JdbcConnection implements JdbcOperations {
     private String removeLineComments(String sql) {
         StringBuilder result = new StringBuilder();
         String[] lines = sql.split("\n");
-        
+
         for (String line : lines) {
             String trimmed = line.trim();
             // 只跳过纯注释行，保留有效的 SQL
@@ -241,7 +241,7 @@ public class JdbcTemplate extends JdbcConnection implements JdbcOperations {
                 result.append(line).append("\n");
             }
         }
-        
+
         return result.toString();
     }
 
@@ -681,7 +681,7 @@ public class JdbcTemplate extends JdbcConnection implements JdbcOperations {
     /** Create a new RowMapper for reading columns as Bean pairs. */
     protected <T> RowMapper<T> createBeanRowMapper(final Class<T> requiredType) {
         Objects.requireNonNull(requiredType, "requiredType is null.");
-        
+
         // 优先检查 TypeHandler (包括 @BindTypeHandler 注解)
         // 这样可以支持带有注解的 Map 子类，例如 JsonHashMap
         if (this.buildContext.getTypeRegistry().hasTypeHandler(requiredType) || requiredType.isEnum()) {
@@ -705,7 +705,7 @@ public class JdbcTemplate extends JdbcConnection implements JdbcOperations {
     /** Create a new RowMapper for reading columns as Bean pairs. */
     protected <T> ResultSetExtractor<List<T>> createBeanResultSetExtractor(final Class<T> requiredType) {
         Objects.requireNonNull(requiredType, "requiredType is null.");
-        
+
         // 优先检查 TypeHandler (包括 @BindTypeHandler 注解)
         // 这样可以支持带有注解的 Map/List 子类，例如 JsonHashMap, JsonArrayList
         if (this.buildContext.getTypeRegistry().hasTypeHandler(requiredType) || requiredType.isEnum()) {

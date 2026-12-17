@@ -15,9 +15,9 @@ import java.sql.SQLException;
 import java.sql.SQLFeatureNotSupportedException;
 import net.hasor.dbvisitor.driver.lob.JdbcBob;
 import net.hasor.dbvisitor.driver.lob.JdbcCob;
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
-import org.junit.jupiter.api.Assertions;
 
 /** Comprehensive tests for JdbcBob (Blob) and JdbcCob (Clob/NClob). */
 public class LobTest {

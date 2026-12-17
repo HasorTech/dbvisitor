@@ -22,7 +22,7 @@ public enum GeneratedKeySource {
     /**
      * Read generated keys from the current {@link java.sql.ResultSet}.
      */
-    ResultSet("resultSet"),;
+    ResultSet("resultSet");
 
     private final String typeName;
 
@@ -36,7 +36,7 @@ public enum GeneratedKeySource {
 
     public static GeneratedKeySource valueOfCode(String code, GeneratedKeySource defaultType) {
         for (GeneratedKeySource source : GeneratedKeySource.values()) {
-            if (StringUtils.equalsIgnoreCase(source.name(), code) || StringUtils.equalsIgnoreCase(source.typeName, code)) {
+            if (StringUtils.equalsAnyIgnoreCase(code, source.name(), source.typeName)) {
                 return source;
             }
         }

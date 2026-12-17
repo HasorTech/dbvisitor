@@ -36,8 +36,8 @@ public class MultipleExtractorTest extends AbstractDbTest {
             jdbcTemplate.executeUpdate(INSERT_ARRAY, arrayForData2());
             jdbcTemplate.executeUpdate(INSERT_ARRAY, arrayForData3());
 
-            String multipleSql = ""//
-                    + "select * from user_info where login_name = 'muhammad';\n"//
+            //
+            String multipleSql = "select * from user_info where login_name = 'muhammad';\n"//
                     + "select * from user_info where login_name = 'belon';\n";
             Map<String, Object> objectMap = jdbcTemplate.multipleExecute(multipleSql);
             List<Object> objectList = new ArrayList<>(objectMap.values());
@@ -64,8 +64,8 @@ public class MultipleExtractorTest extends AbstractDbTest {
             jdbcTemplate.executeUpdate(INSERT_ARRAY, arrayForData2());
             jdbcTemplate.executeUpdate(INSERT_ARRAY, arrayForData3());
 
-            String multipleSql = ""//
-                    + "select * from user_info where login_name = ?;\n"//
+            //
+            String multipleSql = "select * from user_info where login_name = ?;\n"//
                     + "select * from user_info where login_name = ?;\n";
             Object[] multipleSqlArgs = new Object[] { beanForData1().getLoginName(), beanForData2().getLoginName() };
             Map<String, Object> objectMap = jdbcTemplate.multipleExecute(multipleSql, multipleSqlArgs);
@@ -93,8 +93,8 @@ public class MultipleExtractorTest extends AbstractDbTest {
             jdbcTemplate.executeUpdate(INSERT_ARRAY, arrayForData2());
             jdbcTemplate.executeUpdate(INSERT_ARRAY, arrayForData3());
 
-            String multipleSql = ""//
-                    + "select * from user_info where login_name = :loginName1;\n"//
+            //
+            String multipleSql = "select * from user_info where login_name = :loginName1;\n"//
                     + "select * from user_info where login_name = :loginName2;\n";
             Map<String, String> dataMap = CollectionUtils.asMap(//
                     "loginName1", beanForData1().getLoginName(),//
@@ -124,8 +124,8 @@ public class MultipleExtractorTest extends AbstractDbTest {
             jdbcTemplate.executeUpdate(INSERT_ARRAY, arrayForData2());
             jdbcTemplate.executeUpdate(INSERT_ARRAY, arrayForData3());
 
-            String multipleSql = ""//
-                    + "select * from user_info where login_name = &loginName1;\n"//
+            //
+            String multipleSql = "select * from user_info where login_name = &loginName1;\n"//
                     + "select * from user_info where login_name = &loginName2;\n";
             Map<String, String> dataMap = CollectionUtils.asMap(//
                     "loginName1", beanForData1().getLoginName(),//
@@ -155,8 +155,8 @@ public class MultipleExtractorTest extends AbstractDbTest {
             jdbcTemplate.executeUpdate(INSERT_ARRAY, arrayForData2());
             jdbcTemplate.executeUpdate(INSERT_ARRAY, arrayForData3());
 
-            String multipleSql = ""//
-                    + "select * from user_info where login_name = #{loginName1};\n"//
+            //
+            String multipleSql = "select * from user_info where login_name = #{loginName1};\n"//
                     + "select * from user_info where login_name = #{loginName2};\n";
             Map<String, String> dataMap = CollectionUtils.asMap(//
                     "loginName1", beanForData1().getLoginName(),//
@@ -186,8 +186,8 @@ public class MultipleExtractorTest extends AbstractDbTest {
             jdbcTemplate.executeUpdate(INSERT_ARRAY, arrayForData2());
             jdbcTemplate.executeUpdate(INSERT_ARRAY, arrayForData3());
 
-            String multipleSql = ""//
-                    + "select * from user_info where login_name = ${\"'\" + loginName1 + \"'\"};\n"//
+            //
+            String multipleSql = "select * from user_info where login_name = ${\"'\" + loginName1 + \"'\"};\n"//
                     + "select * from user_info where login_name = ${\"'\" + loginName2 + \"'\"};\n";
             Map<String, String> dataMap = CollectionUtils.asMap(//
                     "loginName1", beanForData1().getLoginName(),//
@@ -217,8 +217,8 @@ public class MultipleExtractorTest extends AbstractDbTest {
             jdbcTemplate.executeUpdate(INSERT_ARRAY, arrayForData2());
             jdbcTemplate.executeUpdate(INSERT_ARRAY, arrayForData3());
 
-            String multipleSql = ""//
-                    + "select * from user_info where login_name = @{arg,true, loginName1};\n"//
+            //
+            String multipleSql = "select * from user_info where login_name = @{arg,true, loginName1};\n"//
                     + "select * from user_info where login_name = @{arg,true, loginName2};\n";
             Map<String, String> dataMap = CollectionUtils.asMap(//
                     "loginName1", beanForData1().getLoginName(),//
@@ -248,8 +248,8 @@ public class MultipleExtractorTest extends AbstractDbTest {
             jdbcTemplate.executeUpdate(INSERT_ARRAY, arrayForData2());
             jdbcTemplate.executeUpdate(INSERT_ARRAY, arrayForData3());
 
-            String multipleSql = ""//
-                    + "select * from user_info where login_name = ?;\n"//
+            //
+            String multipleSql = "select * from user_info where login_name = ?;\n"//
                     + "select * from user_info where login_name = ?;\n";
             Map<String, Object> objectMap = jdbcTemplate.multipleExecute(multipleSql, new Object[] { "muhammad", "belon" });
             List<Object> objectList = new ArrayList<>(objectMap.values());
@@ -279,8 +279,8 @@ public class MultipleExtractorTest extends AbstractDbTest {
             Map<String, String> data = new HashMap<>();
             data.put("name1", "muhammad");
             data.put("name2", "belon");
-            String multipleSql = ""//
-                    + "select * from user_info where login_name = :name1 ;\n"//
+            //
+            String multipleSql = "select * from user_info where login_name = :name1 ;\n"//
                     + "select * from user_info where login_name = :name2 ;\n";
             Map<String, Object> objectMap = jdbcTemplate.multipleExecute(multipleSql, data);
             List<Object> objectList = new ArrayList<>(objectMap.values());
@@ -310,8 +310,8 @@ public class MultipleExtractorTest extends AbstractDbTest {
             Map<String, String> data = new HashMap<>();
             data.put("name1", "muhammad");
             data.put("name2", "belon");
-            String multipleSql = ""//
-                    + "select * from user_info where login_name = :name1;\n"//
+            //
+            String multipleSql = "select * from user_info where login_name = :name1;\n"//
                     + "select * from user_info where login_name = :name2;\n";
             Map<String, Object> objectMap = jdbcTemplate.multipleExecute(multipleSql, new MapSqlArgSource(data));
             List<Object> objectList = new ArrayList<>(objectMap.values());
@@ -338,8 +338,8 @@ public class MultipleExtractorTest extends AbstractDbTest {
             jdbcTemplate.executeUpdate(INSERT_ARRAY, arrayForData2());
             jdbcTemplate.executeUpdate(INSERT_ARRAY, arrayForData3());
 
-            String multipleSql = ""//
-                    + "select * from user_info where login_name = ?;\n"//
+            //
+            String multipleSql = "select * from user_info where login_name = ?;\n"//
                     + "select * from user_info where login_name = ?;\n";
             Map<String, Object> objectMap = jdbcTemplate.multipleExecute(multipleSql, ps -> {
                 ps.setString(1, "muhammad");
@@ -369,8 +369,8 @@ public class MultipleExtractorTest extends AbstractDbTest {
             jdbcTemplate.executeUpdate(INSERT_ARRAY, arrayForData2());
             jdbcTemplate.executeUpdate(INSERT_ARRAY, arrayForData3());
 
-            String multipleSql = ""//
-                    + "select * from user_info where login_name = 'muhammad'; @{resultSet,name=res1,javaType=net.hasor.test.dto.UserInfo2}\n"//
+            //
+            String multipleSql = "select * from user_info where login_name = 'muhammad'; @{resultSet,name=res1,javaType=net.hasor.test.dto.UserInfo2}\n"//
                     + "select * from user_info where login_name = 'belon';    @{resultSet,name=res2,javaType=net.hasor.test.dto.UserInfo2}\n";
             Map<String, Object> objectMap = jdbcTemplate.multipleExecute(multipleSql);
             List<Object> objectList = new ArrayList<>(objectMap.values());

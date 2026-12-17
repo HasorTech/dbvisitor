@@ -347,7 +347,7 @@ public class BasicMapperDeleteListTest {
     public void badDeleteList_2() throws Exception {
         try (Session s = new Configuration().newSession(DsUtils.h2Conn())) {
             BaseMapper<UserInfo> mapper = s.createBaseMapper(UserInfo.class);
-            mapper.deleteList(Arrays.asList(new UserInfo()));
+            mapper.deleteList(List.of(new UserInfo()));
             assert false;
         } catch (UnsupportedOperationException e) {
             assert e.getMessage().endsWith(" missing primary key.");
@@ -355,7 +355,7 @@ public class BasicMapperDeleteListTest {
 
         try (Session s = new Configuration().newSession(DsUtils.h2Conn())) {
             BaseMapper<UserInfo> mapper = s.createBaseMapper(UserInfo.class);
-            mapper.deleteListByMap(Arrays.asList(new HashMap<>()));
+            mapper.deleteListByMap(List.of(new HashMap<>()));
             assert false;
         } catch (UnsupportedOperationException e) {
             assert e.getMessage().endsWith(" missing primary key.");
@@ -370,7 +370,7 @@ public class BasicMapperDeleteListTest {
             UserInfo3 dat = new UserInfo3();
             dat.setLoginName("abc");
 
-            mapper.deleteList(Arrays.asList(dat));
+            mapper.deleteList(List.of(dat));
             assert false;
         } catch (ClassCastException e) {
             assert e.getMessage().endsWith("cannot be as " + UserInfo2.class.getName());
@@ -395,7 +395,7 @@ public class BasicMapperDeleteListTest {
             UserInfo2 dat = new UserInfo2();
             dat.setLoginName("abc");
 
-            mapper.deleteList(Arrays.asList(dat));
+            mapper.deleteList(List.of(dat));
             assert false;
         } catch (ClassCastException e) {
             assert e.getMessage().endsWith("cannot be as " + UserInfo3.class.getName());
@@ -421,7 +421,7 @@ public class BasicMapperDeleteListTest {
             Map<String, Object> map = new HashMap<>();
             map.put("uid", "abc");
 
-            assert mapper.deleteListByMap(Arrays.asList(map)) == 0;
+            assert mapper.deleteListByMap(List.of(map)) == 0;
         }
     }
 
@@ -432,7 +432,7 @@ public class BasicMapperDeleteListTest {
             Map<String, Object> map = new HashMap<>();
             map.put("abc", "abc");
 
-            assert mapper.deleteListByMap(Arrays.asList(map)) == 0;
+            assert mapper.deleteListByMap(List.of(map)) == 0;
         } catch (UnsupportedOperationException e) {
             assert e.getMessage().endsWith(" missing primary key.");
         }

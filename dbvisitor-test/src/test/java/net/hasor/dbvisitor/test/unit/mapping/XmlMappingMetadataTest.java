@@ -54,7 +54,7 @@ public class XmlMappingMetadataTest {
         ColumnMapping name = mapping(registry, "net.hasor.test.xml.typehandler", "TypeHandlerEntity").getPropertyByName("name");
 
         assertNotNull(name.getTypeHandler());
-        assertTrue(name.getTypeHandler() instanceof UpperCaseTypeHandler);
+        assertInstanceOf(UpperCaseTypeHandler.class, name.getTypeHandler());
     }
 
     @Test

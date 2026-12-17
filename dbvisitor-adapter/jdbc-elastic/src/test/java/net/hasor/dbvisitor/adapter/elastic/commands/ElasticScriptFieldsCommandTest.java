@@ -6,11 +6,7 @@
  * https://www.apache.org/licenses/LICENSE-2.0
  */
 package net.hasor.dbvisitor.adapter.elastic.commands;
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.Statement;
-import java.sql.Types;
+import java.sql.*;
 import java.util.Arrays;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
@@ -63,11 +59,10 @@ public class ElasticScriptFieldsCommandTest extends AbstractElasticCommandTest {
     @Test
     public void nullEmptyAndMultipleScriptValuesAreNotConfused() throws Exception {
         respondWith("{\"hits\": {\"hits\": [{\"fields\": {\"empty\": [], \"nothing\": [null], \"many\": [1,2]}}]}}");
-        try (Connection connection = elasticConnection(); Statement statement = connection.createStatement();
-                ResultSet result = statement.executeQuery("""
-                        POST /books/_search {"_source": false, "script_fields": {
-                          "empty": {"script": "[]"}, "nothing": {"script": "null"}, "many": {"script": "[1,2]"}}}
-                        """)) {
+        try (Connection connection = elasticConnection(); Statement statement = connection.createStatement(); ResultSet result = statement.executeQuery("""
+                POST /books/_search {"_source": false, "script_fields": {
+                  "empty": {"script": "[]"}, "nothing": {"script": "null"}, "many": {"script": "[1,2]"}}}
+                """)) {
             assertTrue(result.next());
             assertNull(result.getObject("empty"));
             assertNull(result.getObject("nothing"));
@@ -79,11 +74,10 @@ public class ElasticScriptFieldsCommandTest extends AbstractElasticCommandTest {
     @Test
     public void emptySearchStillDeclaresScriptColumnsInRequestedOrder() throws Exception {
         respondWith("{\"hits\": {\"hits\": []}}");
-        try (Connection connection = elasticConnection(); Statement statement = connection.createStatement();
-                ResultSet result = statement.executeQuery("""
-                        POST /books/_search {"_source": ["second","first"], "script_fields": {
-                          "first": {"script": "1"}, "second": {"script": "2"}}}
-                        """)) {
+        try (Connection connection = elasticConnection(); Statement statement = connection.createStatement(); ResultSet result = statement.executeQuery("""
+                POST /books/_search {"_source": ["second","first"], "script_fields": {
+                  "first": {"script": "1"}, "second": {"script": "2"}}}
+                """)) {
             assertEquals(2, result.getMetaData().getColumnCount());
             assertEquals("second", result.getMetaData().getColumnLabel(1));
             assertEquals("first", result.getMetaData().getColumnLabel(2));

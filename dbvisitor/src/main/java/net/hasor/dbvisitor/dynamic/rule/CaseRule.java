@@ -70,8 +70,7 @@ public class CaseRule extends AbstractCaseRule {
                 }
 
                 String ruleName = ((RuleSqlSegment) sqlSegment).getRule();
-                boolean testResult = StringUtils.equalsIgnoreCase(ruleName, "when") || StringUtils.equalsIgnoreCase(ruleName, "else");
-                if (!testResult) {
+                if (!StringUtils.equalsAnyIgnoreCase(ruleName, "when", "else")) {
                     continue;
                 }
 

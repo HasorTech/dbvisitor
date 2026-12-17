@@ -345,7 +345,7 @@ public class MilvusV2ConnectionTest {
                 assertEquals(35, rs.getInt("PROGRESS"));
                 assertEquals(10000, rs.getLong("TOTAL_ROWS"));
                 assertEquals(3500, rs.getLong("IMPORTED_ROWS"));
-                assertTrue(rs.getObject("DETAILS") instanceof JsonObject);
+                assertInstanceOf(JsonObject.class, rs.getObject("DETAILS"));
             }
             state = "Failed";
             try (ResultSet rs = stmt.executeQuery("SHOW IMPORTS FROM t WITH (page_size=20,current_page=2)")) {

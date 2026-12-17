@@ -420,8 +420,8 @@ public class SetCommandTest extends AbstractJdbcTest {
                         r1.add(rs.getString(1));
                         r2.add(rs.getString("ELEMENT"));
                     }
-                    assert r1.equals(Arrays.asList("1"));
-                    assert r2.equals(Arrays.asList("1"));
+                    assert r1.equals(List.of("1"));
+                    assert r2.equals(List.of("1"));
                 }
             }
 
@@ -485,8 +485,8 @@ public class SetCommandTest extends AbstractJdbcTest {
                         r1.add(rs.getString(1));
                         r2.add(rs.getString("ELEMENT"));
                     }
-                    assert r1.equals(Arrays.asList("1"));
-                    assert r2.equals(Arrays.asList("1"));
+                    assert r1.equals(List.of("1"));
+                    assert r2.equals(List.of("1"));
                 }
             }
 

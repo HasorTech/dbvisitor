@@ -65,7 +65,7 @@ public class NxnDatabaseNamesTest {
 
     private static final class Server {
         final List<String> databases = new ArrayList<>();
-        final List<String> commands = new ArrayList<>();
+        final List<String> commands  = new ArrayList<>();
         boolean failCreate;
 
         Connection connection() {

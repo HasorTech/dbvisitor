@@ -102,7 +102,7 @@ public class CollectionQueryTest extends AbstractJdbcTest {
         MongoCommandInterceptor.resetInterceptor();
         MongoCommandInterceptor.addInterceptor(MongoDatabase.class, createInvocationHandler("getCollection", (name, args) -> {
             MongoCollection mockColl = Mockito.mock(MongoCollection.class);
-            List<String> values = Arrays.asList("wangwu");
+            List<String> values = List.of("wangwu");
             DistinctIterable iterable = Mockito.mock(DistinctIterable.class);
             MongoCursor cursor = Mockito.mock(MongoCursor.class);
             java.util.Iterator<String> iterator = values.iterator();

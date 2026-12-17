@@ -7,10 +7,9 @@
  */
 package net.hasor.dbvisitor.driver;
 import java.sql.ResultSetMetaData;
-
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
-import org.junit.jupiter.api.Assertions;
 
 /** Tests for JdbcColumn — covers construction, metadata, equals, hashCode, toString and validation. */
 public class JdbcColumnTest {

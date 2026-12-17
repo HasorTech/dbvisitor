@@ -14,6 +14,7 @@ import net.hasor.dbvisitor.adapter.redis.RedisCommandInterceptor;
 import org.junit.jupiter.api.Test;
 import redis.clients.jedis.commands.StringCommands;
 import static org.junit.jupiter.api.Assertions.*;
+
 public class RedisLeadingWhitespaceTest extends AbstractJdbcTest {
     @Test
     public void leadingEmptyLinesMustNotHideCommandBoundaries() throws Exception {
@@ -35,6 +36,7 @@ public class RedisLeadingWhitespaceTest extends AbstractJdbcTest {
             RedisCommandInterceptor.resetInterceptor();
         }
     }
+
     @Test
     public void newlineInsideCommandMustNotBecomeSpace() throws Exception {
         try (Connection connection = redisConnection(); Statement statement = connection.createStatement()) {

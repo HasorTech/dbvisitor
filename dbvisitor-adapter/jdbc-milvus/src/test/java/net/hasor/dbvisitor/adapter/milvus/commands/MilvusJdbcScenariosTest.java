@@ -18,12 +18,12 @@ import io.milvus.v2.common.ConsistencyLevel;
 import io.milvus.v2.service.collection.request.CreateCollectionReq;
 import io.milvus.v2.service.collection.response.GetLoadStateResp;
 import io.milvus.v2.service.index.request.CreateIndexReq;
+import io.milvus.v2.service.rbac.request.UpdatePasswordReq;
 import io.milvus.v2.service.vector.request.InsertReq;
 import io.milvus.v2.service.vector.request.QueryReq;
 import io.milvus.v2.service.vector.request.SearchReq;
 import io.milvus.v2.service.vector.request.UpsertReq;
 import io.milvus.v2.service.vector.response.*;
-import io.milvus.v2.service.rbac.request.UpdatePasswordReq;
 import net.hasor.dbvisitor.adapter.milvus.MilvusCommandInterceptor;
 import net.hasor.dbvisitor.adapter.milvus.MilvusConnFactory;
 import net.hasor.dbvisitor.adapter.milvus.MilvusCustomClient;
@@ -40,10 +40,10 @@ import static net.hasor.dbvisitor.adapter.milvus.MilvusTestResponses.v2Response;
 import static org.junit.jupiter.api.Assertions.*;
 
 public class MilvusJdbcScenariosTest {
-    private final List<Object>    requests  = new ArrayList<>();
-    private       int             insertions;
-    private       int             partialUpdates;
-    private       int             deletions;
+    private final List<Object> requests = new ArrayList<>();
+    private       int          insertions;
+    private       int          partialUpdates;
+    private       int          deletions;
 
     @BeforeEach
     public void install() throws Exception {
@@ -126,23 +126,20 @@ public class MilvusJdbcScenariosTest {
         Properties props = new Properties();
         props.setProperty(MilvusKeys.CONSISTENCY_LEVEL, "Strong");
         try (Connection conn = DriverManager.getConnection(interceptedUrl(), props); Statement stmt = conn.createStatement()) {
-            stmt.executeUpdate("CREATE TABLE books_demo (book_id INT64 PRIMARY KEY, title VARCHAR(200), " +
-                    "word_count INT32 DEFAULT 0, book_intro FLOAT_VECTOR(2))");
+            stmt.executeUpdate("CREATE TABLE books_demo (book_id INT64 PRIMARY KEY, title VARCHAR(200), " + "word_count INT32 DEFAULT 0, book_intro FLOAT_VECTOR(2))");
             stmt.executeUpdate("CREATE INDEX idx_intro ON books_demo (book_intro) USING 'FLAT' WITH (metric_type='L2')");
             stmt.executeUpdate("LOAD TABLE books_demo");
-            try (PreparedStatement ps = conn.prepareStatement("INSERT INTO books_demo " +
-                    "(book_id, title, word_count, book_intro) VALUES (?, ?, ?, ?)")) {
+            try (PreparedStatement ps = conn.prepareStatement("INSERT INTO books_demo " + "(book_id, title, word_count, book_intro) VALUES (?, ?, ?, ?)")) {
                 ps.setLong(1, 1L);
                 ps.setString(2, "A book");
                 ps.setInt(3, 1000);
-                ps.setObject(4, new float[] {0.1F, 0.2F});
+                ps.setObject(4, new float[] { 0.1F, 0.2F });
                 assertEquals(1, ps.executeUpdate());
             }
 
-            try (PreparedStatement ps = conn.prepareStatement("SELECT book_id, title, score FROM books_demo " +
-                    "WHERE word_count >= ? ORDER BY book_intro <-> ? LIMIT ?")) {
+            try (PreparedStatement ps = conn.prepareStatement("SELECT book_id, title, score FROM books_demo " + "WHERE word_count >= ? ORDER BY book_intro <-> ? LIMIT ?")) {
                 ps.setInt(1, 100);
-                ps.setObject(2, new float[] {0.1F, 0.2F});
+                ps.setObject(2, new float[] { 0.1F, 0.2F });
                 ps.setInt(3, 5);
                 ps.setFetchSize(128);
                 ps.setQueryTimeout(30);
@@ -156,11 +153,9 @@ public class MilvusJdbcScenariosTest {
             }
         }
         assertEquals(1, insertions);
-        CreateCollectionReq collection = requests.stream().filter(CreateCollectionReq.class::isInstance)
-                .map(CreateCollectionReq.class::cast).findFirst().orElseThrow();
+        CreateCollectionReq collection = requests.stream().filter(CreateCollectionReq.class::isInstance).map(CreateCollectionReq.class::cast).findFirst().orElseThrow();
         assertEquals("books_demo", collection.getCollectionName());
-        CreateIndexReq index = requests.stream().filter(CreateIndexReq.class::isInstance)
-                .map(CreateIndexReq.class::cast).findFirst().orElseThrow();
+        CreateIndexReq index = requests.stream().filter(CreateIndexReq.class::isInstance).map(CreateIndexReq.class::cast).findFirst().orElseThrow();
         assertEquals("L2", index.getIndexParams().get(0).getMetricType().name());
     }
 
@@ -169,12 +164,11 @@ public class MilvusJdbcScenariosTest {
         Properties props = new Properties();
         props.setProperty(MilvusKeys.CONSISTENCY_LEVEL, "Strong");
         try (Connection conn = DriverManager.getConnection(interceptedUrl(), props)) {
-            try (PreparedStatement ps = conn.prepareStatement("UPSERT INTO books_demo " +
-                    "(book_id, title, word_count, book_intro) VALUES (?, ?, ?, ?)")) {
+            try (PreparedStatement ps = conn.prepareStatement("UPSERT INTO books_demo " + "(book_id, title, word_count, book_intro) VALUES (?, ?, ?, ?)")) {
                 ps.setLong(1, 1L);
                 ps.setString(2, "Revised book");
                 ps.setInt(3, 1200);
-                ps.setObject(4, new double[] {0.1, 0.2});
+                ps.setObject(4, new double[] { 0.1, 0.2 });
                 assertEquals(1, ps.executeUpdate());
             }
             try (PreparedStatement ps = conn.prepareStatement("UPDATE books_demo SET word_count = ? WHERE book_id = ? LIMIT ?")) {
@@ -205,8 +199,7 @@ public class MilvusJdbcScenariosTest {
                 ps.setString(2, "test-old-password");
                 ps.executeUpdate();
             }
-            String sql = "SELECT book_id FROM books_demo LIMIT 2; " +
-                    "UPDATE books_demo SET word_count = ? WHERE book_id = ? LIMIT 1; COUNT FROM books_demo";
+            String sql = "SELECT book_id FROM books_demo LIMIT 2; " + "UPDATE books_demo SET word_count = ? WHERE book_id = ? LIMIT 1; COUNT FROM books_demo";
             try (PreparedStatement ps = conn.prepareStatement(sql)) {
                 ps.setInt(1, 2000);
                 ps.setLong(2, 1L);
@@ -228,8 +221,7 @@ public class MilvusJdbcScenariosTest {
         }
         assertEquals(2, partialUpdates);
         assertEquals(1, deletions);
-        UpdatePasswordReq password = requests.stream().filter(UpdatePasswordReq.class::isInstance)
-                .map(UpdatePasswordReq.class::cast).findFirst().orElseThrow();
+        UpdatePasswordReq password = requests.stream().filter(UpdatePasswordReq.class::isInstance).map(UpdatePasswordReq.class::cast).findFirst().orElseThrow();
         assertEquals("app_user", password.getUserName());
         assertEquals("test-old-password", password.getPassword());
         assertEquals("test-new-password", password.getNewPassword());
@@ -283,11 +275,7 @@ public class MilvusJdbcScenariosTest {
 
     @Test
     public void registersExpectedConnectionProperties() {
-        Set<String> expected = Set.of("database", "token", "user", "password", "secure",
-                "caPemPath", "serverPemPath", "clientPemPath", "clientKeyPath", "serverName",
-                "consistencyLevel", "connectTimeout", "rpcDeadline", "keepAliveTime",
-                "keepAliveTimeout", "idleTimeout", "keepAliveWithoutCalls", "maxRetry",
-                "customMilvus", "interceptor", "adapterName", "server", "timeZone");
+        Set<String> expected = Set.of("database", "token", "user", "password", "secure", "caPemPath", "serverPemPath", "clientPemPath", "clientKeyPath", "serverName", "consistencyLevel", "connectTimeout", "rpcDeadline", "keepAliveTime", "keepAliveTimeout", "idleTimeout", "keepAliveWithoutCalls", "maxRetry", "customMilvus", "interceptor", "adapterName", "server", "timeZone");
         assertEquals(expected, new HashSet<>(Arrays.asList(new MilvusConnFactory().getPropertyNames())));
     }
 }

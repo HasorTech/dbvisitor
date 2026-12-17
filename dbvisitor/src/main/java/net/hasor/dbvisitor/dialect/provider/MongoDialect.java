@@ -238,9 +238,9 @@ public class MongoDialect extends AbstractBuilderDialect implements PageSqlDiale
             sb.append("]");
 
             if (type == ConditionType.NOT_IN) {
-                return field + ": { $nin: " + sb.toString() + " }";
+                return field + ": { $nin: " + sb + " }";
             } else {
-                return field + ": { $in: " + sb.toString() + " }";
+                return field + ": { $in: " + sb + " }";
             }
         });
     }
@@ -407,8 +407,7 @@ public class MongoDialect extends AbstractBuilderDialect implements PageSqlDiale
     private String formatLikeValue(SqlLike likeType, Object value, String valueTerm) {
         String pattern = like(likeType != null ? likeType : SqlLike.DEFAULT, value, null);
         Object parameter = pattern;
-        if (value instanceof SqlArg) {
-            SqlArg original = (SqlArg) value;
+        if (value instanceof SqlArg original) {
             parameter = new SqlArg(pattern, original.getJdbcType(), original.getTypeHandler());
         }
         return formatValue(parameter, valueTerm);

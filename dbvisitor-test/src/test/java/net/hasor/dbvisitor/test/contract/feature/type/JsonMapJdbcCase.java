@@ -18,8 +18,7 @@ import net.hasor.dbvisitor.test.nxn.capability.FeatureId;
 import net.hasor.dbvisitor.test.nxn.junit.NxnContract;
 import net.hasor.dbvisitor.types.handler.json.wrap.JsonType;
 import org.junit.jupiter.api.Test;
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.*;
 
 @NxnContract
 public abstract class JsonMapJdbcCase extends JsonTypeJdbcSupport {
@@ -38,11 +37,11 @@ public abstract class JsonMapJdbcCase extends JsonTypeJdbcSupport {
 
         Map loaded = jdbcTemplate.queryForObject(selectCommand("json_varchar"), new Object[] { id }, JsonType.jsonMap());
 
-        assertTrue(loaded instanceof HashMap);
+        assertInstanceOf(HashMap.class, loaded);
         assertEquals("Frank", loaded.get("name"));
         assertEquals(40, ((Number) loaded.get("age")).intValue());
         assertEquals(Boolean.TRUE, loaded.get("active"));
-        assertTrue(loaded.get("address") instanceof Map);
+        assertInstanceOf(Map.class, loaded.get("address"));
         Map address = (Map) loaded.get("address");
         assertEquals("Shenzhen", address.get("city"));
         assertEquals("Futian Road", address.get("street"));

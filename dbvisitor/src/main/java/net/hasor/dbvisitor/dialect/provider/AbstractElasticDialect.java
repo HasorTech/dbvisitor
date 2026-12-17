@@ -130,8 +130,7 @@ public abstract class AbstractElasticDialect extends AbstractBuilderDialect impl
             if (type == ConditionType.LIKE || type == ConditionType.NOT_LIKE) {
                 Object rawValue = value instanceof SqlArg ? ((SqlArg) value).getValue() : value;
                 Object pattern = dialect.like(forLikeType != null ? forLikeType : SqlLike.DEFAULT, rawValue, valueTerm);
-                if (value instanceof SqlArg) {
-                    SqlArg source = (SqlArg) value;
+                if (value instanceof SqlArg source) {
                     pattern = new SqlArg(source.getName(), pattern, source.getSqlMode(), source.getJdbcType(), source.getJavaType(), source.getTypeHandler());
                 }
                 String val = formatValue(pattern, valueTerm);
@@ -436,15 +435,12 @@ public abstract class AbstractElasticDialect extends AbstractBuilderDialect impl
         if (primaryKey != null && primaryKey.size() == 1) {
             keyIndex = new ArrayList<>(this.insertColumns).indexOf(primaryKey.get(0));
         }
-        StringBuilder json = new StringBuilder();
-        json.append("{");
-        json.append(this.inserts.getSqlSegment(useQualifier, this));
-        json.append("}");
+        String json = "{" + this.inserts.getSqlSegment(useQualifier, this) + "}";
 
         String method = "POST";
         DuplicateKeyStrategy strategy = duplicateStrategy == null ? DuplicateKeyStrategy.Into : duplicateStrategy;
         String hint = keyIndex < 0 ? "" : "/*+ document_id_column=" + (keyIndex + 1) + ", duplicate_strategy=" + strategy.name() + " */ ";
-        String command = hint + method + " " + endpoint + " " + json.toString();
+        String command = hint + method + " " + endpoint + " " + json;
 
         return new BoundSql.BoundSqlObj(command, this.args.toArray());
     }
@@ -472,7 +468,7 @@ public abstract class AbstractElasticDialect extends AbstractBuilderDialect impl
 
         String method = "POST";
         String endpoint = getUpdateEndpoint(); // _update_by_query
-        String command = method + " " + endpoint + " " + json.toString();
+        String command = method + " " + endpoint + " " + json;
 
         return new BoundSql.BoundSqlObj(command, this.args.toArray());
     }
@@ -496,7 +492,7 @@ public abstract class AbstractElasticDialect extends AbstractBuilderDialect impl
 
         String method = "POST";
         String endpoint = getDeleteEndpoint(); // _delete_by_query
-        String command = method + " " + endpoint + " " + json.toString();
+        String command = method + " " + endpoint + " " + json;
 
         return new BoundSql.BoundSqlObj(command, this.args.toArray());
     }

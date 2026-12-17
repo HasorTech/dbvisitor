@@ -13,7 +13,6 @@ import net.hasor.cobble.ClassUtils;
 import net.hasor.cobble.StringUtils;
 import net.hasor.cobble.setting.Settings;
 import net.hasor.core.ApiBinder;
-import net.hasor.core.BindInfo;
 
 /** Creates a settings-based data source only when the container has not already registered one. */
 class DataSourceBindingModule implements net.hasor.core.Module {

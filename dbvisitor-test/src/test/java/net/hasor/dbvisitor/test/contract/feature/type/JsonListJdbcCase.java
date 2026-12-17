@@ -19,8 +19,7 @@ import net.hasor.dbvisitor.test.nxn.capability.FeatureId;
 import net.hasor.dbvisitor.test.nxn.junit.NxnContract;
 import net.hasor.dbvisitor.types.handler.json.wrap.JsonType;
 import org.junit.jupiter.api.Test;
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.*;
 
 @NxnContract
 public abstract class JsonListJdbcCase extends JsonTypeJdbcSupport {
@@ -40,9 +39,9 @@ public abstract class JsonListJdbcCase extends JsonTypeJdbcSupport {
 
         List loaded = jdbcTemplate.queryForObject(selectCommand("json_varchar"), new Object[] { id }, JsonType.jsonList());
 
-        assertTrue(loaded instanceof ArrayList);
+        assertInstanceOf(ArrayList.class, loaded);
         assertEquals(2, loaded.size());
-        assertTrue(loaded.get(0) instanceof Map);
+        assertInstanceOf(Map.class, loaded.get(0));
         assertEquals("Alice", ((Map) loaded.get(0)).get("name"));
         assertEquals(list, loaded);
     }
@@ -65,11 +64,11 @@ public abstract class JsonListJdbcCase extends JsonTypeJdbcSupport {
                 CollectionUtils.asMap("id", beanListId, "list", beanList));
         List loadedList = jdbcTemplate.queryForObject(selectCommand("json_varchar"), new Object[] { beanListId }, JsonType.jsonList());
 
-        assertTrue(loadedList instanceof ArrayList);
+        assertInstanceOf(ArrayList.class, loadedList);
         assertEquals(3, loadedList.size());
         assertJsonElementName(loadedList.get(0), "George");
         for (int i = 0; i < beanList.size(); i++) {
-            assertTrue(loadedList.get(i) instanceof Map, "Untyped JsonType.jsonList() represents JSON objects as maps");
+            assertInstanceOf(Map.class, loadedList.get(i), "Untyped JsonType.jsonList() represents JSON objects as maps");
             Map element = (Map) loadedList.get(i);
             JsonTestBean expected = beanList.get(i);
             assertEquals(expected.getName(), element.get("name"));

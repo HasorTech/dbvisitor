@@ -11,15 +11,15 @@ import java.util.Arrays;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.Properties;
+import java.util.concurrent.TimeUnit;
 import net.hasor.dbvisitor.adapter.elastic.ElasticKeys;
 import org.apache.http.util.EntityUtils;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.Timeout;
 import org.junit.jupiter.api.io.TempDir;
 import org.junit.jupiter.params.ParameterizedClass;
 import org.junit.jupiter.params.provider.MethodSource;
 import static org.junit.jupiter.api.Assertions.*;
-import java.util.concurrent.TimeUnit;
-import org.junit.jupiter.api.Timeout;
 
 @ParameterizedClass(name = "preRead={0}", autoCloseArguments = false, quoteTextArguments = false)
 @MethodSource("modes")
@@ -71,8 +71,7 @@ public class ElasticQueryCommandTest extends AbstractElasticCommandTest {
     @Test
     public void countRewriteDropsSearchOnlyOptionsAndPreservesFilter() throws Exception {
         respondWith("{\"count\":2}");
-        try (Connection connection = elasticConnection(settings()); Statement statement = connection.createStatement();
-                ResultSet result = statement.executeQuery("/*+overwrite_find_as_count*/ POST /books/_search {\"query\":{\"term\":{\"year\":2026}},\"_source\":[\"title\"],\"sort\":[\"year\"],\"from\":1,\"size\":1}")) {
+        try (Connection connection = elasticConnection(settings()); Statement statement = connection.createStatement(); ResultSet result = statement.executeQuery("/*+overwrite_find_as_count*/ POST /books/_search {\"query\":{\"term\":{\"year\":2026}},\"_source\":[\"title\"],\"sort\":[\"year\"],\"from\":1,\"size\":1}")) {
             assertTrue(result.next());
             assertEquals(2, result.getInt(1));
         }
@@ -94,8 +93,7 @@ public class ElasticQueryCommandTest extends AbstractElasticCommandTest {
     public void explicitDocumentIdProjectionUsesMetadataId() throws Exception {
         respondWith("{\"books\": {\"mappings\": {\"properties\": {}}}}");
         respondWith("{\"hits\":{\"hits\":[{\"_id\":\"generated-42\",\"_source\":{}}]}}");
-        try (Connection connection = elasticConnection(settings()); Statement statement = connection.createStatement();
-                ResultSet result = statement.executeQuery("POST /books/_search {\"_source\":[\"_ID\"]}")) {
+        try (Connection connection = elasticConnection(settings()); Statement statement = connection.createStatement(); ResultSet result = statement.executeQuery("POST /books/_search {\"_source\":[\"_ID\"]}")) {
             assertTrue(result.next());
             assertEquals("generated-42", result.getString(1));
         }

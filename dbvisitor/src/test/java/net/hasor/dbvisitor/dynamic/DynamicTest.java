@@ -144,7 +144,7 @@ public class DynamicTest {
         //expr
         String sql = "a = :id.ccc['aaa'][0]";
         PlanDynamicSql segment = DynamicParsed.getParsedSql(sql);
-        Map<String, Object> ctx = CollectionUtils.asMap("id", CollectionUtils.asMap("ccc", CollectionUtils.asMap("aaa", Arrays.asList("abc"))));
+        Map<String, Object> ctx = CollectionUtils.asMap("id", CollectionUtils.asMap("ccc", CollectionUtils.asMap("aaa", List.of("abc"))));
         SqlBuilder sqlBuilder = segment.buildQuery(ctx, new TestQueryContext());
 
         assert segment.getNamedList().get(0).getExpr().equals("id.ccc['aaa'][0]");
@@ -204,7 +204,7 @@ public class DynamicTest {
         //expr
         String sql = "a = &id.ccc['aaa'][0]";
         PlanDynamicSql segment = DynamicParsed.getParsedSql(sql);
-        Map<String, Object> ctx = CollectionUtils.asMap("id", CollectionUtils.asMap("ccc", CollectionUtils.asMap("aaa", Arrays.asList("abc"))));
+        Map<String, Object> ctx = CollectionUtils.asMap("id", CollectionUtils.asMap("ccc", CollectionUtils.asMap("aaa", List.of("abc"))));
         SqlBuilder sqlBuilder = segment.buildQuery(ctx, new TestQueryContext());
         assert segment.getOriSqlString().equals(sql);
         assert sqlBuilder.getSqlString().equals("a = ?");
@@ -220,10 +220,10 @@ public class DynamicTest {
                 "-- this is comment a = #{name} and b = #{name}");
 
         // arg1
-        assertRule(Arrays.asList("name"),//
+        assertRule(List.of("name"),//
                 "abc = #{name}",         //
                 "abc = ?");
-        assertRule(Arrays.asList("eventType"),//
+        assertRule(List.of("eventType"),//
                 "abc = #{eventType,javaType=java.lang.Integer}",//
                 "abc = ?");
 
@@ -248,7 +248,7 @@ public class DynamicTest {
 
     @Test
     public void named_Test_4() throws SQLException {
-        assertArgNamedCnt(Arrays.asList(),              //
+        assertArgNamedCnt(List.of(),              //
                 "test.user_info.find({name: 'mali'})",  //
                 "test.user_info.find({name: 'mali'})");
 
@@ -294,7 +294,7 @@ public class DynamicTest {
                 "-- this is comment a = @{if,true,:a} and b = @{if,true,:a}");
 
         // arg1
-        assertRule(Arrays.asList("aa"),//
+        assertRule(List.of("aa"),//
                 "abc = @{if,true,:aa}",//
                 "abc = ?");
 

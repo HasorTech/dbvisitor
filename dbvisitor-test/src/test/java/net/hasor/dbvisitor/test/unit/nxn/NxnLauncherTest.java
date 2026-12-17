@@ -19,9 +19,9 @@ import static org.junit.jupiter.api.Assertions.*;
 /** Execute the real shell launcher with a disposable compiler/runtime. */
 public class NxnLauncherTest {
     @TempDir
-    public Path temporary;
-    private Path            repository;
-    private Path            launcher;
+    public  Path temporary;
+    private Path repository;
+    private Path launcher;
 
     @BeforeEach
     public void prepare() throws Exception {

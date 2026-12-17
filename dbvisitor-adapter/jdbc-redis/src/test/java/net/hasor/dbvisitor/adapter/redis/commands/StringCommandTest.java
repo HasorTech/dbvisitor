@@ -249,7 +249,7 @@ public class StringCommandTest extends AbstractJdbcTest {
             }
 
             assert argList.size() == 1;
-            assert argList.equals(Arrays.asList("mykey"));
+            assert argList.equals(List.of("mykey"));
         } catch (SQLException e) {
             assert false;
         }
@@ -275,7 +275,7 @@ public class StringCommandTest extends AbstractJdbcTest {
             }
 
             assert argList.size() == 1;
-            assert argList.equals(Arrays.asList("mykey"));
+            assert argList.equals(List.of("mykey"));
         } catch (SQLException e) {
             assert false;
         }
@@ -327,7 +327,7 @@ public class StringCommandTest extends AbstractJdbcTest {
             }
 
             assert argList.size() == 1;
-            assert argList.equals(Arrays.asList("mykey"));
+            assert argList.equals(List.of("mykey"));
         } catch (SQLException e) {
             assert false;
         }
@@ -405,7 +405,7 @@ public class StringCommandTest extends AbstractJdbcTest {
             }
 
             assert argList.size() == 1;
-            assert argList.equals(Arrays.asList("mykey"));
+            assert argList.equals(List.of("mykey"));
         } catch (SQLException e) {
             assert false;
         }
@@ -716,7 +716,7 @@ public class StringCommandTest extends AbstractJdbcTest {
                 }
             }
             assert argList.size() == 1;
-            assert argList.equals(Arrays.asList("ket1"));
+            assert argList.equals(List.of("ket1"));
         } catch (SQLException e) {
             assert false;
         }

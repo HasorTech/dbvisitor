@@ -15,7 +15,7 @@ import net.hasor.dbvisitor.dynamic.segment.PlanDynamicSql;
 import net.hasor.dbvisitor.jdbc.core.JdbcTemplate;
 import net.hasor.dbvisitor.types.SqlArg;
 import org.junit.jupiter.api.Test;
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.Mockito.*;
 
 public class DynamicNativeCommandTest {
@@ -177,8 +177,7 @@ public class DynamicNativeCommandTest {
     @Test
     public void indexReplacementPreservesEarlierPositionParameterOffsets() throws SQLException {
         TestQueryContext context = new TestQueryContext();
-        SqlBuilder result = DynamicParsed.getParsedSql("?; POST /${indexName}/_doc${'?refresh=true'} {\"id\": ?}")
-                .buildQuery(Map.of("indexName", "index", "arg0", "first", "arg1", 7), context);
+        SqlBuilder result = DynamicParsed.getParsedSql("?; POST /${indexName}/_doc${'?refresh=true'} {\"id\": ?}").buildQuery(Map.of("indexName", "index", "arg0", "first", "arg1", 7), context);
         assertEquals("?; POST /index/_doc?refresh=true {\"id\": ?}", result.getSqlString());
         assertEquals(2, result.getArgs().length);
         assertEquals("first", ((SqlArg) result.getArgs()[0]).getValue());

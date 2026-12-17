@@ -77,7 +77,7 @@ public class MilvusMapperKeysSqlTest extends MilvusSqlContractSupport {
     }
 
     private void assertStored(Map<String, Object> values) throws Exception {
-        assertTrue(values.get("id") instanceof Long);
+        assertInstanceOf(Long.class, values.get("id"));
         long id = (Long) values.get("id");
         assertTrue(id > 0);
         Map<String, Object> stored = this.jdbcTemplate.queryForMap("SELECT id, name FROM " + this.collection + " WHERE id = ?", new Object[] { id });

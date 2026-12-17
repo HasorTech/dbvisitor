@@ -12,8 +12,7 @@ import net.hasor.dbvisitor.test.nxn.env.DataSourceProfile;
 import net.hasor.dbvisitor.test.nxn.env.RedisProfile;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.*;
 
 public class RedisAnnotationMapperCommandErrorTest extends AnnotationMapperCommandErrorCase {
     private final RedisMapperFixture fixture = new RedisMapperFixture();
@@ -60,7 +59,7 @@ public class RedisAnnotationMapperCommandErrorTest extends AnnotationMapperComma
 
     @Override
     protected void verifyCommandFailure(int scenario, Exception error) {
-        assertTrue(error instanceof SQLException);
+        assertInstanceOf(SQLException.class, error);
         if (scenario == 1) {
             assertTrue(error.getMessage().contains("WRONGTYPE"));
         } else if (scenario == 2) {

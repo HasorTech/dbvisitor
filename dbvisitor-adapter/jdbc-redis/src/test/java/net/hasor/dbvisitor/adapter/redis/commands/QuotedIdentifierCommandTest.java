@@ -16,8 +16,8 @@ import net.hasor.dbvisitor.adapter.redis.AbstractJdbcTest;
 import net.hasor.dbvisitor.adapter.redis.RedisCommandInterceptor;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
-import redis.clients.jedis.commands.StringCommands;
 import redis.clients.jedis.commands.StringBinaryCommands;
+import redis.clients.jedis.commands.StringCommands;
 import static org.junit.jupiter.api.Assertions.*;
 
 public class QuotedIdentifierCommandTest extends AbstractJdbcTest {

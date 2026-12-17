@@ -15,10 +15,7 @@ import net.hasor.dbvisitor.dialect.provider.Elastic7Dialect;
 import net.hasor.dbvisitor.lambda.core.MetricType;
 import net.hasor.dbvisitor.lambda.core.OrderType;
 import org.junit.jupiter.api.Test;
-import static org.junit.jupiter.api.Assertions.assertArrayEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.junit.jupiter.api.Assertions.fail;
+import static org.junit.jupiter.api.Assertions.*;
 
 public class ElasticVectorBuilderTest {
     @Test

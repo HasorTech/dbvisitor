@@ -11,11 +11,12 @@ import java.sql.DriverManager;
 import java.sql.DriverPropertyInfo;
 import java.sql.SQLFeatureNotSupportedException;
 import java.util.Arrays;
+import java.util.List;
 import java.util.Properties;
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
-import org.junit.jupiter.api.Assertions;
 
 /** Tests for JdbcDriver, AdapterManager, JdbcArray, and other small utility classes. */
 public class DriverMiscTest {
@@ -122,7 +123,7 @@ public class DriverMiscTest {
             Properties props = new Properties();
             props.setProperty(JdbcDriver.P_ADAPTER_NAME, "mock");
             JdbcConnection conn = new JdbcConnection("jdbc:dbvisitor:mock://localhost", props);
-            JdbcArray arr = new JdbcArray(conn, "VARCHAR", Arrays.asList("a"));
+            JdbcArray arr = new JdbcArray(conn, "VARCHAR", List.of("a"));
             arr.getArray(new java.util.HashMap<String, Class<?>>());
         });
     }
@@ -133,7 +134,7 @@ public class DriverMiscTest {
             Properties props = new Properties();
             props.setProperty(JdbcDriver.P_ADAPTER_NAME, "mock");
             JdbcConnection conn = new JdbcConnection("jdbc:dbvisitor:mock://localhost", props);
-            JdbcArray arr = new JdbcArray(conn, "VARCHAR", Arrays.asList("a"));
+            JdbcArray arr = new JdbcArray(conn, "VARCHAR", List.of("a"));
             arr.getArray(1, 1, new java.util.HashMap<String, Class<?>>());
         });
     }
@@ -144,7 +145,7 @@ public class DriverMiscTest {
             Properties props = new Properties();
             props.setProperty(JdbcDriver.P_ADAPTER_NAME, "mock");
             JdbcConnection conn = new JdbcConnection("jdbc:dbvisitor:mock://localhost", props);
-            JdbcArray arr = new JdbcArray(conn, "VARCHAR", Arrays.asList("a"));
+            JdbcArray arr = new JdbcArray(conn, "VARCHAR", List.of("a"));
             arr.getResultSet();
         });
     }
@@ -155,7 +156,7 @@ public class DriverMiscTest {
             Properties props = new Properties();
             props.setProperty(JdbcDriver.P_ADAPTER_NAME, "mock");
             JdbcConnection conn = new JdbcConnection("jdbc:dbvisitor:mock://localhost", props);
-            JdbcArray arr = new JdbcArray(conn, "VARCHAR", Arrays.asList("a"));
+            JdbcArray arr = new JdbcArray(conn, "VARCHAR", List.of("a"));
             arr.getResultSet(1, 1);
         });
     }
@@ -166,7 +167,7 @@ public class DriverMiscTest {
             Properties props = new Properties();
             props.setProperty(JdbcDriver.P_ADAPTER_NAME, "mock");
             JdbcConnection conn = new JdbcConnection("jdbc:dbvisitor:mock://localhost", props);
-            JdbcArray arr = new JdbcArray(conn, "VARCHAR", Arrays.asList("a"));
+            JdbcArray arr = new JdbcArray(conn, "VARCHAR", List.of("a"));
             arr.getResultSet(new java.util.HashMap<String, Class<?>>());
         });
     }
@@ -177,7 +178,7 @@ public class DriverMiscTest {
             Properties props = new Properties();
             props.setProperty(JdbcDriver.P_ADAPTER_NAME, "mock");
             JdbcConnection conn = new JdbcConnection("jdbc:dbvisitor:mock://localhost", props);
-            JdbcArray arr = new JdbcArray(conn, "VARCHAR", Arrays.asList("a"));
+            JdbcArray arr = new JdbcArray(conn, "VARCHAR", List.of("a"));
             arr.getResultSet(1, 1, new java.util.HashMap<String, Class<?>>());
         });
     }

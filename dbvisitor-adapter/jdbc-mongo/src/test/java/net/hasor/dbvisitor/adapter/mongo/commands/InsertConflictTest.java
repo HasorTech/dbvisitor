@@ -6,11 +6,7 @@
  * https://www.apache.org/licenses/LICENSE-2.0
  */
 package net.hasor.dbvisitor.adapter.mongo.commands;
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
-import java.sql.Statement;
+import java.sql.*;
 import java.util.Collections;
 import java.util.List;
 import java.util.function.Consumer;
@@ -44,9 +40,7 @@ public class InsertConflictTest extends AbstractJdbcTest {
             assertEquals(new Document("$set", new Document("name", payload).append("age", 18)), update.getUpdate());
             assertTrue(update.getOptions().isUpsert());
         });
-        try (Connection connection = redisConnection("test"); PreparedStatement statement = connection.prepareStatement(
-                "/*+mongo_duplicate_strategy='update',mongo_primary_keys='dGVuYW50.aWQ'*/db.people.insertMany([{name: ?, tenant: ?, age: ?, id: ?}])",
-                Statement.RETURN_GENERATED_KEYS)) {
+        try (Connection connection = redisConnection("test"); PreparedStatement statement = connection.prepareStatement("/*+mongo_duplicate_strategy='update',mongo_primary_keys='dGVuYW50.aWQ'*/db.people.insertMany([{name: ?, tenant: ?, age: ?, id: ?}])", Statement.RETURN_GENERATED_KEYS)) {
             statement.setString(1, payload);
             statement.setString(2, "east");
             statement.setInt(3, 18);
@@ -90,8 +84,7 @@ public class InsertConflictTest extends AbstractJdbcTest {
             UpdateOneModel<Document> update = (UpdateOneModel<Document>) models.get(0);
             assertEquals(new Document("id", new Document("$eq", value)), update.getFilter());
         });
-        try (Connection connection = redisConnection("test"); PreparedStatement statement = connection.prepareStatement(
-                "/*+mongo_duplicate_strategy='update',mongo_primary_keys='aWQ'*/db.people.insertMany([{id: ?,name: 'new'}])")) {
+        try (Connection connection = redisConnection("test"); PreparedStatement statement = connection.prepareStatement("/*+mongo_duplicate_strategy='update',mongo_primary_keys='aWQ'*/db.people.insertMany([{id: ?,name: 'new'}])")) {
             statement.setObject(1, value);
             assertEquals(0, statement.executeUpdate());
         }

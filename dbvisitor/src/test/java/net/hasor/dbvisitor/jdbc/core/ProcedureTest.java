@@ -504,8 +504,8 @@ public class ProcedureTest extends AbstractDbTest {
             jdbcTemplate.execute("insert into proc_table_forcaller (c_id,c_name) values (3, 'ccc');");
 
             jdbcTemplate.execute("drop procedure if exists proc_select_cross_table;");
-            jdbcTemplate.execute(""//
-                    + "create procedure proc_select_cross_table(in p_name varchar(200), out p_out varchar(200))" //
+            //
+            jdbcTemplate.execute("create procedure proc_select_cross_table(in p_name varchar(200), out p_out varchar(200))" //
                     + " begin " //
                     + "   select * from proc_table_forcaller where c_name = p_name ;" //
                     + "   select * from proc_table_forcaller where c_name = p_name ;" //
@@ -608,15 +608,15 @@ public class ProcedureTest extends AbstractDbTest {
             jdbcTemplateExecute(jdbcTemplate, "insert into proc_table_forcaller (c_id,c_name) values (2, 'bbb')");
             jdbcTemplateExecute(jdbcTemplate, "insert into proc_table_forcaller (c_id,c_name) values (3, 'ccc')");
             jdbcTemplateExecute(jdbcTemplate, "DROP PROCEDURE IF EXISTS proc_out_cursor");
-            jdbcTemplateExecute(jdbcTemplate, "" + //
+            jdbcTemplateExecute(jdbcTemplate, //
                     "CREATE OR REPLACE PROCEDURE proc_out_cursor(" + //
-                    "    IN userName varchar, " + //
-                    "    INOUT tableCursor refcursor) " + //
-                    "LANGUAGE plpgsql AS $$ " + //
-                    "BEGIN " + //
-                    "    OPEN tableCursor FOR select * from proc_table_forcaller where c_name = userName; " + //
-                    "END; " + //
-                    "$$;");
+                            "    IN userName varchar, " + //
+                            "    INOUT tableCursor refcursor) " + //
+                            "LANGUAGE plpgsql AS $$ " + //
+                            "BEGIN " + //
+                            "    OPEN tableCursor FOR select * from proc_table_forcaller where c_name = userName; " + //
+                            "END; " + //
+                            "$$;");
             conn.commit();
 
             Map<String, Object> objectMap1 = new JdbcTemplate(conn).call("call proc_out_cursor(?,#{res,mode=cursor,javaType=net.hasor.dbvisitor.jdbc.core.test.ProcedureTestUserDTO})", "aaa");

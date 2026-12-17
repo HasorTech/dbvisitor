@@ -36,7 +36,7 @@ public abstract class XmlMapperKeyGenerationSupport extends AbstractNxnContractT
 
     protected void assertGeneratedKey(Object id) {
         assertNotNull(id);
-        assertTrue(id instanceof Number);
+        assertInstanceOf(Number.class, id);
         assertTrue(((Number) id).longValue() > 0);
     }
 

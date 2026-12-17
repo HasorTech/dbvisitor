@@ -81,7 +81,7 @@ public class MilvusParserTest {
             }
 
             StringBuilder content = new StringBuilder();
-            try (Scanner scanner = new Scanner(inputStream, StandardCharsets.UTF_8.name())) {
+            try (Scanner scanner = new Scanner(inputStream, StandardCharsets.UTF_8)) {
                 while (scanner.hasNextLine()) {
                     String line = scanner.nextLine().trim();
                     if (!line.isEmpty() && !line.startsWith("--")) {

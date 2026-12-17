@@ -19,7 +19,8 @@ import net.hasor.dbvisitor.jdbc.core.JdbcTemplate;
 import net.hasor.dbvisitor.transaction.support.LocalTransactionManager;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
-import static org.mockito.Mockito.*;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.when;
 
 /** Isolation changes must follow the connection actually used by each propagation scope. */
 public class TransactionIsolationLifecycleTest {
@@ -216,7 +217,10 @@ public class TransactionIsolationLifecycleTest {
     }
 
     private enum FailurePoint {
-        OPEN, ISOLATION, BEGIN, SAVEPOINT
+        OPEN,
+        ISOLATION,
+        BEGIN,
+        SAVEPOINT
     }
 
     private static class ConnectionState {
@@ -229,13 +233,13 @@ public class TransactionIsolationLifecycleTest {
     }
 
     private static class Fixture implements AutoCloseable {
-        private final Connection               observer;
-        private final DataSource               dataSource;
-        private final LocalTransactionManager  manager;
-        private final JdbcTemplate             jdbc;
-        private final List<ConnectionState>    connections = new ArrayList<>();
-        private       FailurePoint             failurePoint;
-        private       SQLException             failure;
+        private final Connection              observer;
+        private final DataSource              dataSource;
+        private final LocalTransactionManager manager;
+        private final JdbcTemplate            jdbc;
+        private final List<ConnectionState>   connections = new ArrayList<>();
+        private       FailurePoint            failurePoint;
+        private       SQLException            failure;
 
         private Fixture() throws Exception {
             String url = "jdbc:h2:mem:isolation_" + UUID.randomUUID();

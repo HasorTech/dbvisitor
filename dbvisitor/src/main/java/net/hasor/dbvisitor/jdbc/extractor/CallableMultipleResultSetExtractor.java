@@ -81,15 +81,14 @@ public class CallableMultipleResultSetExtractor extends AbstractMultipleResultSe
         // fetch output
         for (int i = 1; i <= this.useArgs.length; i++) {
             Object arg = this.useArgs[i - 1];
-            if (!(arg instanceof SqlArg)) {
+            if (!(arg instanceof SqlArg sqlArg)) {
                 continue;
             }
-            SqlMode sqlMode = ((SqlArg) arg).getSqlMode();
+            SqlMode sqlMode = sqlArg.getSqlMode();
             if (sqlMode == null || !sqlMode.isOut()) {
                 continue;
             }
 
-            SqlArg sqlArg = (SqlArg) arg;
             String asName = sqlArg.getAsName();
             String argName = sqlArg.getName();
             String name;

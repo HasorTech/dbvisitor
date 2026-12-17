@@ -12,8 +12,7 @@ import net.hasor.dbvisitor.test.nxn.env.DataSourceProfile;
 import net.hasor.dbvisitor.test.nxn.env.Elastic7Profile;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.*;
 
 public class Elastic7AnnotationMapperGeneratedKeysTest extends AnnotationMapperGeneratedKeysCase {
     private final Elastic7KeyMapperFixture            fixture = new Elastic7KeyMapperFixture();
@@ -80,7 +79,7 @@ public class Elastic7AnnotationMapperGeneratedKeysTest extends AnnotationMapperG
 
     @Override
     protected void assertGeneratedKey(Object id) {
-        assertTrue(id instanceof String);
+        assertInstanceOf(String.class, id);
         assertFalse(((String) id).isEmpty());
     }
 

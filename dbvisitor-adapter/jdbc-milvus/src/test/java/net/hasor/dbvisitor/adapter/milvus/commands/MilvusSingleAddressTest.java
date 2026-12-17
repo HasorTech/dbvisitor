@@ -29,13 +29,13 @@ import static org.junit.jupiter.api.Assertions.*;
 /** Exercises the default connection factory through the official SDK and a local gRPC service. */
 public class MilvusSingleAddressTest {
     private final Service service = new Service();
-    private Server server;
+    private       Server  server;
 
     private static final class Service extends MilvusServiceGrpc.MilvusServiceImplBase {
-        final List<DeleteRequest> deletes = new CopyOnWriteArrayList<>();
-        final List<InsertRequest> inserts = new CopyOnWriteArrayList<>();
-        final AtomicInteger versions = new AtomicInteger();
-        volatile boolean failDelete;
+        final    List<DeleteRequest> deletes  = new CopyOnWriteArrayList<>();
+        final    List<InsertRequest> inserts  = new CopyOnWriteArrayList<>();
+        final    AtomicInteger       versions = new AtomicInteger();
+        volatile boolean             failDelete;
 
         @Override
         public void connect(ConnectRequest request, StreamObserver<ConnectResponse> observer) {
@@ -69,9 +69,7 @@ public class MilvusSingleAddressTest {
 
         @Override
         public void describeCollection(DescribeCollectionRequest request, StreamObserver<DescribeCollectionResponse> observer) {
-            CollectionSchema schema = CollectionSchema.newBuilder().setName("t")
-                    .addFields(FieldSchema.newBuilder().setName("id").setDataType(DataType.Int64).setIsPrimaryKey(true).setAutoID(true))
-                    .addFields(FieldSchema.newBuilder().setName("val").setDataType(DataType.Int32)).build();
+            CollectionSchema schema = CollectionSchema.newBuilder().setName("t").addFields(FieldSchema.newBuilder().setName("id").setDataType(DataType.Int64).setIsPrimaryKey(true).setAutoID(true)).addFields(FieldSchema.newBuilder().setName("val").setDataType(DataType.Int32)).build();
             observer.onNext(DescribeCollectionResponse.newBuilder().setStatus(success()).setSchema(schema).build());
             observer.onCompleted();
         }
@@ -79,8 +77,7 @@ public class MilvusSingleAddressTest {
         @Override
         public void insert(InsertRequest request, StreamObserver<MutationResult> observer) {
             inserts.add(request);
-            observer.onNext(MutationResult.newBuilder().setStatus(success()).setInsertCnt(1)
-                    .setIDs(IDs.newBuilder().setIntId(LongArray.newBuilder().addData(42))).build());
+            observer.onNext(MutationResult.newBuilder().setStatus(success()).setInsertCnt(1).setIDs(IDs.newBuilder().setIntId(LongArray.newBuilder().addData(42))).build());
             observer.onCompleted();
         }
 

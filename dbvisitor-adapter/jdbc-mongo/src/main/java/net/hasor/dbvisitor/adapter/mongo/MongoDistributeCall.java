@@ -33,10 +33,10 @@ class MongoDistributeCall {
 
     private static Future<?> execShowOp(Future<Object> sync, MongoCmd mongoCmd, AdapterRequest request, AdapterReceive receive, int startArgIdx, HintCommandContext h) throws SQLException {
         String target = h.command().showTarget().getText();
-        if (StringUtils.equalsIgnoreCase(target, "dbs") || StringUtils.equalsIgnoreCase(target, "databases")) {
+        if (StringUtils.equalsAnyIgnoreCase(target, "dbs", "databases")) {
             return MongoCommandsForDB.execShowDbs(sync, mongoCmd, h, request, receive, startArgIdx);
         }
-        if (StringUtils.equalsIgnoreCase(target, "collections") || StringUtils.equalsIgnoreCase(target, "tables")) {
+        if (StringUtils.equalsAnyIgnoreCase(target, "collections", "tables")) {
             return MongoCommandsForCollection.execShowCollections(sync, mongoCmd, h, request, receive, startArgIdx);
         }
         if (StringUtils.equalsIgnoreCase(target, "users")) {

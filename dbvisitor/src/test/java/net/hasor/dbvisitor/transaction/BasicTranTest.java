@@ -149,7 +149,7 @@ public class BasicTranTest extends AbstractDbTest {
     @Test
     public void tran_basic_6() throws Throwable {
         try (DefaultDs dataSource = DsUtils.mysqlDs();//
-             TransactionManager transManager = new LocalTransactionManager(dataSource);) {
+             TransactionManager transManager = new LocalTransactionManager(dataSource)) {
 
             TransactionStatus tran1 = transManager.begin(Propagation.REQUIRED);
             TransactionStatus tran2 = transManager.begin(Propagation.REQUIRED);

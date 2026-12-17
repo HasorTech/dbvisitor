@@ -6,20 +6,18 @@
  * https://www.apache.org/licenses/LICENSE-2.0
  */
 package net.hasor.dbvisitor.adapter.milvus.commands;
-import static net.hasor.dbvisitor.adapter.milvus.commands.MilvusCommandUtils.*;
-import static net.hasor.dbvisitor.adapter.milvus.commands.MilvusExpression.parseTerm;
-import static net.hasor.dbvisitor.adapter.milvus.commands.MilvusExpression.parseWhere;
-
 import java.sql.SQLException;
 import java.sql.SQLFeatureNotSupportedException;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicInteger;
-
-import org.antlr.v4.runtime.tree.ParseTree;
-
 import io.milvus.v2.common.IndexParam.MetricType;
+import net.hasor.cobble.StringUtils;
 import net.hasor.dbvisitor.adapter.milvus.parser.MilvusParser.*;
 import net.hasor.dbvisitor.driver.AdapterRequest;
+import org.antlr.v4.runtime.tree.ParseTree;
+import static net.hasor.dbvisitor.adapter.milvus.commands.MilvusCommandUtils.*;
+import static net.hasor.dbvisitor.adapter.milvus.commands.MilvusExpression.parseTerm;
+import static net.hasor.dbvisitor.adapter.milvus.commands.MilvusExpression.parseWhere;
 
 /** Single-vector values, distance operators and supported range predicates. */
 public final class MilvusVector {
@@ -156,7 +154,7 @@ public final class MilvusVector {
 
     private static VectorRangeExpr parseRangeConjunction(LogicalExpressionContext logical, AtomicInteger argIndex, AdapterRequest request) throws SQLException {
         String operator = logical.getChild(1).getText();
-        boolean conjunction = "AND".equalsIgnoreCase(operator) || "&&".equals(operator);
+        boolean conjunction = StringUtils.equalsAnyIgnoreCase(operator, "AND", "&&");
         boolean leftRange = isVectorRange(logical.expression(0));
         boolean rightRange = isVectorRange(logical.expression(1));
         if (!conjunction || (leftRange && rightRange)) {

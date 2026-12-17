@@ -479,7 +479,7 @@ public class DynamicParsed {
 
         boolean noExpr = ArgRule.isConfigEntry(testSplit[0]);
         String expr = noExpr ? "" : testSplit[0];
-        Map<String, String> config = ArgRule.INSTANCE.parserConfig(testSplit, noExpr ? 0 : 1, testSplit.length);
+        Map<String, String> config = ArgRule.parserConfig(testSplit, noExpr ? 0 : 1, testSplit.length);
         fxQuery.appendNamedParameter(content, expr, config);
     }
 

@@ -276,7 +276,7 @@ public class BasicMapperLoadListTest {
     public void badLoadList_2_1() throws Exception {
         try (Session s = new Configuration().newSession(DsUtils.h2Conn())) {
             BaseMapper<UserInfo> mapper = s.createBaseMapper(UserInfo.class);
-            mapper.loadListBy(Arrays.asList(new UserInfo()));
+            mapper.loadListBy(List.of(new UserInfo()));
             assert false;
         } catch (UnsupportedOperationException e) {
             assert e.getMessage().endsWith(" missing primary key.");
@@ -284,7 +284,7 @@ public class BasicMapperLoadListTest {
 
         try (Session s = new Configuration().newSession(DsUtils.h2Conn())) {
             BaseMapper<UserInfo> mapper = s.createBaseMapper(UserInfo.class);
-            mapper.loadListBy(Arrays.asList(new UserInfo()));
+            mapper.loadListBy(List.of(new UserInfo()));
             assert false;
         } catch (UnsupportedOperationException e) {
             assert e.getMessage().endsWith(" missing primary key.");
@@ -300,7 +300,7 @@ public class BasicMapperLoadListTest {
             Map<String, Object> u1 = new HashMap<>();
             u1.put("uid", tmp.get("uid"));
 
-            mapper.loadListBy(Arrays.asList(u1));
+            mapper.loadListBy(List.of(u1));
         } catch (UnsupportedOperationException e) {
             assert e.getMessage().endsWith(" missing primary key.");
         }
@@ -312,7 +312,7 @@ public class BasicMapperLoadListTest {
             UserInfo u1 = new UserInfo();
             u1.setUserUuid(tmp.getUid());
 
-            mapper.loadListBy(Arrays.asList(u1));
+            mapper.loadListBy(List.of(u1));
         } catch (UnsupportedOperationException e) {
             assert e.getMessage().endsWith(" missing primary key.");
         }

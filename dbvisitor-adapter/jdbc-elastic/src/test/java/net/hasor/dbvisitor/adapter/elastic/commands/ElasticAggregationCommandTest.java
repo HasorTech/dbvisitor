@@ -26,10 +26,9 @@ public class ElasticAggregationCommandTest extends AbstractElasticCommandTest {
         respondWith("""
                 {"timed_out":false,"_shards":{"failed":0},"aggregations":{"total":{"value":30.0},"maximum":{"value":null},"cnt":{"doc_count":0}}}
                 """);
-        try (Connection connection = elasticConnection(); Statement statement = connection.createStatement();
-                ResultSet result = statement.executeQuery("""
-                        POST /books/_search {"aggs":{"total":{"sum":{"field":"age"}},"maximum":{"max":{"field":"age"}},"cnt":{"filter":{"match_all":{}}}}}
-                        """)) {
+        try (Connection connection = elasticConnection(); Statement statement = connection.createStatement(); ResultSet result = statement.executeQuery("""
+                POST /books/_search {"aggs":{"total":{"sum":{"field":"age"}},"maximum":{"max":{"field":"age"}},"cnt":{"filter":{"match_all":{}}}}}
+                """)) {
             assertEquals(3, result.getMetaData().getColumnCount());
             assertTrue(result.next());
             assertEquals(30L, result.getLong("total"));
@@ -142,12 +141,11 @@ public class ElasticAggregationCommandTest extends AbstractElasticCommandTest {
         respondWith("""
                 {"aggregations":{"rows":{"buckets":[{"key":{"age":20},"cnt":{"doc_count":2}}]}}}
                 """);
-        try (Connection connection = elasticConnection(); Statement statement = connection.createStatement();
-                ResultSet result = statement.executeQuery("""
-                        /*+ aggregation_group="age" */ POST /books/_search {
-                          "aggs":{"cnt":{"filter":{"match_all":{}}}},"sort":[{"age":{"order":"desc"}}]
-                        }
-                        """)) {
+        try (Connection connection = elasticConnection(); Statement statement = connection.createStatement(); ResultSet result = statement.executeQuery("""
+                /*+ aggregation_group="age" */ POST /books/_search {
+                  "aggs":{"cnt":{"filter":{"match_all":{}}}},"sort":[{"age":{"order":"desc"}}]
+                }
+                """)) {
             assertTrue(result.next());
             assertEquals(20, result.getInt("age"));
             assertEquals(2L, result.getLong("cnt"));
@@ -162,8 +160,7 @@ public class ElasticAggregationCommandTest extends AbstractElasticCommandTest {
         respondWith("""
                 {"aggregations":{"rows":{"buckets":[{"key":{"age":10},"doc_count":100},{"key":{"age":20},"doc_count":200}]}}}
                 """);
-        try (Connection connection = elasticConnection(); Statement statement = connection.createStatement();
-                ResultSet result = statement.executeQuery("/*+ overwrite_find_as_count */" + COMPOSITE)) {
+        try (Connection connection = elasticConnection(); Statement statement = connection.createStatement(); ResultSet result = statement.executeQuery("/*+ overwrite_find_as_count */" + COMPOSITE)) {
             assertTrue(result.next());
             assertEquals(2L, result.getLong(1));
             assertFalse(result.next());
@@ -194,8 +191,7 @@ public class ElasticAggregationCommandTest extends AbstractElasticCommandTest {
         respondWith("""
                 {"aggregations":{"rows":{"after_key":{"age":10},"buckets":[{"key":{"age":10},"doc_count":1}]}}}
                 """);
-        try (Connection connection = elasticConnection(); Statement statement = connection.createStatement();
-                ResultSet result = statement.executeQuery(COMPOSITE)) {
+        try (Connection connection = elasticConnection(); Statement statement = connection.createStatement(); ResultSet result = statement.executeQuery(COMPOSITE)) {
             assertTrue(result.next());
             try {
                 result.next();

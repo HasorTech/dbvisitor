@@ -7,8 +7,8 @@
  */
 package net.hasor.dbvisitor.adapter.redis;
 import java.io.StringReader;
-import java.sql.SQLException;
 import java.sql.ResultSetMetaData;
+import java.sql.SQLException;
 import java.util.Arrays;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicInteger;
@@ -17,12 +17,7 @@ import net.hasor.cobble.StringUtils;
 import net.hasor.cobble.concurrent.future.Future;
 import net.hasor.cobble.io.IOUtils;
 import net.hasor.dbvisitor.adapter.redis.parser.RedisParser;
-import net.hasor.dbvisitor.driver.AdapterReceive;
-import net.hasor.dbvisitor.driver.AdapterRequest;
-import net.hasor.dbvisitor.driver.AdapterResultCursor;
-import net.hasor.dbvisitor.driver.ConvertUtils;
-import net.hasor.dbvisitor.driver.JdbcColumn;
-import net.hasor.dbvisitor.driver.AdapterType;
+import net.hasor.dbvisitor.driver.*;
 import redis.clients.jedis.commands.ServerCommands;
 import redis.clients.jedis.util.KeyValue;
 

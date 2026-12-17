@@ -41,7 +41,7 @@ public abstract class AnnotationJsonFieldMappingCase extends AnnotationSpecialTy
 
         SpecialJsonTypeEntity loaded = queryJson(id);
         assertNotNull(loaded.getJsonMap());
-        assertTrue(loaded.getJsonMap() instanceof LinkedHashMap);
+        assertInstanceOf(LinkedHashMap.class, loaded.getJsonMap());
         assertEquals("value", loaded.getJsonMap().get("key"));
         assertEquals(123, ((Number) loaded.getJsonMap().get("num")).intValue());
         assertEquals(expected.get("nested"), loaded.getJsonMap().get("nested"));
@@ -54,7 +54,7 @@ public abstract class AnnotationJsonFieldMappingCase extends AnnotationSpecialTy
         empty.setJsonMap(new LinkedHashMap<>());
         insert(empty);
         SpecialJsonTypeEntity loadedEmpty = queryJson(id + 10);
-        assertTrue(loadedEmpty.getJsonMap() instanceof LinkedHashMap);
+        assertInstanceOf(LinkedHashMap.class, loadedEmpty.getJsonMap());
         assertEquals(empty.getJsonMap(), loadedEmpty.getJsonMap());
     }
 
@@ -72,7 +72,7 @@ public abstract class AnnotationJsonFieldMappingCase extends AnnotationSpecialTy
 
         SpecialJsonTypeEntity loaded = queryJson(id);
         assertNotNull(loaded.getJsonList());
-        assertTrue(loaded.getJsonList() instanceof LinkedList);
+        assertInstanceOf(LinkedList.class, loaded.getJsonList());
         assertEquals(Arrays.asList("a", "b"), loaded.getJsonList());
         assertNull(loaded.getJsonMap());
         assertNull(loaded.getJsonSet());
@@ -82,7 +82,7 @@ public abstract class AnnotationJsonFieldMappingCase extends AnnotationSpecialTy
         empty.setJsonList(new LinkedList<>());
         insert(empty);
         SpecialJsonTypeEntity loadedEmpty = queryJson(id + 10);
-        assertTrue(loadedEmpty.getJsonList() instanceof LinkedList);
+        assertInstanceOf(LinkedList.class, loadedEmpty.getJsonList());
         assertEquals(empty.getJsonList(), loadedEmpty.getJsonList());
     }
 
@@ -100,7 +100,7 @@ public abstract class AnnotationJsonFieldMappingCase extends AnnotationSpecialTy
 
         SpecialJsonTypeEntity loaded = queryJson(id);
         assertNotNull(loaded.getJsonSet());
-        assertTrue(loaded.getJsonSet() instanceof HashSet);
+        assertInstanceOf(HashSet.class, loaded.getJsonSet());
         assertEquals(new HashSet<>(Arrays.asList("x", "y")), loaded.getJsonSet());
         assertNull(loaded.getJsonMap());
         assertNull(loaded.getJsonList());
@@ -110,7 +110,7 @@ public abstract class AnnotationJsonFieldMappingCase extends AnnotationSpecialTy
         empty.setJsonSet(new HashSet<>());
         insert(empty);
         SpecialJsonTypeEntity loadedEmpty = queryJson(id + 10);
-        assertTrue(loadedEmpty.getJsonSet() instanceof HashSet);
+        assertInstanceOf(HashSet.class, loadedEmpty.getJsonSet());
         assertEquals(empty.getJsonSet(), loadedEmpty.getJsonSet());
     }
 

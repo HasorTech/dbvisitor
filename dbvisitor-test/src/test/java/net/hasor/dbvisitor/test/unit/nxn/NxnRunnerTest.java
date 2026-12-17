@@ -44,10 +44,10 @@ import static org.junit.jupiter.api.Assertions.*;
 
 public class NxnRunnerTest {
     @TempDir
-    public Path temporary;
-    private static final Map<String, Long> THREADS   = new ConcurrentHashMap<>();
-    private static final AtomicInteger     ACTIVE    = new AtomicInteger();
-    private static final AtomicInteger     PEAK      = new AtomicInteger();
+    public               Path              temporary;
+    private static final Map<String, Long> THREADS = new ConcurrentHashMap<>();
+    private static final AtomicInteger     ACTIVE  = new AtomicInteger();
+    private static final AtomicInteger     PEAK    = new AtomicInteger();
     private static       CyclicBarrier     barrier;
 
     @Test
@@ -142,8 +142,7 @@ public class NxnRunnerTest {
     public void filtersParameterizedClassByItsVectorDisplayName() throws Exception {
         // Vector names appear only when Jupiter expands constructor arguments during execution.
         Path root = Files.createTempDirectory(temporary, "vector-");
-        assertTrue(new NxnRunner(root, Map.of("h2", List.of(NamedParameterFixture.class)),
-                16, List.of("*NamedParameterFixture.keep[second]"), null).run());
+        assertTrue(new NxnRunner(root, Map.of("h2", List.of(NamedParameterFixture.class)), 16, List.of("*NamedParameterFixture.keep[second]"), null).run());
         JsonObject report = json(root.resolve("h2/run.json"));
         assertEquals(1, report.get("total").getAsInt());
         assertEquals(1, report.get("passed").getAsInt());
@@ -293,8 +292,7 @@ public class NxnRunnerTest {
     @Test
     public void standaloneRunnerRejectsClassesWithoutTests() {
         // Launcher discovery can return an empty plan; the convenience main must fail it explicitly.
-        AssertionError failure = assertThrows(AssertionError.class,
-                () -> RealDbTestRunner.run(Object.class));
+        AssertionError failure = assertThrows(AssertionError.class, () -> RealDbTestRunner.run(Object.class));
         assertTrue(failure.getMessage().contains("No real-database tests found"));
     }
 

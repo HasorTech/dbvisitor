@@ -13,14 +13,11 @@ import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-
-import org.bson.Document;
-import org.junit.jupiter.api.Test;
-
 import com.mongodb.client.MongoDatabase;
-
 import net.hasor.dbvisitor.adapter.mongo.AbstractJdbcTest;
 import net.hasor.dbvisitor.adapter.mongo.MongoCommandInterceptor;
+import org.bson.Document;
+import org.junit.jupiter.api.Test;
 
 public class CollectionCommandTest extends AbstractJdbcTest {
     @Test

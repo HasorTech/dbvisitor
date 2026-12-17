@@ -6,20 +6,17 @@
  * https://www.apache.org/licenses/LICENSE-2.0
  */
 package net.hasor.dbvisitor.lambda;
-import java.sql.SQLException;
 import java.sql.Connection;
+import java.sql.SQLException;
 import java.util.Map;
 import net.hasor.dbvisitor.dialect.BoundSql;
 import net.hasor.dbvisitor.jdbc.core.JdbcTemplate;
-import net.hasor.dbvisitor.mapping.KeyType;
 import net.hasor.dbvisitor.mapping.Column;
+import net.hasor.dbvisitor.mapping.KeyType;
 import net.hasor.dbvisitor.mapping.Table;
-import org.junit.jupiter.api.Test;
 import net.hasor.test.utils.DsUtils;
-import static org.junit.jupiter.api.Assertions.assertArrayEquals;
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNull;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
 
 public class QueryResetTest {
     @Test
@@ -27,8 +24,7 @@ public class QueryResetTest {
         var template = new LambdaTemplate();
         var insert = template.insert(ResetRow.class).applyMap(Map.of("id", 1, "name", "old"));
         insert.getBoundSql();
-        assertSameCommand(template.insert(ResetRow.class).applyMap(Map.of("id", 2, "name", "new")).getBoundSql(),
-                insert.reset().applyMap(Map.of("id", 2, "name", "new")).getBoundSql());
+        assertSameCommand(template.insert(ResetRow.class).applyMap(Map.of("id", 2, "name", "new")).getBoundSql(), insert.reset().applyMap(Map.of("id", 2, "name", "new")).getBoundSql());
     }
 
     @Test
@@ -36,8 +32,7 @@ public class QueryResetTest {
         var template = new LambdaTemplate();
         var insert = template.insertFreedom("app", "sales", "customers").applyMap(Map.of("id", 1, "obsolete", "old"));
         insert.getBoundSql();
-        assertSameCommand(template.insertFreedom("app", "sales", "customers").applyMap(Map.of("id", 2, "name", "new")).getBoundSql(),
-                insert.reset().applyMap(Map.of("id", 2, "name", "new")).getBoundSql());
+        assertSameCommand(template.insertFreedom("app", "sales", "customers").applyMap(Map.of("id", 2, "name", "new")).getBoundSql(), insert.reset().applyMap(Map.of("id", 2, "name", "new")).getBoundSql());
     }
 
     @Test
@@ -100,14 +95,11 @@ public class QueryResetTest {
     public void freedomReset_shouldKeepExplicitCatalogSchemaAndTable() throws SQLException {
         var template = new LambdaTemplate();
         var query = template.queryFreedom("app", "sales", "customers").eq("id", 1).asc("name");
-        assertSameCommand(template.queryFreedom("app", "sales", "customers").eq("id", 2).getBoundSql(),
-                query.reset().eq("id", 2).getBoundSql());
+        assertSameCommand(template.queryFreedom("app", "sales", "customers").eq("id", 2).getBoundSql(), query.reset().eq("id", 2).getBoundSql());
         var update = template.updateFreedom("app", "sales", "customers").eq("id", 1).updateTo("name", "old");
-        assertSameCommand(template.updateFreedom("app", "sales", "customers").eq("id", 2).updateTo("name", "new").getBoundSql(),
-                update.reset().eq("id", 2).updateTo("name", "new").getBoundSql());
+        assertSameCommand(template.updateFreedom("app", "sales", "customers").eq("id", 2).updateTo("name", "new").getBoundSql(), update.reset().eq("id", 2).updateTo("name", "new").getBoundSql());
         var delete = template.deleteFreedom("app", "sales", "customers").eq("id", 1);
-        assertSameCommand(template.deleteFreedom("app", "sales", "customers").eq("id", 2).getBoundSql(),
-                delete.reset().eq("id", 2).getBoundSql());
+        assertSameCommand(template.deleteFreedom("app", "sales", "customers").eq("id", 2).getBoundSql(), delete.reset().eq("id", 2).getBoundSql());
     }
 
     private static void assertSameCommand(BoundSql expected, BoundSql actual) {
@@ -120,7 +112,7 @@ public class QueryResetTest {
         @Column("id")
         private Integer id;
         @Column("name")
-        private String name;
+        private String  name;
 
         public Integer getId() {
             return this.id;
@@ -134,7 +126,7 @@ public class QueryResetTest {
     @Table("reset_generated")
     public static class GeneratedRow {
         @Column(value = "id", primary = true, keyType = KeyType.Auto)
-        private Long id;
+        private Long   id;
         @Column("name")
         private String name;
 

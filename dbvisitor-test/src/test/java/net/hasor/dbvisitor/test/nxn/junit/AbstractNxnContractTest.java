@@ -25,10 +25,10 @@ import net.hasor.dbvisitor.test.nxn.env.DataSourceProfile;
 import net.hasor.dbvisitor.test.nxn.report.NxnTestResult;
 import net.hasor.dbvisitor.types.TypeHandlerRegistry;
 import org.junit.jupiter.api.Assumptions;
-import org.opentest4j.TestAbortedException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.extension.*;
 import org.junit.platform.engine.UniqueId;
+import org.opentest4j.TestAbortedException;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -52,9 +52,8 @@ public abstract class AbstractNxnContractTest extends AbstractOneApiTest {
         }
     }
 
-    public final class CapabilityExtension implements BeforeEachCallback, AfterEachCallback,
-            TestExecutionExceptionHandler, LifecycleMethodExecutionExceptionHandler {
-        private Throwable failure;
+    public final class CapabilityExtension implements BeforeEachCallback, AfterEachCallback, TestExecutionExceptionHandler, LifecycleMethodExecutionExceptionHandler {
+        private Throwable  failure;
         private Capability capability;
 
         @Override
@@ -65,15 +64,11 @@ public abstract class AbstractNxnContractTest extends AbstractOneApiTest {
                 Assumptions.assumeTrue(profile().env().equals(currentEnv()), "Wrong NxN environment");
                 if (capability != null) {
                     SupportStatus support = profile().support(capability.value());
-                    boolean unsupported = support == SupportStatus.UNSUPPORTED_BY_DATABASE
-                            || support == SupportStatus.UNSUPPORTED_BY_DRIVER
-                            || support == SupportStatus.UNSUPPORTED_BY_DBVISITOR;
+                    boolean unsupported = support == SupportStatus.UNSUPPORTED_BY_DATABASE || support == SupportStatus.UNSUPPORTED_BY_DRIVER || support == SupportStatus.UNSUPPORTED_BY_DBVISITOR;
                     if (unsupported) {
-                        throw new UnsupportedCapability("Capability '" + capability.value() + "' is " + support
-                                + " by " + profile().env());
+                        throw new UnsupportedCapability("Capability '" + capability.value() + "' is " + support + " by " + profile().env());
                     }
-                    Assumptions.assumeTrue(support == SupportStatus.SUPPORTED,
-                            "Capability is not implemented: " + capability.value());
+                    Assumptions.assumeTrue(support == SupportStatus.SUPPORTED, "Capability is not implemented: " + capability.value());
                 }
             } catch (RuntimeException error) {
                 failure = error;
@@ -114,9 +109,7 @@ public abstract class AbstractNxnContractTest extends AbstractOneApiTest {
                 outcome = "failed";
             }
             try {
-                NxnTestResult.write(profile().env(), context.getRequiredTestClass(),
-                        testMethod(context), capability == null ? null : capability.value(),
-                        outcome, failure == null ? null : failure.toString());
+                NxnTestResult.write(profile().env(), context.getRequiredTestClass(), testMethod(context), capability == null ? null : capability.value(), outcome, failure == null ? null : failure.toString());
             } catch (Exception recordingFailure) {
                 if (failure != null) {
                     failure.addSuppressed(recordingFailure);

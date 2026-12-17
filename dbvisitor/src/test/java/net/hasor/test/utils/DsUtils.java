@@ -9,7 +9,7 @@ package net.hasor.test.utils;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
-import java.util.Arrays;
+import java.util.List;
 import net.hasor.dbvisitor.jdbc.core.JdbcTemplate;
 import static net.hasor.test.utils.TestUtils.*;
 
@@ -144,7 +144,7 @@ public class DsUtils {
         pool.setDriverClassName("com.mysql.cj.jdbc.Driver");
         pool.setUsername("root");
         pool.setPassword("123456");
-        pool.setConnectionInitSqls(Arrays.asList("use devtester;"));
+        pool.setConnectionInitSqls(List.of("use devtester;"));
         return pool;
     }
 

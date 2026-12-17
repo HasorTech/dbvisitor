@@ -16,9 +16,7 @@ import net.hasor.dbvisitor.test.realdb.mongo.material.MongoKeyRecord;
 import org.bson.types.ObjectId;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
-
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.*;
 
 public class MongoAnnotationMapperSelectKeyTest extends AnnotationMapperSelectKeyCase {
     private final MongoKeyFixture fixture = new MongoKeyFixture();
@@ -96,7 +94,7 @@ public class MongoAnnotationMapperSelectKeyTest extends AnnotationMapperSelectKe
     @Override
     protected void assertGeneratedKey(Object id) {
         assertNotNull(id);
-        assertTrue(id instanceof String);
+        assertInstanceOf(String.class, id);
         assertTrue(ObjectId.isValid((String) id));
     }
 

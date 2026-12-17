@@ -15,8 +15,7 @@ import net.hasor.dbvisitor.test.nxn.capability.FeatureId;
 import net.hasor.dbvisitor.test.nxn.junit.AbstractNxnContractTest;
 import net.hasor.dbvisitor.test.nxn.junit.NxnContract;
 import org.junit.jupiter.api.Test;
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.*;
 
 /** Binary distance entry points use binary fields, never FLOAT_VECTOR substitutes. */
 @NxnContract
@@ -114,7 +113,7 @@ public abstract class VectorBinaryMetricCase extends AbstractNxnContractTest {
         List<Long> ids = new ArrayList<>(rows.size());
         for (Map<String, Object> row : rows) {
             Object id = row.get("id");
-            assertTrue(id instanceof Number, "Expected numeric binary-vector id");
+            assertInstanceOf(Number.class, id, "Expected numeric binary-vector id");
             ids.add(((Number) id).longValue());
         }
         return ids;

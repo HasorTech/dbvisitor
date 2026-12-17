@@ -6,6 +6,7 @@
  * https://www.apache.org/licenses/LICENSE-2.0
  */
 package net.hasor.dbvisitor.driver;
+import java.sql.ResultSetMetaData;
 import java.util.Objects;
 
 public class JdbcColumn {
@@ -34,7 +35,7 @@ public class JdbcColumn {
         if (schema == null) {
             throw new IllegalArgumentException("[schema] must not be null");
         }
-        if (nullable < java.sql.ResultSetMetaData.columnNoNulls || nullable > java.sql.ResultSetMetaData.columnNullableUnknown) {
+        if (nullable < ResultSetMetaData.columnNoNulls || nullable > ResultSetMetaData.columnNullableUnknown) {
             throw new IllegalArgumentException("Invalid nullable metadata: " + nullable);
         }
 

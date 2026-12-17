@@ -38,7 +38,7 @@ public final class MilvusTestResponses {
                 Mockito.when(iterator.next()).thenReturn(result.getResults().getNumQueries() == 0 ? Collections.emptyList() : converter.getEntities(result).get(0), Collections.emptyList());
                 return iterator;
             }
-            return SearchResp.builder().searchResults(converter.getEntities((SearchResults) value)).build();
+            return SearchResp.builder().searchResults(converter.getEntities(result)).build();
         }
         if (value instanceof MutationResult mutation) {
             switch (method) {
@@ -59,7 +59,6 @@ public final class MilvusTestResponses {
     }
 
     public static List<SearchResp.SearchResult> searchHits(String primaryKey, List<QueryResultsWrapper.RowRecord> rows) {
-        return rows.stream().map(row -> SearchResp.SearchResult.builder().primaryKey(primaryKey).id(row.get(primaryKey))
-                .score(row.get("score") instanceof Number score ? score.floatValue() : 0F).entity(row.getFieldValues()).build()).collect(Collectors.toList());
+        return rows.stream().map(row -> SearchResp.SearchResult.builder().primaryKey(primaryKey).id(row.get(primaryKey)).score(row.get("score") instanceof Number score ? score.floatValue() : 0F).entity(row.getFieldValues()).build()).collect(Collectors.toList());
     }
 }

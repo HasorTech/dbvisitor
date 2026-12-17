@@ -15,8 +15,7 @@ import net.hasor.dbvisitor.test.nxn.capability.FeatureId;
 import net.hasor.dbvisitor.test.nxn.junit.AbstractNxnContractTest;
 import net.hasor.dbvisitor.test.nxn.junit.NxnContract;
 import org.junit.jupiter.api.Test;
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.*;
 
 /** BM25 uses the datasource's analyzer and sparse-vector function, not Java-side scoring. */
 @NxnContract
@@ -80,7 +79,7 @@ public abstract class VectorBm25QueryCase extends AbstractNxnContractTest {
         List<Long> ids = new ArrayList<>(rows.size());
         for (Map<String, Object> row : rows) {
             Object id = row.get("id");
-            assertTrue(id instanceof Number, "Expected numeric BM25 result id");
+            assertInstanceOf(Number.class, id, "Expected numeric BM25 result id");
             ids.add(((Number) id).longValue());
         }
         return ids;

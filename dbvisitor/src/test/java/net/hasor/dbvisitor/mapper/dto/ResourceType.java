@@ -17,5 +17,5 @@ public enum ResourceType {
     DS_ENV,
     TICKET,
     PACKAGE,
-    DATA_EXPORT;
+    DATA_EXPORT
 }

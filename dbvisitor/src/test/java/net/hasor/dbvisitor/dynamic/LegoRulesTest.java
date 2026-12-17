@@ -10,8 +10,7 @@ import java.util.HashMap;
 import java.util.Map;
 import net.hasor.dbvisitor.types.SqlArg;
 import org.junit.jupiter.api.Test;
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * Test for "Like Lego Blocks" scenario from blog post.
@@ -41,7 +40,7 @@ public class LegoRulesTest {
             // So just "SELECT * FROM tb_report"
             assertTrue(sql.startsWith("SELECT * FROM tb_report"), "Should start with SELECT");
             // Shouldn't have WHERE unless 1=1 was there (which it isn't)
-            assertTrue(!sql.toUpperCase().contains("WHERE"), "Should not have WHERE clause");
+            assertFalse(sql.toUpperCase().contains("WHERE"), "Should not have WHERE clause");
             assertEquals(0, args.length);
         }
 

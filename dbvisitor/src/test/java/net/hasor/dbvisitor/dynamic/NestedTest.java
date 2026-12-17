@@ -113,8 +113,8 @@ public class NestedTest {
 
     @Test
     public void nestedCaseMd5AndTest() throws SQLException {
-        String ruleSql = ""                                 //
-                + "@{and, password = @{case, encryptMode,"  //
+        //
+        String ruleSql = "@{and, password = @{case, encryptMode,"  //
                 + "           @{when, true,  @{md5, :pwd}},"//
                 + "           @{else,        :pwd}"         //
                 + "       }"                                //

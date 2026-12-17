@@ -14,7 +14,7 @@ import net.hasor.cobble.loader.CobbleClassScanner;
 
 /** Finds mapper interfaces from bounded packages. */
 public class ClassPathMapperScanner {
-    private final ClassLoader                classLoader;
+    private final ClassLoader                 classLoader;
     private       Class<? extends Annotation> annotationClass;
     private       Class<?>                    markerInterface;
 

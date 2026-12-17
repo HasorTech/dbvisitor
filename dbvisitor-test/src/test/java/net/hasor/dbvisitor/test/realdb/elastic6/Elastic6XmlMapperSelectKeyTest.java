@@ -51,7 +51,7 @@ public class Elastic6XmlMapperSelectKeyTest extends XmlMapperSelectKeyCase {
 
     @Override
     protected void assertGeneratedKey(Object id) {
-        assertTrue(id instanceof String);
+        assertInstanceOf(String.class, id);
         assertFalse(((String) id).isEmpty());
     }
 

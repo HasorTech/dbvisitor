@@ -12,14 +12,15 @@ import net.hasor.dbvisitor.dialect.BoundSql;
 import net.hasor.dbvisitor.dialect.SqlCommandBuilder;
 import net.hasor.dbvisitor.dialect.SqlCommandBuilder.ConditionLogic;
 import net.hasor.dbvisitor.dialect.SqlCommandBuilder.ConditionType;
-import net.hasor.dbvisitor.dialect.provider.MySqlDialect;
 import net.hasor.dbvisitor.dialect.provider.H2Dialect;
+import net.hasor.dbvisitor.dialect.provider.MySqlDialect;
 import net.hasor.dbvisitor.lambda.DuplicateKeyStrategy;
 import net.hasor.dbvisitor.lambda.GeneratedKeyStrategy;
 import net.hasor.dbvisitor.lambda.core.OrderNullsStrategy;
 import net.hasor.dbvisitor.lambda.core.OrderType;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
 
 public class SqlCommandBuilderTest {
     @Test
@@ -206,7 +207,7 @@ public class SqlCommandBuilderTest {
         BoundSql boundSql = builder.buildInsert(false, Collections.emptyList(), 1, Collections.emptyList(), DuplicateKeyStrategy.Into, GeneratedKeyStrategy.OneByOne);
         assertEquals("INSERT INTO user_table (name, age) VALUES (?, ?)", boundSql.getSqlString());
         assertEquals(2, boundSql.getArgs().length);
-        assertEquals(null, boundSql.getArgs()[0]);
+        assertNull(boundSql.getArgs()[0]);
         assertEquals(25, boundSql.getArgs()[1]);
     }
 
@@ -248,8 +249,7 @@ public class SqlCommandBuilderTest {
                 builder.setTable(null, null, "user_table");
                 builder.addOrderBy("name", null, direction, strategy);
                 String rank = strategy == OrderNullsStrategy.FIRST ? "DESC" : "ASC";
-                assertEquals("SELECT * FROM user_table ORDER BY CASE WHEN name IS NULL THEN 1 ELSE 0 END "
-                        + rank + ", name " + direction, builder.buildSelect(false).getSqlString());
+                assertEquals("SELECT * FROM user_table ORDER BY CASE WHEN name IS NULL THEN 1 ELSE 0 END " + rank + ", name " + direction, builder.buildSelect(false).getSqlString());
             }
         }
     }

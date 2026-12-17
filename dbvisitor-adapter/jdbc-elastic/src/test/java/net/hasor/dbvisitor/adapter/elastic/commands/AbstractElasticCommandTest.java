@@ -6,16 +6,16 @@
  * https://www.apache.org/licenses/LICENSE-2.0
  */
 package net.hasor.dbvisitor.adapter.elastic.commands;
-import static org.junit.jupiter.api.Assertions.*;
-import static org.mockito.Mockito.when;
-
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Deque;
 import java.util.List;
-
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import net.hasor.dbvisitor.adapter.elastic.AbstractJdbcTest;
+import net.hasor.dbvisitor.adapter.elastic.ElasticCommandInterceptor;
 import org.apache.http.HttpHost;
 import org.apache.http.HttpVersion;
 import org.apache.http.entity.ContentType;
@@ -29,18 +29,14 @@ import org.elasticsearch.client.RestClient;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.mockito.Mockito;
-
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
-
-import net.hasor.dbvisitor.adapter.elastic.AbstractJdbcTest;
-import net.hasor.dbvisitor.adapter.elastic.ElasticCommandInterceptor;
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.when;
 
 /** Runs the real JDBC and command pipeline; only the SDK's HTTP boundary is mocked. */
 public abstract class AbstractElasticCommandTest extends AbstractJdbcTest {
     protected final ObjectMapper  json      = new ObjectMapper();
     protected final List<Request> requests  = new ArrayList<>();
-    private final Deque<Object>   responses = new ArrayDeque<>();
+    private final   Deque<Object> responses = new ArrayDeque<>();
 
     @BeforeEach
     public void installCommandInterceptor() {

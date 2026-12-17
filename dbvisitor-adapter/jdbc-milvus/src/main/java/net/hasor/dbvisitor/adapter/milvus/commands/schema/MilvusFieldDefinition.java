@@ -17,6 +17,7 @@ import io.milvus.param.collection.FieldType;
 import io.milvus.v2.service.collection.request.AddCollectionFieldReq;
 import io.milvus.v2.service.collection.request.CreateCollectionReq;
 import io.milvus.v2.utils.SchemaUtils;
+import net.hasor.cobble.StringUtils;
 import net.hasor.dbvisitor.adapter.milvus.parser.MilvusParser.FieldConstraintContext;
 import net.hasor.dbvisitor.adapter.milvus.parser.MilvusParser.FieldDefinitionContext;
 import net.hasor.dbvisitor.adapter.milvus.parser.MilvusParser.FieldTypeContext;
@@ -171,7 +172,7 @@ final class MilvusFieldDefinition {
                     }
                     return value;
                 case Bool:
-                    if (!"true".equalsIgnoreCase(value) && !"false".equalsIgnoreCase(value)) {
+                    if (!StringUtils.equalsAnyIgnoreCase(value, "true", "false")) {
                         throw new IllegalArgumentException("Expected true or false");
                     }
                     return Boolean.valueOf(value);

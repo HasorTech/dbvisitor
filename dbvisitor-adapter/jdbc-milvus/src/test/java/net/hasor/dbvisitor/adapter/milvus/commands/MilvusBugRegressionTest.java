@@ -6,25 +6,15 @@
  * https://www.apache.org/licenses/LICENSE-2.0
  */
 package net.hasor.dbvisitor.adapter.milvus.commands;
-import static net.hasor.dbvisitor.adapter.milvus.MilvusTestResponses.v2Response;
-import static org.junit.jupiter.api.Assertions.*;
-
 import java.math.BigDecimal;
 import java.math.BigInteger;
 import java.sql.*;
 import java.util.*;
-
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
-import org.mockito.Mockito;
-
 import com.google.gson.Gson;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.google.protobuf.ByteString;
-
 import io.milvus.grpc.*;
 import io.milvus.orm.iterator.QueryIterator;
 import io.milvus.orm.iterator.SearchIteratorV2;
@@ -45,18 +35,24 @@ import net.hasor.dbvisitor.adapter.milvus.MilvusCommandInterceptor;
 import net.hasor.dbvisitor.adapter.milvus.MilvusCustomClient;
 import net.hasor.dbvisitor.adapter.milvus.MilvusKeys;
 import net.hasor.dbvisitor.driver.JdbcDriver;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.mockito.Mockito;
+import static net.hasor.dbvisitor.adapter.milvus.MilvusTestResponses.v2Response;
+import static org.junit.jupiter.api.Assertions.*;
 
 public class MilvusBugRegressionTest {
-    private final List<Object> requests = new ArrayList<>();
-    private QueryIterator      queryIterator;
-    private SearchIteratorV2   searchIterator;
-    private QueryResults       queryResult;
-    private SearchResults      searchResult;
-    private CollectionSchema   schema;
-    private Statement          cancelOnWrite;
-    private Statement          cancelOnRead;
-    private boolean            failWrite;
-    private boolean            delayRead;
+    private final List<Object>     requests = new ArrayList<>();
+    private       QueryIterator    queryIterator;
+    private       SearchIteratorV2 searchIterator;
+    private       QueryResults     queryResult;
+    private       SearchResults    searchResult;
+    private       CollectionSchema schema;
+    private       Statement        cancelOnWrite;
+    private       Statement        cancelOnRead;
+    private       boolean          failWrite;
+    private       boolean          delayRead;
 
     @BeforeEach
     public void install() {
@@ -151,7 +147,8 @@ public class MilvusBugRegressionTest {
             if (statement.execute()) {
                 try (ResultSet result = statement.getResultSet()) {
                     while (result.next()) {
-                        /* Exercise the full query in these binding regressions. */ }
+                        /* Exercise the full query in these binding regressions. */
+                    }
                 }
             }
         }
@@ -228,7 +225,7 @@ public class MilvusBugRegressionTest {
         assertEquals(2L, ((QueryIteratorReq) requests.get(0)).getLimit());
         requests.clear();
         execute("DELETE FROM t WHERE a > ? AND a < ?", 10, 20);
-        assertTrue(requests.get(0) instanceof DeleteReq);
+        assertInstanceOf(DeleteReq.class, requests.get(0));
     }
 
     @Test
@@ -488,7 +485,7 @@ public class MilvusBugRegressionTest {
                 JsonObject entity = request instanceof InsertReq ? ((InsertReq) request).getData().get(0) : ((UpsertReq) request).getData().get(0);
                 JsonElement json = entity.get("j");
                 JsonElement expected = value instanceof String ? JsonParser.parseString((String) value) : new Gson().toJsonTree(value);
-                assertTrue(json instanceof JsonElement);
+                assertInstanceOf(JsonElement.class, json);
                 assertEquals(expected, json);
                 assertEquals(new Gson().toJsonTree(Arrays.asList(1F, 2F)), entity.get("v"));
                 FieldData encoded = ParamUtils.genFieldData("j", DataType.JSON, DataType.None, false, null, Collections.singletonList(json), false);
@@ -658,7 +655,9 @@ public class MilvusBugRegressionTest {
 
     @Test
     public void resultMetadataUsesSdkTypesAndSelectOrder() throws Exception {
-        queryResult = QueryResults.newBuilder().addFieldsData(longField("id", 9)).addFieldsData(FieldData.newBuilder().setFieldName("b").setType(DataType.Bool).setScalars(ScalarField.newBuilder().setBoolData(BoolArray.newBuilder().addData(true)))).addFieldsData(FieldData.newBuilder().setFieldName("f").setType(DataType.Float).setScalars(ScalarField.newBuilder().setFloatData(FloatArray.newBuilder().addData(1.5F)))).addFieldsData(FieldData.newBuilder().setFieldName("d").setType(DataType.Double).setScalars(ScalarField.newBuilder().setDoubleData(DoubleArray.newBuilder().addData(2.5)))).addFieldsData(FieldData.newBuilder().setFieldName("s").setType(DataType.VarChar).setScalars(ScalarField.newBuilder().setStringData(StringArray.newBuilder().addData("hello")))).addFieldsData(FieldData.newBuilder().setFieldName("j").setType(DataType.JSON).setScalars(ScalarField.newBuilder().setJsonData(JSONArray.newBuilder().addData(ByteString.copyFromUtf8("{\"n\":16777217}"))))).addFieldsData(FieldData.newBuilder().setFieldName("v").setType(DataType.FloatVector).setVectors(VectorField.newBuilder().setDim(2).setFloatVector(FloatArray.newBuilder().addData(1).addData(2)))).build();
+        queryResult = QueryResults.newBuilder().addFieldsData(longField("id", 9)).addFieldsData(FieldData.newBuilder().setFieldName("b").setType(DataType.Bool).setScalars(ScalarField.newBuilder().setBoolData(BoolArray.newBuilder().addData(true)))).addFieldsData(FieldData.newBuilder().setFieldName("f").setType(DataType.Float).setScalars(ScalarField.newBuilder().setFloatData(FloatArray.newBuilder().addData(1.5F)))).addFieldsData(FieldData.newBuilder().setFieldName("d").setType(DataType.Double).setScalars(ScalarField.newBuilder().setDoubleData(DoubleArray.newBuilder().addData(2.5))))
+                .addFieldsData(FieldData.newBuilder().setFieldName("s").setType(DataType.VarChar).setScalars(ScalarField.newBuilder().setStringData(StringArray.newBuilder().addData("hello")))).addFieldsData(FieldData.newBuilder().setFieldName("j").setType(DataType.JSON).setScalars(ScalarField.newBuilder().setJsonData(JSONArray.newBuilder().addData(ByteString.copyFromUtf8("{\"n\":16777217}"))))).addFieldsData(FieldData.newBuilder().setFieldName("v").setType(DataType.FloatVector).setVectors(VectorField.newBuilder().setDim(2).setFloatVector(FloatArray.newBuilder().addData(1).addData(2))))
+                .build();
         schema = schema.toBuilder().addFields(FieldSchema.newBuilder().setName("b").setDataType(DataType.Bool)).addFields(FieldSchema.newBuilder().setName("f").setDataType(DataType.Float)).addFields(FieldSchema.newBuilder().setName("d").setDataType(DataType.Double)).addFields(FieldSchema.newBuilder().setName("s").setDataType(DataType.VarChar).addTypeParams(KeyValuePair.newBuilder().setKey(MilvusCommandKeys.MAX_LENGTH).setValue("100"))).build();
         try (Connection conn = connect(); Statement statement = conn.createStatement(); ResultSet result = statement.executeQuery("SELECT s,id,b,f,d,j,v FROM t LIMIT 1")) {
             int[] jdbcTypes = { Types.VARCHAR, Types.BIGINT, Types.BOOLEAN, Types.FLOAT, Types.DOUBLE, Types.OTHER, Types.ARRAY };

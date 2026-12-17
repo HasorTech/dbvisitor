@@ -31,8 +31,8 @@ public class CoreCallableStatementExecuteMapperTest {
         jdbc.execute("insert into proc_table_for_stat (c_id,c_name) values (3, 'ccc');");
 
         jdbc.execute("drop procedure if exists proc_select_cross_table_for_stat;");
-        jdbc.execute(""//
-                + "create procedure proc_select_cross_table_for_stat(in p_name varchar(200), out p_out varchar(200))" //
+        //
+        jdbc.execute("create procedure proc_select_cross_table_for_stat(in p_name varchar(200), out p_out varchar(200))" //
                 + " begin " //
                 + "   select * from proc_table_for_stat where c_name =  p_name ;" //
                 + "   select * from proc_table_for_stat where c_name != p_name ;" //
@@ -49,7 +49,7 @@ public class CoreCallableStatementExecuteMapperTest {
         jdbc.execute("insert into proc_table_for_stat (c_id,c_name) values (3, 'ccc');");
 
         jdbc.execute("DROP PROCEDURE IF EXISTS proc_select_cross_table_for_stat;");
-        jdbc.execute(new StringBuilder().append("CREATE OR REPLACE PROCEDURE proc_select_cross_table_for_stat(\n").append("    IN p_name varchar,\n").append("    INOUT p_out varchar,\n").append("    INOUT res1 refcursor,\n").append("    INOUT res2 refcursor\n").append(")\n").append("LANGUAGE plpgsql\n").append("AS $$\n").append("BEGIN\n").append("    p_out := 'outArg';\n").append("    OPEN res1 FOR SELECT * FROM proc_table_for_stat WHERE c_name = p_name;\n").append("    OPEN res2 FOR SELECT * FROM proc_table_for_stat WHERE c_name <> p_name;\n").append("END;\n").append("$$;").toString());
+        jdbc.execute("CREATE OR REPLACE PROCEDURE proc_select_cross_table_for_stat(\n" + "    IN p_name varchar,\n" + "    INOUT p_out varchar,\n" + "    INOUT res1 refcursor,\n" + "    INOUT res2 refcursor\n" + ")\n" + "LANGUAGE plpgsql\n" + "AS $$\n" + "BEGIN\n" + "    p_out := 'outArg';\n" + "    OPEN res1 FOR SELECT * FROM proc_table_for_stat WHERE c_name = p_name;\n" + "    OPEN res2 FOR SELECT * FROM proc_table_for_stat WHERE c_name <> p_name;\n" + "END;\n" + "$$;");
     }
 
     @Test

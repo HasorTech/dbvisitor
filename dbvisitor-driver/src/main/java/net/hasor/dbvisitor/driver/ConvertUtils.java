@@ -236,8 +236,7 @@ public final class ConvertUtils {
 
         if (v instanceof Boolean) {
             return ((Boolean) v ? 1 : 0);
-        } else if (v instanceof String) {
-            String sv = (String) v;
+        } else if (v instanceof String sv) {
             if (sv.isEmpty()) {
                 return primitive ? 0 : null;
             }
@@ -286,8 +285,7 @@ public final class ConvertUtils {
 
         if (v instanceof Boolean) {
             return ((Boolean) v ? 1L : 0L);
-        } else if (v instanceof String) {
-            String sv = (String) v;
+        } else if (v instanceof String sv) {
             if (sv.isEmpty()) {
                 return primitive ? 0L : null;
             }
@@ -336,8 +334,7 @@ public final class ConvertUtils {
 
         if (v instanceof Boolean) {
             return ((Boolean) v ? 1F : 0F);
-        } else if (v instanceof String) {
-            String sv = (String) v;
+        } else if (v instanceof String sv) {
             if (sv.isEmpty()) {
                 return primitive ? 0F : null;
             }
@@ -386,8 +383,7 @@ public final class ConvertUtils {
 
         if (v instanceof Boolean) {
             return ((Boolean) v ? 1D : 0D);
-        } else if (v instanceof String) {
-            String sv = (String) v;
+        } else if (v instanceof String sv) {
             if (sv.isEmpty()) {
                 return primitive ? 0D : null;
             }
@@ -436,8 +432,7 @@ public final class ConvertUtils {
 
         if (v instanceof Boolean) {
             return ((Boolean) v ? 'T' : 'F');
-        } else if (v instanceof String) {
-            String sv = (String) v;
+        } else if (v instanceof String sv) {
             if (sv.isEmpty()) {
                 return primitive ? '\0' : null;
             }
@@ -478,8 +473,7 @@ public final class ConvertUtils {
 
         if (v instanceof Boolean) {
             return ((Boolean) v ? BigDecimal.ONE : BigDecimal.ZERO);
-        } else if (v instanceof String) {
-            String sv = (String) v;
+        } else if (v instanceof String sv) {
             if (sv.isEmpty()) {
                 return null;
             }
@@ -548,8 +542,7 @@ public final class ConvertUtils {
 
         if (v instanceof Boolean) {
             return ((Boolean) v ? BigInteger.ONE : BigInteger.ZERO);
-        } else if (v instanceof String) {
-            String sv = (String) v;
+        } else if (v instanceof String sv) {
             if (sv.isEmpty()) {
                 return null;
             }
@@ -612,7 +605,7 @@ public final class ConvertUtils {
         }
 
         if (v instanceof Boolean) {
-            return ((Boolean) v ? "true" : "false");
+            return (((Boolean) v).toString());
         } else if (v instanceof String) {
             return (String) v;
         } else if (v instanceof byte[]) {
@@ -809,8 +802,7 @@ public final class ConvertUtils {
             } else if (v instanceof JapaneseDate) {
                 LocalDateTime ldt = LocalDate.ofEpochDay(((JapaneseDate) v).toEpochDay()).atStartOfDay();
                 return java.time.Duration.between(epochDateTime, ldt).toMillis();
-            } else if (v instanceof YearMonth) {
-                YearMonth yearMonth = (YearMonth) v;
+            } else if (v instanceof YearMonth yearMonth) {
                 LocalDateTime ldt = LocalDate.of(yearMonth.getYear(), yearMonth.getMonth().getValue(), 1).atStartOfDay();
                 return java.time.Duration.between(epochDateTime, ldt).toMillis();
             } else if (v instanceof Instant) {
@@ -940,8 +932,7 @@ public final class ConvertUtils {
             } else {
                 return calendarField((java.util.Date) v, c -> Month.of(c.get(Calendar.MONTH) + 1));
             }
-        } else if (v instanceof String) {
-            String str = (String) v;
+        } else if (v instanceof String str) {
             for (int i = 0; i < monthStrings1.length; i++) {
                 if (StringUtils.equals(str, monthStrings1[i])) {
                     return Month.of(i + 1);
@@ -952,10 +943,10 @@ public final class ConvertUtils {
                     return Month.of(i + 1);
                 }
             }
-            if (NumberUtils.isNumber((String) v)) {
-                return calendarField(NumberUtils.createNumber((String) v).longValue(), c -> Month.of(c.get(Calendar.MONTH) + 1));
+            if (NumberUtils.isNumber(str)) {
+                return calendarField(NumberUtils.createNumber(str).longValue(), c -> Month.of(c.get(Calendar.MONTH) + 1));
             } else {
-                LocalDateTime ldt = stringToLocalDateTime((String) v);
+                LocalDateTime ldt = stringToLocalDateTime(str);
                 if (ldt != null) {
                     return ldt.getMonth();
                 }
@@ -1010,8 +1001,7 @@ public final class ConvertUtils {
                     return YearMonth.of(c.get(Calendar.YEAR), c.get(Calendar.MONTH) + 1);
                 });
             }
-        } else if (v instanceof Calendar) {
-            Calendar calendar = (Calendar) v;
+        } else if (v instanceof Calendar calendar) {
             return YearMonth.of(calendar.get(Calendar.YEAR), calendar.get(Calendar.MONTH) + 1);
         } else if (v instanceof String) {
             if (NumberUtils.isNumber((String) v)) {

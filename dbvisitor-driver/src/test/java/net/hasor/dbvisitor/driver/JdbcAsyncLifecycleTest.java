@@ -15,9 +15,8 @@ import java.util.concurrent.*;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import static org.junit.jupiter.api.Assertions.*;
-import java.util.concurrent.TimeUnit;
 import org.junit.jupiter.api.Timeout;
+import static org.junit.jupiter.api.Assertions.*;
 
 public class JdbcAsyncLifecycleTest {
     private JdbcConnection  conn;
@@ -102,7 +101,7 @@ public class JdbcAsyncLifecycleTest {
         });
         assertThrows(TimeoutException.class, () -> wait.get(100, TimeUnit.MILLISECONDS));
         s.close();
-        assertTrue(assertThrows(ExecutionException.class, () -> wait.get(2, TimeUnit.SECONDS)).getCause() instanceof SQLException);
+        assertInstanceOf(SQLException.class, assertThrows(ExecutionException.class, () -> wait.get(2, TimeUnit.SECONDS)).getCause());
         AdapterMemoryCursor late = cursor(), keys = cursor();
         assertFalse(s.container.responseResult(req, late, keys));
         assertTrue(late.isClose());
@@ -138,7 +137,7 @@ public class JdbcAsyncLifecycleTest {
                 release.countDown();
             }
             ExecutionException error = assertThrows(ExecutionException.class, () -> execution.get(2, TimeUnit.SECONDS));
-            assertTrue(error.getCause() instanceof JdbcCancelledSQLException);
+            assertInstanceOf(JdbcCancelledSQLException.class, error.getCause());
             assertTrue(s.execute("SELECT id FROM test"));
         } finally {
             release.countDown();
@@ -173,7 +172,7 @@ public class JdbcAsyncLifecycleTest {
         Future<Boolean> next = pool.submit(cursor::next);
         assertThrows(TimeoutException.class, () -> next.get(100, TimeUnit.MILLISECONDS));
         cursor.close();
-        assertTrue(assertThrows(ExecutionException.class, () -> next.get(2, TimeUnit.SECONDS)).getCause() instanceof SQLException);
+        assertInstanceOf(SQLException.class, assertThrows(ExecutionException.class, () -> next.get(2, TimeUnit.SECONDS)).getCause());
     }
 
     @Test

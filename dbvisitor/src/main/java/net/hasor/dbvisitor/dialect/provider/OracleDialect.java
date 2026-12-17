@@ -119,7 +119,7 @@ public class OracleDialect extends AbstractSqlDialect implements PageSqlDialect,
 
         paramArrays.add(start + limit);
         paramArrays.add(start);
-        return new BoundSql.BoundSqlObj(sb.toString(), paramArrays.toArray());
+        return new BoundSql.BoundSqlObj(sb, paramArrays.toArray());
     }
 
     // --- InsertSqlDialect impl ---

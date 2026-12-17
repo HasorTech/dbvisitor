@@ -11,21 +11,11 @@ import java.sql.ResultSetMetaData;
 import java.sql.SQLException;
 import java.sql.SQLFeatureNotSupportedException;
 import java.sql.SQLTimeoutException;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Objects;
+import java.util.*;
 import java.util.concurrent.TimeUnit;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import net.hasor.cobble.concurrent.future.Future;
-import net.hasor.dbvisitor.driver.AdapterCursor;
-import net.hasor.dbvisitor.driver.AdapterReceive;
-import net.hasor.dbvisitor.driver.AdapterRequest;
-import net.hasor.dbvisitor.driver.AdapterResultCursor;
-import net.hasor.dbvisitor.driver.AdapterType;
-import net.hasor.dbvisitor.driver.JdbcColumn;
+import net.hasor.dbvisitor.driver.*;
 import org.elasticsearch.client.Request;
 import org.elasticsearch.client.Response;
 
@@ -34,12 +24,10 @@ final class ElasticCommandsForAggregation extends ElasticCommands {
     private static final int DEFAULT_BUCKET_PAGE_SIZE = 100;
 
     static boolean supports(ElasticOperation operation, Object body) {
-        return operation.getHints().containsKey("aggregation_group")
-                || body instanceof Map && (((Map<?, ?>) body).containsKey("aggs") || ((Map<?, ?>) body).containsKey("aggregations"));
+        return operation.getHints().containsKey("aggregation_group") || body instanceof Map && (((Map<?, ?>) body).containsKey("aggs") || ((Map<?, ?>) body).containsKey("aggregations"));
     }
 
-    static Future<?> execAggregation(Future<Object> sync, ElasticCmd cmd, ElasticOperation operation,
-            Object body, AdapterReceive receive, ElasticConn connection) throws Exception {
+    static Future<?> execAggregation(Future<Object> sync, ElasticCmd cmd, ElasticOperation operation, Object body, AdapterReceive receive, ElasticConn connection) throws Exception {
         ObjectMapper json = ((ElasticRequest) operation.getRequest()).getJson();
         Map<String, Object> search = json.convertValue(body, LinkedHashMap.class);
         if (search == null) {
@@ -64,11 +52,9 @@ final class ElasticCommandsForAggregation extends ElasticCommands {
                 while (cursor.next()) {
                     count = Math.addExact(count, 1L);
                 }
-                JdbcColumn countColumn = new JdbcColumn(cursor.countColumn, AdapterType.Long, "", "", "",
-                        ResultSetMetaData.columnNoNulls, false, AdapterType.Array);
+                JdbcColumn countColumn = new JdbcColumn(cursor.countColumn, AdapterType.Long, "", "", "", ResultSetMetaData.columnNoNulls, false, AdapterType.Array);
                 boolean pagingCount = operation.getHints().containsKey("overwrite_find_as_count");
-                boolean visible = pagingCount || bound(operation.getHints(), "overwrite_find_skip", 0) == 0
-                        && bound(operation.getHints(), "overwrite_find_limit", Long.MAX_VALUE) > 0;
+                boolean visible = pagingCount || bound(operation.getHints(), "overwrite_find_skip", 0) == 0 && bound(operation.getHints(), "overwrite_find_limit", Long.MAX_VALUE) > 0;
                 AdapterResultCursor result = new AdapterResultCursor(operation.getRequest(), Collections.singletonList(countColumn));
                 if (visible) {
                     result.pushData(Collections.singletonMap(cursor.countColumn, count));
@@ -86,8 +72,7 @@ final class ElasticCommandsForAggregation extends ElasticCommands {
         return completed(sync);
     }
 
-    private static void applyGrouping(ElasticOperation operation, Map<String, Object> search,
-            Map<String, Object> aggregations) throws SQLException {
+    private static void applyGrouping(ElasticOperation operation, Map<String, Object> search, Map<String, Object> aggregations) throws SQLException {
         Object grouped = operation.getHints().get("aggregation_group");
         if (grouped == null) {
             return;
@@ -162,32 +147,31 @@ final class ElasticCommandsForAggregation extends ElasticCommands {
     }
 
     private static final class AggregateCursor implements AdapterCursor {
-        private final ElasticCmd cmd;
-        private final ElasticOperation operation;
-        private final Map<String, Object> search;
-        private final ObjectMapper json;
-        private final ElasticConn connection;
-        private final Map<String, Object> definitions;
-        private final Map<String, Object> composite;
-        private final String compositeName;
-        private final int pageSize;
-        private final long deadline;
-        private final long limit;
-        private final boolean countRows;
-        private final boolean ignoreNullKeys;
-        private final String countColumn;
-        private final List<JdbcColumn> columns = new ArrayList<>();
-        private List<Map<String, Object>> page = Collections.emptyList();
-        private Map<String, Object> after;
-        private Map<String, Object> current;
-        private int pageIndex;
-        private long skip;
-        private long returned;
-        private boolean exhausted;
-        private boolean closed;
+        private final ElasticCmd                cmd;
+        private final ElasticOperation          operation;
+        private final Map<String, Object>       search;
+        private final ObjectMapper              json;
+        private final ElasticConn               connection;
+        private final Map<String, Object>       definitions;
+        private final Map<String, Object>       composite;
+        private final String                    compositeName;
+        private final int                       pageSize;
+        private final long                      deadline;
+        private final long                      limit;
+        private final boolean                   countRows;
+        private final boolean                   ignoreNullKeys;
+        private final String                    countColumn;
+        private final List<JdbcColumn>          columns = new ArrayList<>();
+        private       List<Map<String, Object>> page    = Collections.emptyList();
+        private       Map<String, Object>       after;
+        private       Map<String, Object>       current;
+        private       int                       pageIndex;
+        private       long                      skip;
+        private       long                      returned;
+        private       boolean                   exhausted;
+        private       boolean                   closed;
 
-        AggregateCursor(ElasticCmd cmd, ElasticOperation operation, Map<String, Object> search,
-                ObjectMapper json, ElasticConn connection) throws Exception {
+        AggregateCursor(ElasticCmd cmd, ElasticOperation operation, Map<String, Object> search, ObjectMapper json, ElasticConn connection) throws Exception {
             this.cmd = cmd;
             this.operation = operation;
             this.search = search;
@@ -216,8 +200,7 @@ final class ElasticCommandsForAggregation extends ElasticCommands {
             this.countRows = ignoreNullKeys || operation.getHints().containsKey("overwrite_find_as_count");
             this.countColumn = String.valueOf(settings.getOrDefault("column", "COUNT"));
             AdapterRequest request = operation.getRequest();
-            long requestedSize = composite == null ? DEFAULT_BUCKET_PAGE_SIZE
-                    : bound(composite, "size", DEFAULT_BUCKET_PAGE_SIZE);
+            long requestedSize = composite == null ? DEFAULT_BUCKET_PAGE_SIZE : bound(composite, "size", DEFAULT_BUCKET_PAGE_SIZE);
             if (request.getFetchSize() > 0) {
                 requestedSize = request.getFetchSize();
             }
@@ -225,8 +208,7 @@ final class ElasticCommandsForAggregation extends ElasticCommands {
                 throw new SQLException("Composite page size must be a positive integer");
             }
             this.pageSize = (int) requestedSize;
-            this.deadline = request.getTimeoutSec() > 0
-                    ? System.nanoTime() + TimeUnit.SECONDS.toNanos(request.getTimeoutSec()) : Long.MAX_VALUE;
+            this.deadline = request.getTimeoutSec() > 0 ? System.nanoTime() + TimeUnit.SECONDS.toNanos(request.getTimeoutSec()) : Long.MAX_VALUE;
             this.skip = countRows ? 0 : bound(operation.getHints(), "overwrite_find_skip", 0);
             long outputLimit = countRows ? Long.MAX_VALUE : bound(operation.getHints(), "overwrite_find_limit", Long.MAX_VALUE);
             this.limit = !countRows && request.getMaxRows() > 0 ? Math.min(outputLimit, request.getMaxRows()) : outputLimit;
@@ -255,8 +237,7 @@ final class ElasticCommandsForAggregation extends ElasticCommands {
                     throw new SQLException("Duplicate aggregation result column: " + name);
                 }
             }
-            columns.add(new JdbcColumn(name, type(value), "", "", "",
-                    ResultSetMetaData.columnNullableUnknown, false, AdapterType.Array));
+            columns.add(new JdbcColumn(name, type(value), "", "", "", ResultSetMetaData.columnNullableUnknown, false, AdapterType.Array));
         }
 
         private List<?> sourceList() throws SQLException {
@@ -329,8 +310,7 @@ final class ElasticCommandsForAggregation extends ElasticCommands {
                 result = json.readValue(stream, LinkedHashMap.class);
             }
             checkActive();
-            if (Boolean.TRUE.equals(result.get("timed_out")) || Boolean.TRUE.equals(result.get("terminated_early"))
-                    || ((Number) map(result.get("_shards")).getOrDefault("failed", 0)).longValue() > 0) {
+            if (Boolean.TRUE.equals(result.get("timed_out")) || Boolean.TRUE.equals(result.get("terminated_early")) || ((Number) map(result.get("_shards")).getOrDefault("failed", 0)).longValue() > 0) {
                 throw new SQLException("Elasticsearch returned an incomplete aggregation response");
             }
             if (!result.containsKey("aggregations")) {
@@ -439,18 +419,39 @@ final class ElasticCommandsForAggregation extends ElasticCommands {
         }
 
         @Override
-        public List<JdbcColumn> columns() { return Collections.unmodifiableList(columns); }
+        public List<JdbcColumn> columns() {
+            return Collections.unmodifiableList(columns);
+        }
+
         @Override
-        public int batchSize() { return pageSize; }
+        public int batchSize() {
+            return pageSize;
+        }
+
         @Override
-        public void close() { closed = true; current = null; page = Collections.emptyList(); }
+        public void close() {
+            closed = true;
+            current = null;
+            page = Collections.emptyList();
+        }
+
         @Override
-        public List<String> warnings() { return Collections.emptyList(); }
+        public List<String> warnings() {
+            return Collections.emptyList();
+        }
+
         @Override
-        public void clearWarnings() { }
+        public void clearWarnings() {
+        }
+
         @Override
-        public boolean isPending() { return !closed && !exhausted; }
+        public boolean isPending() {
+            return !closed && !exhausted;
+        }
+
         @Override
-        public boolean isClose() { return closed; }
+        public boolean isClose() {
+            return closed;
+        }
     }
 }

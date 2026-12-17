@@ -652,7 +652,7 @@ public final class TypeHandlerRegistry {
                     BindTypeHandler handler = typeClass.getAnnotation(BindTypeHandler.class);
                     Constructor<?> constructor = ConstructorUtils.getAccessibleConstructor(handler.value(), Class.class);
                     if (constructor == null) {
-                        typeHandler = (TypeHandler<?>) ClassUtils.newInstance(handler.value());
+                        typeHandler = ClassUtils.newInstance(handler.value());
                     } else {
                         typeHandler = (TypeHandler<?>) ConstructorUtils.invokeConstructor(handler.value(), typeClass);
                     }
@@ -752,7 +752,7 @@ public final class TypeHandlerRegistry {
                     BindTypeHandler handler = typeClass.getAnnotation(BindTypeHandler.class);
                     Constructor<?> constructor = ConstructorUtils.getAccessibleConstructor(handler.value(), Class.class);
                     if (constructor == null) {
-                        typeHandler = (TypeHandler<?>) ClassUtils.newInstance(handler.value());
+                        typeHandler = ClassUtils.newInstance(handler.value());
                     } else {
                         typeHandler = (TypeHandler<?>) ConstructorUtils.invokeConstructor(handler.value(), typeClass);
                     }
@@ -862,8 +862,7 @@ public final class TypeHandlerRegistry {
             return;
         }
 
-        if (value instanceof SqlArg) {
-            SqlArg arg = (SqlArg) value;
+        if (value instanceof SqlArg arg) {
             Integer argType = arg.getJdbcType();
             TypeHandler argHandler = arg.getTypeHandler();
             Object argValue = arg.getValue();
@@ -956,11 +955,7 @@ public final class TypeHandlerRegistry {
         }
 
         int modifiers = javaType.getModifiers();
-        if (javaType.isInterface() || Modifier.isAbstract(modifiers)) {
-            return true;
-        } else {
-            return false;
-        }
+        return javaType.isInterface() || Modifier.isAbstract(modifiers);
     }
 
     /**

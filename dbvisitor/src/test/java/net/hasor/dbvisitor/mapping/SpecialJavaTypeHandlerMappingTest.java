@@ -8,12 +8,7 @@
 package net.hasor.dbvisitor.mapping;
 import java.sql.ResultSet;
 import java.sql.Types;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.LinkedHashMap;
-import java.util.LinkedList;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 import net.hasor.cobble.reflect.resolvable.ResolvableType;
 import net.hasor.dbvisitor.mapping.def.ColumnMapping;
 import net.hasor.dbvisitor.mapping.def.TableMapping;
@@ -31,7 +26,7 @@ public class SpecialJavaTypeHandlerMappingTest {
     public void explicitJsonHandler_shouldReadConfiguredLinkedList() throws Exception {
         ColumnMapping column = mappings(new TypeHandlerRegistry()).getPropertyByName("jsonStrings");
         assertEquals(LinkedList.class, column.getJavaType());
-        assertTrue(column.getTypeHandler() instanceof JsonTypeHandler);
+        assertInstanceOf(JsonTypeHandler.class, column.getTypeHandler());
 
         ResultSet resultSet = mock(ResultSet.class);
         when(resultSet.getString(1)).thenReturn("[\"first\",\"second\"]", "[]");
@@ -125,7 +120,7 @@ public class SpecialJavaTypeHandlerMappingTest {
 
     private static CapturingHandler capturing(TableMapping<?> table, String property) {
         TypeHandler<?> handler = table.getPropertyByName(property).getTypeHandler();
-        assertTrue(handler instanceof CapturingHandler);
+        assertInstanceOf(CapturingHandler.class, handler);
         return (CapturingHandler) handler;
     }
 
@@ -149,24 +144,24 @@ public class SpecialJavaTypeHandlerMappingTest {
     @Table("special_java_type")
     public static class MappedFields {
         @Column(specialJavaType = LinkedList.class, typeHandler = JsonTypeHandler.class)
-        private List<String> jsonStrings;
+        private List<String>               jsonStrings;
         @Column(jdbcType = Types.VARCHAR, specialJavaType = LinkedList.class, typeHandler = CapturingHandler.class)
-        private List<String> strings;
+        private List<String>               strings;
         @Column(specialJavaType = LinkedList.class, typeHandler = CapturingHandler.class)
-        private List<Payload> beans;
+        private List<Payload>              beans;
         @Column(specialJavaType = LinkedHashMap.class, typeHandler = CapturingHandler.class)
         private Map<String, List<Payload>> nested;
         @Column(typeHandler = CapturingHandler.class)
-        private Envelope<List<Payload>> envelope;
+        private Envelope<List<Payload>>    envelope;
         @Column(typeHandler = CapturingHandler.class)
-        private List<Payload> defaultList;
+        private List<Payload>              defaultList;
         @Column(specialJavaType = StringList.class, typeHandler = CapturingHandler.class)
-        private List<String> fixedList;
+        private List<String>               fixedList;
         @Column(specialJavaType = LinkedList.class)
-        private List<String> implicit;
+        private List<String>               implicit;
         @Column(jdbcType = Types.VARCHAR, specialJavaType = LinkedList.class)
-        private List<String> implicitJdbc;
-        private List<String> autoList;
+        private List<String>               implicitJdbc;
+        private List<String>               autoList;
 
         public List<String> getJsonStrings() {
             return this.jsonStrings;

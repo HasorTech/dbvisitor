@@ -832,8 +832,8 @@ public class HashCommandTest extends AbstractJdbcTest {
                         r1.add(rs.getString(1));
                         r2.add(rs.getString("FIELD"));
                     }
-                    assert r1.equals(Arrays.asList("v1"));
-                    assert r2.equals(Arrays.asList("v1"));
+                    assert r1.equals(List.of("v1"));
+                    assert r2.equals(List.of("v1"));
                 }
             }
 

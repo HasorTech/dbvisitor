@@ -528,8 +528,7 @@ public abstract class AbstractSqlDialect extends AbstractBuilderDialect {
         this.args.clear();
         MergeSqlSegment s = new MergeSqlSegment();
 
-        if (this instanceof InsertSqlDialect) {
-            InsertSqlDialect idia = (InsertSqlDialect) this;
+        if (this instanceof InsertSqlDialect idia) {
             duplicateStrategy = duplicateStrategy == null ? DuplicateKeyStrategy.Into : duplicateStrategy;
             if (!idia.supportDuplicateStrategy(primaryKey, this.insertColNames, generatedColumns, duplicateStrategy)) {
                 throw new SQLFeatureNotSupportedException("insert strategy '" + duplicateStrategy + "' is not supported.");

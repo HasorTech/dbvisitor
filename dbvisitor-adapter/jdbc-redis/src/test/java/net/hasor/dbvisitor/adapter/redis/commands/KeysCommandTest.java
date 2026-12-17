@@ -415,7 +415,7 @@ public class KeysCommandTest extends AbstractJdbcTest {
                 }
             }
 
-            assert argList.equals(Arrays.asList("mykey"));
+            assert argList.equals(List.of("mykey"));
         } catch (SQLException e) {
             assert false;
         }
@@ -524,7 +524,7 @@ public class KeysCommandTest extends AbstractJdbcTest {
                 }
             }
 
-            assert argList.equals(Arrays.asList("mykey"));
+            assert argList.equals(List.of("mykey"));
         } catch (SQLException e) {
             assert false;
         }
@@ -566,8 +566,8 @@ public class KeysCommandTest extends AbstractJdbcTest {
         Map<String, ScanResult> paged = new HashMap<>();
         paged.put("0", new ScanResult("1", Arrays.asList("key1", "key2")));
         paged.put("1", new ScanResult("2", Arrays.asList("key3", "key4")));
-        paged.put("2", new ScanResult("3", Arrays.asList("key5")));
-        paged.put("3", new ScanResult("0", Arrays.asList("key6")));
+        paged.put("2", new ScanResult("3", List.of("key5")));
+        paged.put("3", new ScanResult("0", List.of("key6")));
         AtomicInteger scanCnt = new AtomicInteger();
 
         RedisCommandInterceptor.resetInterceptor();
@@ -610,8 +610,8 @@ public class KeysCommandTest extends AbstractJdbcTest {
         Map<String, ScanResult> paged = new HashMap<>();
         paged.put("0", new ScanResult("1", Arrays.asList("key1", "key2")));
         paged.put("1", new ScanResult("2", Arrays.asList("key3", "key4")));
-        paged.put("2", new ScanResult("3", Arrays.asList("key5")));
-        paged.put("3", new ScanResult("0", Arrays.asList("key6")));
+        paged.put("2", new ScanResult("3", List.of("key5")));
+        paged.put("3", new ScanResult("0", List.of("key6")));
         AtomicInteger scanCnt = new AtomicInteger();
 
         RedisCommandInterceptor.resetInterceptor();
@@ -665,7 +665,7 @@ public class KeysCommandTest extends AbstractJdbcTest {
             }
 
             assert argList.size() == 1;
-            assert argList.equals(Arrays.asList("mykey"));
+            assert argList.equals(List.of("mykey"));
         } catch (SQLException e) {
             assert false;
         }
@@ -690,7 +690,7 @@ public class KeysCommandTest extends AbstractJdbcTest {
             }
 
             assert argList.size() == 1;
-            assert argList.equals(Arrays.asList("mykey"));
+            assert argList.equals(List.of("mykey"));
         } catch (SQLException e) {
             assert false;
         }
@@ -715,7 +715,7 @@ public class KeysCommandTest extends AbstractJdbcTest {
             }
 
             assert argList.size() == 1;
-            assert argList.equals(Arrays.asList("mykey"));
+            assert argList.equals(List.of("mykey"));
         } catch (SQLException e) {
             assert false;
         }
@@ -740,7 +740,7 @@ public class KeysCommandTest extends AbstractJdbcTest {
             }
 
             assert argList.size() == 1;
-            assert argList.equals(Arrays.asList("mykey"));
+            assert argList.equals(List.of("mykey"));
         } catch (SQLException e) {
             assert false;
         }
@@ -761,7 +761,7 @@ public class KeysCommandTest extends AbstractJdbcTest {
                 assert stmt.executeUpdate("persist mykey") == 2;
             }
 
-            assert argList.equals(Arrays.asList("mykey"));
+            assert argList.equals(List.of("mykey"));
         } catch (SQLException e) {
             assert false;
         }
@@ -785,7 +785,7 @@ public class KeysCommandTest extends AbstractJdbcTest {
                 }
             }
 
-            assert argList.equals(Arrays.asList("mykey"));
+            assert argList.equals(List.of("mykey"));
         } catch (SQLException e) {
             assert false;
         }
@@ -809,7 +809,7 @@ public class KeysCommandTest extends AbstractJdbcTest {
                 }
             }
 
-            assert argList.equals(Arrays.asList("mykey"));
+            assert argList.equals(List.of("mykey"));
         } catch (SQLException e) {
             assert false;
         }

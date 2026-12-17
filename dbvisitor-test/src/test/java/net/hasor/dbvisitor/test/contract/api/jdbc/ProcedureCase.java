@@ -167,10 +167,10 @@ public abstract class ProcedureCase extends AbstractNxnContractTest {
                     CollectionUtils.asMap("p_name", "ProcAlice"));
 
             assertNotNull(result);
-            assertTrue(result.get("res") instanceof List);
+            assertInstanceOf(List.class, result.get("res"));
             List<?> users = (List<?>) result.get("res");
             assertEquals(1, users.size());
-            assertTrue(users.get(0) instanceof UserInfo);
+            assertInstanceOf(UserInfo.class, users.get(0));
             UserInfo user = (UserInfo) users.get(0);
             assertEquals("ProcAlice", user.getName());
             assertEquals(Integer.valueOf(25), user.getAge());
