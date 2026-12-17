@@ -13,9 +13,9 @@ import java.sql.Statement;
 import java.util.*;
 import java.util.concurrent.atomic.AtomicInteger;
 import net.hasor.cobble.StringUtils;
-import net.hasor.dbvisitor.dynamic.QueryType;
 import net.hasor.dbvisitor.dialect.BoundSql;
 import net.hasor.dbvisitor.dynamic.QueryContext;
+import net.hasor.dbvisitor.dynamic.QueryType;
 import net.hasor.dbvisitor.error.RuntimeSQLException;
 import net.hasor.dbvisitor.jdbc.core.JdbcTemplate;
 import net.hasor.dbvisitor.lambda.DuplicateKeyStrategy;
@@ -143,6 +143,18 @@ public abstract class AbstractInsert<R, T, P> extends BasicLambda<R, P> implemen
         this.insertValues.add(new InsertEntity(entityList, true));
         this.insertValuesCount.addAndGet(entityList.size());
         return this.getSelf();
+    }
+
+    @Override
+    protected Object dynamicTableEntity() {
+        if (this.insertValuesCount.get() == 1) {
+            for (InsertEntity group : this.insertValues) {
+                if (!group.objList.isEmpty()) {
+                    return group.objList.get(0);
+                }
+            }
+        }
+        return null;
     }
 
     protected String buildInsert(List<String> primaryKeys, List<String> insertColumns, Map<String, String> insertColumnTerms, List<String> generatedColumns, GeneratedKeyStrategy generatedStrategy, int insertRows) throws SQLException {

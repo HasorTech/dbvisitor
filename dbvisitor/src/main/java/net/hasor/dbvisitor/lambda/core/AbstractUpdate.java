@@ -12,9 +12,9 @@ import java.util.function.Function;
 import java.util.function.Predicate;
 import net.hasor.cobble.CollectionUtils;
 import net.hasor.cobble.StringUtils;
-import net.hasor.dbvisitor.dynamic.QueryType;
 import net.hasor.dbvisitor.dialect.BoundSql;
 import net.hasor.dbvisitor.dynamic.QueryContext;
+import net.hasor.dbvisitor.dynamic.QueryType;
 import net.hasor.dbvisitor.jdbc.core.JdbcTemplate;
 import net.hasor.dbvisitor.mapping.MappingRegistry;
 import net.hasor.dbvisitor.mapping.def.ColumnMapping;
@@ -124,6 +124,7 @@ public abstract class AbstractUpdate<R, T, P> extends BasicQueryCompare<R, T, P>
             keys.removeAll(this.primaryKeys);
         }
 
+        this.bindTableEntity(newValue);
         return this.updateToByCondition(keys, true, s -> {
             return tempData.containsKey(s) && condition.test(s);
         }, colName, tempData::get);
@@ -161,6 +162,7 @@ public abstract class AbstractUpdate<R, T, P> extends BasicQueryCompare<R, T, P>
             }
         }
 
+        this.bindTableEntity(newValue);
         return this.updateToByCondition(keys, true, s -> {
             return condition.test(s) && keys.contains(s);
         }, entityKeyMap::get, tempData::get);
@@ -190,6 +192,7 @@ public abstract class AbstractUpdate<R, T, P> extends BasicQueryCompare<R, T, P>
         }
 
         Function<String, String> colName = s -> this.allowUpdateProperties.get(s).getColumn();
+        this.bindTableEntity(newValue);
         return this.updateToByCondition(keys, true, condition, colName, createPropertyReaderFunc(newValue));
     }
 
@@ -225,6 +228,7 @@ public abstract class AbstractUpdate<R, T, P> extends BasicQueryCompare<R, T, P>
             keys.removeAll(this.primaryKeys);
         }
 
+        this.bindTableEntity(newValue);
         return this.updateToByCondition(keys, true, condition, entityKeyMap::get, newValue::get);
     }
 

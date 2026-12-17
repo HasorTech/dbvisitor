@@ -19,7 +19,6 @@ import java.util.concurrent.atomic.AtomicInteger;
 import javax.sql.DataSource;
 import net.hasor.dbvisitor.dialect.provider.H2Dialect;
 import net.hasor.dbvisitor.dynamic.QueryContext;
-import net.hasor.dbvisitor.dynamic.QueryType;
 import net.hasor.dbvisitor.dynamic.SqlArgSource;
 import net.hasor.dbvisitor.dynamic.SqlBuilder;
 import net.hasor.dbvisitor.dynamic.args.MapSqlArgSource;
@@ -33,7 +32,7 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 public class DynamicTableTest {
-    @Table(dynamicTable = "ORDERS_${tenantId % 4}")
+    @Table(dynamicTable = "ORDERS_${context.tenantId % 4}")
     public static class Row {
         @Column(value = "ID", primary = true)
         private int id;
@@ -47,7 +46,7 @@ public class DynamicTableTest {
         }
     }
 
-    @Table(dynamicCatalog = "DB_${region}", dynamicSchema = "APP_${tenantId}", dynamicTable = "@{macro,orders}", useDelimited = true)
+    @Table(dynamicCatalog = "DB_${context.region}", dynamicSchema = "APP_${context.tenantId}", dynamicTable = "@{macro,orders}", useDelimited = true)
     public static class Qualified extends Row {
     }
 
@@ -57,24 +56,113 @@ public class DynamicTableTest {
         public int id;
     }
 
-    @Table(value = "ORDERS", dynamicSchema = "APP_${tenantId}", catalog = "DB", useDelimited = true)
+    @Table(value = "ORDERS", dynamicSchema = "APP_${context.tenantId}", catalog = "DB", useDelimited = true)
     public static class TenantRow extends Row {
     }
 
-    @Table(catalog = "DB", dynamicCatalog = "DB_${tenantId}")
+    @Table(catalog = "DB", dynamicCatalog = "DB_${context.tenantId}")
     public static class CatalogConflict {
     }
 
-    @Table(schema = "APP", dynamicSchema = "APP_${tenantId}")
+    @Table(schema = "APP", dynamicSchema = "APP_${context.tenantId}")
     public static class SchemaConflict {
     }
 
-    @Table(table = "ORDERS", dynamicTable = "ORDERS_${tenantId}")
+    @Table(table = "ORDERS", dynamicTable = "ORDERS_${context.tenantId}")
     public static class TableConflict {
     }
 
-    @Table(value = "ORDERS", dynamicTable = "ORDERS_${tenantId}")
+    @Table(value = "ORDERS", dynamicTable = "ORDERS_${context.tenantId}")
     public static class AliasConflict {
+    }
+
+    @Table(dynamicTable = "USERS_${this.name}")
+    public static class User {
+        @Column(primary = true)
+        private int    id;
+        private String name;
+        private String label;
+
+        public int getId() {
+            return this.id;
+        }
+
+        public void setId(int id) {
+            this.id = id;
+        }
+
+        public String getName() {
+            return this.name;
+        }
+
+        public void setName(String name) {
+            this.name = name;
+        }
+
+        public String getLabel() {
+            return this.label;
+        }
+
+        public void setLabel(String label) {
+            this.label = label;
+        }
+    }
+
+    @Test
+    public void singleEntityAndMapReachDynamicTable() throws Exception {
+        try (Connection conn = DriverManager.getConnection("jdbc:h2:mem:entity_route")) {
+            conn.createStatement().execute("create table USERS_EU(id int primary key, name varchar, label varchar)");
+            var base = new Configuration().newSession(conn).createBaseMapper(User.class);
+            User user = new User();
+            user.id = 1;
+            user.name = "EU";
+            user.label = "first";
+            assertEquals(1, base.insert(user));
+            assertEquals(1, base.countBySample(user));
+            user.label = "second";
+            assertEquals(1, base.update(user));
+            assertEquals("second", base.loadBy(user).label);
+            assertEquals(1, base.delete(user));
+            assertEquals(1, base.upsert(user));
+            assertEquals(1, base.upsert(user));
+            assertEquals(1, base.delete(user));
+
+            Map<String, Object> row = Map.of("id", 2, "name", "EU", "label", "third");
+            assertEquals(1, base.insert().asMap().applyMap(row).executeSumResult());
+            assertEquals(1, base.query().eqBySampleMap(row).queryForCount());
+            assertEquals(1, base.updateByMap(Map.of("id", 2, "name", "EU", "label", "fourth")));
+            assertEquals("fourth", base.loadBy(row).label);
+            assertEquals(1, base.deleteByMap(row));
+            assertEquals(1, base.upsertByMap(row));
+            assertEquals(1, base.upsertByMap(row));
+            assertEquals(1, base.deleteByMap(row));
+        }
+    }
+
+    @Test
+    public void missingOrAmbiguousEntityCannotRouteByName() throws Exception {
+        var lambda = new LambdaTemplate((DataSource) null, Options.of().dialect(H2Dialect.DEFAULT));
+        User eu = new User();
+        eu.name = "EU";
+        User us = new User();
+        us.name = "US";
+        var query = lambda.query(User.class).eqBySample(eu);
+        assertTrue(query.getBoundSql().getSqlString().contains("USERS_EU"));
+        assertThrows(SQLException.class, () -> query.eqBySample(us).getBoundSql());
+        assertThrows(SQLException.class, () -> query.reset().getBoundSql());
+        assertTrue(query.reset().eqBySample(us).getBoundSql().getSqlString().contains("USERS_US"));
+        assertThrows(SQLException.class, () -> lambda.insert(User.class).applyEntity(eu, us).getBoundSql());
+    }
+
+    @Test
+    public void useContextWhenThereIsNoEntity() throws Exception {
+        Configuration config = new Configuration(Options.of().dialect(H2Dialect.DEFAULT).dynamicTableArgSource(() -> new MapSqlArgSource(Map.of("region", "EU", "tenantId", 7, "command", "SHADOW"))));
+        config.addMacro("orders", "ORDERS_${this == null ? context.tenantId : this.id}_${context.command}");
+        var lambda = config.newLambda((DataSource) null);
+        assertTrue(lambda.query(Qualified.class).getBoundSql().getSqlString().contains("ORDERS_7_SELECT"));
+        assertTrue(lambda.insert(Qualified.class).applyMap(Map.of("id", 8)).getBoundSql().getSqlString().contains("ORDERS_8_INSERT"));
+        config.addMacro("orders", "ORDERS_${tenantId}");
+        assertThrows(SQLException.class, () -> lambda.query(Qualified.class).getBoundSql());
     }
 
     @Test
@@ -104,7 +192,7 @@ public class DynamicTableTest {
             String xml = """
                     <!DOCTYPE mapper PUBLIC "-//dbvisitor.net//DTD Mapper 1.0//EN" "https://www.dbvisitor.net/schema/dbvisitor-mapper.dtd">
                     <mapper namespace="conflict">
-                        <entity type="%s" catalog="DB" schema="APP" table="ORDERS" %s="name_${tenantId}"/>
+                        <entity type="%s" catalog="DB" schema="APP" table="ORDERS" %s="name_${context.tenantId}"/>
                     </mapper>
                     """.formatted(Row.class.getName(), dynamic);
             var registry = new Configuration().getMappingRegistry();
@@ -159,7 +247,7 @@ public class DynamicTableTest {
     public void qualifiedNamesUseOneSourceAndOriginalMapping() throws Exception {
         AtomicInteger calls = new AtomicInteger();
         Configuration config = new Configuration();
-        config.addMacro("orders", "${table}_${operation}_${entityType.simpleName}");
+        config.addMacro("orders", "${context.table}_${context.command}_${context.entityType.simpleName}");
         MapSqlArgSource source = new MapSqlArgSource(Map.of("tenantId", 5, "region", "EU", "table", "SHADOW"));
         config.setOptions(Options.of().dialect(H2Dialect.DEFAULT).dynamicTableArgSource(() -> {
             calls.incrementAndGet();
@@ -169,21 +257,23 @@ public class DynamicTableTest {
         assertSame(config.getOptions(), lambda.getRegistry().getGlobalOptions());
         var query = lambda.query(Qualified.class);
         assertEquals(0, calls.get());
-        assertTrue(query.getBoundSql().getSqlString().contains("\"DB_EU\".\"APP_5\".\"Qualified_Select_Qualified\""));
+        assertTrue(query.getBoundSql().getSqlString().contains("\"DB_EU\".\"APP_5\".\"Qualified_SELECT_Qualified\""));
         assertEquals(1, calls.get());
         assertEquals("SHADOW", source.getValue("table"));
-        assertTrue(lambda.delete(Qualified.class).allowEmptyWhere().getBoundSql().getSqlString().contains("Qualified_Delete_Qualified"));
+        assertTrue(lambda.delete(Qualified.class).allowEmptyWhere().getBoundSql().getSqlString().contains("Qualified_DELETE_Qualified"));
         assertEquals(2, calls.get());
     }
 
     @Test
-    public void operationEnumRoutesReadsAndWrites() throws Exception {
+    public void commandRoutesReadsAndWrites() throws Exception {
         Configuration config = new Configuration(Options.of().dialect(H2Dialect.DEFAULT));
-        config.addMacro("orders", "${operation == @net.hasor.dbvisitor.dynamic.QueryType@Select ? 'READ_ORDERS' : 'WRITE_ORDERS'}");
+        config.addMacro("orders", "${context.command == 'SELECT' ? 'READ_ORDERS' : 'WRITE_ORDERS'}");
         config.getOptions().dynamicTableArgSource(() -> new MapSqlArgSource(Map.of("tenantId", 5, "region", "EU")));
         LambdaTemplate lambda = config.newLambda((DataSource) null);
         assertTrue(lambda.query(Qualified.class).getBoundSql().getSqlString().contains("READ_ORDERS"));
         assertTrue(lambda.delete(Qualified.class).allowEmptyWhere().getBoundSql().getSqlString().contains("WRITE_ORDERS"));
+        config.addMacro("orders", "${context.command.equalsIgnoreCase('Select') ? 'READ_ORDERS' : 'WRITE_ORDERS'}");
+        assertTrue(lambda.query(Qualified.class).getBoundSql().getSqlString().contains("READ_ORDERS"));
     }
 
     @Test
@@ -192,19 +282,19 @@ public class DynamicTableTest {
         String xml = """
                 <!DOCTYPE mapper PUBLIC "-//dbvisitor.net//DTD Mapper 1.0//EN" "https://www.dbvisitor.net/schema/dbvisitor-mapper.dtd">
                 <mapper namespace="archive">
-                    <entity type="%s" schema="BASE" dynamicTable="LOG_${operation}" useDelimited="true">
+                    <entity type="%s" schema="BASE" dynamicTable="LOG_${context.command}" useDelimited="true">
                         <mapping column="ID" property="id"/>
                     </entity>
                 </mapper>
                 """.formatted(Row.class.getName());
         config.getMappingRegistry().loadMapping("archive", new ByteArrayInputStream(xml.getBytes(StandardCharsets.UTF_8)));
         try (Connection conn = DriverManager.getConnection("jdbc:h2:mem:archive")) {
-            conn.createStatement().execute("create schema BASE; create table BASE.\"LOG_Select\"(ID int); insert into BASE.\"LOG_Select\" values (77)");
+            conn.createStatement().execute("create schema BASE; create table BASE.\"LOG_SELECT\"(ID int); insert into BASE.\"LOG_SELECT\" values (77)");
             var base = config.newSession(conn).createBaseMapper(Row.class, "archive");
             assertEquals(77, base.query().queryForObject().getId());
-            assertTrue(base.update().eq("id", 1).updateTo(Row::getId, 2).getBoundSql().getSqlString().contains("LOG_Update"));
-            assertTrue(base.insert().applyMap(Map.of("id", 1)).getBoundSql().getSqlString().contains("LOG_Insert"));
-            assertTrue(base.delete().eq("id", 1).getBoundSql().getSqlString().contains("LOG_Delete"));
+            assertTrue(base.update().eq("id", 1).updateTo(Row::getId, 2).getBoundSql().getSqlString().contains("LOG_UPDATE"));
+            assertTrue(base.insert().applyMap(Map.of("id", 1)).getBoundSql().getSqlString().contains("LOG_INSERT"));
+            assertTrue(base.delete().eq("id", 1).getBoundSql().getSqlString().contains("LOG_DELETE"));
         }
     }
 
@@ -271,13 +361,16 @@ public class DynamicTableTest {
         config.addSqlRule("shard", new SqlRule() {
             @Override
             public boolean test(SqlArgSource data, QueryContext context, String activeExpr) {
-                return data.hasValue(activeExpr);
+                return ((SqlArgSource) data.getValue("context")).hasValue(activeExpr);
             }
 
             @Override
             public void executeRule(SqlArgSource data, QueryContext context, SqlBuilder builder, String activeExpr, String ruleValue) {
-                assertSame(QueryType.Select, data.getValue("operation"));
-                builder.appendSql(data.getValue(activeExpr) + "_" + data.getValue("tenantId"));
+                SqlArgSource bindings = (SqlArgSource) data.getValue("context");
+                assertFalse(data.hasValue("tenantId"));
+                assertFalse(data.hasValue("operation"));
+                assertEquals("SELECT", bindings.getValue("command"));
+                builder.appendSql(bindings.getValue(activeExpr) + "_" + bindings.getValue("tenantId"));
             }
         });
         var lambda = config.newLambda((DataSource) null);
@@ -295,7 +388,7 @@ public class DynamicTableTest {
         assertThrows(SQLException.class, () -> lambda.query(Row.class).getBoundSql());
         Configuration config = new Configuration(Options.of().dialect(H2Dialect.DEFAULT).dynamicTableArgSource(() -> new MapSqlArgSource(Map.of("region", "EU", "tenantId", 3))));
         var query = config.newLambda((DataSource) null).query(Qualified.class);
-        for (String bad : new String[] { "ORDERS_#{tenantId}", "a.b", "a --", "a;drop table b", "${null}", "@{iftext,false,ORDERS}" }) {
+        for (String bad : new String[] { "ORDERS_#{context.tenantId}", "a.b", "a --", "a;drop table b", "${null}", "@{iftext,false,ORDERS}" }) {
             config.addMacro("orders", bad);
             assertThrows(SQLException.class, query::getBoundSql, bad);
         }

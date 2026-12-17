@@ -40,14 +40,42 @@ import net.hasor.dbvisitor.types.TypeHandlerRegistry;
  */
 public abstract class BasicQueryCompare<R, T, P> extends BasicLambda<R, P> implements QueryCompare<R, T, P> {
     private ConditionLogic nextLogic = ConditionLogic.AND;
+    private Object         tableEntity;
+    private Object         sampleEntity;
+    private boolean        multipleSamples;
 
     public BasicQueryCompare(Class<?> exampleType, TableMapping<?> tableMapping, MappingRegistry registry, JdbcTemplate jdbc, QueryContext ctx) {
         super(exampleType, tableMapping, registry, jdbc, ctx);
     }
 
+    /** 保留 Mapper 的原始实体或更新对象，优先于 WHERE 条件中的样本。 */
+    public final void bindTableEntity(Object entity) {
+        if (this.getTableMapping().getDynamicTable() != null) {
+            this.tableEntity = entity;
+        }
+    }
+
+    private void bindSample(Object sample) {
+        if (this.getTableMapping().getDynamicTable() != null) {
+            this.multipleSamples |= this.sampleEntity != null && this.sampleEntity != sample;
+            this.sampleEntity = sample;
+        }
+    }
+
+    @Override
+    protected Object dynamicTableEntity() {
+        if (this.tableEntity != null) {
+            return this.tableEntity;
+        }
+        return this.multipleSamples ? null : this.sampleEntity;
+    }
+
     @Override
     public R reset() {
         super.reset();
+        this.tableEntity = null;
+        this.sampleEntity = null;
+        this.multipleSamples = false;
         this.nextLogic = ConditionLogic.AND;
         return this.getSelf();
     }
@@ -365,6 +393,7 @@ public abstract class BasicQueryCompare<R, T, P> extends BasicLambda<R, P> imple
             return this.eqBySampleMap((Map<String, Object>) sample);
         }
 
+        this.bindSample(sample);
         final List<Tuple> condition = new ArrayList<>();
         for (ColumnMapping property : this.getTableMapping().getProperties()) {
             if (property.getHandler().get(sample) != null) {
@@ -393,6 +422,7 @@ public abstract class BasicQueryCompare<R, T, P> extends BasicLambda<R, P> imple
         }
 
         TableMapping<?> tableMapping = this.getTableMapping();
+        this.bindSample(sample);
         final List<Tuple> condition = new ArrayList<>();
         if (!tableMapping.getProperties().isEmpty()) {
             // use column def.

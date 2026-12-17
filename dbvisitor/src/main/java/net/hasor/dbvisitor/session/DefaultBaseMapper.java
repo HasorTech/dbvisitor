@@ -16,6 +16,7 @@ import net.hasor.cobble.function.Property;
 import net.hasor.dbvisitor.error.RuntimeSQLException;
 import net.hasor.dbvisitor.jdbc.JdbcOperations;
 import net.hasor.dbvisitor.lambda.*;
+import net.hasor.dbvisitor.lambda.core.BasicQueryCompare;
 import net.hasor.dbvisitor.lambda.core.OrderNullsStrategy;
 import net.hasor.dbvisitor.lambda.core.OrderType;
 import net.hasor.dbvisitor.mapper.BaseMapper;
@@ -89,6 +90,13 @@ class DefaultBaseMapper implements BaseMapper<Object> {
         return this.tabMapping;
     }
 
+    private <R> R withTableEntity(R command, Object entity) {
+        if (command instanceof BasicQueryCompare<?, ?, ?> builder) {
+            builder.bindTableEntity(entity);
+        }
+        return command;
+    }
+
     protected List<ColumnMapping> foundPrimaryKey() {
         return this.getMapping().getProperties().stream().filter(ColumnMapping::isPrimaryKey).collect(Collectors.toList());
     }
@@ -147,9 +155,10 @@ class DefaultBaseMapper implements BaseMapper<Object> {
 
         try {
             TableMapping<Object> tableMapping = this.getMapping();
-            return update.updateRowUsingMap(copy, property -> {
+            update.updateRowUsingMap(copy, property -> {
                 return !tableMapping.getPropertyByName(property).isPrimaryKey();
-            }).doUpdate();
+            });
+            return this.withTableEntity(update, entity).doUpdate();
         } catch (SQLException e) {
             throw new RuntimeSQLException(e);
         }
@@ -215,9 +224,10 @@ class DefaultBaseMapper implements BaseMapper<Object> {
 
         try {
             TableMapping<Object> tableMapping = this.getMapping();
-            return update.updateToSampleMap(copy, property -> {
+            update.updateToSampleMap(copy, property -> {
                 return !tableMapping.getPropertyByName(property).isPrimaryKey();
-            }).doUpdate();
+            });
+            return this.withTableEntity(update, sample).doUpdate();
         } catch (SQLException e) {
             throw new RuntimeSQLException(e);
         }
@@ -238,7 +248,7 @@ class DefaultBaseMapper implements BaseMapper<Object> {
             throw new UnsupportedOperationException(entityType() + " missing primary key.");
         }
 
-        EntityQuery<Object> query = this.query();
+        EntityQuery<Object> query = this.withTableEntity(this.query(), entity);
         EntityUpdate<Object> update = this.update();
         for (ColumnMapping pk : pks) {
             query.and().eq(pk.getProperty(), pk.getHandler().get(entity));
@@ -276,7 +286,7 @@ class DefaultBaseMapper implements BaseMapper<Object> {
             throw new UnsupportedOperationException(entityType() + " missing primary key.");
         }
 
-        EntityQuery<Object> query = this.query();
+        EntityQuery<Object> query = this.withTableEntity(this.query(), entity);
         EntityUpdate<Object> update = this.update();
         for (ColumnMapping pk : pks) {
             String key = pk.getProperty();
@@ -294,9 +304,10 @@ class DefaultBaseMapper implements BaseMapper<Object> {
                 return this.insert().applyEntity(entity).executeSumResult();
             } else {
                 TableMapping<Object> tableMapping = this.getMapping();
-                return update.updateRowUsingMap(copy, property -> {
+                update.updateRowUsingMap(copy, property -> {
                     return !tableMapping.getPropertyByName(property).isPrimaryKey();
-                }).doUpdate();
+                });
+                return this.withTableEntity(update, entity).doUpdate();
             }
         } catch (SQLException e) {
             throw new RuntimeSQLException(e);
@@ -318,7 +329,7 @@ class DefaultBaseMapper implements BaseMapper<Object> {
             throw new UnsupportedOperationException(entityType() + " missing primary key.");
         }
 
-        EntityDelete<Object> delete = this.delete();
+        EntityDelete<Object> delete = this.withTableEntity(this.delete(), entity);
         for (ColumnMapping pk : pks) {
             delete.and().eq(pk.getProperty(), pk.getHandler().get(entity));
         }
@@ -340,7 +351,7 @@ class DefaultBaseMapper implements BaseMapper<Object> {
             throw new UnsupportedOperationException(entityType() + " missing primary key.");
         }
 
-        EntityDelete<Object> delete = this.delete();
+        EntityDelete<Object> delete = this.withTableEntity(this.delete(), entity);
         boolean missingPrimary = false;
         for (ColumnMapping pk : pks) {
             String key = pk.getProperty();
@@ -563,7 +574,7 @@ class DefaultBaseMapper implements BaseMapper<Object> {
             throw new UnsupportedOperationException(entityType() + " missing primary key.");
         }
 
-        EntityQuery<Object> query = this.query();
+        EntityQuery<Object> query = this.withTableEntity(this.query(), refData);
         if (refData instanceof Map<?, ?> refMap) {
             boolean missingPrimary = false;
             for (ColumnMapping pk : pks) {
@@ -672,7 +683,7 @@ class DefaultBaseMapper implements BaseMapper<Object> {
             throw new NullPointerException("sample is null.");
         }
 
-        EntityQuery<Object> query = this.query();
+        EntityQuery<Object> query = this.withTableEntity(this.query(), sample);
         if (sample instanceof Map<?, ?> refMap) {
             if (!refMap.isEmpty()) {
                 for (ColumnMapping mapping : this.getMapping().getProperties()) {

@@ -7,14 +7,11 @@
  */
 package net.hasor.dbvisitor.lambda.core;
 import java.sql.SQLException;
+import java.util.Locale;
 import java.util.function.Supplier;
 import java.util.regex.Pattern;
-import net.hasor.dbvisitor.dynamic.QueryType;
 import net.hasor.dbvisitor.dialect.SqlCommandBuilder;
-import net.hasor.dbvisitor.dynamic.DynamicSql;
-import net.hasor.dbvisitor.dynamic.QueryContext;
-import net.hasor.dbvisitor.dynamic.SqlArgSource;
-import net.hasor.dbvisitor.dynamic.SqlBuilder;
+import net.hasor.dbvisitor.dynamic.*;
 import net.hasor.dbvisitor.dynamic.args.BindSqlArgSource;
 import net.hasor.dbvisitor.dynamic.args.StackSqlArgSource;
 import net.hasor.dbvisitor.mapping.def.DynamicTableDef;
@@ -27,13 +24,13 @@ public final class DynamicTableName {
     private final        String  schema;
     private final        String  table;
 
-    DynamicTableName(TableMapping<?> mapping, DynamicTableDef dynamic, QueryType operation, Supplier<SqlArgSource> supplier, QueryContext context) throws SQLException {
+    DynamicTableName(TableMapping<?> mapping, DynamicTableDef dynamic, QueryType command, Object entity, Supplier<SqlArgSource> supplier, QueryContext context) throws SQLException {
         SqlArgSource business = supplier == null ? new BindSqlArgSource() : supplier.get();
         if (business == null) {
             throw new SQLException("Dynamic table argument source returned null.");
         }
 
-        StackSqlArgSource args = new StackSqlArgSource(business) {
+        StackSqlArgSource bindings = new StackSqlArgSource(business) {
             @Override
             public Object getValue(String name) {
                 if (!hasValue(name)) {
@@ -46,17 +43,28 @@ public final class DynamicTableName {
                 return value;
             }
         };
+        BindSqlArgSource args = new BindSqlArgSource() {
+            @Override
+            public Object getValue(String name) {
+                if (!hasValue(name)) {
+                    throw new IllegalArgumentException("Unknown dynamic table variable: " + name);
+                }
+                return super.getValue(name);
+            }
+        };
         try {
-            args.putValue("catalog", mapping.getCatalog());
-            args.putValue("schema", mapping.getSchema());
-            args.putValue("table", mapping.getTable());
-            args.putValue("entityType", mapping.entityType());
-            args.putValue("operation", operation);
+            bindings.putValue("catalog", mapping.getCatalog());
+            bindings.putValue("schema", mapping.getSchema());
+            bindings.putValue("table", mapping.getTable());
+            bindings.putValue("entityType", mapping.entityType());
+            bindings.putValue("command", command.name().toUpperCase(Locale.ROOT));
+            args.putValue("context", bindings);
+            args.putValue("this", entity);
             this.catalog = resolve("catalog", mapping.getCatalog(), dynamic.getCatalog(), args, context);
             this.schema = resolve("schema", mapping.getSchema(), dynamic.getSchema(), args, context);
             this.table = resolve("table", mapping.getTable(), dynamic.getTable(), args, context);
         } finally {
-            args.cleanupParameters();
+            bindings.cleanupParameters();
         }
     }
 

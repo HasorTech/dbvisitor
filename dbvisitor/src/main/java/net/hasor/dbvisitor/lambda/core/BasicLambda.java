@@ -12,13 +12,13 @@ import net.hasor.cobble.StringUtils;
 import net.hasor.cobble.logging.Logger;
 import net.hasor.cobble.logging.LoggerFactory;
 import net.hasor.cobble.ref.LinkedCaseInsensitiveMap;
-import net.hasor.dbvisitor.dynamic.QueryType;
 import net.hasor.dbvisitor.dialect.BoundSql;
 import net.hasor.dbvisitor.dialect.SqlCommandBuilder;
 import net.hasor.dbvisitor.dialect.SqlDialect;
 import net.hasor.dbvisitor.dialect.SqlDialectRegister;
 import net.hasor.dbvisitor.dialect.provider.DefaultSqlDialect;
 import net.hasor.dbvisitor.dynamic.QueryContext;
+import net.hasor.dbvisitor.dynamic.QueryType;
 import net.hasor.dbvisitor.jdbc.ConnectionCallback;
 import net.hasor.dbvisitor.jdbc.core.JdbcTemplate;
 import net.hasor.dbvisitor.mapping.MappingRegistry;
@@ -76,12 +76,17 @@ public abstract class BasicLambda<R, P> {
         this.cmdBuilder.setTable(tableMapping.getCatalog(), tableMapping.getSchema(), tableMapping.getTable());
     }
 
+    /** 动态表名表达式中的 this，没有单个实体时为 null。 */
+    protected Object dynamicTableEntity() {
+        return null;
+    }
+
     protected final DynamicTableName resolveDynamicTable(QueryType operation) throws SQLException {
         DynamicTableDef dynamic = this.tableMapping.getDynamicTable();
         if (dynamic == null || this.isFreedom()) {
             return null;
         }
-        return new DynamicTableName(this.tableMapping, dynamic, operation, this.registry.getGlobalOptions().getDynamicTableArgSource(), this.queryContext);
+        return new DynamicTableName(this.tableMapping, dynamic, operation, this.dynamicTableEntity(), this.registry.getGlobalOptions().getDynamicTableArgSource(), this.queryContext);
     }
 
     protected final void applyDynamicTable(QueryType operation) throws SQLException {
