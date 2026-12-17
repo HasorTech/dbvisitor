@@ -115,7 +115,7 @@ public class Session extends JdbcAccessor implements Closeable {
         if (entity == null) {
             entity = this.configuration.loadEntityToSpace(entityType);
         }
-        return (BaseMapper<T>) new DefaultBaseMapper((TableMapping<Object>) entity, this);
+        return (BaseMapper<T>) new DefaultBaseMapper((TableMapping<Object>) entity, this, null);
     }
 
     public <T> BaseMapper<T> createBaseMapper(Class<T> entityType, String namespace) {
@@ -123,7 +123,7 @@ public class Session extends JdbcAccessor implements Closeable {
         if (entity == null) {
             entity = this.configuration.loadEntityToSpace(entityType, namespace);
         }
-        return (BaseMapper<T>) new DefaultBaseMapper((TableMapping<Object>) entity, this);
+        return (BaseMapper<T>) new DefaultBaseMapper((TableMapping<Object>) entity, this, namespace);
     }
 
     public <T> T createMapper(Class<T> mapperType) throws Exception {
@@ -137,15 +137,18 @@ public class Session extends JdbcAccessor implements Closeable {
             Class<?>[] generics = type.resolveGenerics(Object.class);
             Class<?> entityType = generics[0];
 
+            String entitySpace = space;
             TableMapping<?> entity = this.configuration.findBySpace(space, entityType);
             if (entity == null) {
                 entity = this.configuration.findByEntity(entityType);
                 if (entity == null) {
                     entity = this.configuration.loadEntityToSpace(entityType, space);
+                } else {
+                    entitySpace = null;
                 }
             }
 
-            baseMapper = new DefaultBaseMapper((TableMapping<Object>) entity, this);
+            baseMapper = new DefaultBaseMapper((TableMapping<Object>) entity, this, entitySpace);
         }
 
         ClassLoader classLoader = this.configuration.getClassLoader();

@@ -15,6 +15,7 @@ import javax.sql.DataSource;
 import net.hasor.dbvisitor.dynamic.QueryContext;
 import net.hasor.dbvisitor.error.RuntimeSQLException;
 import net.hasor.dbvisitor.jdbc.DynamicConnection;
+import net.hasor.dbvisitor.jdbc.core.JdbcQueryContext;
 import net.hasor.dbvisitor.jdbc.core.JdbcTemplate;
 import net.hasor.dbvisitor.lambda.support.entity.EntityDeleteImpl;
 import net.hasor.dbvisitor.lambda.support.entity.EntityInsertImpl;
@@ -76,7 +77,7 @@ public class LambdaTemplate implements LambdaOperations {
     public LambdaTemplate(final DataSource dataSource, MappingRegistry registry, QueryContext ctx) throws SQLException {
         this.registry = Objects.requireNonNull(registry, "registry is null.");
         this.jdbc = (dataSource == null) ? null : new JdbcTemplate(dataSource, registry, ctx);
-        this.queryContext = ctx;
+        this.queryContext = resolveContext(ctx);
     }
 
     /**
@@ -108,7 +109,7 @@ public class LambdaTemplate implements LambdaOperations {
     public LambdaTemplate(final Connection conn, MappingRegistry registry, QueryContext ctx) throws SQLException {
         this.registry = Objects.requireNonNull(registry, "registry is null.");
         this.jdbc = (conn == null) ? null : new JdbcTemplate(conn, registry, ctx);
-        this.queryContext = ctx;
+        this.queryContext = resolveContext(ctx);
     }
 
     /**
@@ -140,7 +141,7 @@ public class LambdaTemplate implements LambdaOperations {
     public LambdaTemplate(final DynamicConnection dynamicConn, MappingRegistry registry, QueryContext ctx) throws SQLException {
         this.registry = Objects.requireNonNull(registry, "registry is null.");
         this.jdbc = (dynamicConn == null) ? null : new JdbcTemplate(dynamicConn, registry, ctx);
-        this.queryContext = ctx;
+        this.queryContext = resolveContext(ctx);
     }
 
     /**
@@ -152,6 +153,13 @@ public class LambdaTemplate implements LambdaOperations {
         this.registry = jdbc.getRegistry();
         this.jdbc = Objects.requireNonNull(jdbc, "jdbc is null.");
         this.queryContext = jdbc.getQueryContext();
+    }
+
+    private QueryContext resolveContext(QueryContext context) {
+        if (context != null) {
+            return context;
+        }
+        return this.jdbc != null ? this.jdbc.getQueryContext() : new JdbcQueryContext(this.registry);
     }
 
     public JdbcTemplate jdbc() {

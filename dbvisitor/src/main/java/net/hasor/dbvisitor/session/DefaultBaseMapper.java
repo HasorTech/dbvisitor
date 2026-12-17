@@ -15,10 +15,7 @@ import net.hasor.cobble.BeanUtils;
 import net.hasor.cobble.function.Property;
 import net.hasor.dbvisitor.error.RuntimeSQLException;
 import net.hasor.dbvisitor.jdbc.JdbcOperations;
-import net.hasor.dbvisitor.lambda.EntityDelete;
-import net.hasor.dbvisitor.lambda.EntityQuery;
-import net.hasor.dbvisitor.lambda.EntityUpdate;
-import net.hasor.dbvisitor.lambda.LambdaTemplate;
+import net.hasor.dbvisitor.lambda.*;
 import net.hasor.dbvisitor.lambda.core.OrderNullsStrategy;
 import net.hasor.dbvisitor.lambda.core.OrderType;
 import net.hasor.dbvisitor.mapper.BaseMapper;
@@ -37,8 +34,10 @@ class DefaultBaseMapper implements BaseMapper<Object> {
     private final Class<Object>        entityType;
     private final Session              session;
     private final TableMapping<Object> tabMapping;
+    private final String               namespace;
 
-    DefaultBaseMapper(TableMapping<Object> tabMapping, Session session) {
+    DefaultBaseMapper(TableMapping<Object> tabMapping, Session session, String namespace) {
+        this.namespace = namespace;
         this.entityType = tabMapping.entityType();
         this.session = session;
         this.tabMapping = tabMapping;
@@ -54,6 +53,26 @@ class DefaultBaseMapper implements BaseMapper<Object> {
     @Override
     public LambdaTemplate lambda() {
         return this.session.lambda();
+    }
+
+    @Override
+    public EntityInsert<Object> insert() {
+        return lambda().insert(entityType(), this.namespace);
+    }
+
+    @Override
+    public EntityQuery<Object> query() {
+        return lambda().query(entityType(), this.namespace);
+    }
+
+    @Override
+    public EntityUpdate<Object> update() {
+        return lambda().update(entityType(), this.namespace);
+    }
+
+    @Override
+    public EntityDelete<Object> delete() {
+        return lambda().delete(entityType(), this.namespace);
     }
 
     @Override

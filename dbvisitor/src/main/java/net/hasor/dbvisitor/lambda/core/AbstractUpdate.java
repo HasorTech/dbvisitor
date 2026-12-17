@@ -12,6 +12,7 @@ import java.util.function.Function;
 import java.util.function.Predicate;
 import net.hasor.cobble.CollectionUtils;
 import net.hasor.cobble.StringUtils;
+import net.hasor.dbvisitor.dynamic.QueryType;
 import net.hasor.dbvisitor.dialect.BoundSql;
 import net.hasor.dbvisitor.dynamic.QueryContext;
 import net.hasor.dbvisitor.jdbc.core.JdbcTemplate;
@@ -323,6 +324,7 @@ public abstract class AbstractUpdate<R, T, P> extends BasicQueryCompare<R, T, P>
         if (!this.cmdBuilder.hasUpdateSet()) {
             throw new IllegalStateException("there nothing to update.");
         } else {
+            this.applyDynamicTable(QueryType.Update);
             return this.cmdBuilder.buildUpdate(isQualifier(), this.allowEmptyWhere);
         }
     }

@@ -13,7 +13,7 @@ import java.net.URL;
 import java.util.HashMap;
 import java.util.Map;
 import net.hasor.cobble.ref.LinkedCaseInsensitiveMap;
-import net.hasor.dbvisitor.mapper.def.QueryType;
+import net.hasor.dbvisitor.dynamic.QueryType;
 import org.junit.jupiter.api.Test;
 
 /**

@@ -6,7 +6,9 @@
  * https://www.apache.org/licenses/LICENSE-2.0
  */
 package net.hasor.dbvisitor.mapping;
+import java.util.function.Supplier;
 import net.hasor.dbvisitor.dialect.SqlDialect;
+import net.hasor.dbvisitor.dynamic.SqlArgSource;
 
 /**
  * <resultMap> or <mapper>
@@ -14,20 +16,22 @@ import net.hasor.dbvisitor.dialect.SqlDialect;
  * @version 2021-06-21
  */
 public class Options {
-    private String     catalog;
-    private String     schema;
-    private Boolean    autoMapping;
-    private Boolean    mapUnderscoreToCamelCase;
-    private Boolean    caseInsensitive;
-    private Boolean    useDelimited;
-    private SqlDialect dialect;
-    private Boolean    ignoreNonExistStatement;
+    private String                 catalog;
+    private String                 schema;
+    private Boolean                autoMapping;
+    private Boolean                mapUnderscoreToCamelCase;
+    private Boolean                caseInsensitive;
+    private Boolean                useDelimited;
+    private SqlDialect             dialect;
+    private Boolean                ignoreNonExistStatement;
+    private Supplier<SqlArgSource> dynamicTableArgSource;
 
     public Options() {
     }
 
     public Options(Options options) {
         if (options != null) {
+            this.dynamicTableArgSource = options.dynamicTableArgSource;
             this.catalog = options.catalog;
             this.schema = options.schema;
             this.autoMapping = options.autoMapping;
@@ -57,6 +61,20 @@ public class Options {
                 this.ignoreNonExistStatement + "," +//
                 dialect;
         return "Options[" + key + "]";
+    }
+
+    /** 每次构建动态表命令时取得一份业务参数，批量写入共用同一份。 */
+    public Supplier<SqlArgSource> getDynamicTableArgSource() {
+        return this.dynamicTableArgSource;
+    }
+
+    public void setDynamicTableArgSource(Supplier<SqlArgSource> source) {
+        this.dynamicTableArgSource = source;
+    }
+
+    public Options dynamicTableArgSource(Supplier<SqlArgSource> source) {
+        this.setDynamicTableArgSource(source);
+        return this;
     }
 
     public String getCatalog() {

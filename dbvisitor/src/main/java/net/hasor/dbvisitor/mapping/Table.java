@@ -33,6 +33,15 @@ public @interface Table {
     /** 表名，为空的话表示采用类名为表名 see: {@link #value()} */
     String table() default "";
 
+    /** 动态 catalog 表达式，与 catalog 互斥。 */
+    String dynamicCatalog() default "";
+
+    /** 动态 schema 表达式，与 schema 互斥。 */
+    String dynamicSchema() default "";
+
+    /** 动态表名表达式，与 table、value 互斥。 */
+    String dynamicTable() default "";
+
     /** 是否将类型下的所有字段都自动和数据库中的列进行映射匹配，true 表示自动。false 表示必须通过 @Column 注解声明 */
     boolean autoMapping() default true;
 

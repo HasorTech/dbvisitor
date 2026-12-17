@@ -41,7 +41,7 @@ public class InjectionSqlSegment implements SqlSegment {
     /** 构建 SQL 查询 */
     @Override
     public void buildQuery(SqlArgSource data, QueryContext context, SqlBuilder sqlBuilder) throws SQLException {
-        sqlBuilder.appendSql(String.valueOf(OgnlUtils.evalOgnl(this.exprString, data)));
+        sqlBuilder.appendInjection(OgnlUtils.evalOgnl(this.exprString, data));
     }
 
     /** 克隆当前对象，返回新的 {@link InjectionSqlSegment} 实例 */

@@ -77,7 +77,10 @@ public class StackSqlArgSource extends BindSqlArgSource {
     public String[] getParameterNames() {
         Set<String> tmpKeys = new HashSet<>();
         tmpKeys.addAll(this.bindValues.keySet());
-        tmpKeys.addAll(Arrays.asList(this.target.getParameterNames()));
+        String[] names = this.target.getParameterNames();
+        if (names != null) {
+            tmpKeys.addAll(Arrays.asList(names));
+        }
         return tmpKeys.toArray(new String[0]);
     }
 

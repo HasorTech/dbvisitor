@@ -25,6 +25,11 @@ public interface TableMapping<T> {
     /** 表名 */
     String getTable();
 
+    /** 可选的动态名称表达式。 */
+    default DynamicTableDef getDynamicTable() {
+        return null;
+    }
+
     /** 获取映射的实体类类型 */
     Class<T> entityType();
 

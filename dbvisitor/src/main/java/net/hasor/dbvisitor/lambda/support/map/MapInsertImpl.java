@@ -12,6 +12,7 @@ import java.sql.SQLException;
 import java.util.*;
 import net.hasor.cobble.StringUtils;
 import net.hasor.cobble.ref.LinkedCaseInsensitiveMap;
+import net.hasor.dbvisitor.dynamic.QueryType;
 import net.hasor.dbvisitor.dialect.BatchBoundSql.BatchBoundSqlObj;
 import net.hasor.dbvisitor.dialect.BoundSql;
 import net.hasor.dbvisitor.dialect.BoundSql.BoundSqlObj;
@@ -22,6 +23,7 @@ import net.hasor.dbvisitor.lambda.GeneratedKeyStrategy;
 import net.hasor.dbvisitor.lambda.Insert;
 import net.hasor.dbvisitor.lambda.MapInsert;
 import net.hasor.dbvisitor.lambda.core.AbstractInsert;
+import net.hasor.dbvisitor.lambda.core.DynamicTableName;
 import net.hasor.dbvisitor.mapping.MappingRegistry;
 import net.hasor.dbvisitor.mapping.def.ColumnMapping;
 import net.hasor.dbvisitor.mapping.def.TableMapping;
@@ -78,10 +80,11 @@ public class MapInsertImpl extends AbstractInsert<Insert<Map<String, Object>>, M
                 final TypeHandlerRegistry typeRegistry = this.registry.getTypeRegistry();
                 int[] result = new int[this.insertValuesCount.get()];
 
+                DynamicTableName name = this.resolveDynamicTable(QueryType.Insert);
                 int i = 0;
                 for (InsertEntity entity : this.insertValues) {
                     for (Object obj : entity.objList) {
-                        result[i] = executeOne(con, (Map) obj, typeRegistry);
+                        result[i] = executeOne(con, (Map) obj, typeRegistry, name);
                         i++;
                     }
                 }
@@ -92,8 +95,8 @@ public class MapInsertImpl extends AbstractInsert<Insert<Map<String, Object>>, M
         }
     }
 
-    private int executeOne(Connection con, Map ent, TypeHandlerRegistry typeRegistry) throws SQLException {
-        BoundSqlObj boundSqlObj = this.buildBoundSql(ent);
+    private int executeOne(Connection con, Map ent, TypeHandlerRegistry typeRegistry, DynamicTableName name) throws SQLException {
+        BoundSqlObj boundSqlObj = this.buildBoundSql(ent, name);
         String sqlString = boundSqlObj.getSqlString();
 
         try (PreparedStatement ps = createPrepareStatement(con, sqlString)) {
@@ -103,6 +106,10 @@ public class MapInsertImpl extends AbstractInsert<Insert<Map<String, Object>>, M
     }
 
     protected BoundSqlObj buildBoundSql(Map entity) throws SQLException {
+        return this.buildBoundSql(entity, this.resolveDynamicTable(QueryType.Insert));
+    }
+
+    private BoundSqlObj buildBoundSql(Map entity, DynamicTableName name) throws SQLException {
         Map<String, String> entityKeyMap = this.extractKeysMap(entity);
         List<String> insertProperties = new ArrayList<>();
         List<String> insertColumns = new ArrayList<>();
@@ -111,7 +118,7 @@ public class MapInsertImpl extends AbstractInsert<Insert<Map<String, Object>>, M
             insertColumns.add(c);
         });
 
-        String insertSql = buildInsert(this.forBuildPrimaryKeys, insertColumns, this.forBuildInsertColumnTerms, Collections.emptyList(), GeneratedKeyStrategy.OneByOne, 1);
+        String insertSql = buildInsert(name, this.forBuildPrimaryKeys, insertColumns, this.forBuildInsertColumnTerms, Collections.emptyList(), GeneratedKeyStrategy.OneByOne, 1);
         SqlArg[] args = new SqlArg[entityKeyMap.size()];
 
         for (int i = 0; i < insertProperties.size(); i++) {

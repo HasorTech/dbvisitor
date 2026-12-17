@@ -37,6 +37,11 @@ public class SqlBuilder implements BoundSql {
         }
     }
 
+    /** 将表达式结果作为文本写入，标识符等受限位置可以单独校验。 */
+    public void appendInjection(Object value) {
+        this.appendSql(String.valueOf(value));
+    }
+
     /**
      * 添加结果参数
      * @param rule 结果参数对象

@@ -75,7 +75,13 @@ public class XmlTableMappingResolve extends AbstractTableMappingResolve<Node> {
             String schema = MappingHelper.readAttribute("schema", xmlAttr);
             String table = MappingHelper.readAttribute("table", xmlAttr);
 
-            if (StringUtils.isBlank(table)) {
+            DynamicTableDef dynamic;
+            try {
+                dynamic = this.resolveDynamicTable(entityType, table, key -> MappingHelper.readAttribute(key, xmlAttr));
+            } catch (IllegalArgumentException e) {
+                throw new IOException(e.getMessage(), e);
+            }
+            if (StringUtils.isBlank(table) && (dynamic == null || dynamic.getTable() == null)) {
                 String idStr = MappingHelper.readAttribute("id", xmlAttr);
                 throw new IOException("entity '" + idStr + "' table is not specified.");
             }
@@ -83,6 +89,7 @@ public class XmlTableMappingResolve extends AbstractTableMappingResolve<Node> {
             def.setCatalog(StringUtils.isBlank(catalog) ? usingOpt.getCatalog() : catalog);
             def.setSchema(StringUtils.isBlank(schema) ? usingOpt.getSchema() : schema);
             def.setTable(table);
+            def.setDynamicTable(dynamic);
 
             TableDescDef tableDesc = new TableDescDef();
             tableDesc.setCharacterSet(MappingHelper.readAttribute("character-set", xmlAttr));
@@ -161,7 +168,7 @@ public class XmlTableMappingResolve extends AbstractTableMappingResolve<Node> {
                 columnMapping = this.resolveProperty(isEntity, tableDef, true, node, propertyMap, registry);
             } else if (StringUtils.equalsAnyIgnoreCase(elementName, "result", "mapping")) {
                 columnMapping = this.resolveProperty(isEntity, tableDef, false, node, propertyMap, registry);
-            } else if ("index".equalsIgnoreCase(elementName)) {
+            } else if (StringUtils.equalsIgnoreCase(elementName, "index")) {
                 continue; // ignore
             } else {
                 throw new UnsupportedOperationException("tag <" + elementName + "> Unsupported.");

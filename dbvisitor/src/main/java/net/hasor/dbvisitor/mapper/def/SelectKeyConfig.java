@@ -8,6 +8,7 @@
 package net.hasor.dbvisitor.mapper.def;
 import java.util.function.Function;
 import net.hasor.cobble.StringUtils;
+import net.hasor.dbvisitor.dynamic.QueryType;
 import net.hasor.dbvisitor.dynamic.logic.ArrayDynamicSql;
 import net.hasor.dbvisitor.mapper.ResultSetType;
 

@@ -16,6 +16,7 @@ import com.google.inject.Guice;
 import com.google.inject.Injector;
 import net.hasor.cobble.ResourcesUtils;
 import net.hasor.dbvisitor.guice.DbVisitorModule;
+import net.hasor.dbvisitor.lambda.LambdaTemplate;
 import net.hasor.dbvisitor.session.Session;
 import net.hasor.dbvisitor.test.dao.role.RoleMapper;
 import net.hasor.dbvisitor.test.dao.user.UserMapper;
@@ -37,6 +38,9 @@ public class SingleDsTest {
 
         Injector injector = Guice.createInjector(new DbVisitorModule(properties));
         injector.injectMembers(this);
+        LambdaTemplate lambda = injector.getInstance(LambdaTemplate.class);
+        assert lambda.getRegistry() == this.session.getConfiguration().getMappingRegistry();
+        assert lambda.jdbc().getQueryContext() == this.session.getConfiguration();
         this.session.jdbc().loadSQL("CreateDB.sql");
 
         assert this.userMapper != null;

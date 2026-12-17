@@ -8,6 +8,7 @@
 package net.hasor.dbvisitor.lambda.core;
 import java.sql.SQLException;
 import java.util.Objects;
+import net.hasor.dbvisitor.dynamic.QueryType;
 import net.hasor.dbvisitor.dialect.BoundSql;
 import net.hasor.dbvisitor.dynamic.QueryContext;
 import net.hasor.dbvisitor.jdbc.core.JdbcTemplate;
@@ -55,6 +56,7 @@ public abstract class AbstractDelete<R, T, P> extends BasicQueryCompare<R, T, P>
 
     @Override
     public BoundSql getBoundSql() throws SQLException {
+        this.applyDynamicTable(QueryType.Delete);
         return this.cmdBuilder.buildDelete(isQualifier(), this.allowEmptyWhere);
     }
 }

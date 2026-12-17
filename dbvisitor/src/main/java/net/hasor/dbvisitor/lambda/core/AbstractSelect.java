@@ -12,6 +12,7 @@ import java.util.concurrent.atomic.AtomicLong;
 import java.util.function.Function;
 import net.hasor.cobble.ExceptionUtils;
 import net.hasor.cobble.StringUtils;
+import net.hasor.dbvisitor.dynamic.QueryType;
 import net.hasor.dbvisitor.dialect.BoundSql;
 import net.hasor.dbvisitor.dialect.features.PageSqlDialect;
 import net.hasor.dbvisitor.dynamic.QueryContext;
@@ -261,11 +262,10 @@ public abstract class AbstractSelect<R, T, P> extends BasicQueryCompare<R, T, P>
     @Override
     public List<T> queryForList() throws SQLException {
         Objects.requireNonNull(this.jdbc, "Connection unavailable, JdbcTemplate is required.");
-        BoundSql boundSql = getBoundSql();
-
         if (Map.class == this.exampleType() || isFreedom()) {
             return (List<T>) this.queryForMapList();
         } else {
+            BoundSql boundSql = getBoundSql();
             ResultSetExtractor<List<T>> extractor = new BeanMappingResultSetExtractor<>(this.getTableMapping());
             return this.jdbc.query(boundSql.getSqlString(), boundSql.getArgs(), extractor);
         }
@@ -340,6 +340,10 @@ public abstract class AbstractSelect<R, T, P> extends BasicQueryCompare<R, T, P>
     public T queryForObject() throws SQLException {
         Objects.requireNonNull(this.jdbc, "Connection unavailable, JdbcTemplate is required.");
 
+        if (Map.class == this.exampleType() && !this.getTableMapping().isMapEntity()) {
+            return (T) this.queryForMap();
+        }
+
         RowMapper<T> rowMapper;
         if (Map.class.isAssignableFrom(this.getTableMapping().entityType())) {
             boolean caseInsensitive = this.getTableMapping().isCaseInsensitive();
@@ -407,6 +411,7 @@ public abstract class AbstractSelect<R, T, P> extends BasicQueryCompare<R, T, P>
                 this.cmdBuilder.addSelect(colName, colTerm);
             });
         }
+        this.applyDynamicTable(QueryType.Select);
         return this.cmdBuilder.buildSelect(isQualifier());
     }
 

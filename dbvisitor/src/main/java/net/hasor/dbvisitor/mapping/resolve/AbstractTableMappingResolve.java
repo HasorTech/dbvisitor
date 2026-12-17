@@ -7,7 +7,9 @@
  */
 package net.hasor.dbvisitor.mapping.resolve;
 import java.util.*;
+import java.util.function.Function;
 import net.hasor.cobble.StringUtils;
+import net.hasor.dbvisitor.mapping.def.DynamicTableDef;
 
 /**
  * TableMappingResolve 的公共方法
@@ -23,6 +25,19 @@ public abstract class AbstractTableMappingResolve<T> implements TableMappingReso
         CLASS_MAPPING_MAP.put(List.class, ArrayList.class);
         CLASS_MAPPING_MAP.put(Set.class, LinkedHashSet.class);
         CLASS_MAPPING_MAP.put(Map.class, LinkedHashMap.class);
+    }
+
+    protected DynamicTableDef resolveDynamicTable(Class<?> entityType, String table, Function<String, String> attribute) {
+        String dynamicCatalog = attribute.apply("dynamicCatalog");
+        String dynamicSchema = attribute.apply("dynamicSchema");
+        String dynamicTable = attribute.apply("dynamicTable");
+        if (StringUtils.isBlank(dynamicCatalog) && StringUtils.isBlank(dynamicSchema) && StringUtils.isBlank(dynamicTable)) {
+            return null;
+        }
+
+        DynamicTableDef dynamic = new DynamicTableDef(dynamicCatalog, dynamicSchema, dynamicTable);
+        dynamic.validateStaticNames(entityType, attribute.apply("catalog"), attribute.apply("schema"), table);
+        return dynamic;
     }
 
     protected String hump2Line(String str, Boolean mapUnderscoreToCamelCase) {

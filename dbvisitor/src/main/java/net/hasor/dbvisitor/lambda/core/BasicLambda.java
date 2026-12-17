@@ -12,6 +12,7 @@ import net.hasor.cobble.StringUtils;
 import net.hasor.cobble.logging.Logger;
 import net.hasor.cobble.logging.LoggerFactory;
 import net.hasor.cobble.ref.LinkedCaseInsensitiveMap;
+import net.hasor.dbvisitor.dynamic.QueryType;
 import net.hasor.dbvisitor.dialect.BoundSql;
 import net.hasor.dbvisitor.dialect.SqlCommandBuilder;
 import net.hasor.dbvisitor.dialect.SqlDialect;
@@ -22,6 +23,7 @@ import net.hasor.dbvisitor.jdbc.ConnectionCallback;
 import net.hasor.dbvisitor.jdbc.core.JdbcTemplate;
 import net.hasor.dbvisitor.mapping.MappingRegistry;
 import net.hasor.dbvisitor.mapping.def.ColumnMapping;
+import net.hasor.dbvisitor.mapping.def.DynamicTableDef;
 import net.hasor.dbvisitor.mapping.def.TableMapping;
 
 /**
@@ -72,6 +74,21 @@ public abstract class BasicLambda<R, P> {
         this.dialect = dialect;
         this.cmdBuilder = this.dialect.newBuilder();
         this.cmdBuilder.setTable(tableMapping.getCatalog(), tableMapping.getSchema(), tableMapping.getTable());
+    }
+
+    protected final DynamicTableName resolveDynamicTable(QueryType operation) throws SQLException {
+        DynamicTableDef dynamic = this.tableMapping.getDynamicTable();
+        if (dynamic == null || this.isFreedom()) {
+            return null;
+        }
+        return new DynamicTableName(this.tableMapping, dynamic, operation, this.registry.getGlobalOptions().getDynamicTableArgSource(), this.queryContext);
+    }
+
+    protected final void applyDynamicTable(QueryType operation) throws SQLException {
+        DynamicTableName name = this.resolveDynamicTable(operation);
+        if (name != null) {
+            name.apply(this.cmdBuilder);
+        }
     }
 
     public final Class<?> exampleType() {

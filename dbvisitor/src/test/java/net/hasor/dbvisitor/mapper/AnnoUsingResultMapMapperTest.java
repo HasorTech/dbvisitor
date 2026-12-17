@@ -6,7 +6,7 @@
  * https://www.apache.org/licenses/LICENSE-2.0
  */
 package net.hasor.dbvisitor.mapper;
-import net.hasor.dbvisitor.mapper.def.QueryType;
+import net.hasor.dbvisitor.dynamic.QueryType;
 import net.hasor.dbvisitor.mapper.dto.MixUsingResultMapMapper;
 import net.hasor.dbvisitor.mapper.dto.UserInfoExt;
 import net.hasor.dbvisitor.mapper.dto.UserInfoUsingMap1;

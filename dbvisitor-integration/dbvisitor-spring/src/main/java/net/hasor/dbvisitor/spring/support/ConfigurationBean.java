@@ -8,12 +8,14 @@
 package net.hasor.dbvisitor.spring.support;
 import java.util.Map;
 import java.util.Objects;
+import java.util.function.Supplier;
 import net.hasor.cobble.ClassUtils;
 import net.hasor.cobble.StringUtils;
 import net.hasor.dbvisitor.dialect.SqlDialect;
 import net.hasor.dbvisitor.dialect.SqlDialectRegister;
 import net.hasor.dbvisitor.dynamic.MacroRegistry;
 import net.hasor.dbvisitor.dynamic.RuleRegistry;
+import net.hasor.dbvisitor.dynamic.SqlArgSource;
 import net.hasor.dbvisitor.dynamic.rule.SqlRule;
 import net.hasor.dbvisitor.mapper.Mapper;
 import net.hasor.dbvisitor.mapper.MapperRegistry;
@@ -42,24 +44,25 @@ import org.springframework.core.io.Resource;
  */
 public class ConfigurationBean extends AbstractSupportBean<Configuration> {
     // - registry`s
-    private TypeHandlerRegistry   typeRegistry;
-    private Map<Class<?>, Object> javaTypeHandlerMap;
-    private Map<Integer, Object>  jdbcTypeHandlerMap;
-    private RuleRegistry          ruleRegistry;
-    private Map<String, Object>   ruleHandlerMap;
+    private TypeHandlerRegistry    typeRegistry;
+    private Map<Class<?>, Object>  javaTypeHandlerMap;
+    private Map<Integer, Object>   jdbcTypeHandlerMap;
+    private RuleRegistry           ruleRegistry;
+    private Map<String, Object>    ruleHandlerMap;
     // options
-    private Boolean               autoMapping;
-    private Boolean               camelCase;
-    private Boolean               caseInsensitive;
-    private Boolean               useDelimited;
-    private String                dialectName;
-    private SqlDialect            dialect;
-    private Boolean               ignoreNonExistStatement;
+    private Supplier<SqlArgSource> dynamicTableArgSource;
+    private Boolean                autoMapping;
+    private Boolean                camelCase;
+    private Boolean                caseInsensitive;
+    private Boolean                useDelimited;
+    private String                 dialectName;
+    private SqlDialect             dialect;
+    private Boolean                ignoreNonExistStatement;
     // mappers
-    private Resource[]            mapperResources;
-    private Class<?>[]            mapperInterfaces;
+    private Resource[]             mapperResources;
+    private Class<?>[]             mapperInterfaces;
     //
-    private Configuration         configuration;
+    private Configuration          configuration;
 
     private void initDialect() {
         if (this.dialect == null && StringUtils.isNotBlank(this.dialectName)) {
@@ -76,6 +79,7 @@ public class ConfigurationBean extends AbstractSupportBean<Configuration> {
 
         // create config
         Options options = Options.of();
+        options.setDynamicTableArgSource(this.dynamicTableArgSource);
         options.setAutoMapping(this.autoMapping);
         options.setMapUnderscoreToCamelCase(this.camelCase);
         options.setCaseInsensitive(this.caseInsensitive);
@@ -216,6 +220,10 @@ public class ConfigurationBean extends AbstractSupportBean<Configuration> {
 
     public void setRuleHandlerMap(Map<String, Object> ruleHandlerMap) {
         this.ruleHandlerMap = ruleHandlerMap;
+    }
+
+    public void setDynamicTableArgSource(Supplier<SqlArgSource> dynamicTableArgSource) {
+        this.dynamicTableArgSource = dynamicTableArgSource;
     }
 
     public void setAutoMapping(Boolean autoMapping) {

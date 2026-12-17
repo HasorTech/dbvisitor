@@ -73,7 +73,7 @@ public class JdbcTemplate extends JdbcConnection implements JdbcOperations {
     public JdbcTemplate() {
         super();
         this.registry = MappingRegistry.DEFAULT;
-        this.buildContext = new JdbcQueryContext();
+        this.buildContext = new JdbcQueryContext(this.registry);
     }
 
     /**
@@ -95,7 +95,7 @@ public class JdbcTemplate extends JdbcConnection implements JdbcOperations {
     public JdbcTemplate(final DataSource dataSource, MappingRegistry registry, QueryContext buildContext) {
         super(dataSource);
         this.registry = Objects.requireNonNull(registry, "registry is null.");
-        this.buildContext = buildContext == null ? new JdbcQueryContext() : buildContext;
+        this.buildContext = buildContext == null ? new JdbcQueryContext(this.registry) : buildContext;
     }
 
     /**
@@ -116,7 +116,7 @@ public class JdbcTemplate extends JdbcConnection implements JdbcOperations {
     public JdbcTemplate(final Connection conn, MappingRegistry registry, QueryContext buildContext) {
         super(conn);
         this.registry = Objects.requireNonNull(registry, "registry is null.");
-        this.buildContext = buildContext == null ? new JdbcQueryContext() : buildContext;
+        this.buildContext = buildContext == null ? new JdbcQueryContext(this.registry) : buildContext;
     }
 
     /**
@@ -138,7 +138,7 @@ public class JdbcTemplate extends JdbcConnection implements JdbcOperations {
     public JdbcTemplate(final DynamicConnection dynamicConn, MappingRegistry registry, QueryContext buildContext) {
         super(dynamicConn);
         this.registry = Objects.requireNonNull(registry, "registry is null.");
-        this.buildContext = buildContext == null ? new JdbcQueryContext() : buildContext;
+        this.buildContext = buildContext == null ? new JdbcQueryContext(this.registry) : buildContext;
     }
 
     public boolean isResultsCaseInsensitive() {

@@ -56,15 +56,15 @@ class SessionBindingModule implements net.hasor.core.Module {
         }
 
         Supplier<DataSource> dataSourceProvider = apiBinder.getProvider(dataSource);
-        this.bindJdbc(apiBinder, dataSourceProvider);
         this.bindTransaction(apiBinder, dataSourceProvider);
         BindInfo<Configuration> configuration = this.bindConfiguration(apiBinder);
+        this.bindJdbc(apiBinder, dataSourceProvider, apiBinder.getProvider(configuration));
         this.bindSession(apiBinder, dataSource, configuration);
     }
 
-    private void bindJdbc(ApiBinder apiBinder, Supplier<DataSource> dataSourceProvider) {
+    private void bindJdbc(ApiBinder apiBinder, Supplier<DataSource> dataSourceProvider, Supplier<Configuration> configuration) {
         JdbcTemplateProvider jdbcTemplate = new JdbcTemplateProvider(dataSourceProvider);
-        LambdaTemplateProvider lambdaTemplate = new LambdaTemplateProvider(dataSourceProvider);
+        LambdaTemplateProvider lambdaTemplate = new LambdaTemplateProvider(dataSourceProvider, configuration);
         if (StringUtils.isBlank(this.sourceName)) {
             apiBinder.bindType(JdbcTemplate.class).toProvider(jdbcTemplate);
             apiBinder.bindType(JdbcOperations.class).toProvider(jdbcTemplate);

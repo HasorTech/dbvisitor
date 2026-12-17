@@ -9,6 +9,7 @@ package net.hasor.dbvisitor.mapper.resolve;
 import java.util.HashMap;
 import java.util.Map;
 import net.hasor.cobble.StringUtils;
+import net.hasor.dbvisitor.dynamic.QueryType;
 import net.hasor.dbvisitor.dynamic.logic.*;
 import net.hasor.dbvisitor.dynamic.segment.PlanDynamicSql;
 import net.hasor.dbvisitor.mapper.def.*;

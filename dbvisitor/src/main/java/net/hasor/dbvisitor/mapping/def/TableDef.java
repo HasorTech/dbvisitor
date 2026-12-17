@@ -22,6 +22,7 @@ public class TableDef<T> implements TableMapping<T> {
     private       String                           catalog;
     private       String                           schema;
     private       String                           table;
+    private       DynamicTableDef                  dynamicTable;
     private final Class<T>                         entityType;
     private       Annotations                      annotations;
     private final boolean                          autoProperty;
@@ -85,6 +86,15 @@ public class TableDef<T> implements TableMapping<T> {
 
     public void setTable(String table) {
         this.table = table;
+    }
+
+    @Override
+    public DynamicTableDef getDynamicTable() {
+        return this.dynamicTable;
+    }
+
+    public void setDynamicTable(DynamicTableDef dynamicTable) {
+        this.dynamicTable = dynamicTable;
     }
 
     @Override

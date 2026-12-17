@@ -105,6 +105,9 @@
             <xs:attribute name="catalog"/>
             <xs:attribute name="schema"/>
             <xs:attribute name="table"/>
+            <xs:attribute name="dynamicCatalog"/>
+            <xs:attribute name="dynamicSchema"/>
+            <xs:attribute name="dynamicTable"/>
             <xs:attribute name="type" use="required"/>
             <xs:attribute name="autoMapping" type="boolean_type"/>
             <xs:attribute name="useDelimited" type="boolean_type"/>

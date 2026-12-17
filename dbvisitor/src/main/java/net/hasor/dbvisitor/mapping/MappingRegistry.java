@@ -39,7 +39,7 @@ public class MappingRegistry {
     private final        Map<String, Map<String, TableMapping<?>>>                           mapForSpace = new ConcurrentHashMap<>();
     protected final      ClassLoader                                                         classLoader;
     protected final      TypeHandlerRegistry                                                 typeRegistry;
-    protected final      Options                                                             global;
+    protected volatile   Options                                                             global;
     private final        XmlTableMappingResolve                                              xmlMappingResolve;
     private final        ClassTableMappingResolve                                            entityClassResolve;
     protected final      Set<String>                                                         loaded;
@@ -106,6 +106,14 @@ public class MappingRegistry {
     /** 获取全局配置选项 */
     public Options getGlobalOptions() {
         return this.global;
+    }
+
+    /** 替换注册表的全局配置，不重新解析已注册的映射。 */
+    public void setGlobalOptions(Options options) {
+        if (this == DEFAULT) {
+            throw new IllegalStateException("Cannot replace options on the shared default mapping registry.");
+        }
+        this.global = options == null ? Options.of() : options;
     }
 
     /** load `mapper.xml` and escape decoding is not used */
@@ -239,6 +247,9 @@ public class MappingRegistry {
 
         try {
             TableDef<T> def = this.entityClassResolve.resolveTableMapping(entityType, this.global, this);
+            if (def.getDynamicTable() != null) {
+                def.getDynamicTable().validateStaticNames(entityType, null, null, table);
+            }
             def.setTable(table);
 
             return this.saveDefToSpace("", entityType.getName(), def, true);
@@ -258,6 +269,9 @@ public class MappingRegistry {
 
         try {
             TableDef<T> def = this.entityClassResolve.resolveTableMapping(entityType, this.global, this);
+            if (def.getDynamicTable() != null) {
+                def.getDynamicTable().validateStaticNames(entityType, catalog, schema, table);
+            }
             def.setCatalog(catalog);
             def.setSchema(schema);
             def.setTable(table);

@@ -85,10 +85,10 @@ public class DbVisitorModule implements com.google.inject.Module {
         Key<DataSource> dsInfo = this.configDataSource(dbName, binder);
 
         Provider<DataSource> dsProvider = binder.getProvider(dsInfo);
-        this.bindJdbc(dbName, binder, dsProvider);
         this.bindTrans(dbName, binder, dsProvider);
 
         Key<Configuration> configInfo = configureBySettings(dbName, binder);
+        this.bindJdbc(dbName, binder, dsProvider, binder.getProvider(configInfo));
         Key<Session> session = this.configSession(dbName, binder, dsInfo, configInfo);
 
         this.loadMapper(dbName, binder, session);
@@ -124,9 +124,9 @@ public class DbVisitorModule implements com.google.inject.Module {
         return key;
     }
 
-    private void bindJdbc(String dbName, Binder binder, Provider<DataSource> dsProvider) {
+    private void bindJdbc(String dbName, Binder binder, Provider<DataSource> dsProvider, Provider<Configuration> configuration) {
         JdbcTemplateProvider tempProvider = new JdbcTemplateProvider(dsProvider);
-        LambdaTemplateProvider wrapperProvider = new LambdaTemplateProvider(dsProvider);
+        LambdaTemplateProvider wrapperProvider = new LambdaTemplateProvider(dsProvider, configuration);
 
         if (StringUtils.isBlank(dbName)) {
             binder.bind(JdbcTemplate.class).toProvider(tempProvider);

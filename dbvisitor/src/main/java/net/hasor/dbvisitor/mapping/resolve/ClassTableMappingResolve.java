@@ -64,6 +64,7 @@ public class ClassTableMappingResolve extends AbstractTableMappingResolve<Class<
 
                     this.resolveTableAndColumn(false, classAnno, tableDef, registry);
                 }
+
                 CACHE_TABLE_MAP.put(entityType, tableDef);
                 return (TableDef<V>) tableDef;
             }
@@ -87,6 +88,7 @@ public class ClassTableMappingResolve extends AbstractTableMappingResolve<Class<
 
         TableDef<?> def = new TableDef<>(catalog, schema, table, entityType,  //
                 autoMapping, useDelimited, caseInsensitive, mapUnderscoreToCamelCase);
+        def.setDynamicTable(this.resolveDynamicTable(entityType, table, key -> tableInfo.getString(key, null)));
         def.setAnnotations(classAnno);
 
         Annotation tableDesc = classAnno.getAnnotation(TableDescribe.class);

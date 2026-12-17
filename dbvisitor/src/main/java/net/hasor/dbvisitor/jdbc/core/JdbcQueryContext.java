@@ -12,6 +12,7 @@ import net.hasor.dbvisitor.dynamic.MacroRegistry;
 import net.hasor.dbvisitor.dynamic.QueryContext;
 import net.hasor.dbvisitor.dynamic.RuleRegistry;
 import net.hasor.dbvisitor.dynamic.rule.SqlRule;
+import net.hasor.dbvisitor.mapping.MappingRegistry;
 import net.hasor.dbvisitor.mapping.Options;
 import net.hasor.dbvisitor.types.TypeHandlerRegistry;
 
@@ -19,7 +20,16 @@ public class JdbcQueryContext implements QueryContext {
     private TypeHandlerRegistry typeRegistry  = TypeHandlerRegistry.DEFAULT;
     private MacroRegistry       macroRegistry = MacroRegistry.DEFAULT;
     private RuleRegistry        ruleRegistry  = RuleRegistry.DEFAULT;
-    private Options             options       = Options.of();
+    private Options             options;
+
+    public JdbcQueryContext() {
+        this.options = Options.of();
+    }
+
+    public JdbcQueryContext(MappingRegistry registry) {
+        this.options = registry == MappingRegistry.DEFAULT ? Options.of() : registry.getGlobalOptions();
+        this.typeRegistry = registry.getTypeRegistry();
+    }
 
     public MacroRegistry getMacroRegistry() {
         return this.macroRegistry;

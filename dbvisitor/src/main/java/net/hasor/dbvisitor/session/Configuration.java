@@ -32,7 +32,6 @@ import net.hasor.dbvisitor.types.TypeHandlerRegistry;
  */
 public class Configuration implements QueryContext {
     private       ClassLoader         classLoader;
-    private       Options             options;
     private       TypeHandlerRegistry typeRegistry;
     private       MacroRegistry       macroRegistry;
     private       RuleRegistry        ruleRegistry;
@@ -47,7 +46,6 @@ public class Configuration implements QueryContext {
     public Configuration(Options options) {
         MappingRegistry newMapping = new MappingRegistry(Configuration.class.getClassLoader(), options);
         this.classLoader = newMapping.getClassLoader();
-        this.options = options;
         this.typeRegistry = newMapping.getTypeRegistry();
         this.macroRegistry = new MacroRegistry();
         this.ruleRegistry = new RuleRegistry();
@@ -59,7 +57,6 @@ public class Configuration implements QueryContext {
     public Configuration(Options options, ClassLoader classLoader) {
         MappingRegistry newMapping = new MappingRegistry(classLoader, options);
         this.classLoader = newMapping.getClassLoader();
-        this.options = options;
         this.typeRegistry = newMapping.getTypeRegistry();
         this.macroRegistry = new MacroRegistry();
         this.ruleRegistry = new RuleRegistry();
@@ -70,7 +67,6 @@ public class Configuration implements QueryContext {
 
     public Configuration(MappingRegistry mapping, MacroRegistry macroRegistry, RuleRegistry ruleRegistry) {
         this.classLoader = mapping.getClassLoader();
-        this.options = mapping.getGlobalOptions();
         this.typeRegistry = mapping.getTypeRegistry();
         this.macroRegistry = macroRegistry;
         this.ruleRegistry = ruleRegistry;
@@ -81,7 +77,6 @@ public class Configuration implements QueryContext {
 
     public Configuration(MapperRegistry mapper, RuleRegistry rule) {
         this.classLoader = mapper.getClassLoader();
-        this.options = mapper.getMappingRegistry().getGlobalOptions();
         this.typeRegistry = mapper.getTypeRegistry();
         this.macroRegistry = mapper.getMacroRegistry();
         this.ruleRegistry = rule == null ? new RuleRegistry() : rule;
@@ -191,7 +186,7 @@ public class Configuration implements QueryContext {
 
     @Override
     public Options options() {
-        return this.options;
+        return this.mappingRegistry.getGlobalOptions();
     }
 
     public Class<?> loadClass(String className) throws ClassNotFoundException {
@@ -247,10 +242,10 @@ public class Configuration implements QueryContext {
     }
 
     public Options getOptions() {
-        return this.options;
+        return this.mappingRegistry.getGlobalOptions();
     }
 
     public void setOptions(Options options) {
-        this.options = options;
+        this.mappingRegistry.setGlobalOptions(options);
     }
 }

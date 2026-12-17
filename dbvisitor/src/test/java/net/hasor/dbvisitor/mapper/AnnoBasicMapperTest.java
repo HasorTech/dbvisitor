@@ -8,10 +8,10 @@
 package net.hasor.dbvisitor.mapper;
 import java.util.Map;
 import net.hasor.cobble.CollectionUtils;
+import net.hasor.dbvisitor.dynamic.QueryType;
 import net.hasor.dbvisitor.dynamic.SqlBuilder;
 import net.hasor.dbvisitor.jdbc.core.JdbcQueryContext;
 import net.hasor.dbvisitor.mapper.def.InsertConfig;
-import net.hasor.dbvisitor.mapper.def.QueryType;
 import net.hasor.dbvisitor.mapper.dto.AnnoBasicCrudMapper;
 import net.hasor.dbvisitor.mapper.dto.UserInfo;
 import net.hasor.dbvisitor.session.Configuration;

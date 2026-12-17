@@ -13,6 +13,7 @@ import java.sql.Statement;
 import java.util.*;
 import java.util.concurrent.atomic.AtomicInteger;
 import net.hasor.cobble.StringUtils;
+import net.hasor.dbvisitor.dynamic.QueryType;
 import net.hasor.dbvisitor.dialect.BoundSql;
 import net.hasor.dbvisitor.dynamic.QueryContext;
 import net.hasor.dbvisitor.error.RuntimeSQLException;
@@ -145,8 +146,16 @@ public abstract class AbstractInsert<R, T, P> extends BasicLambda<R, P> implemen
     }
 
     protected String buildInsert(List<String> primaryKeys, List<String> insertColumns, Map<String, String> insertColumnTerms, List<String> generatedColumns, GeneratedKeyStrategy generatedStrategy, int insertRows) throws SQLException {
+        return this.buildInsert(this.resolveDynamicTable(QueryType.Insert), primaryKeys, insertColumns, insertColumnTerms, generatedColumns, generatedStrategy, insertRows);
+    }
+
+    protected String buildInsert(DynamicTableName name, List<String> primaryKeys, List<String> insertColumns, Map<String, String> insertColumnTerms, List<String> generatedColumns, GeneratedKeyStrategy generatedStrategy, int insertRows) throws SQLException {
         this.cmdBuilder.clearAll();
-        this.cmdBuilder.setTable(this.getTableMapping().getCatalog(), this.getTableMapping().getSchema(), this.getTableMapping().getTable());
+        if (name == null) {
+            this.cmdBuilder.setTable(this.getTableMapping().getCatalog(), this.getTableMapping().getSchema(), this.getTableMapping().getTable());
+        } else {
+            name.apply(this.cmdBuilder);
+        }
 
         for (String col : insertColumns) {
             String term = insertColumnTerms != null ? insertColumnTerms.get(col) : null;

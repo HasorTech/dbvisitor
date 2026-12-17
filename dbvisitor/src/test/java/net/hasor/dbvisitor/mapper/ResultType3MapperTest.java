@@ -12,7 +12,7 @@ import java.net.URI;
 import java.net.URL;
 import java.util.HashMap;
 import java.util.Map;
-import net.hasor.dbvisitor.mapper.def.QueryType;
+import net.hasor.dbvisitor.dynamic.QueryType;
 import net.hasor.dbvisitor.mapper.dto.ResultType3Mapper;
 import org.h2.value.CaseInsensitiveMap;
 import org.junit.jupiter.api.Test;

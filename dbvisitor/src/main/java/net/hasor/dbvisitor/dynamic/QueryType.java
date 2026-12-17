@@ -5,12 +5,11 @@
  * See the LICENSE.txt file for the full license.
  * https://www.apache.org/licenses/LICENSE-2.0
  */
-package net.hasor.dbvisitor.mapper.def;
+package net.hasor.dbvisitor.dynamic;
 import net.hasor.cobble.StringUtils;
 
 /**
- * 查询类型枚举
- * 定义了数据库操作的各种SQL语句类型
+ * Mapper 和 Lambda 共用的 SQL 操作类型。
  */
 public enum QueryType {
     /** 插入数据操作类型 */
