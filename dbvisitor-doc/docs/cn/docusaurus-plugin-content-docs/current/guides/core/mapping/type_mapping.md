@@ -2,7 +2,8 @@
 id: type_mapping
 sidebar_position: 6
 title: 类型映射和处理
-description: 使用 dbVisitor ORM 映射字段类型和 jdbcType。
+description: "使用 dbVisitor ORM 映射字段类型和 jdbcType。采用特殊存储格式时，再显式配置 typeHandler。"
+keywords: ["dbVisitor", "类型映射和处理", "对象映射", "typeHandler", "specialJavaType", "处理抽象类型", "处理枚举类型"]
 ---
 
 # 类型映射和处理
@@ -18,7 +19,7 @@ private Integer age;
 
 采用特殊存储格式时，再显式配置 `typeHandler`。`specialJavaType` 用于指定具体 Java 类型；`jdbcType` 用于需要控制底层绑定类型的情况，普通属性一般不必配置。
 
-### 处理抽象类型
+### 处理抽象类型 {#handle-abstract-types}
 
 ```java
 @Table
@@ -28,7 +29,7 @@ public class Users {
 }
 ```
 
-### 处理枚举类型
+### 处理枚举类型 {#handle-enums}
 
 ```java
 @Table
@@ -40,7 +41,7 @@ public class Users {
 
 - 更多有关枚举类型映射参考 [枚举类型处理器](../../types/enum-handler) 的内容。
 
-### 使用自定义类型处理器
+### 使用自定义类型处理器 {#use-a-custom-typehandler}
 
 ```java
 public class User {

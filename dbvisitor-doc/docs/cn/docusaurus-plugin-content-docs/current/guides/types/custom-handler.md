@@ -2,10 +2,11 @@
 id: custom-handler
 sidebar_position: 2
 title: 8.2 自定义类型处理器
-description: 当 dbVisitor 所提供的类型处理器无法满足需要时，可以根据自身需要自定义类型处理器。
+description: "当 dbVisitor 所提供的类型处理器无法满足需要时，可以根据自身需要自定义类型处理器。显式引用是最常见的使用方式，即在 SQL 语句或代码中明确指定使用的类型处理器。"
+keywords: ["dbVisitor", "自定义类型处理器", "TypeHandlerRegistry.DEFAULT", "EnumTypeHandler", "显式引用", "隐式引用", "类型绑定"]
 ---
 
-<span id="自定义类型处理器" />
+<span id="custom-type-handlers" />
 
 # 8.2 自定义类型处理器
 
@@ -48,7 +49,7 @@ public class MyDateTypeHandler extends AbstractTypeHandler<String> {
 }
 ```
 
-## 显式引用
+## 显式引用 {#explicit-reference}
 
 显式引用是最常见的使用方式，即在 SQL 语句或代码中明确指定使用的类型处理器。
 
@@ -96,7 +97,7 @@ jdbc.queryForList("select * from users where id > ?", 2, User.class);
 </mapper>
 ```
 
-## 隐式引用
+## 隐式引用 {#implicit-reference}
 
 隐式方式用于替换 dbVisitor 提供的默认类型处理器，或为某个全新类型添加默认支持。通过注册方式实现，无需在每个使用处显式指定。
 
@@ -119,9 +120,9 @@ jdbc.queryForList("select * from user_table where name = ?", arg, User.class);
 `TypeHandlerRegistry.DEFAULT` 是全局类型处理器注册中心，如需要特殊定制可以 new 一个。
 :::
 
-## 类型绑定
+## 类型绑定 {#type-binding}
 
-### 绑定到 Java 类型
+### 绑定到 Java 类型 {#bind-to-a-java-type}
 
 ```text title='查询示例'
 select * from users where name = #{name, javaType=java.lang.String}
@@ -146,7 +147,7 @@ TypeHandlerRegistry typeRegistry = ...;
 typeRegistry.registerHandler(MyStringTypeHandler.class, new MyStringTypeHandler());
 ```
 
-### 绑定到 JDBC 类型
+### 绑定到 JDBC 类型 {#bind-to-a-jdbc-type}
 
 ```text title='查询示例'
 select * from users where name = #{name, jdbcType=varchar}
@@ -171,7 +172,7 @@ TypeHandlerRegistry typeRegistry = ...;
 typeRegistry.registerHandler(MyStringTypeHandler.class, new MyStringTypeHandler());
 ```
 
-### 类型交叉绑定
+### 类型交叉绑定 {#cross-type-binding}
 
 ```text title='查询示例'
 select * from users where name = #{name, jdbcType=nvarchar, javaType=java.lang.String}
@@ -196,7 +197,7 @@ TypeHandlerRegistry typeRegistry = ...;
 typeRegistry.registerHandler(MyStringTypeHandler.class, new MyStringTypeHandler());
 ```
 
-## 处理器参数
+## 处理器参数 {#handler-constructor-arguments}
 
 dbVisitor 允许自定义类型处理器具有一个类型为 `Class` 的构造方法作为参数。
 
@@ -211,7 +212,7 @@ public class MyTypeHandler extends AbstractTypeHandler<Object> {
 }
 ```
 
-### @NoCache 注释
+### @NoCache 注释 {#nocache-annotation}
 
 注册器 TypeHandlerRegistry 类具备缓存机制，目的是为了加速 TypeHandler 使用过程中的创建和获取步骤。
 

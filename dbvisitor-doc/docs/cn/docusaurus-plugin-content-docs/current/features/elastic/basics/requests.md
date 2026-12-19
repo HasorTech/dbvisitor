@@ -2,6 +2,8 @@
 id: requests
 sidebar_position: 1
 title: 请求格式与参数
+description: "dbVisitor Elasticsearch 请求格式与参数。命令由 HTTP 方法、路径和可选 JSON 请求体组成。"
+keywords: ["dbVisitor", "请求格式与参数", "Elasticsearch", "STATUS", "REST", "SQL", "HEAD"]
 ---
 
 命令由 HTTP 方法、路径和可选 JSON 请求体组成。使用 REST 请求，不使用 Elasticsearch SQL。

@@ -2,7 +2,8 @@
 id: conflict
 sidebar_position: 35
 title: 插入冲突
-description: DB2 插入冲突的处理方式、dbVisitor 用法和注意事项。
+description: "DB2 插入冲突的处理方式、dbVisitor 用法和注意事项。冲突处理用于决定插入数据与已有记录匹配时应当报错、忽略还是更新，常见于任务重放、数据同步、重复导入和“存在则更新”场景。"
+keywords: ["dbVisitor", "插入冲突", "DB2", "MERGE", "Update", "处理方式"]
 ---
 
 # 插入冲突
@@ -19,7 +20,7 @@ description: DB2 插入冲突的处理方式、dbVisitor 用法和注意事项�
 
 Ignore 和 Update 使用实体映射中的主键列构造 `MERGE` 匹配条件，匹配和写入均由 DB2 完成。
 
-## 如何使用
+## 如何使用 {#usage}
 
 假设 `UserInfo` 映射到下表，`id` 配置为实体主键。表中已经有一条 Alice：
 
@@ -50,7 +51,7 @@ int rows = lambda.insert(UserInfo.class)
 
 将策略改为 `Ignore` 可跳过已匹配记录；省略配置或使用 `Into` 则执行普通 INSERT。通用 API 说明见[新增操作](../../guides/core/lambda/insert.md#conflict)。
 
-## 注意事项
+## 注意事项 {#notes}
 
 - Ignore 和 Update 必须配置实体主键；dbVisitor 不会自动选择其他业务唯一键。
 - Ignore 只跳过已匹配记录，不会忽略字段校验、权限或连接错误。

@@ -2,6 +2,8 @@
 id: flush
 sidebar_position: 4
 title: FLUSH
+description: "dbVisitor — Milvus / FLUSH. FLUSH ALL TABLES calls SDK flushAll and also waits synchronously for completion, returning one BIGINT FLUSH_ALL_TS row on success."
+keywords: ["dbVisitor", "FLUSH", "Milvus", "flushAll", "getFlushAllState", "SDK", "FlushReq"]
 ---
 
 :::info[Note]

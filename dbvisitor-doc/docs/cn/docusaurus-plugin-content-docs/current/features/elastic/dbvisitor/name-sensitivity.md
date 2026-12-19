@@ -3,6 +3,8 @@ id: name-sensitivity
 slug: /features/elastic/name-sensitivity
 sidebar_position: 61
 title: 名称敏感性
+description: "dbVisitor Elasticsearch 名称敏感性。索引名必须使用小写，例如 user_info；不能用 User_Info 建立另一个索引。"
+keywords: ["dbVisitor", "名称敏感性", "Elasticsearch", "user_info", "Name", "索引名与字段名", "结果列大小写"]
 ---
 
 ## 索引名与字段名 {#database-names}

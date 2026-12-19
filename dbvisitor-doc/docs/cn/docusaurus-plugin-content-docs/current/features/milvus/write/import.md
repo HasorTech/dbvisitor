@@ -3,6 +3,8 @@ id: import
 slug: /features/milvus/sql/import
 sidebar_position: 5
 title: IMPORT
+description: "dbVisitor Milvus IMPORT。files 为单个路径或文件分组列表，可用 ? 绑定。"
+keywords: ["dbVisitor", "IMPORT", "Milvus", "数据导入 (Import)", "多文件 Import 与任务观察", "JDBC", "RETURNING"]
 ---
 
 :::info[说明]
@@ -12,7 +14,7 @@ title: IMPORT
 - 同步等待时查询进度：`POST /v2/vectordb/jobs/import/describe`
 :::
 
-## 语法
+## 语法 {#syntax}
 
 ```text
 IMPORT FROM [FILE] files INTO [TABLE] collection_name
@@ -24,7 +26,7 @@ IMPORT FROM [FILE] files INTO [TABLE] collection_name
 files 为单个路径或文件分组列表，可用 ? 绑定。导入由 Milvus 服务端执行，不是 JDBC 客户端读取文件后逐行 INSERT。普通 IMPORT 返回更新计数 0；RETURNING JOB_ID 返回任务 ID 结果集。
 
 
-## 数据导入 (Import)
+## 数据导入 (Import) {#data-import-import}
 
 ```sql
 -- 文件必须预先放入 Milvus 可访问的对象存储

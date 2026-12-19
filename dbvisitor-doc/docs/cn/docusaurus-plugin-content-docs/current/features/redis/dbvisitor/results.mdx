@@ -3,6 +3,8 @@ id: results
 slug: /features/redis/jdbc
 sidebar_position: 90
 title: 结果读取
+description: "dbVisitor Redis 结果读取。BLPOP、BRPOP 返回两行 ELEMENT：第一行是列表键，第二行才是元素。"
+keywords: ["dbVisitor", "结果读取", "Redis", "RowMapper", "RowCallbackHandler", "读取键值对", "读取弹出的列表元素"]
 ---
 
 # 结果读取
@@ -17,7 +19,7 @@ title: 结果读取
 | HGETALL | FIELD, VALUE | queryForPairs |
 | MGET | KEY, VALUE | queryForPairs |
 
-## 读取键值对
+## 读取键值对 {#read-key-value-pairs}
 
 ```java
 Map<String, String> values = jdbc.queryForPairs(
@@ -25,7 +27,7 @@ Map<String, String> values = jdbc.queryForPairs(
         new Object[] { "user:1001:name", "user:1002:name" });
 ```
 
-## 读取弹出的列表元素
+## 读取弹出的列表元素 {#read-a-popped-list-item}
 
 BLPOP、BRPOP 返回两行 ELEMENT：第一行是列表键，第二行才是元素。不能用只读取首行的标量方法取消息：
 

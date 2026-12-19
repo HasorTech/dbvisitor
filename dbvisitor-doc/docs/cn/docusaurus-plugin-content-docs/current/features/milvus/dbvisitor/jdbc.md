@@ -3,6 +3,8 @@ id: jdbc
 slug: /features/milvus/programmatic
 sidebar_position: 10
 title: 编程式 API
+description: "dbVisitor Milvus 编程式 API。executeUpdate 执行 Milvus SQL 的 INSERT、UPDATE、DELETE。"
+keywords: ["dbVisitor", "编程式 API", "Milvus", "executeUpdate", "executeBatch", "更新", "查询"]
 ---
 
 ## 更新 {#updates}

@@ -2,6 +2,8 @@
 id: replicas
 sidebar_position: 8
 title: SHOW REPLICAS
+description: "dbVisitor — Milvus / SHOW REPLICAS. Use executeQuery() to obtain a snapshot of the specified collection's replicas in the connection's current database, one row per replica."
+keywords: ["dbVisitor", "SHOW REPLICAS", "Milvus", "describeReplicas", "executeQuery", "Replica and shard status"]
 ---
 
 :::info[Note]

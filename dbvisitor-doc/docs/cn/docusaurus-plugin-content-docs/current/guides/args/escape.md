@@ -2,7 +2,8 @@
 id: escape
 sidebar_position: 8
 title: 6.7 参数符号转义
-description: 在 SQL 或原生命令中输出字面的问号、冒号和与号，同时保留位置参数与名称参数绑定。
+description: "在 SQL 或原生命令中输出字面的问号、冒号和与号，同时保留位置参数与名称参数绑定。命令本身含有 ?、: 或 &，又不希望它们被识别为参数时，可以在前面加反斜杠。"
+keywords: ["dbVisitor", "参数符号转义", "参数传递", "原生命令中的问号", "冒号与绑定参数相邻", "JDBC", "XML"]
 ---
 
 命令本身含有 `?`、`:` 或 `&`，又不希望它们被识别为参数时，可以在前面加反斜杠。dbVisitor 解析后移除这个反斜杠，输出符号本身，不占用绑定参数。
@@ -13,7 +14,7 @@ description: 在 SQL 或原生命令中输出字面的问号、冒号和与号�
 | `:` | `\:` | `"\\:"` |
 | `&` | `\&` | `"\\&"` |
 
-## 原生命令中的问号
+## 原生命令中的问号 {#question-marks-in-native-commands}
 
 例如 Elasticsearch 请求地址中的 `?refresh=true` 是 URL 参数，不是 JDBC 绑定参数。使用位置参数时：
 
@@ -39,7 +40,7 @@ jdbcTemplate.executeUpdate(
 
 多个 URL 参数之间的 `&` 也可以转义，例如 Java 字符串中的 `"\\?op_type=create\\&refresh=true"`。
 
-## 冒号与绑定参数相邻
+## 冒号与绑定参数相邻 {#a-colon-next-to-a-bound-parameter}
 
 冒号后紧贴 `?` 或 `#{...}` 时，不需要为冒号加转义或空格：
 
@@ -56,7 +57,7 @@ jdbcTemplate.executeUpdate(
 
 如果命令中的 `:name` 本来就是普通文本，则写为 `\:name`；普通文本 `&name` 同理写为 `\&name`。
 
-## 注意事项
+## 注意事项 {#notes}
 
 - 转义的是**命令模板中的符号**。传入参数的值无需这样处理，仍通过 `?`、`:name` 或 `#{...}` 绑定。
 - Java 字符串需要写 `\\?`；Mapper XML 的普通文本中直接写 `\?`。XML 中的 `&` 还需写为 `&amp;`，例如 `\&amp;pretty`。

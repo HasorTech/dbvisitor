@@ -3,6 +3,8 @@ id: load
 slug: /features/milvus/sql/maintenance
 sidebar_position: 2
 title: LOAD
+description: "dbVisitor — Milvus / LOAD. Milvus requires collections to be loaded into memory before searching. LOAD TABLE uses the SDK's synchronous wait by default."
+keywords: ["dbVisitor", "LOAD", "Milvus", "loadCollection", "loadPartitions", "SDK", "RELEASE"]
 ---
 
 :::info[Note]

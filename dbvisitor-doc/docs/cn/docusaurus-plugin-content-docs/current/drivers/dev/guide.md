@@ -4,14 +4,15 @@ sidebar_position: 1
 title: 2. 自定义驱动
 sidebar_label: 2. 自定义驱动
 toc_max_heading_level: 3
-description: 以接入 NewDB 为例，手把手实现一个 dbVisitor 适配器。
+description: "dbVisitor 驱动适配 自定义驱动。以接入 NewDB 为例，手把手实现一个 dbVisitor 适配器。"
+keywords: ["dbVisitor", "自定义驱动", "驱动适配", "NewDBClient", "NewDBResult", "步骤 1：创建 Gradle 模块", "步骤 2：定义配置键常量"]
 ---
 
 以下内容以假想数据源 **NewDB** 为例，说明适配器的组成和接入步骤。示例中的 `NewDBClient`、`NewDBResult` 是用于说明 SDK 调用位置的假想类型，需要替换为目标数据库的 API；代码片段省略了 import，不是可以直接运行的完整项目。
 
 开始之前，建议先阅读 [架构设计](./about) 了解核心组件和执行模型。
 
-## 步骤 1：创建 Gradle 模块
+## 步骤 1：创建 Gradle 模块 {#step-1-create-a-gradle-module}
 
 在 dbVisitor 仓库的 `dbvisitor-adapter/` 下创建 `jdbc-newdb` 模块，并在根目录 `settings.gradle` 注册项目及其目录。模块的 `build.gradle` 依赖公共 JDBC 驱动层：
 
@@ -26,7 +27,7 @@ dependencies {
 
 推荐的包结构：`net.hasor.dbvisitor.adapter.newdb`
 
-## 步骤 2：定义配置键常量
+## 步骤 2：定义配置键常量 {#step-2-define-configuration-key-constants}
 
 配置键常量集中管理所有 JDBC URL 参数和 Properties 接受的属性名：
 
@@ -46,7 +47,7 @@ public final class NewDBKeys {
 }
 ```
 
-## 步骤 3：实现 AdapterFactory
+## 步骤 3：实现 AdapterFactory {#step-3-implement-adapterfactory}
 
 工厂负责解析 URL、创建底层 SDK 客户端、构造连接对象：
 
@@ -108,7 +109,7 @@ public class NewDBConnFactory implements AdapterFactory {
 `createConnection` 中如果发生异常，务必关闭已创建的底层资源再抛出，防止资源泄漏。
 :::
 
-## 步骤 4：实现 AdapterConnection
+## 步骤 4：实现 AdapterConnection {#step-4-implement-adapterconnection}
 
 连接是适配器的核心，管理生命周期和请求执行：
 
@@ -207,7 +208,7 @@ public class NewDBConn extends AdapterConnection {
 }
 ```
 
-### 关键实现要点
+### 关键实现要点 {#key-implementation-details}
 
 示例只展示同步执行。实现参数绑定时，从 `AdapterRequest` 读取参数并优先使用 SDK 的参数接口，不要将未经处理的值拼回命令。实现取消时，需要将请求与 SDK 调用关联，优先覆盖 `cancelRequest(AdapterRequest)`，避免取消同连接的其他语句；仅设置一个未被执行流程检查的标志并不能实现取消。
 
@@ -227,7 +228,7 @@ public class NewDBConn extends AdapterConnection {
 | 执行失败 | `receive.responseFailed(request, exception)` |
 | 执行结束 | `receive.responseFinish(request)` **（必须调用）** |
 
-## 步骤 5：实现 AdapterRequest
+## 步骤 5：实现 AdapterRequest {#step-5-implement-adapterrequest}
 
 简单封装命令体和参数：
 
@@ -245,7 +246,7 @@ public class NewDBRequest extends AdapterRequest {
 }
 ```
 
-## 步骤 6：构建结果集（AdapterCursor）
+## 步骤 6：构建结果集（AdapterCursor） {#step-6-build-a-result-set-adaptercursor}
 
 `AdapterCursor` 是 dbvisitor-driver 提供的结果集抽象，需要将 SDK 返回的数据转换为行列格式：
 
@@ -278,7 +279,7 @@ private AdapterCursor buildCursor(AdapterRequest request, NewDBResult result) th
 
 `AdapterCursor` 是接口，`AdapterResultCursor` 是缓冲行的实现。上例适合小结果集；大结果集应实现按需取页的 `AdapterCursor`，并在 `close()` 中释放 SDK 游标。即使查询结果为空，也应提供列元数据；`pushFinish()` 表示数据生产结束，与 `responseFinish()` 表示请求结束不同。
 
-## 步骤 7：添加 DSL 解析器（可选）
+## 步骤 7：添加 DSL 解析器（可选） {#step-7-add-a-dsl-parser-optional}
 
 如果需要支持用户直接编写 NewDB 的原生查询语法，建议使用 ANTLR4：
 
@@ -297,7 +298,7 @@ jdbc-newdb/
 - **Elasticsearch**：JSON 风格 — `GET /index/_search { "query": {...} }`
 - **Milvus**：SQL-like 风格 — `SELECT * FROM collection WHERE ...`
 
-## 步骤 8：SPI 注册
+## 步骤 8：SPI 注册 {#step-8-register-through-spi}
 
 在 `src/main/resources/META-INF/services/` 下创建文件：
 
@@ -321,7 +322,7 @@ try (Connection conn = DriverManager.getConnection(
 
 SPI 注册解决 JDBC 驱动接入。若要支持 LambdaTemplate 或 BaseMapper 自动生成命令，还需实现并注册相应的数据库方言。
 
-## 步骤 9：测试
+## 步骤 9：测试 {#step-9-test-the-adapter}
 
 命令解析、参数绑定、SDK 请求组装和 JDBC 结果访问可以通过命令拦截器及 SDK mock 测试；数据库实际行为还需要真实服务测试。下面的集成测试片段假设服务已经启动，且 `SELECT 1` 是 NewDB 支持的命令：
 
@@ -339,7 +340,7 @@ public class NewDBAdapterTest {
 }
 ```
 
-## 按需接入扩展能力
+## 按需接入扩展能力 {#add-optional-capabilities}
 
 先完成基本命令执行，再根据底层 SDK 的实际能力选择扩展。以下代码是在前面示例上追加的接入片段。
 
@@ -352,7 +353,7 @@ public class NewDBAdapterTest {
 
 事务和元信息能力随连接创建，不需要额外注册 SPI。应用可通过 `connection.unwrap(TransactionSupport.class)`、`connection.unwrap(TypeSupport.class)` 或 `connection.unwrap(MetadataSupport.class)` 获取已接入的能力；未接入的接口不能解包。通常直接使用标准 JDBC 方法即可。
 
-### TransactionSupport
+### TransactionSupport {#transactionsupport}
 
 让标准 JDBC 事务方法真正调用数据库事务。仅当底层客户端能让同一连接内的命令共享事务时，才实现此接口。
 
@@ -404,7 +405,7 @@ try (Statement statement = connection.createStatement()) {
 - 不实现此接口时，仅允许自动提交和 `TRANSACTION_NONE`；关闭自动提交、提交及回滚会报不支持。
 :::
 
-### TypeSupport
+### TypeSupport {#typesupport}
 
 描述适配器使用的类型名称，并为 JDBC 类型信息、参数类型识别和结果值转换提供依据。优先继承 `AdapterTypeSupport`，保留它已有的基础类型映射。
 
@@ -456,7 +457,7 @@ public TypeSupport createTypeSupport(Properties properties) {
 
 游标的 `JdbcColumn.type` 也应使用 `uuid`。应用通过 `resultSet.getObject("id", UUID.class)` 读取。没有自定义需求时返回 `new AdapterTypeSupport(properties)`；工厂返回 `null` 时，JDBC 连接也会使用这个默认实现。
 
-### TypeConvert
+### TypeConvert {#typeconvert}
 
 只转换单个结果值，不负责执行命令或描述类型。上例中的 Lambda 表达式就是一个 `TypeConvert` 实现：
 
@@ -475,7 +476,7 @@ Object convert(Class<?> targetType, Object value);
 
 `TypeConvert` 不通过连接单独注册，也不同于 dbVisitor 的实体字段 `TypeHandler`。写入 SDK 所需的 UUID、JSON、向量等参数序列化，仍由适配器命令实现处理。
 
-### MetadataSupport
+### MetadataSupport {#metadatasupport}
 
 连接实现接口，JDBC 层自动识别并复用。具体查询可放在独立的 `NewDBMetadata` 类，连接只委托：
 
@@ -499,7 +500,7 @@ public class NewDBConn extends AdapterConnection implements MetadataSupport {
 
 这是连接内的接入片段；`NewDBMetadata` 需要实现 `MetadataSupport` 并调用实际 SDK。没有这项能力的连接无需实现接口，标准 JDBC 元信息方法返回空结果。
 
-#### 声明支持的对象类型
+#### 声明支持的对象类型 {#declare-supported-object-types}
 
 `supportedTypes()` 返回可查询的对象种类，而不是已有对象。例如只有库、表和字段的数据库：
 
@@ -512,7 +513,7 @@ public Set<MetadataType> supportedTypes() {
 
 空库仍返回同样的声明；不要为了 JDBC 补出不存在的 Schema 或表层级。默认返回空集合，提供元信息时应覆盖此方法。
 
-#### 按路径查询
+#### 按路径查询 {#query-by-path}
 
 `MetadataPath` 包含目标类型和父级名称。下面表示查询 `app` 库中 `users` 表的字段：
 
@@ -530,7 +531,7 @@ List<MetadataNode> columns = metadata.query(path);
 
 无父级的 `CATALOG` 查询列出库；库路径下的 `TABLE` 查询列出表；表路径下的 `COLUMN` 查询列出字段。没有库层级的数据源可直接在根路径查询表。
 
-#### 返回节点与 JDBC 结果
+#### 返回节点与 JDBC 结果 {#return-nodes-and-jdbc-results}
 
 例如，一个不可空的 BIGINT 字段可表示为：
 
@@ -574,7 +575,7 @@ SqlDialectRegister.registerDialectAlias(JdbcHelper.MYSQL, MyDialect.class);
 
 显式配置的方言优先；未配置时，dbVisitor 根据连接元数据中的 JDBC URL、驱动名称和数据库版本查找方言，未匹配时使用默认方言。配置值可以是方言别名或全限定类名。
 
-## 最佳实践
+## 最佳实践 {#best-practices}
 
 | 实践 | 说明 |
 | ------ | ------ |
@@ -584,7 +585,7 @@ SqlDialectRegister.registerDialectAlias(JdbcHelper.MYSQL, MyDialect.class);
 | **资源安全** | `createConnection` 和 `doClose` 中确保异常时不泄漏底层连接 |
 | **命名规范** | 遵循 `XxxConnFactory` / `XxxConn` / `XxxCmd` / `XxxRequest` / `XxxKeys` 的命名惯例 |
 
-## 完整文件清单
+## 完整文件清单 {#file-checklist}
 
 一个最小可用的适配器模块需要以下文件：
 

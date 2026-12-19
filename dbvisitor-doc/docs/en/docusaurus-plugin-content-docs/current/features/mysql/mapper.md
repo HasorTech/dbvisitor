@@ -2,6 +2,8 @@
 id: mapper
 sidebar_position: 20
 title: Mapper API
+description: "dbVisitor — MySQL / Mapper API. Assigned keys, AUTO_INCREMENT key retrieval, and composite keys are supported."
+keywords: ["dbVisitor", "Mapper API", "MySQL", "useGeneratedKeys", "keyProperty", "Key Strategies", "Pagination"]
 ---
 
 ## Key Strategies {#keys}

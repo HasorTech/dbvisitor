@@ -3,7 +3,8 @@ id: about
 sidebar_position: 0
 hide_table_of_contents: true
 title: DB2
-description: DB2 在 dbVisitor 中的使用方式。
+description: "dbVisitor DB2。DB2 可使用 JdbcTemplate、方法注解、Mapper 文件和构造器 API。"
+keywords: ["dbVisitor", "DB2", "JdbcTemplate", "API"]
 ---
 
 # DB2

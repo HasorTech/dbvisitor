@@ -3,15 +3,17 @@ id: create-index
 slug: /features/milvus/sql/indexes
 sidebar_position: 8
 title: CREATE INDEX
+description: "dbVisitor Milvus CREATE INDEX。一次语句为一个字段创建索引，不支持多字段组合索引，也不提供 IF NOT EXISTS。"
+keywords: ["dbVisitor", "CREATE INDEX", "Milvus", "createIndex", "index_name", "创建索引", "索引选项与支持边界"]
 ---
 
 :::info[说明]
 对应 SDK 方法：`createIndex`。
 :::
 
-## 创建索引
+## 创建索引 {#create-index}
 
-### 语法
+### 语法 {#syntax}
 
 ```text
 CREATE INDEX [index_name] ON [TABLE] table_name (field_name)
@@ -21,13 +23,13 @@ CREATE INDEX [index_name] ON [TABLE] table_name (field_name)
 
 一次语句为一个字段创建索引，不支持多字段组合索引，也不提供 `IF NOT EXISTS`。`index_name` 省略时由 SDK 和服务端确定名称；需要后续修改或删除时，建议显式指定。`index_type` 可写为标识符或字符串，例如 `HNSW` 或 `'HNSW'`。集合名、字段名和索引名不能通过 `?` 绑定。
 
-### 示例
+### 示例 {#example}
 
 ```sql
 CREATE INDEX index_name ON TABLE table_name (vector_col) USING 'IVF_FLAT' WITH (nlist = 1024, metric_type = 'L2');
 ```
 
-### 索引选项与支持边界
+### 索引选项与支持边界 {#index-options-and-boundaries}
 
 USING 按 SDK 的 IndexType 枚举解析，省略时沿用 SDK 的 AUTOINDEX。常用 FloatVector 类型包括 FLAT、IVF_FLAT、IVF_SQ8、IVF_PQ、HNSW、SCANN、DISKANN、AUTOINDEX；常用标量类型包括 STL_SORT、TRIE、INVERTED、BITMAP。不支持 RNSG、ANNOY。
 

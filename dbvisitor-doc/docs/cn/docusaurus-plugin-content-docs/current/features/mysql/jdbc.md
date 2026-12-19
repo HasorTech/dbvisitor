@@ -3,6 +3,8 @@ id: jdbc
 slug: /features/mysql/programmatic
 sidebar_position: 10
 title: 编程式 API
+description: "dbVisitor MySQL 编程式 API。完整示例见存储过程参数和读取函数值。存储过程：支持 IN / OUT / INOUT 标量参数和直接返回的结果集；不使用 JDBC REF_CURSOR OUT 参数接收游标。"
+keywords: ["dbVisitor", "编程式 API", "MySQL", "存储过程与函数", "OUT", "INOUT", "JDBC"]
 ---
 
 ## 存储过程与函数 {#routines}

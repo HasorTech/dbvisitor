@@ -2,7 +2,8 @@
 id: propagation
 sidebar_position: 5
 title: 10.5 Propagation
-description: Transaction propagation in dbVisitor.
+description: "Choose dbVisitor transaction propagation for nested calls. Join a transaction with REQUIRED, commit independently with REQUIRES_NEW or use a NESTED savepoint."
+keywords: ["dbVisitor", "REQUIRED", "REQUIRES_NEW", "NESTED", "@Transactional", "transaction propagation", "savepoint", "rollback"]
 ---
 
 <span id="transaction-propagation" />
@@ -31,7 +32,7 @@ txTemplate.execute(tranStatus -> {
 TransactionStatus tran = txManager.begin(Propagation.REQUIRED);
 ```
 
-## How to Choose
+## How to Choose {#how-to-choose}
 
 | Desired Effect | Recommended Propagation |
 |---|---|
@@ -43,7 +44,7 @@ TransactionStatus tran = txManager.begin(Propagation.REQUIRED);
 | Forbid transactional execution | `NEVER` |
 | Require an outer transaction | `MANDATORY` |
 
-## Join Existing Transaction (REQUIRED)
+## Join Existing Transaction (REQUIRED) {#join-existing-transaction-required}
 
 Join an existing transaction or begin a new one if none exists.
 - Constant `Propagation.REQUIRED`
@@ -68,7 +69,7 @@ REQUIRED is the default: it begins a transaction if none exists or joins the out
 | T6 | insert data3 | | |
 | T7 | commit/rollback | | Commit/rollback Transaction A |
 
-## Independent Transaction (REQUIRES_NEW)
+## Independent Transaction (REQUIRES_NEW) {#independent-transaction-requires-new}
 
 Suspend any existing transaction and begin a new, independent transaction.
 - Constant `Propagation.REQUIRES_NEW`
@@ -122,7 +123,7 @@ NESTED requires database and driver Savepoint support. Use it when a local step 
 | T6 | insert data3 | | |
 | T7 | commit/rollback | | Commit/rollback Transaction A |
 
-## Follow Current Context (SUPPORTS)
+## Follow Current Context (SUPPORTS) {#follow-current-context-supports}
 
 Run non-transactionally when no transaction exists; otherwise join it, as with REQUIRED.
 - Constant `Propagation.SUPPORTS`
@@ -138,7 +139,7 @@ public OrderInfo queryOrder(long orderId) {
 SUPPORTS neither starts a transaction nor prevents one.
 :::
 
-## Non-Transactional (NOT_SUPPORTED)
+## Non-Transactional (NOT_SUPPORTED) {#non-transactional-not-supported}
 
 Run non-transactionally; suspend any existing transaction first.
 - Constant `Propagation.NOT_SUPPORTED`
@@ -160,7 +161,7 @@ public List<OrderReport> queryReport() {
 | T6 | insert data3 | | |
 | T7 | commit/rollback | | Commit/rollback Transaction A |
 
-## Exclude Transactions (NEVER)
+## Exclude Transactions (NEVER) {#exclude-transactions-never}
 
 Run non-transactionally if no transaction exists; otherwise throw an exception.
 - Constant `Propagation.NEVER`
@@ -172,7 +173,7 @@ public void rebuildSearchIndex() {
 }
 ```
 
-## Require a Transaction (MANDATORY)
+## Require a Transaction (MANDATORY) {#require-a-transaction-mandatory}
 
 Join an existing transaction; throw an exception if none exists.
 - Constant `Propagation.MANDATORY`
@@ -184,7 +185,7 @@ public void insertOrderItem(long orderId, long skuId) {
 }
 ```
 
-## Propagation Comparison
+## Propagation Comparison {#propagation-comparison}
 
 | Propagation | No Transaction | Existing Transaction |
 |---|---|---|
@@ -196,8 +197,9 @@ public void insertOrderItem(long orderId, long skuId) {
 | `NEVER` | Run non-transactionally | Throw exception |
 | `MANDATORY` | Throw exception | Join existing |
 
-## Further Reading
+## Further Reading {#further-reading}
 
+- [Transaction isolation](./isolation.md#how-to-choose) determines which changes concurrent transactions can see.
 - [Annotation-Based Transactions](./annotation): Set propagation on @Transactional.
 - [Transaction Templates](./template): Set propagation in the second execute argument.
 - [Cross-API Transactions](./manager): Learn how calls across APIs reuse or switch transaction connections.

@@ -3,7 +3,8 @@ id: about
 sidebar_position: 0
 hide_table_of_contents: true
 title: DB2
-description: DB2 usage with dbVisitor.
+description: "dbVisitor — DB2. Use JdbcTemplate, method annotations, Mapper files, or the Builder API with DB2. Mapper API: annotations, Mapper reads and writes, and execution differences."
+keywords: ["dbVisitor", "DB2", "JdbcTemplate", "API"]
 ---
 
 # DB2

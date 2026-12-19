@@ -2,14 +2,15 @@
 id: types
 sidebar_position: 80
 title: Type Support
-description: ClickHouse type support
+description: "dbVisitor — ClickHouse / Type Support. The table recommends Java property types for common columns."
+keywords: ["dbVisitor", "Type Support", "ClickHouse", "INTEGER", "Type Mappings", "Text Length", "Limits"]
 ---
 
 # Type Support
 
 The table recommends Java property types for common columns. Use wrapper types for nullable fields. See [Java/JDBC types](../../guides/types/java-jdbc.md) and [enum mapping](../../guides/types/enum-handler.md).
 
-## Type Mappings
+## Type Mappings {#type-mappings}
 
 | Database field type | Java type | Description |
 | --- | --- | --- |
@@ -33,7 +34,7 @@ The table recommends Java property types for common columns. Use wrapper types f
 
 dbVisitor does not add a string-length check. If names must contain at most 100 characters, validate them before writing rather than expecting a length error from the Builder API or BaseMapper.
 
-## Limits
+## Limits {#limits}
 
 - The time zone and precision of `DateTime64(3)` follow the column definition and the ClickHouse JDBC driver.
 - `String` mappings do not preserve arbitrary binary content.

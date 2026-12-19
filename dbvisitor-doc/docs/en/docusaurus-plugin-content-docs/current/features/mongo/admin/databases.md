@@ -2,6 +2,8 @@
 id: databases
 sidebar_position: 2
 title: Database Management
+description: "dbVisitor — MongoDB / Database Management. Select a database before reading collection information or performing administration."
+keywords: ["dbVisitor", "Database Management", "MongoDB", "db.dropDatabase", "dropDatabase", "getCollectionNames", "getCollectionInfos"]
 ---
 
 Select a database before reading collection information or performing administration.

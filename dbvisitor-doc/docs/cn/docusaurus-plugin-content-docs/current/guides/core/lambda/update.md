@@ -2,7 +2,8 @@
 id: update
 sidebar_position: 3
 title: 更新操作
-description: 在 dbVisitor 中使用 LambdaTemplate 更新数据有三种用法。
+description: "在 dbVisitor 中使用 LambdaTemplate 更新数据有三种用法。在 dbVisitor 中使用 LambdaTemplate 更新数据有三种用法，在使用过程中可以灵活搭配以满足需要。"
+keywords: ["dbVisitor", "更新操作", "构造器 API", "字段更新", "参照样本", "整行覆盖", "LambdaTemplate"]
 ---
 
 # 更新操作
@@ -101,7 +102,7 @@ int result = lambda.update(User.class)
 
 最终执行更新时 `name`、`status`、`age` 三个属性会被设置，其中 age 属性会被设置 NULL。
 
-## 主键列更新
+## 主键列更新 {#update-primary-key}
 
 :::info[重点]
 在 dbVisitor 中除非明确指定否则主键列默认是不参与更新操作。受此规则影响：
@@ -121,7 +122,7 @@ int result = lambda.update(User.class)
 // 返回 result 为受影响的行数
 ```
 
-## 空条件
+## 空条件 {#empty-conditions}
 
 不指定任何条件的更新是一项十分危险的操作，默认情况下 dbVisitor 会禁止此类操作。
 

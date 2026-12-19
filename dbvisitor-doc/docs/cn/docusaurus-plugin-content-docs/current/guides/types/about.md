@@ -3,7 +3,8 @@ id: about
 sidebar_position: 0
 hide_table_of_contents: true
 title: 类型处理器
-description: 类型处理器用于在 Java 类型与数据库字段类型之间进行转换读写，例如使用 String 读写 VARCHAR 类型数据。
+description: "类型处理器用于在 Java 类型与数据库字段类型之间进行转换读写，例如使用 String 读写 VARCHAR 类型数据。"
+keywords: ["dbVisitor", "类型处理器", "UnknownTypeHandler", "java.lang.String", "类型处理器选择优先级", "使用指引", "TypeHandler"]
 ---
 
 # 类型处理器
@@ -12,7 +13,7 @@ description: 类型处理器用于在 Java 类型与数据库字段类型之间�
 
 通过类型处理器可以有效解决数据库一些特殊类型的读写处理，如：[地理信息类型](./gis-handler)、货币类型、时区时间、[枚举](./enum-handler)、[序列化](./json-serialization)。
 
-## 类型处理器选择优先级
+## 类型处理器选择优先级 {#type-handler-selection-priority}
 
 在没有明确指定类型处理器时，dbVisitor 将按下列优先级自动选择：
 
@@ -40,7 +41,7 @@ select * from users where name = #{name, jdbcType=varchar, javaType=java.lang.St
 
 如果内置类型处理器无法满足需要，可以通过 [自定义类型处理器](./custom-handler) 来处理特殊情况。
 
-## 使用指引
+## 使用指引 {#usage-guide}
 
 - [基础类型处理器](./handlers/about)，了解 dbVisitor 已内置的丰富的类型处理器。
 - [枚举类型处理](./enum-handler)，枚举类型通常会自动选用 `EnumTypeHandler`，支持自定义映射。

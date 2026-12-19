@@ -3,6 +3,8 @@ id: jdbc
 slug: /features/clickhouse/programmatic
 sidebar_position: 10
 title: 编程式 API
+description: "dbVisitor ClickHouse 编程式 API。多条写入和命令错误处理可用。MergeTree 不强制主键唯一，重复 ID 不会产生主键冲突异常；不能靠批量插入是否报错来去重，见重复记录处理。"
+keywords: ["dbVisitor", "编程式 API", "ClickHouse", "multipleExecute", "queryForObject", "批量化", "多结果"]
 ---
 
 ## 批量化 {#batch}

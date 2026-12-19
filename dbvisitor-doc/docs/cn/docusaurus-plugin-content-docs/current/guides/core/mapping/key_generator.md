@@ -2,7 +2,8 @@
 id: key_generator
 sidebar_position: 8
 title: 主键生成器
-description: 在 dbVisitor 中，主键生成器是一个重要的部件，它决定了如何为数据库表中的记录生成唯一的主键值。
+description: "在 dbVisitor 中，主键生成器是一个重要的部件，它决定了如何为数据库表中的记录生成唯一的主键值。"
+keywords: ["dbVisitor", "主键生成器", "对象映射", "keyType", "SeqSqlDialect", "基于注解", "主键策略"]
 ---
 
 # 主键生成器
@@ -47,7 +48,7 @@ public class AdminUsers {
 - primary 和 keyType 两个属性没有强关联，您也可以为非主键列配备生成器。
 :::
 
-<span id="keytype-属性可选的配置" />
+<span id="keytype-options" />
 
 ### 主键策略 {#key-strategies}
 
@@ -89,7 +90,7 @@ public class AdminUsers {
 &lt;id&gt; 标签 和 &lt;mapping&gt; 标签，都可以配置 keyType 属性。
 :::
 
-### keyType 属性可选的配置 {#keytype-属性可选的配置-1}
+### keyType 属性可选的配置 {#keytype-options-1}
 
 | 属性名            | 描述                                                                                      |
 |----------------|-----------------------------------------------------------------------------------------|
@@ -97,10 +98,10 @@ public class AdminUsers {
 | auto           | 接收数据库生成值；具体通过 JDBC generated keys 或 INSERT 返回的 ResultSet 回填，由执行入口与方言决定。                         |
 | uuid32         | 在插入数据前使用 32 位字符串的 UUID 填充数据，如：`4d68040901d24b70bd10c1c8119001e2`。                   |
 | uuid36         | 在插入数据前使用 36 位字符串的 UUID 填充数据，如：`4d680409-01d2-4b70-bd10-c1c8119001e2`。                   |
-| Sequence::xxxx | 从序列 `xxxx` 获取下一个值，填充属性后插入。支持范围见[序列主键](../../../features/differences/mapping-keys#主键生成器)。 |
+| Sequence::xxxx | 从序列 `xxxx` 获取下一个值，填充属性后插入。支持范围见[序列主键](../../../features/differences/mapping-keys#key-generators)。 |
 | (类名)           | 自定义数据生成逻辑，填写实现了 `GeneratedKeyHandlerFactory` 接口的完整类名。                                   |
 
-## 自定义生成器
+## 自定义生成器 {#custom-generator}
 
 ```java title='例1，在数据插入之前生成主键数据'
 public class MyKeySeqHolder implements GeneratedKeyHandlerFactory {

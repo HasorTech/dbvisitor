@@ -2,11 +2,13 @@
 id: points-ranking
 sidebar_position: 6
 title: Points Ranking
+description: "dbVisitor — Redis / Points Ranking. Store user IDs and points in a Sorted Set and read the ranking from highest to lowest score."
+keywords: ["dbVisitor", "Points Ranking", "Redis", "Data Structure", "Mapping", "Mapper", "IDs"]
 ---
 
 Store user IDs and points in a Sorted Set and read the ranking from highest to lowest score.
 
-## Data Structure
+## Data Structure {#data-structure}
 
 Key `demo:ranking:points` uses user IDs as members and points as scores.
 
@@ -15,7 +17,7 @@ Key `demo:ranking:points` uses user IDs as members and points as scores.
 | u1002 | 20.25 |
 | u1001 | 10.75 |
 
-## Mapping
+## Mapping {#mapping}
 
 ZRANGE ... WITHSCORES returns ELEMENT and SCORE columns, with one row mapped to one RankEntry.
 
@@ -48,7 +50,7 @@ public class RankEntry {
 }
 ```
 
-## Mapper
+## Mapper {#mapper}
 
 ```java title="PointsRankingMapper.java"
 package com.example.redis;
@@ -72,7 +74,7 @@ public interface PointsRankingMapper {
 }
 ```
 
-## Calling the Mapper
+## Calling the Mapper {#calling-the-mapper}
 
 Run inside the [Session created above](about.md#create-a-session):
 
@@ -90,7 +92,7 @@ Long rank = mapper.rank(key, "u1002");
 
 Starting with an empty ranking, `updated = 10.75`. top contains u1002 / 20.25 followed by u1001 / 10.75. `rank = 0`; the displayed place is rank + 1.
 
-## Notes
+## Notes {#notes}
 
 - top takes the inclusive last index: pass 9 for the top 10. rank returns null for a missing member.
 - ZADD INCR preserves fractional increments; the current ZINCRBY path reads the increment as an integer. Scores use Double and are unsuitable for amounts requiring exact decimal arithmetic.

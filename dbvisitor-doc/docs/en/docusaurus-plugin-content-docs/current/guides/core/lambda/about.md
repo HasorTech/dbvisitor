@@ -2,14 +2,15 @@
 id: about
 sidebar_position: 1
 title: 5.3 Builder API
-description: Generate SQL programmatically, abstracting database dialect differences, with entity mode and Map Query Mode support.
+description: "Generate SQL programmatically, abstracting database dialect differences, with entity mode and Map Query Mode support."
+keywords: ["dbVisitor", "Builder API", "Core API", "LambdaTemplate", "allowEmptyWhere", "Choose a Mode First", "Principle"]
 ---
 
 # 5.3 Builder API
 
 `LambdaTemplate` is the core class of dbVisitor's Builder API, building SQL statements programmatically and **automatically handling database dialect differences**.
 
-## Choose a Mode First
+## Choose a Mode First {#choose-a-mode-first}
 
 | Mode | Requires object mapping | Best for |
 | --- | --- | --- |

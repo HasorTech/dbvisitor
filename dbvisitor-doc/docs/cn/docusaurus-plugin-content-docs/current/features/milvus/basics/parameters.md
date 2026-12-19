@@ -2,9 +2,11 @@
 id: parameters
 sidebar_position: 3
 title: 字面量与参数
+description: "dbVisitor Milvus 字面量与参数。WHERE 参数通过 SDK filterTemplateValues 与过滤表达式分离传递；向量、写入行和命令选项进入对应请求字段。"
+keywords: ["dbVisitor", "字面量与参数", "Milvus", "filterTemplateValues", "SDK", "SQL"]
 ---
 
-## 字面量与参数
+## 字面量与参数 {#literals-and-parameters}
 
 | 值 | 书写方式与边界 |
 | --- | --- |

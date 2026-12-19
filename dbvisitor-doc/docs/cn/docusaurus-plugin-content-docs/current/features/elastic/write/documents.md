@@ -2,13 +2,15 @@
 id: documents
 sidebar_position: 1
 title: 文档写入与删除
+description: "dbVisitor Elasticsearch 文档写入与删除。POST 不带 ID 时生成 _id；PUT 指定 ID 时覆盖已有文档；_create 在 ID 已存在时失败。"
+keywords: ["dbVisitor", "文档写入与删除", "Elasticsearch", "_doc", "_create", "插入与覆盖", "修改部分字段"]
 ---
 
 :::info[说明]
 对应 REST 接口：`_doc`、`_create`、`_update`、`_bulk`。
 :::
 
-## 插入与覆盖
+## 插入与覆盖 {#insert-and-replace}
 
 ```text
 POST /user_info/_doc {"name":"mali"}
@@ -18,7 +20,7 @@ POST /user_info/_create/1002 {"name":"alice"}
 
 POST 不带 ID 时生成 `_id`；PUT 指定 ID 时覆盖已有文档；`_create` 在 ID 已存在时失败。主键回填见[主键生成](../dbvisitor/generated-keys.mdx)。
 
-## 修改部分字段
+## 修改部分字段 {#update-fields}
 
 ```text
 POST /user_info/_update/1001?refresh=true {"doc":{"name":"new name"}}
@@ -26,13 +28,13 @@ POST /user_info/_update/1001?refresh=true {"doc":{"name":"new name"}}
 
 只修改 `doc` 中的字段。需要覆盖整篇文档时使用 PUT，而不是 `_update`。
 
-## 删除
+## 删除 {#delete}
 
 ```text
 DELETE /user_info/_doc/1001?refresh=true
 ```
 
-## 批量写入
+## 批量写入 {#bulk-writes}
 
 `_bulk` 接受动作和文档交替排列的 JSON 数组，驱动转换为 Elasticsearch 的 NDJSON 请求：
 

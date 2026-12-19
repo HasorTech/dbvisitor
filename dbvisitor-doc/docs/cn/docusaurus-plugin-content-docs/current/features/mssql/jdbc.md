@@ -3,6 +3,8 @@ id: jdbc
 slug: /features/mssql/programmatic
 sidebar_position: 10
 title: 编程式 API
+description: "dbVisitor SQL Server 编程式 API。支持存储过程的输入、输出参数，以及标量函数和表值函数查询。"
+keywords: ["dbVisitor", "编程式 API", "SQL Server", "存储过程与函数", "JDBC", "OUT"]
 ---
 
 ## 存储过程与函数 {#routines}

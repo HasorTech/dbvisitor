@@ -2,7 +2,8 @@
 id: inject
 sidebar_position: 4
 title: 6.3 SQL Text Substitution
-description: Use ${...} to fetch named arguments and inject the result into SQL text.
+description: "Bind query values with PreparedStatement in dbVisitor and map sort options to an allowlist of SQL fragments to prevent SQL injection."
+keywords: ["dbVisitor", "PreparedStatement", "OGNL", "ORDER BY", "SQL text substitution", "parameter binding", "allowlist", "SQL injection"]
 ---
 
 <span id="sql-text-substitution" />
@@ -13,23 +14,27 @@ description: Use ${...} to fetch named arguments and inject the result into SQL 
 `${...}` substitutes text directly; it is not PreparedStatement binding. For table names, columns and ordering, map application allowlist choices to fixed SQL fragments rather than accepting raw user input.
 :::
 
-Use `${...}` to fetch named arguments and inject the result into SQL text.
+The query below binds the user ID as a [named argument](./named.md). The sort option selects one of two orderings defined by the application.
 
 ```text title='Example: Choose a sort fragment from an allowlist'
 select * from users where id > #{id} order by ${order}
 ```
 
-## Basic Usage
+## Basic Usage {#basic-usage}
 
 ```java
+String sortKey = "name";
+String order = "name".equals(sortKey) ? "name desc" : "id asc";
 Map<String, Object> args = CollectionUtils.asMap(
         "id", 2,
-        "order", "name desc"
+        "order", order
 );
 jdbcTemplate.queryForList("select * from users where id > #{id} order by ${order}", args);
 ```
 
-## Common Scenarios
+The key `name` selects descending name order. Every other key selects ascending ID order. With the Builder API, [sort by entity properties](../core/lambda/order_by.md#multiple-columns) directly.
+
+## Common Scenarios {#common-scenarios}
 
 `${...}` is suitable for scenarios where the SQL structure itself needs to change dynamically, for example:
 
@@ -45,7 +50,7 @@ select ${columns} from users where id = #{id}
 select * from users order by ${orderBy}
 ```
 
-## Difference from `#{...}`
+## Difference from `#{...}` {#binding-vs-substitution}
 
 | Syntax | Behavior | Safety |
 |--------|----------|--------|

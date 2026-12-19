@@ -3,14 +3,15 @@ id: types
 slug: /features/elastic/types
 sidebar_position: 80
 title: 类型支持
-description: Elasticsearch 类型支持
+description: "dbVisitor Elasticsearch 类型支持。Java/JDBC 类型见 Java/JDBC 类型关系。"
+keywords: ["dbVisitor", "类型支持", "Elasticsearch", "ignore_above", "_source", "类型映射", "文本长度"]
 ---
 
 # 类型支持
 
 下表给出常用 Elasticsearch 字段的 Java 属性类型建议。Java/JDBC 类型见 [Java/JDBC 类型关系](../../../guides/types/java-jdbc.md)。
 
-## 类型映射
+## 类型映射 {#type-mappings}
 
 | Elasticsearch 字段类型 | Java 类型 | 说明 |
 | --- | --- | --- |
@@ -30,7 +31,7 @@ description: Elasticsearch 类型支持
 
 `keyword` 的 `ignore_above` 控制是否索引，不是拒绝写入。例如设置为 `100` 后，101 个字符的值仍保留在 `_source` 中，但该字段不会参与精确检索和聚合。[ignore_above 说明](https://www.elastic.co/guide/en/elasticsearch/reference/7.17/ignore-above.html)
 
-## 示例：绑定布尔值并按字段读取
+## 示例：绑定布尔值并按字段读取 {#example-bind-a-boolean-and-read-its-field}
 
 ```java
 jdbcTemplate.execute("PUT /type_example");
@@ -42,7 +43,7 @@ Boolean enabled = jdbcTemplate.queryForObject(
         new Object[] { 1 }, (rs, rowNum) -> rs.getBoolean("enabled"));
 ```
 
-## 使用限制
+## 使用限制 {#limits}
 
 - 日期默认映射不能保证保留毫秒精度。
 - `BigInteger`、精确小数和任意二进制内容不保证无损往返。

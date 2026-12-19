@@ -2,6 +2,8 @@
 id: by-query
 sidebar_position: 2
 title: 按条件更新与删除
+description: "dbVisitor Elasticsearch 按条件更新与删除。更新请求按顺序绑定 uid 和新 name，删除请求绑定 uid。"
+keywords: ["dbVisitor", "按条件更新与删除", "Elasticsearch", "_update_by_query", "_delete_by_query"]
 ---
 
 :::info[说明]

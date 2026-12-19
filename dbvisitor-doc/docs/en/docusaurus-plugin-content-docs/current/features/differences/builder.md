@@ -2,6 +2,8 @@
 id: builder
 sidebar_position: 3
 title: 3. Builder API
+description: "Compare dbVisitor Builder API support by data source for write conflicts, query conditions, pagination, grouping and null ordering."
+keywords: ["dbVisitor", "LambdaTemplate", "ORDER BY", "GROUP BY", "Builder API", "pagination", "write conflicts"]
 hide_table_of_contents: true
 ---
 

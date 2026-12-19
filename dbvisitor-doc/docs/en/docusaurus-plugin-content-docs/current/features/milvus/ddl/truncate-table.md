@@ -2,6 +2,8 @@
 id: truncate-table
 sidebar_position: 7
 title: TRUNCATE TABLE
+description: "dbVisitor — Milvus / TRUNCATE TABLE. This clears all data in the specified collection. It is neither a DELETE alias nor a DROP/CREATE reconstruction."
+keywords: ["dbVisitor", "TRUNCATE TABLE", "Milvus", "truncateCollection", "fetchSize", "Truncate a Collection", "setMaxRows"]
 ---
 
 :::info[Note]

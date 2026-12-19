@@ -2,13 +2,15 @@
 id: search
 sidebar_position: 1
 title: 搜索与计数
+description: "dbVisitor Elasticsearch 搜索与计数。uid 应为 keyword 字段。返回命中的 _ID、_DOC，默认还会展开文档字段。"
+keywords: ["dbVisitor", "搜索与计数", "Elasticsearch", "_search", "_count", "搜索", "查询总数"]
 ---
 
 :::info[说明]
 对应 REST 接口：`_search`、`_count`。
 :::
 
-## 搜索
+## 搜索 {#search}
 
 ```text
 POST /user_info/_search {"query":{"term":{"uid":"1001"}},"size":10}
@@ -16,7 +18,7 @@ POST /user_info/_search {"query":{"term":{"uid":"1001"}},"size":10}
 
 `uid` 应为 keyword 字段。返回命中的 `_ID`、`_DOC`，默认还会展开文档字段。只需要某个字段时，按列名读取，见[结果读取](../dbvisitor/results.mdx)。
 
-## 查询总数
+## 查询总数 {#count}
 
 ```text
 POST /user_info/_count {"query":{"term":{"uid":"1001"}}}
@@ -24,7 +26,7 @@ POST /user_info/_count {"query":{"term":{"uid":"1001"}}}
 
 总数使用 `_count`，不是当前搜索页的行数。dbVisitor Page 的用法见[分页查询](../dbvisitor/pagination.mdx)。
 
-## 聚合
+## 聚合 {#aggregations}
 
 
 单值聚合返回一行，聚合名称作为列名：
@@ -52,7 +54,7 @@ POST /user_info/_search {
 
 搜索结果不包含完整 REST 响应中的 `_score`、`highlight` 等内容。
 
-## 脚本计算列
+## 脚本计算列 {#scripted-columns}
 
 `script_fields` 声明的名称可作为结果列读取。下面返回 `age_twice` 一列；只投影脚本列时，不需要读取索引 mapping：
 

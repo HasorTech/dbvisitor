@@ -2,12 +2,15 @@
 id: table
 sidebar_position: 2
 title: 映射表
-description: dbVisitor 中如何映射对象到数据库的表。
+description: "用 dbVisitor 的 @Table 和 @Column 映射表与列。了解子类继承哪些字段注解，以及如何区分数据库主键与 @Primary 标记的首选属性。"
+keywords: ["dbVisitor", "@Table", "@Column", "@Primary", "@Ignore", "Java", "表映射", "主键", "注解继承"]
 ---
 import TagRed from '@site/src/components/tags/TagRed';
 import TagGray from '@site/src/components/tags/TagGray';
 
 # 映射表
+
+`@Table` 指定实体对应的表，`@Column` 指定属性对应的列。用 `@Column(primary = true)` 标记数据库主键。同一列映射到多个属性时，用 [`@Primary`](#primary-annotation) 指定首选属性。
 
 ```java title='例1：默认情况下类名即为表名'
 @Table
@@ -71,7 +74,7 @@ public class AdminUsers {       // 表名映射为 admin_users
 }
 ```
 
-### @Table 注解属性
+### @Table 注解属性 {#table-attributes}
 
 | 属性名                      | 描述                                                                                                      |
 |--------------------------|---------------------------------------------------------------------------------------------------------|
@@ -79,13 +82,18 @@ public class AdminUsers {       // 表名映射为 admin_users
 | schema                   | <TagGray/> 映射的 schema 名，默认值为：空。                                                                         |
 | table                    | <TagGray/> 映射的 table，为空的话表示采用类名为表名，默认为：空。<br/>- 提示：value 属性和 table 具有同等效力，当所有属性都采用默认值时候可以利用 例2 方式省略属性名。 |
 | value                    | <TagGray/> 映射的 table，为空的话表示采用类名为表名，默认为：空。<br/>- 提示：value 属性和 table 具有同等效力，当所有属性都采用默认值时候可以利用 例2 方式省略属性名。 |
+| dynamicCatalog | <TagGray/> 动态 catalog 表达式，与 `catalog` 互斥。 |
+| dynamicSchema | <TagGray/> 动态 schema 表达式，与 `schema` 互斥。 |
+| dynamicTable | <TagGray/> 动态表名表达式，与 `table`、`value` 互斥。 |
 | autoMapping              | <TagGray/> 自动映射，默认为 true 表示使用自动映射。当设置为 false 后所有列的映射必须通过 @Column 注解声明。                                  |
 | useDelimited             | <TagGray/> 会在生成的 SQL 语句中使用限定符将表或列的名称包裹起来，用于处理关键字为名称的情况。默认为 false 表示不使用限定符。                              |
 | caseInsensitive          | <TagGray/> 是否对表名列名敏感，默认 true 不敏感。该属性作用于获取查询结果时。                                                         |
 | mapUnderscoreToCamelCase | <TagGray/> 表名和属性名，根据驼峰规则转换为带有下划线的表名和列名，默认不启用。                                                           |
 | ddlAuto                  | <TagGray/> 自动建表方式，可选值范围：`none、create、add、update、create-drop`（当前版本不支持自动建表）                                |
 
-#### 继承中的 @Table 行为
+按租户或分片选择表时，参见[动态表名](./dynamic_table)。
+
+#### 继承中的 @Table 行为 {#table-inheritance-behavior}
 
 在实体继承结构中，父类字段上的 `@Column`、`@Ignore` 等注解会被子类正确继承，但 **`@Table` 是类级注解，不会从父类继承**。
 因此 `autoMapping` 等属性只以实际注册的实体类（叶子类）自身的 `@Table` 声明为准。
@@ -122,7 +130,7 @@ public class ChildEntity extends ParentEntity {
 // age 和 email 因子类 autoMapping=false 而未映射
 ```
 
-### @Column 注解属性
+### @Column 注解属性 {#column-attributes}
 
 | 属性名                | 描述                                                                                                                                    |
 |--------------------|---------------------------------------------------------------------------------------------------------------------------------------|
@@ -142,13 +150,13 @@ public class ChildEntity extends ParentEntity {
 | whereValueTemplate | <TagGray/> 仅对 [构造器 API](../lambda/about) 有效。当用作 update/delete 的 where 语句时参数写法，默认是 ?。详细请了解 [语句模版](./statement_template)。        |
 | orderByColTemplate | <TagGray/> 仅对 [构造器 API](../lambda/about) 有效。当用作 order by 语句时列名的写法。默认是空，表示列名本身。详细请了解 [语句模版](./statement_template)。              |
 
-### @Primary 注解
+### @Primary 注解 {#primary-annotation}
 
 :::warning[注意区分 `@Column(primary=true)` 与 `@Primary`]
 这两个概念名称相近但含义完全不同，请注意区分。
 :::
 
-**`@Column(primary = true)`** —— 表示该属性对应的列是**数据库主键**。用于 INSERT/UPDATE/DELETE 操作时确定 WHERE 条件。
+**`@Column(primary = true)`** —— 表示该属性对应的列是**数据库主键**。按主键更新或删除时，构造器使用这些列生成 `WHERE` 条件。
 
 ```java
 @Table("user_info")

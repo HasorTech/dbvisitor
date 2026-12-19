@@ -2,9 +2,11 @@
 id: compatibility
 sidebar_position: 21
 title: Versions and Supported Scope
+description: "dbVisitor — Milvus / Versions and Supported Scope. Versions before 2.6.2 are not supported. Milvus 3.0 is outside this support range."
+keywords: ["dbVisitor", "Versions and Supported Scope", "Milvus", "Versions", "Supported Scope", "TRUNCATE", "SQL"]
 ---
 
-## Versions
+## Versions {#versions}
 
 | Component | Version |
 | --- | --- |
@@ -15,7 +17,7 @@ Versions before 2.6.2 are not supported. Milvus 3.0 is outside this support rang
 
 Some statements require newer server versions: nullable vectors require 2.6.18+, and TRUNCATE requires 2.6.11+. See the relevant statement pages for feature-specific requirements.
 
-## Supported Scope
+## Supported Scope {#supported-scope}
 
 SQL commands cover entity reads and writes, vector and hybrid searches, schema and index management, import jobs, and administration. Each [statement page](about.md) lists its syntax and corresponding SDK methods; Import uses the official REST API.
 

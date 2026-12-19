@@ -2,6 +2,8 @@
 id: alter-function
 sidebar_position: 17
 title: ALTER TABLE … FUNCTION
+description: "dbVisitor — Milvus / ALTER TABLE … FUNCTION. ADD/ALTER reuse CREATE TABLE's BM25/TEXTEMBEDDING definition."
+keywords: ["dbVisitor", "ALTER TABLE … FUNCTION", "Milvus", "addCollectionFunction", "alterCollectionFunction", "Online function management", "APIs"]
 ---
 
 :::info[Note]

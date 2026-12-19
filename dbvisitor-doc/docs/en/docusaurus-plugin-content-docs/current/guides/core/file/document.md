@@ -2,7 +2,8 @@
 id: document
 sidebar_position: 2
 title: Document Structure
-description: Learn the XML-based mapper file structure and available elements.
+description: "Learn the XML-based mapper file structure and available elements. Mapper files are stored as XML."
+keywords: ["dbVisitor", "Document Structure", "Mapper Files", "createTime", "create_time", "Attributes", "Tags"]
 ---
 import TagRed from '@site/src/components/tags/TagRed';
 import TagGray from '@site/src/components/tags/TagGray';
@@ -20,7 +21,7 @@ Mapper files are stored as XML. The basic structure is:
 </mapper>
 ```
 
-## Attributes
+## Attributes {#attributes}
 
 | Property                  | Description                                                                                                                |
 |---------------------------|----------------------------------------------------------------------------------------------------------------------------|
@@ -30,7 +31,7 @@ Mapper files are stored as XML. The basic structure is:
 | autoMapping               | <TagGray/> Enable **auto-mapping**. Default `true`.                                                                        |
 | useDelimited              | <TagGray/> (v5.3.4+) Force quoting/delimiters on table/column names when generating SQL. Default `false`.                  |
 
-## Tags
+## Tags {#tags}
 
 Top-level XML elements available under the root:
 
@@ -42,7 +43,7 @@ Top-level XML elements available under the root:
 - [&lt;execute&gt;](./statements#execute): execute arbitrary SQL.
 - [&lt;sql&gt;](./statements#sql): reusable SQL fragments in the same mapper file.
 
-## Validate the Document
+## Validate the Document {#validate-the-document}
 
 Use XML DTD or XML Schema to validate mapper XML.
 

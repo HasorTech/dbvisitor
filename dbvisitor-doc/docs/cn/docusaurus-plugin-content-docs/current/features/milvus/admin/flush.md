@@ -2,6 +2,8 @@
 id: flush
 sidebar_position: 4
 title: FLUSH
+description: "dbVisitor Milvus FLUSH。FLUSH ALL TABLES 调用 SDK flushAll，同样同步等待完成，成功返回一行 FLUSH_ALL_TS（BIGINT）。"
+keywords: ["dbVisitor", "FLUSH", "Milvus", "flushAll", "getFlushAllState", "SDK", "FlushReq"]
 ---
 
 :::info[说明]

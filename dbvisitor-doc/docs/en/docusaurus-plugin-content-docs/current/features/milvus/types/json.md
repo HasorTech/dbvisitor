@@ -2,6 +2,8 @@
 id: json
 sidebar_position: 3
 title: JSON
+description: "dbVisitor — Milvus / JSON. Declare a JSON field with JSON, without a length or dimension. INSERT and UPSERT encode the bound value according to this field type."
+keywords: ["dbVisitor", "JSON", "Milvus", "UPSERT", "JsonElement", "SQL"]
 ---
 
 Declare a JSON field with `JSON`, without a length or dimension. INSERT and UPSERT encode the bound value according to this field type. JSON fields do not accept DEFAULT.

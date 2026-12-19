@@ -3,6 +3,8 @@ id: transactions
 slug: /features/milvus/transactions
 sidebar_position: 100
 title: Transaction Support
+description: "dbVisitor — Milvus / Transaction Support. JDBC Milvus does not provide database commit or rollback."
+keywords: ["dbVisitor", "Transaction Support", "Milvus", "SUPPORTS", "NEVER", "Transaction annotations", "Transaction templates"]
 ---
 
 JDBC Milvus does not provide database commit or rollback. Transaction APIs and propagation settings cannot make multiple writes all-or-nothing.

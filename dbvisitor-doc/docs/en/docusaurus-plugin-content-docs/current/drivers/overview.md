@@ -4,7 +4,8 @@ sidebar_label: Driver Adapters
 sidebar_position: 0
 hide_table_of_contents: true
 title: Driver Adapters
-description: JDBC driver adapters based on dbvisitor-driver that integrate non-relational databases via standard JDBC interfaces.
+description: "JDBC driver adapters based on dbvisitor-driver that integrate non-relational databases via standard JDBC interfaces."
+keywords: ["dbVisitor", "Driver Adapters", "dbvisitor-driver", "Usage Guide", "JDBC", "MyBatis"]
 ---
 
 JDBC driver adapters are a set of JDBC drivers implemented on the `dbvisitor-driver` framework. They integrate non-relational databases via standard JDBC interfaces.
@@ -17,7 +18,7 @@ They address the following core problems:
 - **Non-relational database integration**: Allows non-relational databases (NoSQL) to be accessed through standardized JDBC interfaces.
 - **Unified access**: Reuses JDBC connections, parameter binding and result reading to reduce interface differences between data sources.
 
-## Usage Guide
+## Usage Guide {#usage-guide}
 
 - Available Adapters
   - **[jdbc-redis](./redis/about)** is a JDBC driver adapter for Redis, allowing developers to operate the database using standard JDBC interfaces and Redis commands.

@@ -2,6 +2,8 @@
 id: bzmpop
 sidebar_position: 2
 title: BZMPOP
+description: "dbVisitor Redis BZMPOP. Wait for members and pop from a sorted set. ResultSet — KEY field, STRING type, ELEMENT field, STRING type, SCORE field, DOUBLE type."
+keywords: ["dbVisitor", "BZMPOP", "Redis", "sorted set", "ResultSet", "JDBC", "COUNT"]
 ---
 
 :::info[Note]
@@ -10,7 +12,7 @@ Official reference: [BZMPOP](https://redis.io/docs/latest/commands/bzmpop/).
 
 Wait for members and pop from a sorted set.
 
-## Syntax
+## Syntax {#syntax}
 
 ```text
 BZMPOP timeout numkeys key [key ...] MIN|MAX [COUNT count]
@@ -20,7 +22,7 @@ BZMPOP timeout numkeys key [key ...] MIN|MAX [COUNT count]
 
 `timeout` is in seconds. Use a nonnegative integer literal; `0` waits indefinitely.
 
-## Results
+## Results {#results}
 
 | Return | Rows | Content |
 | --- | --- | --- |
@@ -30,7 +32,7 @@ BZMPOP timeout numkeys key [key ...] MIN|MAX [COUNT count]
 When all source sets are empty (or a blocking call times out), the current driver can fail rather than reliably return an empty ResultSet. Use a Redis client when this case must be handled.
 :::
 
-## Example
+## Example {#example}
 
 ```text
 ZADD demo:ranking 10 alice 20 bob

@@ -2,6 +2,8 @@
 id: mapper
 sidebar_position: 20
 title: Mapper API
+description: "dbVisitor — ClickHouse / Mapper API. Method annotations execute ClickHouse SQL directly. Assign IDs before insertion, or query a generated value first and then insert it."
+keywords: ["dbVisitor", "Mapper API", "ClickHouse", "useGeneratedKeys", "Method Annotations", "Mapper Reads and Writes", "Key Strategies"]
 ---
 
 ## Method Annotations {#annotations}

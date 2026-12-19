@@ -3,6 +3,8 @@ id: vectors
 slug: /features/milvus/vectors
 sidebar_position: 50
 title: Vector Operations
+description: "dbVisitor — Milvus / Vector Operations. The JDBC driver converts vector parameters using the collection schema."
+keywords: ["dbVisitor", "Vector Operations", "Milvus", "vectorByCosine", "vectorByIP", "Vector Type Mapping", "KNN Ordering"]
 ---
 
 ## Vector Type Mapping {#vector-mapping}
@@ -58,7 +60,7 @@ This requires a COSINE index and generates `book_intro <=> ? > ?`, with 0.8 pass
 
 Only one vector range may be combined with scalar filters through AND. Do not combine it with OR, NOT, another vector range, or vector ORDER BY.
 
-## Multiple Search Paths
+## Multiple Search Paths {#multiple-search-paths}
 
 A scalar filter plus one vector search is not hybrid search. To merge multiple candidate lists, use HYBRID and choose the reranker in the command:
 

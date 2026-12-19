@@ -4,12 +4,13 @@ sidebar_position: 62
 toc_min_heading_level: 2
 toc_max_heading_level: 2
 title: 主键生成
-description: ClickHouse 下使用 dbVisitor 处理主键和应用侧 ID 的方式。
+description: "ClickHouse 下使用 dbVisitor 处理主键和应用侧 ID 的方式。在插入前生成业务 ID，写入后直接从实体读取。"
+keywords: ["dbVisitor", "主键生成", "ClickHouse", "KeyType.UUID32", "selectKey", "主键策略", "Mapper 文件的主键策略"]
 ---
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-<span id="clickhouse-主键与返回键" />
+<span id="clickhouse-primary-keys-and-return-keys" />
 
 # 主键生成
 
@@ -33,7 +34,7 @@ import TabItem from '@theme/TabItem';
 
 INSERT 可直接绑定应用提供的 ID；`selectKey` 可在插入前或后执行额外查询，把查询值回填到参数属性。ClickHouse 不返回 JDBC 生成键，不能通过 `useGeneratedKeys` 取得自增 ID。
 
-## 使用应用侧 ID
+## 使用应用侧 ID {#using-an-application-side-id}
 
 ```sql
 CREATE TABLE event_log (id String, event_name String)

@@ -3,7 +3,8 @@ id: with_java
 sidebar_position: 2
 hide_table_of_contents: true
 title: 3.2 Plain Java Projects
-description: How to use dbVisitor in a plain Java project.
+description: "Run a plain Java example with dbVisitor and H2. Create an in-memory table, insert an order and use JdbcTemplate to look up orders by ID and handle missing rows."
+keywords: ["dbVisitor", "plain Java", "H2 in-memory database", "JdbcTemplate", "order lookup by ID", "parameterized queries", "queryForObject", "Maven"]
 ---
 import {projectVars as Vars} from '@site/plugins/projectVars';
 
@@ -13,43 +14,81 @@ export const Highlight = ({children, color}) => (
 
 # 3.2 Plain Java Projects
 
-“Plain Java project” means a project without any framework or container—just a simple Java app.
+Use a single `main` method to create an in-memory H2 table, insert one order and look up two order IDs. Everything runs in one Java process. You do not need to install a database server.
 
-:::tip[Tip]
-dbVisitor integrates well with any Java project, including Spring Boot and Quarkus, so you can also create dbVisitor entry points manually in those projects.
-:::
+## Dependencies {#dependencies}
 
-## Dependencies
+Use JDK 17 and Maven 3.9. Create `pom.xml` in an empty directory. The example uses dbVisitor <Highlight color="rgb(227 17 108)">{Vars.lastReleaseVer}</Highlight> and the H2 driver. For other build tools, see [Add Dependency](./buildtools.md).
 
-See [Add Dependency](./buildtools) for dependency configuration.
-
-the dependency, latest stable version: <Highlight color="rgb(227 17 108)">{Vars.lastReleaseVer}</Highlight>
-
-```xml title='Maven dependencies'
-<dependency>
-  <groupId>net.hasor</groupId>
-  <artifactId>dbvisitor</artifactId>
-  <version>@project.lastReleaseVer@</version>
-</dependency>
+```xml title="pom.xml"
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>example</groupId>
+  <artifactId>order-query</artifactId>
+  <version>1.0</version>
+  <properties>
+    <maven.compiler.release>17</maven.compiler.release>
+  </properties>
+  <dependencies>
+    <dependency>
+      <groupId>net.hasor</groupId>
+      <artifactId>dbvisitor</artifactId>
+      <version>@project.lastReleaseVer@</version>
+    </dependency>
+    <dependency>
+      <groupId>com.h2database</groupId>
+      <artifactId>h2</artifactId>
+      <version>2.2.224</version>
+      <scope>runtime</scope>
+    </dependency>
+  </dependencies>
+</project>
 ```
 
-## How to use
+## Look up orders by ID with JdbcTemplate {#how-to-use}
 
-To use dbVisitor in a plain project, just provide a `DataSource` or `Connection`.
+Create `src/main/java/example/OrderQuery.java`. The program uses one `Connection` to create the table, insert the order and run both queries. Leaving the `try` block closes the connection and H2 discards the in-memory database.
 
-```java title='Create common entry points'
-DataSource dataSource = ...;
+```java title="src/main/java/example/OrderQuery.java"
+package example;
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.SQLException;
+import net.hasor.dbvisitor.jdbc.core.JdbcTemplate;
 
-JdbcTemplate jdbc = new JdbcTemplate(dataSource);
+public class OrderQuery {
+    public static void main(String[] args) throws SQLException {
+        try (Connection conn = DriverManager.getConnection("jdbc:h2:mem:orders")) {
+            JdbcTemplate jdbc = new JdbcTemplate(conn);
+            jdbc.executeUpdate("CREATE TABLE orders (id INT PRIMARY KEY, status VARCHAR(20) NOT NULL)");
+            jdbc.executeUpdate("INSERT INTO orders (id, status) VALUES (?, ?)", new Object[] {1, "PAID"});
 
-Configuration config = new Configuration();
-Session session = config.newSession(dataSource);
-
-LambdaTemplate lambda = new LambdaTemplate(dataSource);
+            String sql = "SELECT status FROM orders WHERE id = ?";
+            for (int id = 1; id <= 2; id++) {
+                String status = jdbc.queryForObject(sql, new Object[] {id}, String.class);
+                System.out.println(id + " -> " + (status == null ? "NOT FOUND" : status));
+            }
+        }
+    }
+}
 ```
 
-dbVisitor APIs you can choose from:
-- Use raw SQL via the [Programmatic API](../api/jdbc).
-- Use the unified [Builder API](../api/lambda) across supported databases.
-- Organize data access as Java interfaces via the [Mapper API](../api/mapper), including BaseMapper CRUD methods.
-- Use [Mapper File](../api/file_mapper) to centrally manage SQL.
+Compile and run the program from the directory containing `pom.xml`.
+
+```bash
+mvn -q compile org.codehaus.mojo:exec-maven-plugin:3.5.0:java -Dexec.mainClass=example.OrderQuery
+```
+
+```text
+1 -> PAID
+2 -> NOT FOUND
+```
+
+Each `?` marks a [positional parameter](../args/position.md#usage). dbVisitor binds the values in array order. Both queries use the same SQL with different order IDs.
+Order 1 has the status `PAID`. Order 2 has no matching row, so `queryForObject` returns `null`. Since the `status` column disallows nulls, this result unambiguously identifies a missing order.
+
+## Next steps {#next-steps}
+
+- To keep writing SQL, see [parameterized queries](../core/jdbc/query.mdx#arguments) and [single-row queries](../core/jdbc/query.mdx#one).
+- To organize SQL in Java interfaces or build conditions with chained methods, see [Choose an API](../api/about.md#quick-decision).
+- In a Hasor application, follow [Hasor integration](./with_hasor.mdx#how-to-use) to configure a data source and Mappers, or [expose the order lookup over HTTP](https://www.hasor.net/en/hasor/docs/guides/data-access#order-api).

@@ -2,6 +2,8 @@
 id: array
 sidebar_position: 4
 title: ARRAY
+description: "dbVisitor Milvus ARRAY。必须指定元素类型和最大容量，例如 ARRAY<INT64>(16)、ARRAY<VARCHAR(30)>(8)。"
+keywords: ["dbVisitor", "ARRAY", "Milvus", "INT64", "BOOL"]
 ---
 
 必须指定元素类型和最大容量，例如 `ARRAY<INT64>(16)`、`ARRAY<VARCHAR(30)>(8)`。容量为 1–4096 个元素，VARCHAR 长度以 UTF-8 字节计。

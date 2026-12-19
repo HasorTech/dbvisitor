@@ -3,7 +3,8 @@ id: about
 sidebar_position: 0
 hide_table_of_contents: true
 title: PostgreSQL
-description: PostgreSQL usage with dbVisitor.
+description: "dbVisitor — PostgreSQL. Use JdbcTemplate, method annotations, Mapper files, or the Builder API with PostgreSQL."
+keywords: ["dbVisitor", "PostgreSQL", "JdbcTemplate", "API"]
 ---
 
 # PostgreSQL

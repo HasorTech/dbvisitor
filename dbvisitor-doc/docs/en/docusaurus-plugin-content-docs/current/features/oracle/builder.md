@@ -2,6 +2,8 @@
 id: builder
 sidebar_position: 30
 title: Builder API
+description: "dbVisitor — Oracle / Builder API. Ignore and Update use MERGE, matching the mapped primary-key columns."
+keywords: ["dbVisitor", "Builder API", "Oracle", "Ignore", "Update", "Write Conflicts", "Pagination"]
 ---
 
 ## Write Conflicts {#conflicts}
@@ -20,7 +22,7 @@ See [Pagination](pagination.mdx) for usage and generated SQL.
 
 Comparisons, ranges, collections, LIKE, NULL, and grouped conditions are supported. The following cases require Oracle-specific usage.
 
-### Querying empty strings
+### Querying empty strings {#querying-empty-strings}
 
 Oracle stores an empty character string as NULL. Use `isNull` to find these rows:
 
@@ -32,7 +34,7 @@ lambda.query(UserInfo.class)
 
 `eq(UserInfo::getName, "")` remains an equality predicate. It does not become `IS NULL` and does not find these rows.
 
-### Querying many IDs
+### Querying many IDs {#querying-many-ids}
 
 The builder does not split `IN` lists automatically. If the list exceeds the limit of your Oracle version, query it in application-managed batches:
 

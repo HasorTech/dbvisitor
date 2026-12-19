@@ -2,12 +2,13 @@
 id: sql-client
 sidebar_position: 2.5
 title: SQL Client
-description: Configure the Redis JDBC driver in DataGrip and DBeaver.
+description: "Configure the Redis JDBC driver in DataGrip and DBeaver. Download the standalone driver from Maven Central: jdbc-redis-@project.lastReleaseVer@-alone.jar."
+keywords: ["dbVisitor", "SQL Client", "Redis JDBC", "timeZone", "UTC", "Driver Setup", "DataGrip"]
 ---
 
 When a client tool does not support Redis by default, or its existing support does not meet your needs, you can use the JDBC driver provided by dbVisitor to access the data source from SQL clients such as DataGrip and DBeaver.
 
-## Driver Setup
+## Driver Setup {#driver-setup}
 
 Download the standalone driver from Maven Central: [jdbc-redis-@project.lastReleaseVer@-alone.jar](https://repo.maven.apache.org/maven2/net/hasor/jdbc-redis/@project.lastReleaseVer@/jdbc-redis-@project.lastReleaseVer@-alone.jar).
 
@@ -39,7 +40,7 @@ jdbc:dbvisitor:jedis://127.0.0.1:6379?database=0
 
 For password-only authentication, fill in Password and leave User empty; for ACL authentication, fill in both. These examples target local, non-TLS services. See [Database Connection](./connection.mdx) and [Connection Parameters](./params.md) for secure or custom connections; do not put passwords or tokens in URLs.
 
-## DataGrip
+## DataGrip {#datagrip}
 
 Official guide: [Add a custom JDBC driver](https://www.jetbrains.com/help/datagrip/other-databases.html). Follow it for the tool interface, using the JAR, driver class and URL template provided on this page.
 
@@ -51,7 +52,7 @@ Official guide: [Add a custom JDBC driver](https://www.jetbrains.com/help/datagr
 
 Before testing, add required driver properties as key-value pairs under the data source’s **Advanced** tab, not in VM options. See the official [connection properties documentation](https://www.jetbrains.com/help/datagrip/data-sources-and-drivers-dialog.html#advanced). For example, set `timeZone` to `UTC`; supported names and values are listed in [Connection Parameters](./params.md).
 
-## DBeaver
+## DBeaver {#dbeaver}
 
 Official guide: [Driver Manager and main parameters](https://dbeaver.com/docs/dbeaver/Driver-Manager/#main-parameters). It explains the driver class, URL template and libraries; use the values provided on this page.
 
@@ -64,7 +65,7 @@ Before testing, add required connection-specific properties under **Driver prope
 
 In either tool, a property set in the JDBC URL overrides a property with the same name in the connection settings.
 
-## Run a Command
+## Run a Command {#run-a-command}
 
 Select and execute the complete command:
 

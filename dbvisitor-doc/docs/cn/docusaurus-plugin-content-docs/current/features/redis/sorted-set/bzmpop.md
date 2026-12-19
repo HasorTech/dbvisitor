@@ -2,6 +2,8 @@
 id: bzmpop
 sidebar_position: 2
 title: BZMPOP
+description: "通过 dbVisitor 执行 Redis BZMPOP，等待有序集合有成员后弹出。结果集，KEY 字段，STRING 类型, ELEMENT 字段，STRING 类型, SCORE 字段，DOUBLE 类型。"
+keywords: ["dbVisitor", "BZMPOP", "Redis", "有序集合", "结果集", "JDBC", "COUNT"]
 ---
 
 :::info[说明]
@@ -10,7 +12,7 @@ title: BZMPOP
 
 等待有序集合有成员后弹出。
 
-## 语法
+## 语法 {#syntax}
 
 ```text
 BZMPOP timeout numkeys key [key ...] MIN|MAX [COUNT count]
@@ -20,7 +22,7 @@ BZMPOP timeout numkeys key [key ...] MIN|MAX [COUNT count]
 
 `timeout` 单位为秒；语句中使用非负整数，`0` 表示无限等待。
 
-## 返回结果
+## 返回结果 {#results}
 
 | 返回形式 | 行数 | 内容 |
 | --- | --- | --- |
@@ -30,7 +32,7 @@ BZMPOP timeout numkeys key [key ...] MIN|MAX [COUNT count]
 当前所有源集合为空（或阻塞超时）时可能报错，不会可靠地返回空结果集。需要处理此情况时使用 Redis 客户端。
 :::
 
-## 示例
+## 示例 {#example}
 
 ```text
 ZADD demo:ranking 10 alice 20 bob

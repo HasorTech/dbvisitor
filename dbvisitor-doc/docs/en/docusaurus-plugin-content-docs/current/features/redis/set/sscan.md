@@ -2,6 +2,8 @@
 id: sscan
 sidebar_position: 15
 title: SSCAN
+description: "dbVisitor Redis SSCAN. Read one cursor batch of set members. Syntax — SSCAN key cursor [MATCH pattern] [COUNT count]."
+keywords: ["dbVisitor", "SSCAN", "Redis", "set", "ResultSet", "JDBC", "MATCH"]
 ---
 
 :::info[Note]
@@ -10,7 +12,7 @@ Official reference: [SSCAN](https://redis.io/docs/latest/commands/sscan/).
 
 Read one cursor batch of set members.
 
-## Syntax
+## Syntax {#syntax}
 
 ```text
 SSCAN key cursor [MATCH pattern] [COUNT count]
@@ -18,7 +20,7 @@ SSCAN key cursor [MATCH pattern] [COUNT count]
 
 Start with cursor `0`. `MATCH` filters members; `COUNT` hints at scan work, not a fixed page size.
 
-## Results
+## Results {#results}
 
 | Return | Rows | Content |
 | --- | --- | --- |
@@ -28,7 +30,7 @@ Start with cursor `0`. `MATCH` filters members; `COUNT` hints at scan work, not 
 The cursor is attached to each result row, so empty batches lose the continuation cursor. Use a Redis client for guaranteed complete traversal; an empty batch does not mean completion.
 :::
 
-## Example
+## Example {#example}
 
 ```text
 SADD demo:tags java jdbc

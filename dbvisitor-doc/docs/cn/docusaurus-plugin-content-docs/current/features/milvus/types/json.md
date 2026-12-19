@@ -2,6 +2,8 @@
 id: json
 sidebar_position: 3
 title: JSON
+description: "dbVisitor Milvus JSON。字段类型写作 JSON，不指定长度或维度。INSERT、UPSERT 按字段类型编码参数；JSON 字段不支持 DEFAULT。"
+keywords: ["dbVisitor", "JSON", "Milvus", "UPSERT", "JsonElement", "SQL"]
 ---
 
 字段类型写作 `JSON`，不指定长度或维度。INSERT、UPSERT 按字段类型编码参数；JSON 字段不支持 DEFAULT。

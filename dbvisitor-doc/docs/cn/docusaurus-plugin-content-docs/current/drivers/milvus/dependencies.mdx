@@ -2,9 +2,11 @@
 id: dependencies
 sidebar_position: 1
 title: 引入依赖
+description: "dbVisitor Milvus JDBC 引入依赖。从 6.8.1 起，驱动提供普通包和 alone 包，两者的数据库访问能力相同。"
+keywords: ["dbVisitor", "引入依赖", "Milvus JDBC", "pom.xml", "普通包", "Maven", "Gradle"]
 ---
 
-<span id="1-版本与依赖" />
+<span id="1-versions-and-dependencies" />
 
 从 6.8.1 起，驱动提供普通包和 `alone` 包，两者的数据库访问能力相同。
 
@@ -18,11 +20,11 @@ title: 引入依赖
 
 Milvus 是例外：为了一并改写 SDK 对 Protobuf 的引用，两种包都已内置 Milvus SDK。因此普通包也**不能独立选择 Milvus SDK 版本**，额外引入 SDK JAR 不能安全替换内置版本。两种包均内置并隔离 Jackson、Protobuf。
 
-## 普通包
+## 普通包 {#regular-package}
 
 在 Maven/Gradle 管理的应用中，选择下面任意一种完整配置即可，无需填写 classifier。
 
-### Maven
+### Maven {#maven}
 
 ```xml
 <dependency>
@@ -32,7 +34,7 @@ Milvus 是例外：为了一并改写 SDK 对 Protobuf 的引用，两种包都�
 </dependency>
 ```
 
-### Gradle
+### Gradle {#gradle}
 
 ```groovy
 repositories {
@@ -46,7 +48,7 @@ dependencies {
 
 手动加载普通 JAR 时，还需要补齐 POM 声明的外部依赖。
 
-## alone 单包
+## alone 单包 {#standalone-package}
 
 希望一个 JAR 即可使用、不需要自定义内置 SDK 版本时，可以选择 `alone`。它既适合 JDBC 工具，也可用于编程开发。这里的 shaded 指合并运行依赖，并不表示所有依赖都做了包名重定位。
 

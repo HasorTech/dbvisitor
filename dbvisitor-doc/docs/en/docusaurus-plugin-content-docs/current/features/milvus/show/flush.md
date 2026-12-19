@@ -2,6 +2,8 @@
 id: flush
 sidebar_position: 7
 title: SHOW FLUSH ALL
+description: "dbVisitor — Milvus / SHOW FLUSH ALL. SHOW FLUSH ALL timestamp calls getFlushAllState once and returns one row with BIGINT FLUSH_ALL_TS and BOOLEAN FLUSHED."
+keywords: ["dbVisitor", "SHOW FLUSH ALL", "Milvus", "getFlushAllState", "FLUSH_ALL_TS", "FLUSH", "BOOLEAN"]
 ---
 
 :::info[Note]

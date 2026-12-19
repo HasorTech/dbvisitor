@@ -2,14 +2,15 @@
 id: about
 sidebar_position: 1
 title: 5.4 Mapper 文件
-description: 通过 XML 文件定义 SQL，支持动态 SQL、对象/结果集映射、分页查询等。
+description: "通过 XML 文件定义 SQL，支持动态 SQL、对象/结果集映射、分页查询等。使用 @RefMapper 注解将 Mapper 接口与 XML 文件关联，将全部或部分方法的 SQL 定义迁移到文件中。"
+keywords: ["dbVisitor", "Mapper 文件", "核心 API", "@RefMapper", "@Query", "先选写法", "使用指引"]
 ---
 
 # 5.4 Mapper 文件
 
 使用 `@RefMapper` 注解将 Mapper 接口与 XML 文件关联，将全部或部分方法的 SQL 定义迁移到文件中。接口上未关联到文件的方法仍然可以使用 [方法注解](../mapper/about)（`@Query` / `@Insert` 等）。
 
-## 先选写法
+## 先选写法 {#choose-a-style-first}
 
 | 你的目标 | 推荐方式 |
 | --- | --- |
@@ -48,7 +49,7 @@ List<User> result = mapper.listUsers(2);
 Session 的获取方式取决于项目架构，详见 **[框架整合](../../yourproject/buildtools#integration)**。
 :::
 
-## 使用指引
+## 使用指引 {#user-guide}
 
 - [文档结构](./document)，Mapper 文件的基本结构与文档验证。
 - [文档标签](./statements)，`<select>`、`<insert>`、`<update>`、`<delete>` 等 SQL 标签（可查 [类型别名](./type_alias)）。

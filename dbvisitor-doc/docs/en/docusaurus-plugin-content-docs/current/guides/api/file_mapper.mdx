@@ -3,7 +3,8 @@ id: file_mapper
 sidebar_position: 6
 hide_table_of_contents: true
 title: 4.6 File Mapper
-description: File Mapper moves SQL from Mapper interface annotations into XML files for centralized maintenance.
+description: "File Mapper moves SQL from Mapper interface annotations into XML files for centralized maintenance."
+keywords: ["dbVisitor", "File Mapper", "API Selection Guide", "resultMap", "Best For", "Not Best For", "Minimal Example"]
 ---
 
 import Tabs from '@theme/Tabs';
@@ -13,20 +14,20 @@ import TabItem from '@theme/TabItem';
 
 File Mapper is not a separate DAO form independent of Mapper API. It typically works with Mapper interfaces, moving the SQL behind interface methods from annotations into XML files.
 
-## Best For
+## Best For {#best-for}
 
 - SQL is too long for Java annotations.
 - Many dynamic SQL fragments that need centralized maintenance.
 - You want SQL separated from Java code for easier review, or maintained by database-focused roles.
 - You need SQL fragment reuse, `resultMap` configuration, or XML-based object mapping.
 
-## Not Best For
+## Not Best For {#not-best-for}
 
 - SQL is short — method annotations are more straightforward.
 - Just regular single-table CRUD — prefer [Mapper API (BaseMapper)](./mapper).
 - You want SQL fully generated through chainable APIs — prefer [Builder API](./lambda).
 
-## Minimal Example
+## Minimal Example {#minimal-example}
 
 ```java title='Mapper interface'
 @RefMapper("/mapper/userMapper.xml")
@@ -94,7 +95,7 @@ UserMapper mapper = session.createMapper(UserMapper.class);
 List<User> users = mapper.listUsers("ACTIVE", "A");
 ```
 
-## Dynamic SQL Choices
+## Dynamic SQL Choices {#dynamic-sql-choices}
 
 Mapper files offer two kinds of dynamic SQL capabilities:
 
@@ -103,7 +104,7 @@ Mapper files offer two kinds of dynamic SQL capabilities:
 | Rule system | `@{and}`, `@{in}`, `@{set}` and more — lighter-weight syntax. | [SQL Rules](../rules/about) |
 | XML tags | `<if>`, `<choose>`, `<foreach>` and more — MyBatis-compatible style. | [Dynamic SQL Tags](../core/file/dynamic_sql) |
 
-## Learn More
+## Learn More {#learn-more}
 
 - [Mapper File](../core/file/about): XML file structure, tags, and mapping capabilities.
 - [SQL Statements](../core/file/statements): `select`, `insert`, `update`, `execute` and other statement tags.

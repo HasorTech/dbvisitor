@@ -2,6 +2,8 @@
 id: hints
 sidebar_position: 5
 title: Hint Support
+description: "dbVisitor — Milvus / Hint Support. Ordinary Query/Search requests use connection property consistencyLevel; consistency_level is not an implemented query hint."
+keywords: ["dbVisitor", "Hint Support", "Milvus", "overwrite_find_limit", "overwrite_find_skip", "Query Hints", "consistencyLevel"]
 ---
 
 ## Query Hints {#hint}

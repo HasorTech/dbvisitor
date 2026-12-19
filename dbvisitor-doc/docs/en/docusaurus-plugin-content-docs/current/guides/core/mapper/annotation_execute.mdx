@@ -2,7 +2,8 @@
 id: annotation_execute
 sidebar_position: 7
 title: "@Execute"
-description: The Execute annotation marks an interface method to execute any SQL statement (DML/DDL).
+description: "Run DDL or DML with @Execute in a dbVisitor Mapper. Create a table for a shard and configure JDBC statement type, timeout and output parameters."
+keywords: ["dbVisitor", "@Execute", "Mapper", "DDL", "DML", "statementType", "bindOut", "dynamic table names"]
 ---
 
 import TagRed from '@site/src/components/tags/TagRed';
@@ -29,9 +30,9 @@ public interface UserMapper {
 }
 ```
 
-`${part}` uses string substitution (be aware of SQL injection risks).
+`${part}` uses [SQL text substitution](../../args/inject.md#binding-vs-substitution) to form the table name. The example accepts an integer. Check that the shard ID is allowed before calling the Mapper.
 
-## Properties
+## Properties {#properties}
 
 | Property | Description |
 |---|---|

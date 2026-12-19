@@ -2,7 +2,8 @@
 id: where_builder
 sidebar_position: 6
 title: Where Builder
-description: Build WHERE conditions for query, update, and delete operations.
+description: "Build WHERE conditions for query, update, and delete operations. The where builder can be used with query, update, and delete operations to generate the WHERE clause."
+keywords: ["dbVisitor", "Where Builder", "Builder API", "eqBySample", "eqBySampleMap", "Predicate Values", "Comparisons and collections"]
 ---
 
 # Where Builder

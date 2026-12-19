@@ -2,6 +2,8 @@
 id: builder
 sidebar_position: 30
 title: Builder API
+description: "dbVisitor — H2 / Builder API. Both match using the primary-key columns in the entity mapping. Mark the entity's primary key."
+keywords: ["dbVisitor", "Builder API", "H2", "Ignore", "MERGE", "Write Conflicts", "Pagination"]
 ---
 
 ## Write Conflicts {#conflicts}

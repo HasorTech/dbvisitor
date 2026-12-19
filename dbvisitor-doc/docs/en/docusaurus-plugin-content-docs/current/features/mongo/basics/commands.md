@@ -2,6 +2,8 @@
 id: commands
 sidebar_position: 1
 title: Command Format and Parameters
+description: "dbVisitor — MongoDB / Command Format and Parameters. Use MongoDB-style method calls without rewriting them as SQL."
+keywords: ["dbVisitor", "Command Format and Parameters", "MongoDB", "test.user_info", "Parameters and ObjectId", "SQL", "ObjectId"]
 ---
 
 Use MongoDB-style method calls without rewriting them as SQL.
@@ -15,7 +17,7 @@ test.user_info.find({name: ?});
 
 `db` refers to the current database. Omitting the database prefix also uses the current database. If none is selected in the URL, execute `use test` first or use `test.user_info` explicitly.
 
-## Parameters and ObjectId
+## Parameters and ObjectId {#parameters-and-objectid}
 
 Use `?` for command values and `#{name}` in Mappers. Do not concatenate parameters into command text. Query an ObjectId field as follows:
 

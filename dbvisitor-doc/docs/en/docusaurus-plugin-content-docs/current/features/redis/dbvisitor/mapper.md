@@ -3,6 +3,8 @@ id: mapper
 slug: /features/redis/mapper
 sidebar_position: 20
 title: Mapper API
+description: "dbVisitor — Redis / Mapper API. @Query, @Insert, @Update, @Delete, and @Execute accept Redis commands directly; SQL is not required."
+keywords: ["dbVisitor", "Mapper API", "Redis", "@Query", "@Insert", "Method Annotations", "Mapper Reads and Writes"]
 ---
 
 ## Method Annotations {#annotations}

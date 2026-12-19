@@ -2,13 +2,15 @@
 id: documents
 sidebar_position: 1
 title: Document Writes and Deletes
+description: "dbVisitor — Elasticsearch / Document Writes and Deletes. POST without an ID generates _id; PUT with an ID replaces the existing document; _create fails if the ID exists."
+keywords: ["dbVisitor", "Document Writes and Deletes", "Elasticsearch", "_doc", "_create", "Insert and Replace", "Update Fields"]
 ---
 
 :::info[Note]
 REST endpoints: `_doc`, `_create`, `_update` and `_bulk`.
 :::
 
-## Insert and Replace
+## Insert and Replace {#insert-and-replace}
 
 ```text
 POST /user_info/_doc {"name":"mali"}
@@ -18,7 +20,7 @@ POST /user_info/_create/1002 {"name":"alice"}
 
 POST without an ID generates `_id`; PUT with an ID replaces the existing document; `_create` fails if the ID exists. See [Key Generation](../dbvisitor/generated-keys.mdx) for key assignment.
 
-## Update Fields
+## Update Fields {#update-fields}
 
 ```text
 POST /user_info/_update/1001?refresh=true {"doc":{"name":"new name"}}
@@ -26,13 +28,13 @@ POST /user_info/_update/1001?refresh=true {"doc":{"name":"new name"}}
 
 Only fields in `doc` are changed. Use PUT, not `_update`, to replace the whole document.
 
-## Delete
+## Delete {#delete}
 
 ```text
 DELETE /user_info/_doc/1001?refresh=true
 ```
 
-## Bulk Writes
+## Bulk Writes {#bulk-writes}
 
 `_bulk` accepts a JSON array of alternating actions and documents. The driver converts it to Elasticsearch NDJSON:
 

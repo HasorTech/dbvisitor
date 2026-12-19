@@ -2,7 +2,8 @@
 id: backfill
 sidebar_position: 63
 title: Data Backfill
-description: Return field values from Oracle inserts, updates, and deletes with RETURNING INTO.
+description: "Return field values from Oracle inserts, updates, and deletes with RETURNING INTO. INTO returns field values as part of a write, without an additional SELECT."
+keywords: ["dbVisitor", "Data Backfill", "Oracle", "JdbcTemplate.call", "jdbcType", "Return Inserted Fields", "Return Updated Fields"]
 ---
 
 # Data Backfill
@@ -11,7 +12,7 @@ description: Return field values from Oracle inserts, updates, and deletes with 
 
 In dbVisitor, use `JdbcTemplate.call` to execute a `BEGIN ... END;` anonymous block and read OUT parameters. **Do not treat it as a SELECT.** No stored procedure needs to be created beforehand.
 
-## Return Inserted Fields
+## Return Inserted Fields {#return-inserted-fields}
 
 The examples below use the same table in sequence:
 
@@ -45,7 +46,7 @@ Integer age = (Integer) result.get("savedAge"); // 20
 
 `mode=out` declares an output parameter; `jdbcType` specifies its receiving type. The returned Map uses output parameter names as keys. To update an entity, assign these values to its properties.
 
-## Return Updated Fields
+## Return Updated Fields {#return-updated-fields}
 
 Increment the age and return its new value. `SQL%ROWCOUNT` also supplies the number of updated rows:
 
@@ -63,7 +64,7 @@ if ((Integer) result.get("rows") == 1) {
 }
 ```
 
-## Return Deleted Fields
+## Return Deleted Fields {#return-deleted-fields}
 
 Delete the row and retrieve its name:
 

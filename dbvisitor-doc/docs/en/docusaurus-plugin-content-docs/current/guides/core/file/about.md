@@ -2,13 +2,14 @@
 id: about
 sidebar_position: 1
 title: 5.4 Mapper File
-description: Define SQL via XML files with support for Dynamic SQL, object/result set mapping, pagination, and more.
+description: "Define SQL via XML files with support for Dynamic SQL, object/result set mapping, pagination, and more."
+keywords: ["dbVisitor", "Mapper File", "Core API", "@RefMapper", "Choose a Style First", "User Guide", "RefMapper"]
 ---
 # 5.4 Mapper File
 
 Use the `@RefMapper` annotation to associate a Mapper interface with an XML file, moving all or part of the method SQL definitions into the file. Methods not linked to the file can still use [Method Annotations](../mapper/about#method-annotations).
 
-## Choose a Style First
+## Choose a Style First {#choose-a-style-first}
 
 | Goal | Recommended style |
 | --- | --- |
@@ -47,7 +48,7 @@ List<User> result = mapper.listUsers(2);
 How you obtain a Session depends on your project architecture. See **[Framework Integration](../../yourproject/buildtools#integration)** for details.
 :::
 
-## User Guide
+## User Guide {#user-guide}
 
 - [Document Structure](./document), the basic structure and validation of Mapper files.
 - [Document Tags](./statements), `<select>`, `<insert>`, `<update>`, `<delete>` and other SQL tags (see [Type Aliases](./type_alias)).

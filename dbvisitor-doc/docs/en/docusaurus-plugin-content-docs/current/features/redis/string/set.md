@@ -2,6 +2,8 @@
 id: set
 sidebar_position: 1
 title: SET
+description: "dbVisitor Redis SET. Write a string, optionally conditional on whether the key exists. NX creates only; XX overwrites only."
+keywords: ["dbVisitor", "SET", "Redis", "string", "Update count / Result set", "JDBC", "NX"]
 ---
 
 :::info[Note]
@@ -10,7 +12,7 @@ Official reference: [SET](https://redis.io/docs/latest/commands/set/).
 
 Write a string, optionally conditional on whether the key exists.
 
-## Syntax
+## Syntax {#syntax}
 
 ```text
 SET key value [NX | XX] [GET] [EX seconds | PX milliseconds | EXAT unix-seconds | PXAT unix-milliseconds | KEEPTTL]
@@ -20,7 +22,7 @@ SET key value [NX | XX] [GET] [EX seconds | PX milliseconds | EXAT unix-seconds 
 
 Expiration arguments support 64-bit integers, as literals or bound Java `long` values. `PXAT` accepts Unix millisecond timestamps directly.
 
-## Results
+## Results {#results}
 
 | Return | Rows | Content |
 | --- | --- | --- |
@@ -28,7 +30,7 @@ Expiration arguments support 64-bit integers, as literals or bound Java `long` v
 
 Binding a `byte[]` key or value uses binary SET. With `GET`, `VALUE` is a `byte[]` and can be read with `getBytes()`.
 
-## Example
+## Example {#example}
 
 ```text
 SET demo:message hello EX 60

@@ -3,13 +3,15 @@ id: insert
 slug: /features/milvus/sql/insert
 sidebar_position: 1
 title: INSERT
+description: "dbVisitor Milvus INSERT。INSERT 调用原生 insert；UPSERT 调用原生 upsert，不通过预查询判断主键是否存在。"
+keywords: ["dbVisitor", "INSERT", "Milvus", "插入数据", "UPSERT", "SDK", "fetchSize"]
 ---
 
 :::info[说明]
 对应 SDK 方法：`insert`。
 :::
 
-## 语法
+## 语法 {#syntax}
 
 ```text
 INSERT INTO collection_name
@@ -23,7 +25,7 @@ INSERT 调用原生 insert；UPSERT 调用原生 upsert，不通过预查询判�
 INSERT/UPSERT 支持多个 VALUES 元组（须显式列名），或 VALUES ? 绑定 Iterable/Iterator，每行为 Map（可省略列名）、List/Object[]（须列名）。不支持 INSERT SELECT。返回 SDK 实际确认的 long 计数；请求 RETURN_GENERATED_KEYS 时另提供标准主键游标。
 
 
-## 插入数据
+## 插入数据 {#insert-data}
 
 ```sql
 -- 插入到默认分区

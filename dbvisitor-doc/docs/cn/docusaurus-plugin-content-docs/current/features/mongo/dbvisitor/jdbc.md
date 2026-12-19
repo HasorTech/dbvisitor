@@ -3,6 +3,8 @@ id: jdbc
 slug: /features/mongo/programmatic
 sidebar_position: 10
 title: 编程式 API
+description: "dbVisitor MongoDB 编程式 API。通过 find、aggregate 等命令查询，再用 JdbcTemplate 读取实体、Map、单值或列表。"
+keywords: ["dbVisitor", "编程式 API", "MongoDB", "executeUpdate", "executeBatch", "更新", "查询"]
 ---
 
 ## 更新 {#updates}

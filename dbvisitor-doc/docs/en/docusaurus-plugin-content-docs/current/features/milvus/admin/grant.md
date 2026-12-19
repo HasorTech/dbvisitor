@@ -2,13 +2,15 @@
 id: grant
 sidebar_position: 10
 title: GRANT / REVOKE
+description: "dbVisitor — Milvus / GRANT / REVOKE. Use a connection identity authorized to perform grants. The driver never supplies administrator credentials automatically."
+keywords: ["dbVisitor", "GRANT / REVOKE", "Milvus", "grantRole", "revokeRole", "Grant & Revoke", "Privileges with an Explicit Database Scope"]
 ---
 
 :::info[Note]
 SDK methods: `grantRole`, `revokeRole`, `grantPrivilege`, `revokePrivilege`, `grantPrivilegeV2`, `revokePrivilegeV2`.
 :::
 
-## Grant & Revoke
+## Grant & Revoke {#grant-revoke}
 
 ```sql
 GRANT ROLE role_name TO username;

@@ -2,7 +2,8 @@
 id: camel_case
 sidebar_position: 3
 title: Camel Case
-description: Java classes use camel case; databases often use snake case. Enable automatic conversion here.
+description: "Java classes use camel case; databases often use snake case. Enable automatic conversion here."
+keywords: ["dbVisitor", "Camel Case", "Object Mapping", "mapUnderscoreToCamelCase", "Enable Conversion", "Scope", "resultMap"]
 ---
 import TagRed from '@site/src/components/tags/TagRed';
 import TagGray from '@site/src/components/tags/TagGray';
@@ -11,7 +12,7 @@ import TagGray from '@site/src/components/tags/TagGray';
 
 Java classes are typically camel-cased, while databases often use snake case. Enable `mapUnderscoreToCamelCase` to convert automatically.
 
-## Enable Conversion
+## Enable Conversion {#enable-conversion}
 
 ```java title='Example 1: convert camel case to snake case'
 @Table(mapUnderscoreToCamelCase = true)
@@ -30,7 +31,7 @@ public class AdminUsers {       // Maps to table admin_users
 <entity type="com.example.dto.AdminUsers" mapUnderscoreToCamelCase="true"/>
 ```
 
-## Scope
+## Scope {#scope}
 
 :::info[Scope]
 Camel-case conversion is off by default; enable it where needed:

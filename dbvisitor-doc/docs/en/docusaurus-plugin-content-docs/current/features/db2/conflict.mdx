@@ -2,7 +2,8 @@
 id: conflict
 sidebar_position: 35
 title: Insert Conflicts
-description: DB2 insert-conflict strategies, dbVisitor usage, and limitations.
+description: "DB2 insert-conflict strategies, dbVisitor usage, and limitations. It is an INSERT execution strategy, not a separate ordinary UPDATE."
+keywords: ["dbVisitor", "Insert Conflicts", "DB2", "MERGE", "Update", "Strategies"]
 ---
 
 # Insert Conflicts
@@ -19,7 +20,7 @@ Conflict handling decides whether an insert matching an existing row should fail
 
 Ignore and Update use mapped primary-key columns for the `MERGE` match. DB2 performs both matching and writing.
 
-## Usage
+## Usage {#usage}
 
 Assume `UserInfo` maps to this table, with `id` marked as the entity primary key. Alice already exists:
 
@@ -50,7 +51,7 @@ With `Update`, row 1001 becomes Bob, age 20. With `Ignore`, Alice remains unchan
 
 Use `Ignore` to skip matched rows. Omitting the strategy or selecting `Into` produces a regular INSERT. See [Insert Operations](../../guides/core/lambda/insert.md#conflict) for the common API.
 
-## Notes
+## Notes {#notes}
 
 - Ignore and Update require an entity primary-key mapping; dbVisitor does not select another business unique key.
 - Ignore skips matched rows only; validation, permission, and connection errors still fail.

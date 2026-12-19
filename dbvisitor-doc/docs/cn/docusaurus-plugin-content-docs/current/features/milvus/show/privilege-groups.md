@@ -2,6 +2,8 @@
 id: privilege-groups
 sidebar_position: 23
 title: SHOW PRIVILEGE GROUPS
+description: "dbVisitor Milvus SHOW PRIVILEGE GROUPS。没有组时保留列元数据而不返回数据行。"
+keywords: ["dbVisitor", "SHOW PRIVILEGE GROUPS", "Milvus", "listPrivilegeGroups", "setMaxRows", "PRIVILEGES", "SDK"]
 ---
 
 :::info[说明]

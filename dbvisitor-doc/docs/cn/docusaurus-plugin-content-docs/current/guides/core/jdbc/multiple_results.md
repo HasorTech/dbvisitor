@@ -2,14 +2,15 @@
 id: multiple_results
 sidebar_position: 6
 title: 多结果
-description: 使用 JdbcTemplate 类的 multipleExecute 系列方法可以解决 SQL 语句在产生多个值后难以辨识和获取的问题。
+description: "使用 JdbcTemplate 类的 multipleExecute 系列方法可以解决 SQL 语句在产生多个值后难以辨识和获取的问题。"
+keywords: ["dbVisitor", "多结果", "编程式 API", "net.demo.dto.User", "产生条件", "用法", "返回值"]
 ---
 
 # 多结果
 
 使用 **JdbcTemplate** 类的 **multipleExecute** 系列方法可以解决 SQL 语句在产生多个值后难以辨识和获取的问题。
 
-## 产生条件
+## 产生条件 {#when-it-happens}
 - 一次性将多条 **未经切分** 的 SQL 语句发给数据库进行执行。
   ```sql title="例如：将下列语句作为一个整体发送给 MySQL 进行执行"
   set @userName = convert(? USING utf8);
@@ -30,7 +31,7 @@ description: 使用 JdbcTemplate 类的 multipleExecute 系列方法可以解决
 
 - 其它可能的情况。
 
-## 用法
+## 用法 {#usage}
 
 ```java title='通过一个参数查询两个结果集。分别为：1.符合参数条件的、2.不符合参数条件的。'
 String multipleSql = " set @userName = convert(? USING utf8);" +
@@ -41,7 +42,7 @@ Map<String, Object> result = jdbc.multipleExecute(multipleSql, "muhammad");
 
 - dbVisitor 支持多种参数传递方式，想要了解更多参数传递内容请到 **[参数传递](../../args/about)** 页面查看。
 
-## 返回值
+## 返回值 {#return-value}
 
 - 默认情况下在多值查询中，所有返回的结果集会统一采用 **[List/Map](../../result/for_map)** 结构。
   即：每个结果集对应一个 `List<Map<String, Object>>`，与更新数一起存入返回的 `Map<String, Object>`。未指定名称时，键为 `#result-set-N` 或 `#update-count-N`，N 是从 1 开始的结果序号。

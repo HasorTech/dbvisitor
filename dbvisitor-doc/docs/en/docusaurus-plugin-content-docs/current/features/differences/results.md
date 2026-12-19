@@ -2,6 +2,8 @@
 id: results
 sidebar_position: 9
 title: 9. Receiving Results
+description: "Compare dbVisitor query APIs by data source and check support for row mapping, per-row callbacks and extracting values from an entire result set."
+keywords: ["dbVisitor", "RowMapper", "RowCallbackHandler", "ResultSetExtractor", "Mapper", "result mapping", "row callbacks"]
 hide_table_of_contents: true
 ---
 

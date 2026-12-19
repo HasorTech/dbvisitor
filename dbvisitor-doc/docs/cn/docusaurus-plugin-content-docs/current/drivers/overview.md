@@ -4,7 +4,8 @@ sidebar_label: 驱动适配
 sidebar_position: 0
 hide_table_of_contents: true
 title: 驱动适配
-description: 基于 dbvisitor-driver 的 JDBC 驱动适配器，将非关系型数据库以标准 JDBC 接口形式接入。
+description: "基于 dbvisitor-driver 的 JDBC 驱动适配器，将非关系型数据库以标准 JDBC 接口形式接入。"
+keywords: ["dbVisitor", "驱动适配", "dbvisitor-driver", "使用指引", "JDBC", "API", "MyBatis"]
 ---
 
 JDBC 驱动适配器是一组基于 `dbvisitor-driver` 框架实现的 JDBC 驱动，它们将非关系型数据库以标准 JDBC 接口形式接入。
@@ -17,7 +18,7 @@ JDBC 驱动适配器是一组基于 `dbvisitor-driver` 框架实现的 JDBC 驱�
 - 非关系型数据库集成：允许非关系型数据库（NoSQL）以标准化的 JDBC 接口形式被访问。
 - 统一接入：复用 JDBC 的连接、参数绑定和结果读取方式，减少访问不同数据源时的接口差异。
 
-## 使用指引
+## 使用指引 {#usage-guide}
 
 - 已提供的适配器
   - **[jdbc-redis](./redis/about)** 是 Redis 的 JDBC 驱动适配器，它允许开发者使用标准的 JDBC 接口和 Redis 命令的方式来操作数据库。

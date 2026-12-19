@@ -3,13 +3,15 @@ id: hybrid
 slug: /features/milvus/sql/hybrid
 sidebar_position: 3
 title: HYBRID
+description: "dbVisitor — Milvus / HYBRID. At least two candidate branches and an explicit reranker are required."
+keywords: ["dbVisitor", "HYBRID", "Milvus", "hybridSearch", "Hybrid Search and rerank", "ResultSet", "SQL"]
 ---
 
 :::info[Note]
 SDK methods: `hybridSearch`.
 :::
 
-## Syntax
+## Syntax {#syntax}
 
 ```text
 SELECT { * | field_name [, ...] }

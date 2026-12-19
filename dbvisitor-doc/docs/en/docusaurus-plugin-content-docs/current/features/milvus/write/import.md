@@ -3,6 +3,8 @@ id: import
 slug: /features/milvus/sql/import
 sidebar_position: 5
 title: IMPORT
+description: "dbVisitor — Milvus / IMPORT. files is a single path or a list of file groups and accepts a ? parameter."
+keywords: ["dbVisitor", "IMPORT", "Milvus", "Data Import (Import)", "Multi-file Import and job inspection", "JDBC", "RETURNING"]
 ---
 
 :::info[Note]
@@ -12,7 +14,7 @@ Uses the official Import REST API, not a Java SDK method.
 - Poll progress when waiting synchronously: `POST /v2/vectordb/jobs/import/describe`
 :::
 
-## Syntax
+## Syntax {#syntax}
 
 ```text
 IMPORT FROM [FILE] files INTO [TABLE] collection_name
@@ -24,7 +26,7 @@ IMPORT FROM [FILE] files INTO [TABLE] collection_name
 files is a single path or a list of file groups and accepts a ? parameter. Milvus performs the import; the JDBC client does not read the file and issue per-row INSERT commands. Ordinary IMPORT returns update count 0; RETURNING JOB_ID returns a job-ID result set.
 
 
-## Data Import (Import)
+## Data Import (Import) {#data-import-import}
 
 ```sql
 -- Files must already be in object storage accessible to Milvus

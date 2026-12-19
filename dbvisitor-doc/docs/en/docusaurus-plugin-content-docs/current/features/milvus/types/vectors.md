@@ -2,9 +2,11 @@
 id: vectors
 sidebar_position: 4
 title: Vector Values
+description: "Choose a Milvus vector field type in dbVisitor and bind numeric lists or primitive arrays to FLOAT_VECTOR with PreparedStatement.setObject."
+keywords: ["dbVisitor", "Vector Values", "Milvus", "SPARSE_FLOAT_VECTOR", "SEARCH", "Vector Field Types", "Vector Data Format Support"]
 ---
 
-## Vector Field Types
+## Vector Field Types {#vector-field-types}
 
 | SQL type | Description |
 | --- | --- |
@@ -15,7 +17,7 @@ title: Vector Values
 | `SPARSE_FLOAT_VECTOR` | Sparse float vectors have no dimension; legacy `(dim)` is accepted only for parsing compatibility. |
 | `INT8_VECTOR(dim)` | One signed integer from -128 to 127 per dimension, stored as bytes. Supports KNN/range and Hybrid search with HNSW indexes; floating-point vectors are not automatically quantized. |
 
-## Vector Data Format Support
+## Vector Data Format Support {#vector-data-format-support}
 
 In statements involving vector operations such as `INSERT`, `SEARCH` (SELECT ... ORDER BY vector), `DELETE`, multiple vector expression forms are supported:
 

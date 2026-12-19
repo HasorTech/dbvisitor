@@ -2,6 +2,8 @@
 id: mapper
 sidebar_position: 2
 title: 2. Mapper API
+description: "按数据源查询 dbVisitor 的 Mapper 注解和 BaseMapper 支持范围，比较增删改查、更新或插入、复合主键、自动回填与分页能力。"
+keywords: ["dbVisitor", "BaseMapper", "@Execute", "selectKey", "CRUD", "复合主键", "分页"]
 hide_table_of_contents: true
 ---
 

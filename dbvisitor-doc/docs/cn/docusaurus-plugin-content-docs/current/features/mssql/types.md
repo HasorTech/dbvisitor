@@ -2,14 +2,15 @@
 id: types
 sidebar_position: 80
 title: 类型支持
-description: SQL Server 类型支持
+description: "dbVisitor SQL Server 类型支持。Java/JDBC 类型见 Java/JDBC 类型关系；枚举见枚举映射。"
+keywords: ["dbVisitor", "类型支持", "SQL Server", "TINYINT", "SMALLINT", "类型映射", "使用限制"]
 ---
 
 # 类型支持
 
 下表给出常用字段的 Java 属性类型建议；可空字段使用包装类型。Java/JDBC 类型见 [Java/JDBC 类型关系](../../guides/types/java-jdbc.md)；枚举见[枚举映射](../../guides/types/enum-handler.md)。
 
-## 类型映射
+## 类型映射 {#type-mappings}
 
 | 数据库字段类型 | Java 类型 | 说明 |
 | --- | --- | --- |
@@ -33,7 +34,7 @@ description: SQL Server 类型支持
 | NVARCHAR(2000) | Map / List / Bean | 保存 JSON 文本时，实体属性配置见[JSON 字段映射](../../guides/core/mapping/json-field.md)。 |
 | NVARCHAR(MAX) | Map / List / Bean | 保存 JSON 文本时，实体属性配置见[JSON 字段映射](../../guides/core/mapping/json-field.md)。 |
 
-## 使用限制
+## 使用限制 {#limits}
 
 - SQL Server `TINYINT` 无符号；负数应使用 `SMALLINT`。
 

@@ -2,13 +2,15 @@
 id: defaults
 sidebar_position: 3
 title: Field Constraints
+description: "dbVisitor — Milvus / Field Constraints. Fields default to NOT NULL. Declare NULL to enable nullable; primary keys cannot be nullable."
+keywords: ["dbVisitor", "Field Constraints", "Milvus", "DEFAULT", "BOOL", "Default Values", "COMMENT"]
 ---
 
-## PRIMARY KEY, AUTO_ID and NULL
+## PRIMARY KEY, AUTO_ID and NULL {#primary-key-auto-id-and-null}
 
 Fields default to NOT NULL. Declare NULL to enable nullable; primary keys cannot be nullable. PRIMARY KEY identifies the key, and AUTO_ID enables server-generated keys. Conflicting constraints are rejected. COMMENT 'text' supplies the field description.
 
-## Default Values
+## Default Values {#default-values}
 
 `DEFAULT` is supported on non-primary scalar fields: `BOOL`, `INT8/INT16/INT32/INT64`, `FLOAT/DOUBLE`, and `VARCHAR`. Numeric defaults may have a sign. Integer defaults must fit exactly, floating defaults must be finite, and strings must fit the declared UTF-8 byte length. Invalid or duplicate defaults, and defaults on primary keys, JSON, Array, or vector fields, are rejected before CREATE is sent.
 

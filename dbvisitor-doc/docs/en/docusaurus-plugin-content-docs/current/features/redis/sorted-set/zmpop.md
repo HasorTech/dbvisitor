@@ -2,6 +2,8 @@
 id: zmpop
 sidebar_position: 1
 title: ZMPOP
+description: "dbVisitor Redis ZMPOP. Pop low- or high-score members from the first nonempty sorted set. Syntax — ZMPOP numkeys key [key ...] MIN|MAX [COUNT count]."
+keywords: ["dbVisitor", "ZMPOP", "Redis", "sorted set", "ResultSet", "JDBC", "COUNT"]
 ---
 
 :::info[Note]
@@ -10,7 +12,7 @@ Official reference: [ZMPOP](https://redis.io/docs/latest/commands/zmpop/).
 
 Pop low- or high-score members from the first nonempty sorted set.
 
-## Syntax
+## Syntax {#syntax}
 
 ```text
 ZMPOP numkeys key [key ...] MIN|MAX [COUNT count]
@@ -18,7 +20,7 @@ ZMPOP numkeys key [key ...] MIN|MAX [COUNT count]
 
 `numkeys` must match the key count. Pop from the first nonempty key. `MIN/MAX` choose lowest/highest scores; `COUNT` is the maximum to pop, default 1.
 
-## Results
+## Results {#results}
 
 | Return | Rows | Content |
 | --- | --- | --- |
@@ -28,7 +30,7 @@ ZMPOP numkeys key [key ...] MIN|MAX [COUNT count]
 When all source sets are empty (or a blocking call times out), the current driver can fail rather than reliably return an empty ResultSet. Use a Redis client when this case must be handled.
 :::
 
-## Example
+## Example {#example}
 
 ```text
 ZADD demo:ranking 10 alice 20 bob

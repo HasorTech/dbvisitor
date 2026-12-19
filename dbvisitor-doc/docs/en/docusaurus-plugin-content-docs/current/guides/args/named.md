@@ -2,7 +2,8 @@
 id: named
 sidebar_position: 3
 title: 6.2 Named Arguments
-description: Use :name, &name, or #{...} to name arguments in SQL.
+description: "Bind named SQL parameters from a Map or Java bean in dbVisitor. Use OGNL expressions to access nested properties, array elements and list entries."
+keywords: ["dbVisitor", "OGNL", "Map", "Java Bean", "SQL", "named arguments", "nested properties", "list indexing"]
 ---
 
 <span id="named-arguments" />
@@ -17,7 +18,7 @@ select * from users where id > &id   and name = &name
 select * from users where id > #{id} and name = #{name}
 ```
 
-## Basic Usage
+## Basic Usage {#basic-usage}
 
 ```java title='Example 1: Use a Map as the argument container'
 Map<String, Object> args = CollectionUtils.asMap(
@@ -47,7 +48,7 @@ jdbcTemplate.queryForList("select * from users where id > :id and name = :name",
 
 Named arguments use OGNL for nested properties and array/collection indexes. Wrap complex expressions in `#{...}` to avoid confusing spaces or operators with SQL boundaries. Expressions must be application-defined, not arbitrary user-supplied OGNL text.
 
-### Nested Properties
+### Nested Properties {#nested-properties}
 
 ```json title='Example: Extract a nested value'
 {
@@ -73,7 +74,7 @@ select * from user_table where age > :p.cfg_id.array[1].age order by id
 select * from user_table where age > #{p.cfg_id.array[1].age} order by id
 ```
 
-### Array and Collection Indexing
+### Array and Collection Indexing {#array-and-collection-indexing}
 
 OGNL expressions can access List and array elements directly via square brackets `[index]`.
 
@@ -99,7 +100,7 @@ The same named argument can appear multiple times in SQL. dbVisitor automaticall
 insert into users (id, name, email) values (#{id}, #{name}, #{name})
 ```
 
-## Argument Options
+## Argument Options {#argument-options}
 
 ```text title='Example 1: Specify a TypeHandler'
 select * from users where
@@ -117,7 +118,7 @@ select * from users where
 - For more argument options, see **[Argument Options](./options)**.
 :::
 
-## Ignore Rule
+## Ignore Rule {#ignore-rule}
 
 A space after a field colon separates it from a named parameter:
 

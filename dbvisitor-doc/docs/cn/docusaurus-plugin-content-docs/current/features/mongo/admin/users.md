@@ -2,6 +2,8 @@
 id: users
 sidebar_position: 4
 title: 用户管理
+description: "对照 dbVisitor 支持的 MongoDB 用户管理命令，了解如何创建、修改和删除用户，重设密码及授予或撤销角色。"
+keywords: ["dbVisitor", "用户管理", "MongoDB", "createUser", "updateUser", "grantRolesToUser", "dropUser"]
 ---
 
 

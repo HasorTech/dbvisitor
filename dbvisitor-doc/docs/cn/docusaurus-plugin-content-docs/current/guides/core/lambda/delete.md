@@ -2,7 +2,8 @@
 id: delete
 sidebar_position: 4
 title: 删除操作
-description: 在 dbVisitor 中使用 LambdaTemplate 删除数据。
+description: "在 dbVisitor 中使用 LambdaTemplate 删除数据。不指定任何条件的删除是一项十分危险的操作，默认情况下 dbVisitor 会禁止此类操作。"
+keywords: ["dbVisitor", "删除操作", "构造器 API", "空条件", "LambdaTemplate", "allowEmptyWhere"]
 ---
 
 # 删除操作
@@ -21,7 +22,7 @@ int result = lambda.delete(User.class)
 // 返回 result 为受影响的行数
 ```
 
-## 空条件
+## 空条件 {#empty-conditions}
 
 不指定任何条件的删除是一项十分危险的操作，默认情况下 dbVisitor 会禁止此类操作。
 

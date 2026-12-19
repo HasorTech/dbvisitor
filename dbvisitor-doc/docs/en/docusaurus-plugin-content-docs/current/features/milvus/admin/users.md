@@ -2,13 +2,15 @@
 id: users
 sidebar_position: 8
 title: User Statements
+description: "dbVisitor — Milvus / User Statements. The CREATE USER password and both ALTER USER passwords accept ?, bound with PreparedStatement.setString()."
+keywords: ["dbVisitor", "User Statements", "Milvus", "createUser", "updatePassword", "User Management", "User and Role Descriptions"]
 ---
 
 :::info[Note]
 SDK methods: `createUser`, `updatePassword`, `updateUser`, `dropUser`.
 :::
 
-## User Management
+## User Management {#user-management}
 
 ```text
 CREATE USER [IF NOT EXISTS] username PASSWORD 'password' [WITH (description='...')];

@@ -3,6 +3,8 @@ id: vectors
 slug: /features/mongo/vectors
 sidebar_position: 50
 title: Vector Operations
+description: "dbVisitor — MongoDB / Vector Operations. Vectors are numeric BSON arrays, read and written through array mapping."
+keywords: ["dbVisitor", "Vector Operations", "MongoDB", "Vector Type Mapping", "Vector Search", "BSON", "KNN"]
 ---
 
 ## Vector Type Mapping {#vector-mapping}

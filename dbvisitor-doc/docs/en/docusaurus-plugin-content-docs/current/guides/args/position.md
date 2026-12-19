@@ -2,7 +2,8 @@
 id: position
 sidebar_position: 2
 title: 6.1 Positional Arguments
-description: Bind values to question-mark placeholders in order, distinguishing Java container indexes from JDBC parameter indexes.
+description: "Bind values to question-mark placeholders in order, distinguishing Java container indexes from JDBC parameter indexes."
+keywords: ["dbVisitor", "Positional Arguments", "SqlArg", "Naming", "Argument Options", "JDBC", "PreparedStatement"]
 ---
 
 <span id="positional-arguments" />
@@ -15,7 +16,7 @@ dbVisitor binds `?` placeholders in array/List order. Container indexes and arg0
 select * from users where id > ? and status = ?
 ```
 
-## Usage
+## Usage {#usage}
 
 ```java title='Example 1: Arguments with an array'
 Object[] args = new Object[] { 2, "Dave"};
@@ -43,7 +44,7 @@ jdbcTemplate.queryForList("select * from users where id > :arg0 and name = :arg1
 ```
 - For other named-argument syntaxes, see [Named Arguments](./named).
 
-## Argument Options
+## Argument Options {#argument-options}
 
 Use the `SqlArg` class to provide more control when setting arguments, such as specifying a TypeHandler, Java type, or JDBC type.
 

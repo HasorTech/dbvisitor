@@ -2,25 +2,26 @@
 id: about
 sidebar_position: 1
 title: 5.6 向量查询
-description: 使用 LambdaTemplate 对向量字段进行写入、读取、KNN 排序查询和距离范围过滤。
+description: "使用 LambdaTemplate 对向量字段进行写入、读取、KNN 排序查询和距离范围过滤。向量查询用于在支持向量能力的数据源中，按向量距离查找相似记录。"
+keywords: ["dbVisitor", "向量查询", "核心 API", "orderByL2", "orderByCosine", "适合场景", "不适合场景"]
 ---
 
 # 5.6 向量查询
 
 向量查询用于在支持向量能力的数据源中，按向量距离查找相似记录。dbVisitor 在构造器 API 中提供 `orderBy*` 和 `vectorBy*` 两类入口，分别用于 Top-K 近邻排序和距离范围过滤。
 
-## 适合场景
+## 适合场景 {#suitable-for}
 
 - 表中包含 embedding、特征向量、图片向量、文本向量等字段。
 - 需要查找最相似的 N 条记录。
 - 需要查找距离小于某个阈值的全部记录。
 - 需要把向量条件和普通字段条件组合使用。
 
-## 不适合场景
+## 不适合场景 {#not-suitable-for}
 
 - 需要复杂混合检索排序逻辑；可使用 [编程式 API](../jdbc/about) 编写完整 SQL。
 
-## 查询方式
+## 查询方式 {#query-styles}
 
 | 方式 | API | 典型问题 | 推荐阅读 |
 | --- | --- | --- | --- |
@@ -40,7 +41,7 @@ description: 使用 LambdaTemplate 对向量字段进行写入、读取、KNN �
         +-- 阈值决定返回数量
 ```
 
-## 基本流程
+## 基本流程 {#basic-flow}
 
 ```text title='向量查询流程'
 建表并准备向量字段
@@ -56,7 +57,7 @@ description: 使用 LambdaTemplate 对向量字段进行写入、读取、KNN �
 
 向量字段通常在 Java 中使用 `List<Float>` 表示，并通过 TypeHandler 转换为数据库向量类型。完整映射方式见 [向量类型映射](./mapping)。
 
-## orderBy 和 vectorBy 的区别
+## orderBy 和 vectorBy 的区别 {#orderby-vs-vectorby}
 
 | 对比项 | `orderBy*` | `vectorBy*` |
 | --- | --- | --- |
@@ -66,11 +67,11 @@ description: 使用 LambdaTemplate 对向量字段进行写入、读取、KNN �
 | 向量参数 | 通过字段映射的 TypeHandler 转换 | 通过字段映射的 TypeHandler 转换 |
 | 条件组合 | 和普通 WHERE 条件组合后再排序 | 本身就是 WHERE 条件 |
 
-## 数据库支持
+## 数据库支持 {#database-support}
 
 向量 SQL 由数据库方言生成。支持向量 SQL 的方言包括 PostgreSQL pgvector、Milvus、ElasticSearch 等。不同数据库支持的度量方式、索引和参数格式可能不同，实际能力以对应数据源和驱动为准。
 
-## 深入阅读
+## 深入阅读 {#further-reading}
 
 - [向量类型映射](./mapping) — 建表、实体字段和 TypeHandler 配置。
 - [KNN 近邻排序](./knn) — 使用 `orderBy*` 查找最相似的 N 条记录。

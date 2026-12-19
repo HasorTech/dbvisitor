@@ -2,6 +2,8 @@
 id: zpopmax
 sidebar_position: 3
 title: ZPOPMAX
+description: "dbVisitor Redis ZPOPMAX. Pop the highest-scoring members. Syntax — ZPOPMAX key [count]. ResultSet — ELEMENT field, STRING type, SCORE field, DOUBLE type."
+keywords: ["dbVisitor", "ZPOPMAX", "Redis", "sorted set", "ResultSet", "JDBC"]
 ---
 
 :::info[Note]
@@ -10,7 +12,7 @@ Official reference: [ZPOPMAX](https://redis.io/docs/latest/commands/zpopmax/).
 
 Pop the highest-scoring members.
 
-## Syntax
+## Syntax {#syntax}
 
 ```text
 ZPOPMAX key [count]
@@ -18,7 +20,7 @@ ZPOPMAX key [count]
 
 Omit `count` to pop one member; otherwise pop at most `count` members.
 
-## Results
+## Results {#results}
 
 | Return | Rows | Content |
 | --- | --- | --- |
@@ -28,7 +30,7 @@ Omit `count` to pop one member; otherwise pop at most `count` members.
 Omitting count on an empty set can currently fail. Supply an explicit count when the set may be empty, such as `1` in the example.
 :::
 
-## Example
+## Example {#example}
 
 ```text
 ZADD demo:ranking 10 alice 20 bob

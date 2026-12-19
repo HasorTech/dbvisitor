@@ -2,7 +2,8 @@
 id: statements
 sidebar_position: 3
 title: Document Tags
-description: Mapper XML elements available in dbVisitor.
+description: "Define SQL or native commands in dbVisitor XML Mapper files, call them by namespace and statement ID, and configure stored procedures and JDBC fetch size."
+keywords: ["dbVisitor", "XML Mapper", "namespace.statementId", "statementType", "CALLABLE", "fetchSize", "stored procedures", "native commands"]
 ---
 import TagRed from '@site/src/components/tags/TagRed';
 import TagGray from '@site/src/components/tags/TagGray';
@@ -48,7 +49,7 @@ The available attributes for each tag are listed below. `fetchSize` is a fetch-s
 </select>
 ```
 
-### Attributes
+### Attributes {#attributes}
 
 | Property            | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
 |---------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -83,7 +84,7 @@ Set `statementType="CALLABLE"` for stored procedures. Declare IN, OUT, or INOUT 
 </delete>
 ```
 
-### Attributes
+### Attributes {#attributes-1}
 
 | Property       | Description                                                                                                                                                    |
 |----------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -105,7 +106,7 @@ Set `statementType="CALLABLE"` for stored procedures. Declare IN, OUT, or INOUT 
 </insert>
 ```
 
-### Attributes
+### Attributes {#attributes-2}
 
 | Property          | Description                                                                                                                                                    |
 |-------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -145,7 +146,7 @@ The following MySQL example generates a UUID string; `id` must be a string colum
 </insert>
 ```
 
-### Attributes
+### Attributes {#attributes-3}
 
 | Property        | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
 |-----------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -167,7 +168,7 @@ The following MySQL example generates a UUID string; `id` must be a string colum
 </execute>
 ```
 
-### Attributes
+### Attributes {#attributes-4}
 
 | Property       | Description                                                                                                                                                    |
 |----------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -194,7 +195,7 @@ Define SQL fragments and reuse them in the same mapper file (e.g., column lists)
 </insert>
 ```
 
-### Attributes
+### Attributes {#attributes-5}
 
 | Property | Description                   |
 |----------|-------------------------------|

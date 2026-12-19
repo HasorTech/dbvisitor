@@ -3,6 +3,8 @@ id: pagination
 slug: /features/mongo/pagination
 sidebar_position: 34
 title: Pagination
+description: "dbVisitor — MongoDB / Pagination. MongoDB pages a find query with skip and limit. Add a Page argument to a Mapper method."
+keywords: ["dbVisitor", "Pagination", "MongoDB", "fetchSize", "OrderNullsStrategy.FIRST", "dbVisitor Usage", "NULL ordering"]
 ---
 
 # Pagination
@@ -13,7 +15,7 @@ test.user_info.find({name: 'mali'}).sort({_id: 1}).skip(10).limit(10)
 test.user_info.count({name: 'mali'})
 ```
 
-## dbVisitor Usage
+## dbVisitor Usage {#dbvisitor-usage}
 
 Add a Page argument to a Mapper method. The entity mapping is shown in [Entity Mapping](query.mdx#entity-mapping).
 
@@ -29,7 +31,7 @@ List<UserInfo> rows = mapper.findByName("mali", page);
 
 Page numbering starts at zero. Page overrides skip/limit on find; a requested total triggers a separate count. For aggregate, write `$skip` and `$limit` explicitly.
 
-## Notes
+## Notes {#notes}
 
 Sort by a unique field to avoid ambiguous page order. `fetchSize` is not a page size, and `preRead=false` does not turn a query into pagination.
 

@@ -2,6 +2,8 @@
 id: hints
 sidebar_position: 6
 title: Hint 支持
+description: "dbVisitor Elasticsearch Hint 支持。Hint 必须位于命令开头，格式为 /*+ name=value */。"
+keywords: ["dbVisitor", "Hint 支持", "Elasticsearch", "overwrite_find_limit", "overwrite_find_skip"]
 ---
 
 Hint 必须位于命令开头，格式为 `/*+ name=value */`。

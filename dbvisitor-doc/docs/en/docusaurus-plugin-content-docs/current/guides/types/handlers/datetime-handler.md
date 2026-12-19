@@ -2,7 +2,8 @@
 id: datetime-handler
 sidebar_position: 5
 title: Date/Time Types
-description: Type handlers for date and time types in dbVisitor.
+description: "Map JDBC date and time values to java.util.Date or java.time with dbVisitor. Check which handlers convert timestamps to UTC for offset-aware Java types."
+keywords: ["dbVisitor", "java.util.Date", "java.time", "LocalDateTime", "OffsetDateTime", "UTC", "JDBC", "time zone conversion"]
 ---
 
 <span id="datetime-type-handlers" />
@@ -11,7 +12,7 @@ description: Type handlers for date and time types in dbVisitor.
 
 Date/time type handlers are located in the `net.hasor.dbvisitor.types.handler.time` package.
 
-## Common Handlers
+## Common Handlers {#common-handlers}
 
 | Handler | Java Type | Purpose |
 |---|---|---|
@@ -23,7 +24,7 @@ Date/time type handlers are located in the `net.hasor.dbvisitor.types.handler.ti
 | `SqlTimestampTypeHandler` | `java.sql.Timestamp` | Reads/writes Timestamp data via getObject/setObject |
 | `SqlTimeTypeHandler` | `java.sql.Time` | Reads/writes Time data via getObject/setObject |
 
-## Using java.util.Date
+## Using java.util.Date {#using-java-util-date}
 
 | Handler | Java Type | Purpose |
 |---|---|---|
@@ -31,7 +32,7 @@ Date/time type handlers are located in the `net.hasor.dbvisitor.types.handler.ti
 | `SqlTimeAsDateTypeHandler` | `java.util.Date` | Reads/writes java.util.Date data via getTime/setTime (date portion is discarded) |
 | `SqlTimestampAsDateTypeHandler` | `java.util.Date` | Reads/writes java.util.Date data via getTimestamp/setTimestamp |
 
-## Using java.time.Year
+## Using java.time.Year {#using-java-time-year}
 
 | Handler | Java Type | Purpose |
 |---|---|---|
@@ -39,7 +40,7 @@ Date/time type handlers are located in the `net.hasor.dbvisitor.types.handler.ti
 | `StringAsYearTypeHandler` | `java.time.Year` | Reads/writes a string-form numeric value representing the year |
 | `SqlTimestampAsYearTypeHandler` | `java.time.Year` | Reads/writes Year data via getTimestamp/setTimestamp (month/day/time are discarded) |
 
-## Using java.time.YearMonth
+## Using java.time.YearMonth {#using-java-time-yearmonth}
 
 | Handler | Java Type | Purpose |
 |---|---|---|
@@ -47,7 +48,7 @@ Date/time type handlers are located in the `net.hasor.dbvisitor.types.handler.ti
 | `StringAsYearMonthTypeHandler` | `java.time.YearMonth` | String format `yyyy-MM` |
 | `SqlTimestampAsYearMonthTypeHandler` | `java.time.YearMonth` | Reads/writes YearMonth data via getTimestamp/setTimestamp (day/time are discarded) |
 
-## Using java.time.Month
+## Using java.time.Month {#using-java-time-month}
 
 | Handler | Java Type | Purpose |
 |---|---|---|
@@ -55,7 +56,7 @@ Date/time type handlers are located in the `net.hasor.dbvisitor.types.handler.ti
 | `StringAsMonthTypeHandler` | `java.time.Month` | String-form number representing the month, value range 1-12 |
 | `SqlTimestampAsMonthTypeHandler` | `java.time.Month` | Reads/writes Month data via getTimestamp/setTimestamp (year/day/time are discarded) |
 
-## Using java.time.MonthDay
+## Using java.time.MonthDay {#using-java-time-monthday}
 
 | Handler | Java Type | Purpose |
 |---|---|---|
@@ -63,7 +64,7 @@ Date/time type handlers are located in the `net.hasor.dbvisitor.types.handler.ti
 | `StringAsMonthDayTypeHandler` | `java.time.MonthDay` | String format `MM-dd` (e.g. `01-03`) |
 | `SqlTimestampAsMonthDayTypeHandler` | `java.time.MonthDay` | Reads/writes MonthDay data via getTimestamp/setTimestamp (year/time are discarded) |
 
-## Type Conversions
+## Type Conversions {#type-conversions}
 
 | Handler | Java Type | Purpose |
 |---|---|---|
@@ -76,7 +77,7 @@ Date/time type handlers are located in the `net.hasor.dbvisitor.types.handler.ti
 | `OffsetDateTimeAsZonedDateTimeTypeHandler` | `java.time.ZonedDateTime` | Reads/writes OffsetDateTime via getObject/setObject, auto-converts to ZonedDateTime |
 | `SqlTimestampAsInstantTypeHandler` | `java.time.Instant` | Reads/writes Instant data via getTimestamp/setTimestamp |
 
-### Automatic Timezone Conversion
+### Automatic Timezone Conversion {#automatic-timezone-conversion}
 
 Automatic timezone conversion — timezone reads and writes are converted to UTC.
 
@@ -85,20 +86,20 @@ Automatic timezone conversion — timezone reads and writes are converted to UTC
 | `SqlTimestampAsUTCOffsetDateTimeTypeHandler` | `java.time.OffsetDateTime` | Automatic timezone conversion, reads/writes Timestamp data using OffsetDateTime |
 | `SqlTimestampAsUTCOffsetTimeTypeHandler` | `java.time.OffsetTime` | Automatic timezone conversion, reads/writes Timestamp data using OffsetTime |
 
-## Special Support
+## Special Support {#special-support}
 
 | Handler | Java Type | Purpose |
 |---|---|---|
 | `JulianDayTypeHandler` | `java.time.LocalDate` | Stores dates using Julian Day Number, supports BCE dates. Stored as BIGINT in the database |
 | `PgDateTypeHandler` | `java.time.LocalDate` | PostgreSQL DATE type specific, supports BCE dates (BC suffix format). Annotated with `@NoCache` |
 
-### JulianDayTypeHandler
+### JulianDayTypeHandler {#juliandaytypehandler}
 
 Julian Day Number is a date representation method commonly used in astronomy, counting continuously from January 1, 4713 BCE. Stored as `BIGINT` in the database, it avoids conversion issues between different calendar systems.
 
 Use this when business dates need integer storage. The handler uses integer conversion algorithms and does not guarantee the entire LocalDate year range; constrain the business range and verify round-trip conversion.
 
-### PgDateTypeHandler
+### PgDateTypeHandler {#pgdatetypehandler}
 
 PostgreSQL supports using a BC suffix to represent BCE dates (e.g. `0100-01-01 BC` represents 100 BCE). Java `LocalDate` uses ISO 8601 year representation:
 

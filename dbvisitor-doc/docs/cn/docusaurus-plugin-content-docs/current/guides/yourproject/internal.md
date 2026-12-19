@@ -3,7 +3,8 @@ id: internal
 sidebar_position: 7
 hide_table_of_contents: true
 title: 3.7 内部包说明
-description: 属于 “internal” 包的任何一部分都不属于 dbVisitor 公共 API 的一部分。
+description: "识别 dbVisitor 的内部实现与公开 API，了解为什么应用代码应避免直接依赖 internal 包中的类和接口。"
+keywords: ["dbVisitor", "内部包说明", "在项目中使用", "internal", "API"]
 ---
 
 # 3.7 内部包说明

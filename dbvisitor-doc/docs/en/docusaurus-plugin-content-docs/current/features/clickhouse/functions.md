@@ -2,6 +2,8 @@
 id: functions
 sidebar_position: 12
 title: Function queries
+description: "dbVisitor — ClickHouse / Function queries. ClickHouse functions run through SELECT. SQL UDFs return scalar values; table functions appear in FROM and produce rows."
+keywords: ["dbVisitor", "Function queries", "ClickHouse", "Scalar and table functions", "SQL", "UDFs"]
 ---
 
 ## Scalar and table functions {#functions}

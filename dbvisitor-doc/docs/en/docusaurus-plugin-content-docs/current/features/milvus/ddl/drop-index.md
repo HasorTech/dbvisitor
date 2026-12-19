@@ -2,13 +2,15 @@
 id: drop-index
 sidebar_position: 10
 title: DROP INDEX
+description: "dbVisitor — Milvus / DROP INDEX. Drops the specified index without deleting entities from the collection."
+keywords: ["dbVisitor", "DROP INDEX", "Milvus", "dropIndex", "JDBC", "SQL"]
 ---
 
 :::info[Note]
 SDK methods: `dropIndex`.
 :::
 
-## Drop Index
+## Drop Index {#drop-index}
 
 ```text
 DROP INDEX index_name ON [TABLE] table_name;

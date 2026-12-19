@@ -3,7 +3,8 @@ id: jdbc
 sidebar_position: 2
 hide_table_of_contents: true
 title: 4.2 编程式 API
-description: 编程式 API 基于 JdbcTemplate 执行驱动支持的 SQL、DSL 或原生命令，统一参数绑定与结果处理。
+description: "编程式 API 基于 JdbcTemplate 执行驱动支持的 SQL、DSL 或原生命令，统一参数绑定与结果处理。"
+keywords: ["dbVisitor", "编程式 API", "API 选择指南", "JdbcTemplate", "适合场景", "不适合场景", "最小示例"]
 ---
 
 # 4.2 编程式 API
@@ -12,20 +13,20 @@ description: 编程式 API 基于 JdbcTemplate 执行驱动支持的 SQL、DSL �
 
 同一个 `JdbcTemplate` API 可以执行关系型 SQL，也可通过对应驱动执行 MongoDB 命令、Elasticsearch REST/Query DSL、Redis 命令和 Milvus SQL 风格命令。命令语法与能力由目标数据源和驱动决定，具体用法见[数据源差异](../../features/overview.md)。
 
-## 适合场景
+## 适合场景 {#best-for}
 
 - 已经有明确的 SQL、DSL 或原生命令，希望复用参数绑定与结果映射。
 - 查询较复杂，例如关系型 JOIN、子查询、窗口函数，或 NoSQL 专有查询与聚合。
 - 需要直接控制批量执行、存储过程、回调方法、连接级操作。
 - 不希望为了当前操作建立对象映射。
 
-## 不适合场景
+## 不适合场景 {#not-best-for}
 
 - 大量单表 CRUD，重复 SQL 会比较多；优先考虑 [Mapper API（BaseMapper）](./mapper)。
 - 希望 DAO 以接口形式组织；优先考虑 [Mapper API](./mapper)。
 - 希望通过链式条件生成 SQL 或目标命令；在方言支持时优先考虑 [构造器 API](./lambda)。
 
-## 最小示例
+## 最小示例 {#minimal-example}
 
 下面以关系型 SQL 演示参数绑定和结果映射。
 
@@ -49,7 +50,7 @@ List<User> users = jdbc.queryForList(
         User.class);
 ```
 
-## 深入阅读
+## 深入阅读 {#learn-more}
 
 - [JdbcTemplate](../core/jdbc/about)：完整能力入口。
 - [参数传递](../args/about)：位置参数、名称参数、接口传参。

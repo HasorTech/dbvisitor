@@ -3,15 +3,17 @@ id: create-table
 slug: /features/milvus/sql/collections
 sidebar_position: 4
 title: CREATE TABLE
+description: "dbVisitor Milvus CREATE TABLE。字段定义必须位于函数定义之前。字段类型、维度、Array 容量及约束见数据类型与字段约束；function_definition 见函数定义。"
+keywords: ["dbVisitor", "CREATE TABLE", "Milvus", "createCollection", "function_definition", "创建表 (Collection)", "分区键与聚簇键"]
 ---
 
 :::info[说明]
 对应 SDK 方法：`createCollection`。
 :::
 
-## 创建表 (Collection)
+## 创建表 (Collection) {#create-table-collection}
 
-### 语法
+### 语法 {#syntax}
 
 ```text
 CREATE TABLE [IF NOT EXISTS] table_name (
@@ -28,7 +30,7 @@ field_definition:
 
 `table_name` 是当前连接数据库中的集合名称。`IF NOT EXISTS` 在集合已存在时跳过创建，不校验或修改原有 schema；它不是 schema 同步或迁移命令。创建成功或跳过时返回 JDBC 更新计数 `0`。此命令不创建索引，也不加载集合。
 
-### 示例
+### 示例 {#example}
 
 ```sql
 CREATE TABLE example_vectors (

@@ -2,6 +2,8 @@
 id: builder
 sidebar_position: 30
 title: 构造器 API
+description: "dbVisitor H2 构造器 API。两种策略都按实体映射中的主键列匹配。实体必须标记主键；返回值按 H2 的 MERGE 计数，不能将其一律当作新增条数。"
+keywords: ["dbVisitor", "构造器 API", "H2", "Ignore", "MERGE", "写入冲突", "分页查询"]
 ---
 
 ## 写入冲突 {#conflicts}

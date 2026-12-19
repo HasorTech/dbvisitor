@@ -3,7 +3,8 @@ id: about
 sidebar_position: 1
 hide_table_of_contents: true
 title: Introduction to Rules System
-description: The dbVisitor rules system aims to solve complex dynamic SQL assembly problems through concise embedded syntax.
+description: "The dbVisitor rules system aims to solve complex dynamic SQL assembly problems through concise embedded syntax."
+keywords: ["dbVisitor", "Introduction to Rules System", "@Query", "@Insert", "Scope of Application", "Usage Restrictions", "How it Works"]
 ---
 <span id="rules-system" />
 
@@ -12,7 +13,7 @@ description: The dbVisitor rules system aims to solve complex dynamic SQL assemb
 In dbVisitor, **Rules** are a set of lightweight DSL (Domain Specific Language) embedded in SQL, invoked via the `@{...}` syntax.
 Its emergence is intended to replace cumbersome XML tags (such as `<if>`, `<where>`), allowing developers to write dynamic queries in a way that is closer to native SQL.
 
-## Scope of Application
+## Scope of Application {#scope-of-application}
 
 Since rule parsing is the underlying core capability of the dbVisitor execution engine, you can use it wherever SQL is defined:
 
@@ -24,7 +25,7 @@ Since rule parsing is the underlying core capability of the dbVisitor execution 
 Rule names are case-insensitive. `@{AND}`, `@{And}`, and `@{and}` are equivalent.
 :::
 
-## Usage Restrictions
+## Usage Restrictions {#usage-restrictions}
 
 **Do not use rules in SQL string literals**.
 
@@ -46,7 +47,7 @@ Rules should be placed outside quotes, using the database's string concatenation
 SELECT * FROM users WHERE name = concat('user_', @{uuid32})
 ```
 
-## How it Works
+## How it Works {#how-it-works}
 
 When dbVisitor receives a SQL with `@{...}`, it goes through the following steps:
 
@@ -54,7 +55,7 @@ When dbVisitor receives a SQL with `@{...}`, it goes through the following steps
 2.  **Evaluation**: Calculate the **conditional expression** (if any) in the rule based on the passed parameter context.
 3.  **Transformation**: Generate corresponding SQL fragments based on the type and parameters of the rule.
 
-## Syntax Structure
+## Syntax Structure {#syntax-structure}
 
 The parsing structure is shown below; each rule defines its parameter semantics. Only conditional rules such as `if` and `ifand` interpret the second item as an OGNL condition. Ordinary rules such as `and` and `in` treat it as SQL content:
 
@@ -68,7 +69,7 @@ The parsing structure is shown below; each rule defines its parameter semantics.
 | **Condition Expression** | ❌ No | An OGNL boolean expression for conditional rules; for ordinary rules, this item usually belongs to the SQL content. | `age > 18`, `name != null` |
 | **Rule Content** | ❌ No | The SQL fragment or parameter to be operated by the rule. Some rules (such as UUID) do not need this part. | `age = :age`, `order by id` |
 
-### Common Variations
+### Common Variations {#common-variations}
 
 1.  **No-argument call**: Call the rule to generate data only.
     ```sql
@@ -88,7 +89,7 @@ The parsing structure is shown below; each rule defines its parameter semantics.
     @{ifand, age > 18, age = :age}
     ```
 
-## User Guide
+## User Guide {#user-guide}
 
 dbVisitor provides a wealth of built-in rules to meet the needs of different scenarios:
 

@@ -2,10 +2,11 @@
 id: position
 sidebar_position: 2
 title: 6.1 位置参数
-description: 通过问号占位符按顺序绑定参数，区分 Java 容器下标与 JDBC 参数索引。
+description: "通过问号占位符按顺序绑定参数，区分 Java 容器下标与 JDBC 参数索引。在 SQL 中使用 ? 标记参数，dbVisitor 按数组或 List 的顺序绑定值。"
+keywords: ["dbVisitor", "位置参数", "参数传递", "SqlArg", "基本用法", "名称化", "参数选项"]
 ---
 
-<span id="位置参数" />
+<span id="positional-arguments" />
 
 # 6.1 位置参数
 
@@ -15,7 +16,7 @@ description: 通过问号占位符按顺序绑定参数，区分 Java 容器下�
 select * from users where id > ? and status = ?
 ```
 
-## 基本用法
+## 基本用法 {#usage}
 
 ```java title='例1：使用数组传递参数'
 Object[] args = new Object[] { 2, "Dave"};
@@ -43,7 +44,7 @@ jdbcTemplate.queryForList("select * from users where id > :arg0 and name = :arg1
 ```
 - 有关名称化参数的其它写法可以参考 [名称参数](./named)。
 
-## 参数选项
+## 参数选项 {#argument-options}
 
 通过 `SqlArg` 类可以在参数设置时提供更多控制，如：指定 TypeHandler、Java 类型或 JDBC 类型。
 

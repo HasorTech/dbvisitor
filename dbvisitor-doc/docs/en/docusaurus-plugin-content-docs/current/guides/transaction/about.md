@@ -2,7 +2,8 @@
 id: about
 sidebar_position: 0
 title: Transactions
-description: dbVisitor provides local transaction support through annotations, templates, programmatic APIs, propagation behavior, and isolation levels.
+description: "dbVisitor provides local transaction support through annotations, templates, programmatic APIs, propagation behavior, and isolation levels."
+keywords: ["dbVisitor", "Transactions", "TransactionManager", "DataSource", "Choose an API", "A Complete Effect", "Code Structure"]
 ---
 
 # Transactions
@@ -15,7 +16,7 @@ A transaction is managed by `TransactionManager`, and one manager is bound to on
 Transactions require database and JDBC driver support and cannot be used with non-transactional adapters. dbVisitor manages local transactions, not distributed transactions. Multiple `DataSource` instances can each have transaction interceptors, but dbVisitor does not add two-phase commit between databases.
 :::
 
-## Choose an API
+## Choose an API {#choose-an-api}
 
 | API | Best for | Not best for | Entry |
 |---|---|---|---|
@@ -28,7 +29,7 @@ Typical recommendation:
 - In plain Java programs, scripts, or local transaction blocks, prefer transaction templates.
 - Use programmatic transactions only when you need to control transaction statuses directly.
 
-## A Complete Effect
+## A Complete Effect {#a-complete-effect}
 
 The example assumes a database with sequences and local transactions, such as H2. Create the tables and sequence first, then invoke the method through a [transaction proxy](./annotation). The method makes order creation atomic: order, item, and stock update must succeed together. If any step fails, all steps roll back.
 
@@ -69,7 +70,7 @@ public class OrderService {
 
 If the stock update throws after the order item is inserted, the interceptor marks the transaction for rollback. The final effect is that no partial order data is committed.
 
-## Code Structure
+## Code Structure {#code-structure}
 
 Transaction-related APIs live under `net.hasor.dbvisitor.transaction`:
 
@@ -96,7 +97,7 @@ LocalTransactionManager  -- begin/commit/rollBack --> TransactionStatus
   +-- TransactionInterceptor --> @Transactional
 ```
 
-## Learn More
+## Learn More {#learn-more}
 
 - [Annotation-based transactions](./annotation)
 - [Transaction template](./template)

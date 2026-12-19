@@ -2,6 +2,8 @@
 id: hscan
 sidebar_position: 22
 title: HSCAN
+description: "通过 dbVisitor 执行 Redis HSCAN，按游标读取一批字段和值。结果集，CURSOR 字段，STRING 类型, FIELD 字段，STRING 类型, VALUE 字段，STRING 类型（不使用 NOVALUES 时）。"
+keywords: ["dbVisitor", "HSCAN", "Redis", "哈希表", "结果集", "JDBC", "MATCH"]
 ---
 
 :::info[说明]
@@ -10,7 +12,7 @@ title: HSCAN
 
 按游标读取一批字段和值。
 
-## 语法
+## 语法 {#syntax}
 
 ```text
 HSCAN key cursor [MATCH pattern] [COUNT count] [NOVALUES]
@@ -18,7 +20,7 @@ HSCAN key cursor [MATCH pattern] [COUNT count] [NOVALUES]
 
 `cursor` 首次传 `0`；`MATCH` 按字段名过滤，`COUNT` 是扫描工作量提示，`NOVALUES` 只返回字段名（需要 Redis 7.4+）。
 
-## 返回结果
+## 返回结果 {#results}
 
 | 返回形式 | 行数 | 内容 |
 | --- | --- | --- |
@@ -28,7 +30,7 @@ HSCAN key cursor [MATCH pattern] [COUNT count] [NOVALUES]
 当前游标附在每条结果行上，空批次无法读取后续游标。需要保证完整遍历时使用 Redis 客户端；不要把空批次当作遍历完成。
 :::
 
-## 示例
+## 示例 {#example}
 
 ```text
 HSET demo:user name mali age 18

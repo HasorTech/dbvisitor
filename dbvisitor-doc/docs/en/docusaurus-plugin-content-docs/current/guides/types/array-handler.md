@@ -2,7 +2,8 @@
 id: array-handler
 sidebar_position: 8
 title: 8.8 Array Type Handler
-description: Type handlers for SQL arrays in dbVisitor.
+description: "dbVisitor — Type Handlers / Array Type Handler. Array type handlers are located in the net.hasor.dbvisitor.types.handler.array package."
+keywords: ["dbVisitor", "Array Type Handler", "Type Handlers", "ArrayTypeHandler", "PgArrayTypeHandler", "Array Element Type Mapping", "JDBC"]
 ---
 
 <span id="array-type-handlers" />
@@ -24,7 +25,7 @@ Vector field configuration is covered in [Vector Type Handlers](./vector-handler
 The general ArrayTypeHandler converts non-empty arrays of Double elements to Float arrays when reading. To preserve double precision, use JDBC getArray() with your own conversion or a dedicated handler. Callers are responsible for freeing SQL Array inputs they supply.
 :::
 
-## Array Element Type Mapping
+## Array Element Type Mapping {#array-element-type-mapping}
 
 When creating a `java.sql.Array` type, you need to specify the element type, for example:
 

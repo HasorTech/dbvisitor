@@ -3,6 +3,8 @@ id: jdbc
 slug: /features/clickhouse/programmatic
 sidebar_position: 10
 title: Programmatic API
+description: "dbVisitor — ClickHouse / Programmatic API. Multiple writes and command error handling are supported."
+keywords: ["dbVisitor", "Programmatic API", "ClickHouse", "multipleExecute", "queryForObject", "Batch Operations", "Multiple Results"]
 ---
 
 ## Batch Operations {#batch}

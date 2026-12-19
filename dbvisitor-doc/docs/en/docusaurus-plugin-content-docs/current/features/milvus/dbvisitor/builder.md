@@ -3,6 +3,8 @@ id: builder
 slug: /features/milvus/builder
 sidebar_position: 30
 title: Builder API
+description: "dbVisitor — Milvus / Builder API. Inserts use Insert; updates use native Partial Update rather than reading and replacing whole entities."
+keywords: ["dbVisitor", "Builder API", "Milvus", "Into", "Ignore", "Data Writes", "Write Conflicts"]
 ---
 
 ## Data Writes {#writes}

@@ -3,6 +3,8 @@ id: parameters
 slug: /features/elastic/parameters
 sidebar_position: 70
 title: Parameters and Rules
+description: "dbVisitor — Elasticsearch / Parameters and Rules. Parameter binding and conditional expansion run before the command reaches Elasticsearch."
+keywords: ["dbVisitor", "Parameters and Rules", "Elasticsearch", "IN", "General Rules", "SQL Fragment Rules", "SQL"]
 ---
 
 ## General Rules {#general-rules}

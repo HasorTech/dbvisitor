@@ -2,7 +2,8 @@
 id: update
 sidebar_position: 3
 title: Update
-description: Use LambdaTemplate to update data in three ways.
+description: "Use LambdaTemplate to update data in three ways. When many fields need updating, build a sample object to avoid long updateTo chains."
+keywords: ["dbVisitor", "Update", "Builder API", "updateTo", "updateToSample", "Update fields", "Sample-driven"]
 ---
 
 # Update
@@ -100,7 +101,7 @@ In this example:
 
 The final update sets `name`, `status`, and `age`; `age` becomes null.
 
-## Update primary key
+## Update primary key {#update-primary-key}
 
 :::info[Important]
 Primary key columns are excluded by default. Therefore:
@@ -120,7 +121,7 @@ int result = lambda.update(User.class)
 // result is the affected row count
 ```
 
-## Empty conditions
+## Empty conditions {#empty-conditions}
 
 Updates without any conditions are dangerous and blocked by default.
 

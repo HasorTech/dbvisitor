@@ -1,7 +1,8 @@
 ---
 id: sql-client
 title: SQL Client Support
-description: Keep-alive queries, property discovery, URL templates and query compatibility for JDBC adapters in DataGrip and DBeaver.
+description: "dbVisitor — Driver Adapters / SQL Client Support. Keep-alive queries, property discovery, URL templates and query compatibility for JDBC adapters in DataGrip and DBeaver."
+keywords: ["dbVisitor", "SQL Client Support", "Driver Adapters", "AdapterFactory", "PING", "Driver Loading", "Keep-Alive and Validation"]
 ---
 
 import Tabs from '@theme/Tabs';
@@ -28,7 +29,7 @@ The following screenshots show the Milvus driver in use:
 
 For installation and connection settings, see [Milvus](./milvus/sql-client.mdx), [Elasticsearch](./elastic/sql-client.mdx), [MongoDB](./mongo/sql-client.mdx) and [Redis](./redis/sql-client.mdx). The sections below cover implementation and validation requirements for custom adapters.
 
-## Driver Loading
+## Driver Loading {#driver-loading}
 
 The client loads `net.hasor.dbvisitor.driver.JdbcDriver`. Register the data-source adapter in `META-INF/services/net.hasor.dbvisitor.driver.AdapterFactory`.
 
@@ -36,7 +37,7 @@ The client loads `net.hasor.dbvisitor.driver.JdbcDriver`. Register the data-sour
 - Merge SPI service files when packaging so both the JDBC driver and `AdapterFactory` can be discovered.
 - The client's driver runtime must meet the driver's Java requirement, currently Java 17 or later.
 
-## Keep-Alive and Validation
+## Keep-Alive and Validation {#keep-alive-and-validation}
 
 Clients may execute keep-alive SQL automatically. The Milvus driver handles these two categories separately:
 
@@ -49,7 +50,7 @@ Constant queries accommodate automatic client commands; they do not establish se
 
 A new adapter should use a lightweight native request, without relying on application tables, scanning data or performing writes. The common layer currently does not implement `Connection.isValid()`; check whether the client can use a configurable validation command. See DataGrip's official [connection options](https://www.jetbrains.com/help/datagrip/data-sources-and-drivers-dialog.html#options).
 
-## Connection Properties
+## Connection Properties {#connection-properties}
 
 Clients discover connection properties through JDBC's [`Driver.getPropertyInfo()`](https://docs.oracle.com/en/java/javase/17/docs/api/java.sql/java/sql/Driver.html#getPropertyInfo(java.lang.String,java.util.Properties)). Declare supported keys in `AdapterFactory.getPropertyNames()`:
 
@@ -68,7 +69,7 @@ Connection settings accept both URL parameters and `Properties`; URL values take
 
 The common layer currently returns property names and supplied values. To display defaults, descriptions or dropdown options, extend the `value`, `description` and `choices` metadata in `DriverPropertyInfo`, keeping them consistent with actual connection behavior.
 
-## URL Templates
+## URL Templates {#url-templates}
 
 Provide ready-to-use templates and a complete URL. For example, with Milvus:
 
@@ -86,7 +87,7 @@ jdbc:dbvisitor:milvus://127.0.0.1:19530/default?consistencyLevel=Strong
 
 Template fields must match the adapter's URL parser, including whether the database belongs in the path or a query parameter. Change Host, Port and Database during validation, and check the generated URL and actual connection target. Configuration steps are documented by [DataGrip](https://www.jetbrains.com/help/datagrip/other-databases.html) and [DBeaver](https://dbeaver.com/docs/dbeaver/Driver-Manager/#main-parameters).
 
-## Query Parameters
+## Query Parameters {#query-parameters}
 
 Connection properties and SQL placeholders are separate. When a client binds values through `PreparedStatement`, the common layer supplies them through `AdapterRequest.getArgMap()`. The adapter must pass them to the target database with the appropriate types.
 
@@ -104,7 +105,7 @@ try (PreparedStatement stmt = conn.prepareStatement(
 
 Distinguish placeholders from question marks inside strings or comments, consume parameters in occurrence order, and check for missing values and unsupported types. Prefer native SDK binding. When command text must be generated, encode values for the target syntax rather than concatenating user input directly.
 
-## Client-Generated SQL
+## Client-Generated SQL {#client-generated-sql}
 
 A successful console query does not prove that opening a table, filtering, sorting or editing data will work. Clients generate their own SQL, which must also fit the driver's supported syntax.
 
@@ -122,7 +123,7 @@ SELECT * FROM intro_articles;
 
 Validate table aliases, result aliases, identifier quoting, pagination and filters separately. Reject unsupported syntax explicitly rather than stripping aliases with string replacement. Do not describe query support as grid-editing support.
 
-## Metadata and Results
+## Metadata and Results {#metadata-and-results}
 
 - Provide real databases, collections and fields through `MetadataSupport` for the object tree. Distinguish empty results from permission and network failures.
 - Supply accurate column names, types and nullability through `AdapterCursor`, retaining the column structure even for empty results.
@@ -131,7 +132,7 @@ Validate table aliases, result aliases, identifier quoting, pagination and filte
 
 See [Adapter Limitations](./limited.md) for common-layer boundaries and [Architecture](./dev/about.md) for extension points.
 
-## Validation Checklist
+## Validation Checklist {#validation-checklist}
 
 1. **Loading and setup**: Load the JAR into a clean client configuration. Check driver discovery, the complete property list and URL templates; `adapterName` must remain hidden.
 2. **Keep-alive and failures**: Constant queries must not contact the server. Validation commands must succeed against a healthy service and fail during outages or network errors.

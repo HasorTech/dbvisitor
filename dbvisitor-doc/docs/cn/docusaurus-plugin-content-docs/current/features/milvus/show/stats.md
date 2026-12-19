@@ -2,6 +2,8 @@
 id: stats
 sidebar_position: 4
 title: SHOW STATS
+description: "dbVisitor Milvus SHOW STATS。返回一行 NUM_ENTITIES（BIGINT）和 STATS（VARCHAR，原始统计 Map 的 JSON 对象文本），分别对应 SDK 的实体数和统计明细。"
+keywords: ["dbVisitor", "SHOW STATS", "Milvus", "getCollectionStats", "getPartitionStats", "STATS", "SDK"]
 ---
 
 :::info[说明]

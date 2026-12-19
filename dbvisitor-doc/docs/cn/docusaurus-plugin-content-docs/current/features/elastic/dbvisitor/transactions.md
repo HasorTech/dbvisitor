@@ -3,6 +3,8 @@ id: transactions
 slug: /features/elastic/transactions
 sidebar_position: 100
 title: 事务支持
+description: "dbVisitor Elasticsearch 事务支持。JDBC Elastic 没有提供数据库事务提交与回滚。"
+keywords: ["dbVisitor", "事务支持", "Elasticsearch", "SUPPORTS", "NEVER", "注解式事务", "模板事务"]
 ---
 
 JDBC Elastic 没有提供数据库事务提交与回滚。框架可以组织请求调用，但不能把多次文档写入变成一个可回滚的事务。

@@ -2,6 +2,8 @@
 id: databases
 sidebar_position: 2
 title: 数据库管理
+description: "dbVisitor MongoDB 数据库管理。先选择数据库，再读取集合信息或执行管理操作。删除当前数据库使用 db.dropDatabase()，会删除其中的集合。"
+keywords: ["dbVisitor", "数据库管理", "MongoDB", "db.dropDatabase", "dropDatabase", "getCollectionNames", "getCollectionInfos"]
 ---
 
 先选择数据库，再读取集合信息或执行管理操作。

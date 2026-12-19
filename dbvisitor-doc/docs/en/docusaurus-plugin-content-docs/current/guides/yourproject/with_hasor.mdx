@@ -3,7 +3,8 @@ id: with_hasor
 sidebar_position: 5
 hide_table_of_contents: true
 title: 3.5 Hasor Integration
-description: Integration of dbVisitor ORM tool and Hasor.
+description: "Configure HikariCP and Mapper scanning in jdbc.properties for dbvisitor-hasor, then load the settings and obtain a service from the Hasor AppContext."
+keywords: ["dbVisitor", "Hasor", "dbvisitor-hasor", "AppContext", "HikariCP", "jdbc.properties", "dbvisitor.mapper-packages", "Mapper scanning"]
 ---
 import TagRed from '@site/src/components/tags/TagRed';
 import TagGray from '@site/src/components/tags/TagGray';
@@ -15,20 +16,20 @@ export const Highlight = ({children, color}) => (
 
 # 3.5 Hasor Integration
 
-## What is Hasor
+## What is Hasor {#what-is-hasor}
 
 Hasor is a lightweight Java application framework that provides IoC, AOP, web development, and modular extension capabilities.
 
 - Hasor Project URL: https://www.hasor.net/
 
-## Features
+## Features {#features}
 
 - Auto-configure Datasource
 - Annotation-based Transaction Control
 - Mapper Interface Injection
 - Multi-datasource Support
 
-## How to Use
+## How to Use {#how-to-use}
 
 First, add the dependency, latest stable version: <Highlight color="rgb(227 17 108)">{Vars.lastReleaseVer}</Highlight>
 
@@ -109,7 +110,7 @@ ServiceTest service = appContext.getInstance(ServiceTest.class);
 - net.hasor.dbvisitor.session.Session
 - net.hasor.dbvisitor.mapper.BaseMapper
 
-## Configuration Items
+## Configuration Items {#configuration-items}
 
 | Property Name | Description |
 |---|---|

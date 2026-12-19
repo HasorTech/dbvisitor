@@ -2,14 +2,15 @@
 id: types
 sidebar_position: 80
 title: Type Support
-description: H2 type support
+description: "dbVisitor — H2 / Type Support. The table recommends Java property types for common columns. Use wrapper types for nullable fields."
+keywords: ["dbVisitor", "Type Support", "H2", "java.sql.Date", "TIMESTAMP", "Type Mappings", "Array Types"]
 ---
 
 # Type Support
 
 The table recommends Java property types for common columns. Use wrapper types for nullable fields. See [Java/JDBC types](../../guides/types/java-jdbc.md) and [enum mapping](../../guides/types/enum-handler.md).
 
-## Type Mappings
+## Type Mappings {#type-mappings}
 
 | Database field type | Java type | Description |
 | --- | --- | --- |
@@ -71,6 +72,6 @@ LocalDate date = jdbcTemplate.queryForObject(
 // date is 1900-01-01
 ```
 
-## Limits
+## Limits {#limits}
 
 - `TIMESTAMP` does not preserve a time zone. Precision follows the column definition and the value returned by the JDBC driver.

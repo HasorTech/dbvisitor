@@ -2,7 +2,8 @@
 id: backfill
 sidebar_position: 63
 title: 数据回填
-description: 使用 Oracle RETURNING INTO 在插入、更新和删除时返回字段值。
+description: "使用 Oracle RETURNING INTO 在插入、更新和删除时返回字段值。INTO 在执行写入的同时返回字段值，无需再执行 SELECT。"
+keywords: ["dbVisitor", "数据回填", "Oracle", "JdbcTemplate.call", "jdbcType", "插入后返回字段", "更新后返回字段"]
 ---
 
 # 数据回填
@@ -11,7 +12,7 @@ description: 使用 Oracle RETURNING INTO 在插入、更新和删除时返回�
 
 在 dbVisitor 中，使用 `JdbcTemplate.call` 执行 `BEGIN ... END;` 匿名块，通过 OUT 参数获取返回值，**不按 SELECT 处理**。匿名块无需预先创建存储过程。
 
-## 插入后返回字段
+## 插入后返回字段 {#return-inserted-fields}
 
 以下示例依次使用同一张表：
 
@@ -45,7 +46,7 @@ Integer age = (Integer) result.get("savedAge"); // 20
 
 `mode=out` 声明输出参数，`jdbcType` 指定接收类型。返回 Map 的键就是输出参数名；需要写回实体时，将值赋给对应属性即可。
 
-## 更新后返回字段
+## 更新后返回字段 {#return-updated-fields}
 
 将年龄加一，返回更新后的年龄。通过 `SQL%ROWCOUNT` 同时取得实际更新条数：
 
@@ -63,7 +64,7 @@ if ((Integer) result.get("rows") == 1) {
 }
 ```
 
-## 删除时返回字段
+## 删除时返回字段 {#return-deleted-fields}
 
 删除记录，同时取得被删除的名字：
 

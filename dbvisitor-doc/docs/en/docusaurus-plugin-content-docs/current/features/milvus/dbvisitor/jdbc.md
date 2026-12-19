@@ -3,6 +3,8 @@ id: jdbc
 slug: /features/milvus/programmatic
 sidebar_position: 10
 title: Programmatic API
+description: "dbVisitor — Milvus / Programmatic API. executeUpdate runs INSERT, UPDATE, and DELETE in Milvus SQL."
+keywords: ["dbVisitor", "Programmatic API", "Milvus", "executeUpdate", "executeBatch", "Updates", "Queries"]
 ---
 
 ## Updates {#updates}

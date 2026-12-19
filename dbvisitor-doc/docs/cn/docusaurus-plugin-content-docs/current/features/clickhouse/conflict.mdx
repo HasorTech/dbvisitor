@@ -2,7 +2,8 @@
 id: conflict
 sidebar_position: 35
 title: 重复记录处理
-description: MergeTree 重复写入相同业务 ID 时，如何读取最新版本。
+description: "dbVisitor ClickHouse 重复记录处理。MergeTree 重复写入相同业务 ID 时，如何读取最新版本。"
+keywords: ["dbVisitor", "重复记录处理", "ClickHouse", "event_name", "Ignore", "读取最新版本", "插入冲突策略"]
 ---
 
 # 重复记录处理
@@ -27,7 +28,7 @@ List<Map<String, Object>> records = jdbcTemplate.queryForList(
 
 这里返回两条记录，而不是一条更新后的记录。配置 `@Column(primary = true)` 不会改变这个结果。
 
-## 读取最新版本
+## 读取最新版本 {#read-the-latest-version}
 
 如果业务需要每个事件的最新状态，写入时使用递增版本号，查询时取最大版本对应的名字：
 

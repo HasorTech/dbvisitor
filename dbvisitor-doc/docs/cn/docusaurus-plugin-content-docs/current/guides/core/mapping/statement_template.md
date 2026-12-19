@@ -2,7 +2,8 @@
 id: statement_template
 sidebar_position: 7
 title: 语句模板
-description: 在使用构造器 API进行数据库操作时，语句模版可以决定生成的 SQL 的语句元素内容。
+description: "在使用构造器 API进行数据库操作时，语句模版可以决定生成的 SQL 的语句元素内容。在使用 构造器 API 进行数据库操作时，语句模版可以决定生成的 SQL 的语句元素内容。"
+keywords: ["dbVisitor", "语句模板", "对象映射", "ST_GeomFromText", "ST_AsText", "模版属性", "API"]
 ---
 
 # 语句模板
@@ -70,7 +71,7 @@ int result = lambda.delete(UserPoints.class)
 // 语句为：DELETE FROM user_points WHERE ( ST_AsText(point) = ? )
 ```
 
-### 模版属性
+### 模版属性 {#template-attributes}
 
 | 属性名                | 描述                                             |
 |--------------------|------------------------------------------------|

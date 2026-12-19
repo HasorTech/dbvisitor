@@ -2,7 +2,8 @@
 id: for_mapper
 sidebar_position: 1
 title: 9.1 RowMapper
-description: RowMapper maps each row when reading a ResultSet so you can focus on per-row logic without handling the ResultSet lifecycle.
+description: "RowMapper maps each row when reading a ResultSet so you can focus on per-row logic without handling the ResultSet lifecycle."
+keywords: ["dbVisitor", "RowMapper", "Result Handling", "How to Use", "Built-ins", "ResultSet"]
 ---
 
 <span id="rowmapper" />
@@ -29,7 +30,7 @@ public class UserRowMapper implements RowMapper<User> {
 }
 ```
 
-## How to Use
+## How to Use {#how-to-use}
 
 ```java title='Example: Programmatic API'
 UserRowMapper userRowMapper = new UserRowMapper();

@@ -2,13 +2,14 @@
 id: annotation_execute
 sidebar_position: 7
 title: "@Execute"
-description: Execute 注解用来标记在接口方法上，执行任意 SQL 语句（DML/DDL 均可）。
+description: "用 dbVisitor 的 @Execute 在 Mapper 中执行 DDL 或 DML，以按分片号建表为例，了解动态表名、JDBC 执行方式、超时和输出参数绑定。"
+keywords: ["dbVisitor", "@Execute", "Mapper", "DDL", "DML", "statementType", "bindOut", "动态表名"]
 ---
 
 import TagRed from '@site/src/components/tags/TagRed';
 import TagGray from '@site/src/components/tags/TagGray';
 
-<span id="execute-注解" />
+<span id="execute-annotation" />
 
 # @Execute
 
@@ -29,9 +30,9 @@ public interface UserMapper {
 }
 ```
 
-`${part}` 采用字符串替换（注意 SQL 注入风险）。
+`${part}` 通过 [SQL 文本替换](../../args/inject.md#binding-vs-substitution)生成表名。示例只接收整数，调用前还应检查该编号是否属于允许创建的分片。
 
-## 属性清单
+## 属性清单 {#properties}
 
 | 属性名 | 描述 |
 |---|---|

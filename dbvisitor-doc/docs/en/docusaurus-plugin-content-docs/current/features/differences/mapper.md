@@ -2,6 +2,8 @@
 id: mapper
 sidebar_position: 2
 title: 2. Mapper API
+description: "Compare dbVisitor Mapper annotations and BaseMapper operations by data source, including CRUD, upserts, composite keys, key retrieval and pagination."
+keywords: ["dbVisitor", "BaseMapper", "@Execute", "selectKey", "CRUD", "composite keys", "pagination"]
 hide_table_of_contents: true
 ---
 

@@ -2,14 +2,15 @@
 id: vectors
 sidebar_position: 50
 title: 向量操作
-description: PostgreSQL 向量字段映射、距离阈值与检索索引的使用差异。
+description: "PostgreSQL 向量字段映射、距离阈值与检索索引的使用差异。PostgreSQL 使用 pgvector 扩展存储和检索向量。"
+keywords: ["dbVisitor", "向量操作", "PostgreSQL", "PgVectorTypeHandler", "PGobject", "向量类型映射", "距离范围过滤"]
 ---
 
 # 向量操作
 
 PostgreSQL 使用 pgvector 扩展存储和检索向量。通用读写用法见[向量类型映射](../../guides/core/vector_query/mapping.md)，查询用法见[KNN 近邻排序](../../guides/core/vector_query/knn.md)和[距离范围过滤](../../guides/core/vector_query/range.md)。
 
-<span id="映射向量字段" />
+<span id="map-a-vector-field" />
 
 ## 向量类型映射 {#vector-mapping}
 
@@ -33,7 +34,7 @@ target.setType("bit");
 target.setValue("11110000"); // 对应 BIT(8)
 ```
 
-<span id="按余弦相似度查询" />
+<span id="query-by-cosine-similarity" />
 
 ## 距离范围过滤 {#range-filters}
 
@@ -49,7 +50,7 @@ List<VectorItem> rows = lambda.query(VectorItem.class)
 
 其中 `target` 是目标向量；生成的条件为 `embedding <=> ? < 0.2`。`orderByCosine` 按距离升序排列，相似度高的记录在前。
 
-## 按内积查询
+## 按内积查询 {#query-by-inner-product}
 
 pgvector 的 `<#>` 返回**负内积**。`orderByIP` 按负内积升序排列，因此实际内积大的记录在前。
 
@@ -63,7 +64,7 @@ List<VectorItem> rows = lambda.query(VectorItem.class)
 
 生成的条件为 `embedding <#> ? < -0.8`。
 
-<span id="匹配检索索引" />
+<span id="match-the-search-index" />
 
 ## KNN 近邻排序 {#knn-ordering}
 

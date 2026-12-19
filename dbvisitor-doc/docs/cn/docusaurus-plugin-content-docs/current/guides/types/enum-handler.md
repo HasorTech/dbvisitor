@@ -2,10 +2,11 @@
 id: enum-handler
 sidebar_position: 4
 title: 8.4 枚举类型处理器
-description: dbVisitor 枚举类型处理器的使用方式和自定义映射。
+description: "dbVisitor 枚举类型处理器的使用方式和自定义映射。dbVisitor 对于枚举类型会自动选择 EnumTypeHandler 进行处理，一般无需干预。"
+keywords: ["dbVisitor", "枚举类型处理器", "EnumTypeHandler", "EnumOfValue", "显式声明", "将数值映射到枚举", "将 Code 映射到枚举"]
 ---
 
-<span id="枚举类型处理器" />
+<span id="enum-type-handler" />
 
 # 8.4 枚举类型处理器
 
@@ -32,7 +33,7 @@ jdbc.queryForList("select * from users where user_type = #{userType}", userInfo)
 默认情况下，`EnumTypeHandler` 使用枚举的 `name()` 值与数据库字段进行映射（字符串方式）。
 :::
 
-## 显式声明
+## 显式声明 {#explicit-declaration}
 
 ```java title='在参数传递中显式指定'
 jdbc.queryForList(

@@ -2,14 +2,15 @@
 id: conflict
 sidebar_position: 35
 title: Insert Conflicts
-description: Dameng insert-conflict strategies, dbVisitor usage, and limitations.
+description: "Dameng insert-conflict strategies, dbVisitor usage, and limitations. It is an INSERT execution strategy, not a separate ordinary UPDATE."
+keywords: ["dbVisitor", "Insert Conflicts", "Dameng", "MERGE", "Ignore", "Strategies"]
 ---
 
 # Insert Conflicts
 
 Conflict handling decides whether an insert that duplicates an existing primary key should fail, be ignored, or update the existing row. Typical scenarios include replayed jobs, data synchronization, repeated imports, and insert-or-update operations. It is an INSERT execution strategy, not a separate ordinary UPDATE.
 
-## Strategies
+## Strategies {#strategies}
 
 | Strategy | Dameng statement | Result |
 |----------|-------------------|--------|
@@ -19,7 +20,7 @@ Conflict handling decides whether an insert that duplicates an existing primary 
 
 Ignore creates the Hint from primary-key mapping. Update uses primary-key columns for the `MERGE` match.
 
-## Usage
+## Usage {#usage}
 
 Assume `UserInfo` maps to this table, with `id` marked as the entity primary key. Alice already exists:
 
@@ -50,7 +51,7 @@ With `Ignore`, Alice remains unchanged. With `Update`, row 1001 becomes Bob, age
 
 Use `Update` to update non-primary-key columns when matched. Omitting the strategy or selecting `Into` produces a regular INSERT. See [Insert Operations](../../guides/core/lambda/insert.md#conflict) for the common API.
 
-## Notes
+## Notes {#notes}
 
 - Ignore requires a primary-key mapping whose columns correspond to a database unique constraint.
 - Update requires a primary-key mapping and at least one updatable non-primary-key column.

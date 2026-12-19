@@ -2,6 +2,8 @@
 id: builder
 sidebar_position: 30
 title: 构造器 API
+description: "dbVisitor Oracle 构造器 API。Ignore 和 Update 使用 MERGE，按实体映射的主键列匹配。"
+keywords: ["dbVisitor", "构造器 API", "Oracle", "Ignore", "Update", "写入冲突", "分页查询"]
 ---
 
 ## 写入冲突 {#conflicts}
@@ -20,7 +22,7 @@ title: 构造器 API
 
 支持比较、区间、集合、LIKE、NULL 和组合条件。下面两种情况需要按 Oracle 的规则使用。
 
-### 查询空字符串
+### 查询空字符串 {#querying-empty-strings}
 
 Oracle 将字符空字符串存为 NULL。查询这些记录使用 `isNull`：
 
@@ -32,7 +34,7 @@ lambda.query(UserInfo.class)
 
 `eq(UserInfo::getName, "")` 仍然是等值条件，不会变成 `IS NULL`，也不会查出这些记录。
 
-### 查询大量 ID
+### 查询大量 ID {#querying-many-ids}
 
 构造器不自动拆分 `IN` 列表。超过所用 Oracle 版本的单条列表限制时，由调用方分批查询：
 

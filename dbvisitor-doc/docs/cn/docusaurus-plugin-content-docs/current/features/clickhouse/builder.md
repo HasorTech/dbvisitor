@@ -2,6 +2,8 @@
 id: builder
 sidebar_position: 30
 title: 构造器 API
+description: "dbVisitor ClickHouse 构造器 API。构造器支持新增、更新和删除，但 JDBC 返回的影响条数不保证等于实际匹配条数。"
+keywords: ["dbVisitor", "构造器 API", "ClickHouse", "Ignore", "Update", "写入操作", "写入冲突"]
 ---
 
 ## 写入操作 {#writes}

@@ -2,13 +2,14 @@
 id: dynamic_rule
 sidebar_position: 2
 title: 7.1 语句生成规则
-description: SQL 动态规则手册，包含 AND、OR、IN、SET、CASE 等语法说明。
+description: "SQL 动态规则手册，包含 AND、OR、IN、SET、CASE 等语法说明。SQL 增强规则用于简化动态 SQL 开发。"
+keywords: ["dbVisitor", "语句生成规则", "SQL 规则", "userId", "IN", "AND、IFAND 规则", "and 与 ifand 的区别"]
 ---
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-<span id="语句生成规则" />
+<span id="statement-generation-rules" />
 
 # 7.1 语句生成规则
 
@@ -36,7 +37,7 @@ SQL 增强规则用于简化动态 SQL 开发。相比 XML 标签，规则能更
 - **`@{and, sql片段}`**：当 SQL 片段中的参数非空（或包含 `${...}` 注入）时，自动追加该片段。
 - **`@{ifand, OGNL条件, sql片段}`**：当 OGNL 条件表达式为真时，追加 SQL 片段（即使参数值为 null 也会保留）。
 
-### and 与 ifand 的区别
+### and 与 ifand 的区别 {#difference-between-and-and-ifand}
 
 | 特性 | `@{and, sql片段}` | `@{ifand, OGNL条件, sql片段}` |
 |------|-------------------|-------------------------------|
@@ -44,14 +45,14 @@ SQL 增强规则用于简化动态 SQL 开发。相比 XML 标签，规则能更
 | 空值参数 | 参数全部为 null 或没有参数时，整个片段被**丢弃** | 条件满足时参数为 null 也会**保留** |
 | 典型用途 | 简洁写法，自动判空 | 需要自定义判断逻辑 |
 
-### 特性说明
+### 特性说明 {#features}
 
 1. **上下文连接符**：规则检查前文末尾的 `WHERE`、`AND`、`OR` 等，决定是否补连接符；规则内容应直接写条件，例如 `WHERE @{and, x=:x}`。不要在规则内部再写前导 AND。
 2. **智能空值丢弃**：
    - 默认情况下，如果 `@{and, col=:val}` 中的 `:val` 为空 (null)，则整个片段会被丢弃。
    - **例外**：如果片段中包含 `${...}` 动态注入，即使参数为空，该片段也会被强制保留（防止误删筛选逻辑）。
 
-### 示例
+### 示例 {#examples}
 
 <Tabs>
   <TabItem value="rule-style" label="使用规则" default>

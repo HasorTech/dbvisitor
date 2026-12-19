@@ -3,6 +3,8 @@ id: builder
 slug: /features/elastic/builder
 sidebar_position: 30
 title: Builder API
+description: "dbVisitor — Elasticsearch / Builder API. The builder generates Elasticsearch Query DSL. Supply DSL through applySelect for computed results and aggregates, not SQL functions."
+keywords: ["dbVisitor", "Builder API", "Elasticsearch", "applySelect", "search_after", "Query", "Pagination"]
 ---
 
 ## Query {#queries}

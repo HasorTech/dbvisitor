@@ -2,6 +2,8 @@
 id: zpopmin
 sidebar_position: 5
 title: ZPOPMIN
+description: "通过 dbVisitor 执行 Redis ZPOPMIN，弹出分数最低的成员。语法为 ZPOPMIN key [count]。结果集，ELEMENT 字段，STRING 类型, SCORE 字段，DOUBLE 类型。"
+keywords: ["dbVisitor", "ZPOPMIN", "Redis", "有序集合", "结果集", "JDBC"]
 ---
 
 :::info[说明]
@@ -10,7 +12,7 @@ title: ZPOPMIN
 
 弹出分数最低的成员。
 
-## 语法
+## 语法 {#syntax}
 
 ```text
 ZPOPMIN key [count]
@@ -18,7 +20,7 @@ ZPOPMIN key [count]
 
 省略 `count` 时弹出一个成员；指定时最多弹出 `count` 个成员。
 
-## 返回结果
+## 返回结果 {#results}
 
 | 返回形式 | 行数 | 内容 |
 | --- | --- | --- |
@@ -28,7 +30,7 @@ ZPOPMIN key [count]
 当前省略 count 且集合为空时可能报错。读取可能为空的集合时显式写 `count`，如示例中的 `1`。
 :::
 
-## 示例
+## 示例 {#example}
 
 ```text
 ZADD demo:ranking 10 alice 20 bob

@@ -2,6 +2,8 @@
 id: connection
 sidebar_position: 2
 title: Connect to the Database
+description: "dbVisitor — Milvus JDBC / Connect to the Database. Replace the endpoint with your database address."
+keywords: ["dbVisitor", "Connect to the Database", "Milvus JDBC", "Properties", "CustomMilvus", "Configure Connection Parameters", "Username and Password"]
 ---
 
 <span id="1-versions-and-dependencies" />
@@ -27,7 +29,7 @@ try (java.sql.Connection connection = java.sql.DriverManager.getConnection(url, 
 
 Use one service endpoint per connection; the default port is `19530`. SDK and Import REST share this endpoint. The `/default` path selects the database. For secure connections, see [TLS and Certificates](#tls) and [Connect to Zilliz Cloud](#cloud); do not assume plaintext configuration works for a TLS endpoint.
 
-## Configure Connection Parameters
+## Configure Connection Parameters {#configure-connection-parameters}
 
 Set options with `properties.setProperty("name", "value")`, or append `?name=value&other=value` to the URL (use `&` if a query string already exists). For the same key, URL values override `Properties`. The URL parser does not percent-decode values; put passwords, tokens and values containing `&` in `Properties`, and avoid logging credentials.
 
@@ -116,6 +118,6 @@ Register with `props.setProperty("customMilvus", MyMilvusFactory.class.getName()
 
 Import REST uses the JDBC address and authentication/TLS properties, not the custom SDK client's internal configuration; custom factories must keep these properties consistent. Standard Cloud connections use the cluster endpoint and do not require an exposed management port.
 
-## Connection Pools
+## Connection Pools {#connection-pools}
 
 With HikariCP, explicitly set `connectionTestQuery`: the current shared driver does not implement `Connection.isValid()`. Use `PING` to probe the server starting with 6.8.1, or `SHOW TABLES` on older versions. `SELECT 1` returns a local constant and does not check server connectivity. Keep auto-commit enabled and do not configure a transaction isolation level. Configure the URL, authentication, and TLS as for a normal JDBC connection, and close the pool when the application exits.

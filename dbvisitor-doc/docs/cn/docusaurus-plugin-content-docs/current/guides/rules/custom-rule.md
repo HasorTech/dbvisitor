@@ -2,16 +2,17 @@
 id: custom-rule
 sidebar_position: 5
 title: 7.4 自定义规则
-description: 当 dbVisitor 内置规则无法满足需要时。可以通过自定义方式拓展所需规则。
+description: "当 dbVisitor 内置规则无法满足需要时。可以通过自定义方式拓展所需规则。当 dbVisitor 内置规则无法满足需要时，可以通过实现 SqlRule 接口来拓展自定义规则。"
+keywords: ["dbVisitor", "自定义规则", "SQL 规则", "SqlRule", "sqlBuilder", "实现步骤", "接口说明"]
 ---
 
-<span id="自定义规则" />
+<span id="custom-rules" />
 
 # 7.4 自定义规则
 
 当 dbVisitor 内置规则无法满足需要时，可以通过实现 `SqlRule` 接口来拓展自定义规则。
 
-## 实现步骤
+## 实现步骤 {#implementation-steps}
 
 ```java title='1. 实现 SqlRule 接口'
 import net.hasor.dbvisitor.dynamic.QueryContext;
@@ -52,7 +53,7 @@ RuleRegistry.DEFAULT.register("myrule", new MyRule());
 select * from users where id = @{myrule, true, xxxx}
 ```
 
-## 接口说明
+## 接口说明 {#interface-description}
 
 `SqlRule` 接口定义了两个方法：
 

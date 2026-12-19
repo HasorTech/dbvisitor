@@ -2,6 +2,8 @@
 id: mapping-keys
 sidebar_position: 6
 title: 6. Object Mapping
+description: "Compare dbVisitor entity mapping by data source for name casing, identifier quoting, JSON fields, NULL writes and primary key generation strategies."
+keywords: ["dbVisitor", "useDelimited", "caseInsensitive", "JSON", "UUID", "entity mapping", "key generation"]
 hide_table_of_contents: true
 ---
 

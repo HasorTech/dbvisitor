@@ -3,6 +3,8 @@ id: about
 sidebar_position: 0
 hide_table_of_contents: true
 title: Milvus
+description: "dbVisitor Milvus。通过 SQL 风格命令和构造器 API 操作 Milvus 集合与向量。"
+keywords: ["dbVisitor", "Milvus", "dbVisitor 使用", "语法基础", "数据类型", "SQL", "API"]
 ---
 
 # Milvus
@@ -10,7 +12,7 @@ title: Milvus
 通过 SQL 风格命令和构造器 API 操作 Milvus 集合与向量。 连接配置见 [JDBC Milvus](../../drivers/milvus/connection.mdx).
 
 
-## dbVisitor 使用
+## dbVisitor 使用 {#dbvisitor-usage}
 
 - [编程式 API](/docs/features/milvus/programmatic)：查询、写入、多结果及存储过程与函数差异。
 - [Mapper API](dbvisitor/mapper.md)：方法注解、Mapper 读写及执行差异。
@@ -23,24 +25,24 @@ title: Milvus
 - [类型支持](dbvisitor/types.md)：选择字段或值对应的 Java 类型。
 - [事务支持](dbvisitor/transactions.md)：事务 API 行为及隔离级别设置。
 
-## 语法基础 {#语法基础}
+## 语法基础 {#language-basics}
 
 [语法约定与注释](basics/notation.md) · [标识符](basics/identifiers.md) · [字面量与参数](basics/parameters.md) · [运算符](basics/operators.md) · [Hint 支持](basics/hints.md)
 
-## 数据类型 {#数据类型}
+## 数据类型 {#data-types}
 
 [标量类型](types/fields.md) · [JSON](types/json.md) · [ARRAY](types/array.md) · [向量值](types/vectors.md)<br />
 [长度、容量与维度](types/dimensions.md) · [字段约束](types/defaults.md) · [JSON、ARRAY 与向量绑定](types/binding.md)
 
-## 查询语句 {#查询语句}
+## 查询语句 {#query-statements}
 
 [SELECT](query/select.md) · [COUNT / SELECT COUNT(*)](query/count.md) · [HYBRID](query/hybrid.md)
 
-## 写入语句 {#写入语句}
+## 写入语句 {#write-statements}
 
 [INSERT](write/insert.md) · [UPSERT](write/upsert.md) · [UPDATE](write/update.md) · [DELETE](write/delete.md) · [IMPORT](write/import.md)
 
-## 定义语句 {#定义语句}
+## 定义语句 {#definition-statements}
 
 [CREATE DATABASE](ddl/create-database.md) · [ALTER DATABASE](ddl/alter-database.md) · [DROP DATABASE](ddl/drop-database.md)<br />
 [CREATE TABLE](ddl/create-table.md) · [ALTER TABLE](ddl/alter-table.md) · [DROP TABLE](ddl/drop-table.md) · [TRUNCATE TABLE](ddl/truncate-table.md)<br />
@@ -49,7 +51,7 @@ title: Milvus
 [CREATE ALIAS](ddl/create-alias.md) · [ALTER ALIAS](ddl/alter-alias.md) · [DROP ALIAS](ddl/drop-alias.md)<br />
 [FUNCTION 定义](ddl/functions.md) · [ALTER TABLE … FUNCTION](ddl/alter-function.md)
 
-## SHOW 语句 {#show-语句}
+## SHOW 语句 {#show-statements}
 
 [SHOW DATABASES / DATABASE](show/databases.md) · [SHOW TABLES / TABLE / CREATE TABLE](show/tables.md)<br />
 [SHOW INDEXES / INDEX](show/indexes.md) · [SHOW PARTITIONS / PARTITION](show/partitions.md) · [SHOW ALIASES / ALIAS](show/aliases.md)<br />
@@ -59,7 +61,7 @@ title: Milvus
 [SHOW USERS / USER](show/users.md) · [SHOW ROLES / ROLE](show/roles.md) · [SHOW GRANTS](show/grants.md) · [SHOW PRIVILEGE GROUPS](show/privilege-groups.md)<br />
 [SHOW VERSION](show/version.md) · [SHOW HEALTH](show/health.md)
 
-## 管理语句 {#管理语句}
+## 管理语句 {#administration-statements}
 
 [ANALYZE](admin/analyze.md) · [LOAD](admin/load.md) · [RELEASE](admin/release.md)<br />
 [FLUSH](admin/flush.md) · [COMPACT](admin/compact.md)<br />

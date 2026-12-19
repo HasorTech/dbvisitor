@@ -2,6 +2,8 @@
 id: mapping-keys
 sidebar_position: 6
 title: 6. 对象映射
+description: "对照 dbVisitor 在各数据源上的实体映射规则，检查表名与列名大小写、标识符引用、JSON 字段、空值写入和主键生成策略。"
+keywords: ["dbVisitor", "useDelimited", "caseInsensitive", "JSON", "UUID", "实体映射", "主键生成"]
 hide_table_of_contents: true
 ---
 

@@ -2,6 +2,8 @@
 id: analyze
 sidebar_position: 1
 title: ANALYZE
+description: "dbVisitor — Milvus / ANALYZE. ANALYZE calls official SDK runAnalyzer; it neither scans a collection nor tokenizes in Java."
+keywords: ["dbVisitor", "ANALYZE", "Milvus", "runAnalyzer", "setString", "Inspect Analyzer Results", "SDK"]
 ---
 
 :::info[Note]

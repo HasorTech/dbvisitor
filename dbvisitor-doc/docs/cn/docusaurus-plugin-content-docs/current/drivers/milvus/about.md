@@ -2,19 +2,20 @@
 id: about
 sidebar_position: 1
 title: 介绍
-description: Milvus JDBC 驱动的接入、连接和使用。
+description: "Milvus JDBC 驱动的接入、连接和使用。jdbc-milvus 是可独立使用的 JDBC 驱动，使用 SQL 风格命令访问 Milvus，支持数据读写、向量搜索、集合管理和导入任务。"
+keywords: ["dbVisitor", "介绍", "Milvus JDBC", "jdbc-milvus", "Connection", "主要能力", "元信息查询"]
 ---
 
 `jdbc-milvus` 是可独立使用的 JDBC 驱动，使用 SQL 风格命令访问 Milvus，支持数据读写、向量搜索、集合管理和导入任务。可以直接使用 `Connection`、`PreparedStatement` 和 `ResultSet`，不要求使用 dbVisitor API。
 
-## 主要能力
+## 主要能力 {#features}
 
 - 支持集合、索引、分区、别名及访问权限管理。
 - 支持参数化读写、主键回传、分页读取及向量搜索。
 - 支持 Hybrid Search、rerank、BM25 和 Import 任务；具体功能受服务端版本及配置约束。
 - 支持 TLS、双向证书认证及 Zilliz Cloud 连接。
 
-## 元信息查询
+## 元信息查询 {#metadata-queries}
 
 通过 `connection.getMetaData()` 查询：
 
@@ -26,7 +27,7 @@ description: Milvus JDBC 驱动的接入、连接和使用。
 | `getSchemas()` | 空结果 |
 | `getTableTypes()` | `TABLE` |
 
-## 开始使用
+## 开始使用 {#get-connected}
 
 1. [引入依赖](./dependencies.mdx)：Maven 或 Gradle 配置。
 2. [建立连接](./connection.mdx)：JDBC URL、认证及连接示例。
@@ -36,7 +37,7 @@ description: Milvus JDBC 驱动的接入、连接和使用。
 6. [读取结果](results.md)：结果集、更新计数及多结果读取。
 7. [使用限制](./limitations.md)：JDBC 接口及数据源特有限制。
 
-## 使用前须知
+## 使用前须知 {#before-you-connect}
 
 - 命令必须使用驱动支持的语法，不会自动转换任意关系型 SQL。
 - 不支持 JDBC Batch 和事务。使用连接池、ORM 或其他 JDBC 工具前，请核对[驱动适配器限制](../limited.md)。

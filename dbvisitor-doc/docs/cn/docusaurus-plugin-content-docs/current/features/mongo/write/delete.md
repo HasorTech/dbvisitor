@@ -2,6 +2,8 @@
 id: delete
 sidebar_position: 3
 title: 删除文档
+description: "dbVisitor MongoDB 删除文档。deleteOne 删除一条匹配文档，deleteMany 删除全部匹配文档。"
+keywords: ["dbVisitor", "删除文档", "MongoDB", "deleteOne", "deleteMany"]
 ---
 
 :::info[说明]

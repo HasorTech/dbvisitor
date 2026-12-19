@@ -2,14 +2,15 @@
 id: write_policy
 sidebar_position: 5
 title: 写入策略
-description: 使用 dbVisitor ORM 工具操作数据库时使用不同的写入策略。
+description: "使用 dbVisitor ORM 工具操作数据库时使用不同的写入策略。当在使用 构造器 API 操作数据库时，可以在列上配置写入策略来影响 INSERT、UPDATE 的行为。"
+keywords: ["dbVisitor", "写入策略", "对象映射", "禁止更新", "禁止新增", "API", "createTime"]
 ---
 
 # 写入策略
 
 当在使用 [构造器 API](../../api/lambda) 操作数据库时，可以在列上配置写入策略来影响 INSERT、UPDATE 的行为。
 
-## 禁止更新
+## 禁止更新 {#disallow-updates}
 
 ```java title='列不允许更新：不会参与 update set 语句生成'
 @Table
@@ -21,7 +22,7 @@ public class Users {
 }
 ```
 
-## 禁止新增
+## 禁止新增 {#disallow-inserts}
 
 ```java title='列不允许新增：不会参与 insert 的插入'
 @Table

@@ -3,7 +3,8 @@ id: overview
 sidebar_position: 0
 title: Data Source Differences
 hide_table_of_contents: true
-description: Explore dbVisitor feature support and usage differences across data sources.
+description: "Explore dbVisitor feature support and usage differences across data sources. Explore differences by the same chapters as the Core API."
+keywords: ["dbVisitor", "Data Source Differences", "API", "Java", "dbVisitor documentation"]
 ---
 
 Explore differences by the same chapters as the Core API. Click a feature for general usage or an underlined status for its data-source-specific behavior.

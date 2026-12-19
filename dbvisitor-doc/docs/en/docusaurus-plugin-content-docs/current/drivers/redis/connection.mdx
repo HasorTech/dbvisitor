@@ -2,6 +2,8 @@
 id: connection
 sidebar_position: 2
 title: Connect to the Database
+description: "dbVisitor — Redis JDBC / Connect to the Database. Replace the endpoint with your database address."
+keywords: ["dbVisitor", "Connect to the Database", "Redis JDBC", "customJedis", "Properties", "Configure Connection Parameters", "Username and Password"]
 ---
 
 <span id="dependencies-and-versions" />
@@ -26,7 +28,7 @@ try (java.sql.Connection connection = java.sql.DriverManager.getConnection(url, 
 
 The URL prefix is `jedis`, not `redis`; select a database with `?database=0`, not `/0`. Multiple hosts such as `jdbc:dbvisitor:jedis://host1:6379;host2:6379` create a Redis Cluster client, not a set of independent standalone servers. The default client does not enable TLS; see `customJedis` in [Connection Parameters](params.md).
 
-## Configure Connection Parameters
+## Configure Connection Parameters {#configure-connection-parameters}
 
 Set options with `properties.setProperty("name", "value")`, or append `?name=value&other=value` to the URL (use `&` if a query string already exists). For the same key, URL values override `Properties`. The URL parser does not percent-decode values; put passwords, tokens and values containing `&` in `Properties`, and avoid logging credentials.
 
@@ -34,11 +36,11 @@ See [Connection Parameters](params.md) for names, defaults, units and restrictio
 
 After connecting, see [Query Operations](../../features/redis/dbvisitor/query.mdx) and [Data Writes](../../features/redis/dbvisitor/write.mdx) for command execution and result handling.
 
-## Username and Password
+## Username and Password {#username-and-password}
 
 For password-only authentication, set `password` and omit `user`. For Redis ACL authentication, set both `user` and `password`. Put credentials in `Properties`, as in the connection example above.
 
-## Redis Cluster
+## Redis Cluster {#redis-cluster}
 
 Use `jdbc:dbvisitor:jedis://host1:6379;host2:6379?database=0` for Redis Cluster. A single address creates a standalone `Jedis` client, while semicolon-separated addresses create `JedisCluster`. Cluster connections use database `0`; the node list is not a Sentinel list or standalone failover configuration.
 

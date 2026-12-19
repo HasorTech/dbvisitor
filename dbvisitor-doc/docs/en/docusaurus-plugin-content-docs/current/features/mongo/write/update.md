@@ -2,6 +2,8 @@
 id: update
 sidebar_position: 2
 title: Update and Replace
+description: "dbVisitor — MongoDB / Update and Replace. updateOne changes one matching document; updateMany changes all matches."
+keywords: ["dbVisitor", "Update and Replace", "MongoDB", "updateOne", "updateMany", "replaceOne"]
 ---
 
 :::info[Note]

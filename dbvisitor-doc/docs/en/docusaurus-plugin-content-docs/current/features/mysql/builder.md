@@ -2,6 +2,8 @@
 id: builder
 sidebar_position: 30
 title: Builder API
+description: "dbVisitor — MySQL / Builder API. ON DUPLICATE KEY UPDATE. The table's primary and unique constraints determine conflicts, not just the primary key marked in the entity."
+keywords: ["dbVisitor", "Builder API", "MySQL", "Ignore", "Update", "Write Conflicts", "Pagination"]
 ---
 
 ## Write Conflicts {#conflicts}

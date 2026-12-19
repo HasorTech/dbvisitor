@@ -2,6 +2,8 @@
 id: mapper-files
 sidebar_position: 4
 title: 4. Mapper 文件
+description: "比较 dbVisitor 的 XML Mapper 在各数据源上的语句执行方式、游标参数、结果集滚动和主键回填，检查 selectKey 与原生命令的可用范围。"
+keywords: ["dbVisitor", "XML Mapper", "selectKey", "statementType", "fetchSize", "resultSetType", "主键回填", "游标"]
 hide_table_of_contents: true
 ---
 

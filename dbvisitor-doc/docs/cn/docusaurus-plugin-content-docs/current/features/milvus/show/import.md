@@ -2,6 +2,8 @@
 id: import
 sidebar_position: 13
 title: SHOW IMPORT / IMPORTS
+description: "dbVisitor Milvus SHOW IMPORT / IMPORTS。服务端未提供的字段为 NULL，DETAILS 保留文件级状态。"
+keywords: ["dbVisitor", "SHOW IMPORT / IMPORTS", "Milvus", "STATE", "PROGRESS", "REASON"]
 ---
 
 :::info[说明]

@@ -2,12 +2,13 @@
 id: sql-client
 sidebar_position: 2.5
 title: SQL Client
-description: 在 DataGrip、DBeaver 中配置和使用 MongoDB JDBC 驱动。
+description: "在 DataGrip、DBeaver 中配置和使用 MongoDB JDBC 驱动。从 Maven 中央仓库下载单包驱动：jdbc-mongo-@project.lastReleaseVer@-alone.jar。"
+keywords: ["dbVisitor", "SQL Client", "MongoDB JDBC", "timeZone", "UTC", "准备驱动", "DataGrip"]
 ---
 
 当客户端工具默认不支持 MongoDB，或已有支持无法满足使用需求时，可以选择 dbVisitor 提供的 JDBC 驱动，在 DataGrip、DBeaver 等 SQL Client 中访问数据源。
 
-## 准备驱动
+## 准备驱动 {#driver-setup}
 
 从 Maven 中央仓库下载单包驱动：[jdbc-mongo-@project.lastReleaseVer@-alone.jar](https://repo.maven.apache.org/maven2/net/hasor/jdbc-mongo/@project.lastReleaseVer@/jdbc-mongo-@project.lastReleaseVer@-alone.jar)。
 
@@ -35,7 +36,7 @@ jdbc:dbvisitor:mongo://127.0.0.1:27017/testdb
 
 服务端启用认证时，在 User、Password 栏填写凭据，未启用则留空。示例面向本地非 TLS 服务；安全连接和自定义配置见[建立连接](./connection.mdx)与[连接参数](./params.md)，不要把密码、token 放入 URL。
 
-## DataGrip
+## DataGrip {#datagrip}
 
 官方操作说明：[添加自定义 JDBC 驱动](https://www.jetbrains.com/help/datagrip/other-databases.html)。工具界面与操作流程可参照该说明，JAR、驱动类和 URL 模板使用本页给出的配置。
 
@@ -47,7 +48,7 @@ jdbc:dbvisitor:mongo://127.0.0.1:27017/testdb
 
 测试连接前，按需在数据源的 **Advanced** 页签添加驱动参数键值对，不填入 VM options。位置见官方[连接属性说明](https://www.jetbrains.com/help/datagrip/data-sources-and-drivers-dialog.html#advanced)。例如名称填 `timeZone`、值填 `UTC`；可用名称和值见本驱动的[连接参数](./params.md)。
 
-## DBeaver
+## DBeaver {#dbeaver}
 
 官方操作说明：[驱动管理器与主要配置项](https://dbeaver.com/docs/dbeaver/Driver-Manager/#main-parameters)。其中介绍了驱动类、URL 模板和依赖文件的配置位置，具体值使用本页提供的内容。
 
@@ -60,7 +61,7 @@ jdbc:dbvisitor:mongo://127.0.0.1:27017/testdb
 
 两个工具中，同名参数若已写入 JDBC URL，均以 URL 中的值为准。
 
-## 执行验证
+## 执行验证 {#run-a-command}
 
 选中完整命令执行：
 

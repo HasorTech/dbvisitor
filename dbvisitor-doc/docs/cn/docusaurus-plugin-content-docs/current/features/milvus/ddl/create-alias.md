@@ -2,6 +2,8 @@
 id: create-alias
 sidebar_position: 13
 title: CREATE ALIAS
+description: "dbVisitor Milvus CREATE ALIAS。对象名使用 SQL 标识符，不能用值参数代替。"
+keywords: ["dbVisitor", "CREATE ALIAS", "Milvus", "createAlias", "SQL", "ALIAS"]
 ---
 
 :::info[说明]

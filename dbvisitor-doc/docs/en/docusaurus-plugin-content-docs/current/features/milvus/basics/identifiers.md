@@ -2,6 +2,8 @@
 id: identifiers
 sidebar_position: 2
 title: Identifiers
+description: "dbVisitor — Milvus / Identifiers. SQL keywords are case-insensitive; Milvus determines name case sensitivity."
+keywords: ["dbVisitor", "Identifiers", "Milvus", "database.collection", "Name Sensitivity", "SQL"]
 ---
 
 ## Name Sensitivity {#identifier-handling}

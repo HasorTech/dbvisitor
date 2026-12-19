@@ -2,26 +2,27 @@
 id: lambda_builder
 sidebar_position: 11
 title: Call Builder API
-description: Call Builder API from Mapper interfaces for queries, updates, and deletes whose conditions are composed in Java code.
+description: "Call Builder API from Mapper interfaces for queries, updates, and deletes whose conditions are composed in Java code."
+keywords: ["dbVisitor", "Call Builder API", "Mapper API", "Suitable For", "Not Suitable For", "Pattern in Mapper", "BaseMapper"]
 ---
 
 # Call Builder API
 
 After a Mapper interface extends `BaseMapper<T>`, it can call builder capabilities such as `query()`, `update()`, `delete()`, and `insert()` from default methods or business code.
 
-## Suitable For
+## Suitable For {#suitable-for}
 
 - Conditions are composed in Java code, which is more natural than writing dynamic SQL.
 - Entity mappings should be reused, avoiding hand-written table and column names.
 - Complex queries should be encapsulated as default methods on a Mapper interface.
 
-## Not Suitable For
+## Not Suitable For {#not-suitable-for}
 
 - SQL is already stable and short – use [method annotations](./about#method-annotations) for clarity.
 - SQL is long or needs complex XML mappings – use [Mapper files](./file_statement).
 - Simple single-table CRUD – use [BaseMapper](./about#base-mapper)'s CRUD methods directly.
 
-## Pattern in Mapper
+## Pattern in Mapper {#pattern-in-mapper}
 
 ```java title='UserMapper.java'
 @SimpleMapper
@@ -44,7 +45,7 @@ UserMapper mapper = session.createMapper(UserMapper.class);
 List<User> users = mapper.listActiveUsers("alice", 18);
 ```
 
-## Common Examples
+## Common Examples {#common-examples}
 
 ```java title='Insert'
 mapper.insert()
@@ -76,7 +77,7 @@ List<User> result = mapper.query()
 How to obtain a Session depends on your project architecture. See [Framework Integration](../../yourproject/buildtools#integration).
 :::
 
-## Further Reading
+## Further Reading {#further-reading}
 
 - [LambdaTemplate Usage Guide](../lambda/about#guide) — The complete Builder API capabilities.
 - [BaseMapper](./about#base-mapper) — Common CRUD capabilities gained by extending BaseMapper.

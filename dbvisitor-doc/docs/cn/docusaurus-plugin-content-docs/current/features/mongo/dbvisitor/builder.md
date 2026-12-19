@@ -3,6 +3,8 @@ id: builder
 slug: /features/mongo/builder
 sidebar_position: 30
 title: 构造器 API
+description: "dbVisitor MongoDB 构造器 API。Ignore 和 Update 使用 MongoDB 的 upsert，按实体映射的主键字段定位文档。"
+keywords: ["dbVisitor", "构造器 API", "MongoDB", "Ignore", "Update", "写入冲突", "查询操作"]
 ---
 
 ## 写入冲突 {#conflicts}

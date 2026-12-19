@@ -2,13 +2,14 @@
 id: annotation_segment
 sidebar_position: 9
 title: "@Segment"
-description: Segment 注解用来标记在接口方法上，定义可复用的 SQL 片段。
+description: "Segment 注解用来标记在接口方法上，定义可复用的 SQL 片段。方法名即片段名，通过 @{macro,片段名} 规则在其他 SQL 中引用。"
+keywords: ["dbVisitor", "@Segment", "Mapper API", "属性清单", "SQL", "SimpleMapper", "UserMapper"]
 ---
 
 import TagRed from '@site/src/components/tags/TagRed';
 import TagGray from '@site/src/components/tags/TagGray';
 
-<span id="segment-注解" />
+<span id="segment-annotation" />
 
 # @Segment
 
@@ -30,7 +31,7 @@ public interface UserMapper {
 `@Segment` 方法返回 `void`，不被实际调用，仅作为 SQL 片段载体。`value` 支持字符串数组。
 :::
 
-## 属性清单
+## 属性清单 {#properties}
 
 | 属性名 | 描述 |
 |---|---|

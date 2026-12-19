@@ -3,6 +3,8 @@ id: query
 slug: /features/mongo/query
 sidebar_position: 31
 title: 查询操作
+description: "dbVisitor MongoDB 查询操作。连接配置见 JDBC MongoDB. uid 是示例业务字段。"
+keywords: ["dbVisitor", "查询操作", "MongoDB", "queryForList", "_id", "实体映射", "执行查询命令"]
 ---
 
 import Tabs from '@theme/Tabs';
@@ -88,7 +90,7 @@ XML 保存到 @RefMapper 指定的资源路径；示例类位于 com.example 包
 </TabItem>
 </Tabs>
 
-## 复杂条件使用命令
+## 复杂条件使用命令 {#use-commands-for-complex-filters}
 
 需要组合条件时，直接绑定 MongoDB 条件：
 

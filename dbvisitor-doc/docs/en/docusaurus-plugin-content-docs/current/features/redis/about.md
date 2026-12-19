@@ -3,11 +3,13 @@ id: about
 sidebar_position: 0
 hide_table_of_contents: true
 title: Redis
+description: "dbVisitor — Redis. Use Redis commands with JdbcTemplate and Mappers. Product Cache · Login State · Shopping Cart, View Counter · User Likes · Points Ranking."
+keywords: ["dbVisitor", "Redis", "Using dbVisitor", "Business Scenarios", "Command Basics", "JdbcTemplate", "JDBC"]
 ---
 
 Use Redis commands with JdbcTemplate and Mappers. See [JDBC Redis](../../drivers/redis/connection.mdx) for connections.
 
-## Using dbVisitor
+## Using dbVisitor {#using-dbvisitor}
 
 - [Programmatic API](/docs/features/redis/programmatic): queries, writes, multiple results, and stored routine differences.
 - [Mapper API](dbvisitor/mapper.md): annotations, Mapper reads and writes, and execution differences.
@@ -22,16 +24,16 @@ Use Redis commands with JdbcTemplate and Mappers. See [JDBC Redis](../../drivers
 - [Result Handling](dbvisitor/result-handling.md): Check availability of the three handlers across API entry points.
 - [Transaction Support](dbvisitor/transactions.md): Transaction API behavior and isolation-level settings.
 
-## Business Scenarios
+## Business Scenarios {#business-scenarios}
 
 [Product Cache](scenarios/product-cache.md) · [Login State](scenarios/login-state.md) · [Shopping Cart](scenarios/shopping-cart.md)<br />
 [View Counter](scenarios/view-counter.md) · [User Likes](scenarios/article-likes.md) · [Points Ranking](scenarios/points-ranking.md)
 
-## Command Basics
+## Command Basics {#command-basics}
 
 [Command Format and Parameters](basics/commands.md) · [Command Results](basics/results.md)
 
-## Command Reference
+## Command Reference {#command-reference}
 
 [String](string/about.md) · [Hash](hash/about.md) · [List](list/about.md) · [Set](set/about.md) · [Sorted Set](sorted-set/about.md)<br />
 [Key Management](keys/about.md) · [Server Commands](server/about.md)

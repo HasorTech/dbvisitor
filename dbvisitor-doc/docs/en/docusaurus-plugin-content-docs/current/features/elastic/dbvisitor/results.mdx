@@ -3,13 +3,15 @@ id: results
 slug: /features/elastic/jdbc
 sidebar_position: 90
 title: Result Reading
+description: "dbVisitor — Elasticsearch / Result Reading. Document queries without a field projection expose the original document in _DOC."
+keywords: ["dbVisitor", "Result Reading", "Elasticsearch", "_DOC", "_source", "Read Selected Fields", "Read a Field by Name"]
 ---
 
 # Result Reading
 
 Document queries without a field projection expose the original document in `_DOC`. With the default `preRead=true`, fields are also expanded for entity mapping.
 
-## Read Selected Fields
+## Read Selected Fields {#read-selected-fields}
 
 An explicit `_source` field list defines the result columns and their order, so scalar, list and Pairs methods can read them directly. This also works with `preRead=false`.
 
@@ -47,7 +49,7 @@ List<String> documents = jdbc.queryForList(
 
 For nested objects and arrays, `getString()` returns JSON; `getObject()` with an explicit field projection returns a `Map` or `List`. Configure JSON mapping for structured entity properties.
 
-## Limit the Returned Data
+## Limit the Returned Data {#limit-the-returned-data}
 
 The driver reads only this REST response. Set size or use [Pagination](pagination.mdx); queryForList does not automatically fetch all search pages.
 

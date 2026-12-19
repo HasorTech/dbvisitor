@@ -2,7 +2,8 @@
 id: pagination
 sidebar_position: 34
 title: 分页查询
-description: SQL Server 分页原理、dbVisitor 用法和注意事项。
+description: "SQL Server 分页原理、dbVisitor 用法和注意事项。分页按行号范围取出记录。页码从 0 开始，每页 20 条时，第一页取第 1–20 行，第二页取第 21–40 行。"
+keywords: ["dbVisitor", "分页查询", "SQL Server", "Page", "ROW_NUMBER", "dbVisitor 用法", "SQL"]
 ---
 
 # 分页查询
@@ -35,7 +36,7 @@ SELECT COUNT(*) FROM (
 ) AS TEMP_T
 ```
 
-## dbVisitor 用法
+## dbVisitor 用法 {#dbvisitor-usage}
 
 ```java
 List<UserInfo> rows = lambda.query(UserInfo.class)
@@ -46,7 +47,7 @@ List<UserInfo> rows = lambda.query(UserInfo.class)
 
 `initPage(每页条数, 页码)` 的页码从 0 开始。需要复用分页状态时，可改用 `usePage(PageObject.of(页码, 每页条数))`；Mapper 方法也可以接收 `Page` 参数。分页对象、总数读取和各 API 的接入方式见 [9.5 分页](../../guides/result/page_object.mdx)。
 
-## 注意事项
+## 注意事项 {#notes}
 
 - 原查询的 `ORDER BY` 用于 `ROW_NUMBER()`；排序应包含唯一的决胜列。
 - 没有业务排序时使用 `CURRENT_TIMESTAMP`，不保证稳定翻页。

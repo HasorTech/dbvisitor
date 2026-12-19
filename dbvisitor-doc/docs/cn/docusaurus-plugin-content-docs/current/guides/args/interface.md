@@ -2,10 +2,11 @@
 id: interface
 sidebar_position: 6
 title: 6.5 接口方式
-description: dbVisitor 提供了 SqlArgSource、PreparedStatement 两种接口方式进行传参。
+description: "dbVisitor 提供了 SqlArgSource、PreparedStatement 两种接口方式进行传参。"
+keywords: ["dbVisitor", "接口方式", "参数传递", "SqlArgSource", "PreparedStatementSetter", "PreparedStatement", "@Param 注解"]
 ---
 
-<span id="接口方式" />
+<span id="interface-based-arguments" />
 
 # 6.5 接口方式
 
@@ -83,7 +84,7 @@ jdbcTemplate.queryForList(sql, new PreparedStatementSetter() {
 List<User> findUsers(@Param("id") int id, @Param("name") String name);
 ```
 
-### 参数展开规则
+### 参数展开规则 {#argument-expansion-rules}
 
 当方法只有一个 Bean 或 Map 类型参数且 **未标记** `@Param` 时，dbVisitor 会自动将其属性/键展开为顶层参数。
 

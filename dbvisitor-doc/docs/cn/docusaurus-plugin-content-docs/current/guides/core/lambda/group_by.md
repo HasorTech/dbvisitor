@@ -2,7 +2,8 @@
 id: group_by
 sidebar_position: 7
 title: 分组
-description: 通过如下方式可以使用条件构造器构建分组查询。分组不会自动把投影改成分组列，应显式选择分组列或聚合表达式。
+description: "通过如下方式可以使用条件构造器构建分组查询。分组不会自动把投影改成分组列，应显式选择分组列或聚合表达式。"
+keywords: ["dbVisitor", "分组", "构造器 API", "使用聚合函数", "LambdaTemplate", "getId", "groupBy"]
 ---
 
 # 分组
@@ -26,7 +27,7 @@ result = lambda.query(User.class)
 select status from users where id >= 100 and id <= 500 group by status;
 ```
 
-## 使用聚合函数
+## 使用聚合函数 {#aggregate-functions}
 
 ```java title='分组求和' {14,15}
 class UserGroupBy{

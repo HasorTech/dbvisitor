@@ -3,7 +3,8 @@ id: about
 sidebar_position: 0
 hide_table_of_contents: true
 title: SQL Server
-description: SQL Server 在 dbVisitor 中的使用方式。
+description: "SQL Server 在 dbVisitor 中的使用方式。SQL Server 可使用 JdbcTemplate、方法注解、Mapper 文件和构造器 API。"
+keywords: ["dbVisitor", "SQL Server", "SQL", "JdbcTemplate", "API"]
 ---
 
 # SQL Server

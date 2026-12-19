@@ -2,9 +2,11 @@
 id: parameters
 sidebar_position: 3
 title: Literals and Parameters
+description: "dbVisitor — Milvus / Literals and Parameters. WHERE parameters are passed separately from filter expressions through SDK filterTemplateValues."
+keywords: ["dbVisitor", "Literals and Parameters", "Milvus", "filterTemplateValues", "SDK", "SQL"]
 ---
 
-## Literals and Parameters
+## Literals and Parameters {#literals-and-parameters}
 
 | Value | Syntax and boundaries |
 | --- | --- |

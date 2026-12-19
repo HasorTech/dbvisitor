@@ -2,6 +2,8 @@
 id: grants
 sidebar_position: 22
 title: SHOW GRANTS
+description: "dbVisitor Milvus SHOW GRANTS。返回角色在指定范围内的直接授权，不展开用户的全部有效权限。"
+keywords: ["dbVisitor", "SHOW GRANTS", "Milvus", "describeRole", "ROLE", "OBJECT", "PRIVILEGE"]
 ---
 
 :::info[说明]

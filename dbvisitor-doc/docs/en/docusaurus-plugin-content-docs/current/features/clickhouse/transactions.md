@@ -3,6 +3,8 @@ id: transactions
 slug: /features/clickhouse/transactions
 sidebar_position: 100
 title: Transaction Support
+description: "dbVisitor — ClickHouse / Transaction Support. ClickHouse JDBC transaction behavior depends on the driver version, connection settings, and server capabilities."
+keywords: ["dbVisitor", "Transaction Support", "ClickHouse", "SUPPORTS", "NEVER", "Transaction annotations", "Transaction templates"]
 ---
 
 ClickHouse JDBC transaction behavior depends on the driver version, connection settings, and server capabilities. Framework transaction APIs cannot guarantee commit or rollback on a connection without real transactions.

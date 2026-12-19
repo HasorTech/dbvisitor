@@ -2,7 +2,8 @@
 id: manager
 sidebar_position: 4
 title: 10.4 Cross-API Transactions
-description: Share one transaction across JdbcTemplate, Mapper, and the builder API, with a single commit or rollback.
+description: "Share one transaction across JdbcTemplate, Mapper, and the builder API, with a single commit or rollback."
+keywords: ["dbVisitor", "Cross-API Transactions", "JdbcTemplate", "DataSource", "Conditions for Sharing a Transaction", "Interface Capabilities", "Local Transaction Manager"]
 ---
 
 <span id="transaction-manager" />
@@ -11,7 +12,7 @@ description: Share one transaction across JdbcTemplate, Mapper, and the builder 
 
 One business operation can mix `JdbcTemplate`, Mapper, BaseMapper, and the builder API without starting a separate transaction for each API. For example, inserting an order with JdbcTemplate and reducing stock with the builder API can commit or roll back together.
 
-## Conditions for Sharing a Transaction
+## Conditions for Sharing a Transaction {#conditions-for-sharing-a-transaction}
 
 - All APIs and the transaction manager use the same `DataSource` instance; matching connection URLs alone is not enough.
 - Operations execute within the transaction scope on the same thread. A new thread does not automatically join the transaction.
@@ -19,7 +20,7 @@ One business operation can mix `JdbcTemplate`, Mapper, BaseMapper, and the build
 
 This applies to annotation-based, template, and programmatic transactions. Through thread context, dbVisitor lets each API reuse the current transaction connection; `TransactionManager` commits or rolls it back. Calls that open another transaction follow the configured [propagation rules](./propagation).
 
-## Interface Capabilities
+## Interface Capabilities {#interface-capabilities}
 
 | Method | Purpose |
 |---|---|
@@ -48,7 +49,7 @@ Each `begin(...)` returns a `TransactionStatus` describing that transaction scop
 | `setRollback()` | Request rollback on commit |
 | `setReadOnly()` | Mark read-only; commit performs rollback |
 
-## Local Transaction Manager
+## Local Transaction Manager {#local-transaction-manager}
 
 The default implementation is `LocalTransactionManager`:
 
@@ -69,7 +70,7 @@ TransactionManager txManager = TransactionHelper.txManager(dataSource);
 
 `LocalTransactionManager` binds to one `DataSource` and reuses the current transaction connection through thread context. JdbcTemplate and Mapper operations accessing that DataSource inside a transaction obtain the connection bound to the current thread.
 
-## Transaction Stack
+## Transaction Stack {#transaction-stack}
 
 A manager can call `begin` repeatedly. Each call produces a `TransactionStatus` and pushes it onto the transaction stack.
 
@@ -118,7 +119,7 @@ txManager.commit(tranA);
 
 This avoids leaving entries on the stack, but explicitly committing or rolling back from the top remains clearer.
 
-## How Propagation Affects Connections
+## How Propagation Affects Connections {#how-propagation-affects-connections}
 
 `begin(Propagation, Isolation)` decides whether to open, reuse, or suspend a connection or create a savepoint based on the current thread's transaction context.
 
@@ -132,7 +133,7 @@ This avoids leaving entries on the stack, but explicitly committing or rolling b
 | `NEVER` | Throw an exception | Must not run within a transaction |
 | `MANDATORY` | Join existing | Throw if no transaction exists |
 
-## Commit, Rollback, and Read-Only Markers
+## Commit, Rollback, and Read-Only Markers {#commit-rollback-and-read-only-markers}
 
 TransactionTemplateManager and TransactionInterceptor follow the same rule: if TransactionStatus is marked for rollback or read-only, the final commit call performs rollback.
 
@@ -163,7 +164,7 @@ try {
 
 If `quantity <= 0`, `commit(tran)` follows the rollback path.
 
-## Relationship to the Three APIs
+## Relationship to the Three APIs {#relationship-to-the-three-apis}
 
 ```text
 @Transactional

@@ -2,6 +2,8 @@
 id: scan
 sidebar_position: 23
 title: SCAN
+description: "通过 dbVisitor 执行 Redis SCAN，读取一批键名及后续游标。结果集，CURSOR 字段，STRING 类型, KEY 字段，STRING 类型。"
+keywords: ["dbVisitor", "SCAN", "Redis", "键管理", "结果集", "JDBC", "MATCH"]
 ---
 
 :::info[说明]
@@ -10,7 +12,7 @@ title: SCAN
 
 读取一批键名及后续游标。
 
-## 语法
+## 语法 {#syntax}
 
 ```text
 SCAN cursor [MATCH pattern] [COUNT count] [TYPE type]
@@ -18,7 +20,7 @@ SCAN cursor [MATCH pattern] [COUNT count] [TYPE type]
 
 首次 `cursor` 传 `0`；`MATCH` 过滤键名，`COUNT` 提示扫描工作量，`TYPE` 可填 `string`、`hash`、`list`、`set`、`zset` 等 Redis 类型名。
 
-## 返回结果
+## 返回结果 {#results}
 
 | 返回形式 | 行数 | 内容 |
 | --- | --- | --- |
@@ -28,7 +30,7 @@ SCAN cursor [MATCH pattern] [COUNT count] [TYPE type]
 当前游标附在结果行上，空批次无法读取后续游标；COUNT 还会限制返回行数，可能截断该批结果。不要通过这条路径实现完整遍历。按模式读取键可用 [KEYS](keys.md)，需要自行管理游标时使用 Redis 客户端。
 :::
 
-## 示例
+## 示例 {#example}
 
 ```text
 SET demo:message hello

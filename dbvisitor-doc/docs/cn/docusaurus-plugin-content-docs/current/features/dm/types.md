@@ -2,14 +2,15 @@
 id: types
 sidebar_position: 80
 title: 类型支持
-description: 达梦数据库的数据类型与 Java 属性类型建议
+description: "dbVisitor 达梦 类型支持。不会根据 NUMBER 精度自动选择 Java 类型。Java/JDBC 类型见 Java/JDBC 类型关系。"
+keywords: ["dbVisitor", "类型支持", "达梦", "NUMBER", "INTEGER", "常用类型", "时间间隔类型"]
 ---
 
 # 类型支持
 
 下表给出达梦常用字段的 Java 属性类型建议；可空字段使用包装类型。不会根据 `NUMBER` 精度自动选择 Java 类型。Java/JDBC 类型见 [Java/JDBC 类型关系](../../guides/types/java-jdbc.md)。
 
-## 常用类型
+## 常用类型 {#common-types}
 
 | 数据库字段类型 | Java 类型 | 说明 |
 | --- | --- | --- |
@@ -50,7 +51,7 @@ description: 达梦数据库的数据类型与 Java 属性类型建议
 
 `NUMERIC`、`DECIMAL`、`DEC` 和 `NUMBER` 的无小数字段也可以映射为整数类型，但必须由业务保证数值没有小数部分且不超出目标 Java 类型范围。需要覆盖完整字段范围时，优先使用 `BigDecimal`。
 
-## 时间间隔类型
+## 时间间隔类型 {#interval-types}
 
 达梦 JDBC 为时间间隔提供了扩展对象；官方驱动同时允许通过 `setString` 和 `getString` 读写。若实体只需保留完整字面值，可使用 `String`：
 
@@ -72,7 +73,7 @@ description: 达梦数据库的数据类型与 Java 属性类型建议
 
 需要按年、月、日、时、分、秒分别访问时，应在自定义映射中使用达梦 JDBC 扩展对象；dbVisitor 不会把这些专有对象自动转换成 `java.time.Duration` 或 `Period`。
 
-## 示例：声明实体属性
+## 示例：声明实体属性 {#example-declare-entity-properties}
 
 ```java
 import java.math.BigDecimal;
@@ -96,7 +97,7 @@ private Timestamp createdAt;  // TIMESTAMP(6)
 private byte[] payload;       // BLOB
 ```
 
-## 使用边界
+## 使用边界 {#boundaries}
 
 - `BFILE` 是数据库服务器上的只读文件，不是 `BLOB`。
 - 时区时间类型和 `XMLTYPE` 应使用自定义映射或 `RowMapper`。

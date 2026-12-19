@@ -3,6 +3,8 @@ id: generated-keys
 slug: /features/milvus/generated-keys
 sidebar_position: 62
 title: 主键生成
+description: "dbVisitor Milvus 主键生成。调用 mapper.insert(item) 后，通过 item.getId() 读取主键。"
+keywords: ["dbVisitor", "主键生成", "Milvus", "KeyType.Auto", "useGeneratedKeys", "主键策略", "使用自动生成 ID"]
 ---
 
 import Tabs from '@theme/Tabs';
@@ -20,7 +22,7 @@ import TabItem from '@theme/TabItem';
 | 序列 | 不提供序列主键策略。 |
 | 自定义 | 使用自定义生成器，在插入前或后处理主键。 |
 
-## 使用自动生成 ID
+## 使用自动生成 ID {#use-a-generated-id}
 
 集合主键声明 AUTO_ID 后，插入时省略该字段：
 
@@ -69,7 +71,7 @@ int insert(AutoBook item);
 
 在 Milvus 2.6.2 基线下，不支持向 AutoID 集合插入应用指定的 ID。自动编号与手工编号分别使用对应配置的集合，不要在 AutoID 集合中混用。
 
-## 使用 UUID
+## 使用 UUID {#generate-a-uuid}
 
 集合采用 VARCHAR 主键且关闭 AutoID 时，可在实体映射中使用 KeyType.UUID32 或 KeyType.UUID36。dbVisitor 在 INSERT 前生成并赋值，字段长度分别至少预留 32 或 36 个字符。配置见[主键生成器](../../../guides/core/mapping/key_generator.md)。
 

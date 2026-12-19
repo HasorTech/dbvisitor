@@ -2,10 +2,11 @@
 id: gis-handler
 sidebar_position: 6
 title: 8.6 地理信息类型处理器
-description: dbVisitor 基于 JTS 处理 OpenGIS 地理信息类型（WKT/WKB）的类型处理器。
+description: "dbVisitor 基于 JTS 处理 OpenGIS 地理信息类型（WKT/WKB）的类型处理器。"
+keywords: ["dbVisitor", "地理信息类型处理器", "JtsGeometryWktAsWkbTypeHandler", "JtsGeometryWkbAsWktTypeHandler", "OpenGIS 标准格式", "内置处理器", "存储用 WKT"]
 ---
 
-<span id="地理信息类型处理器" />
+<span id="geospatial-type-handlers" />
 
 # 8.6 地理信息类型处理器
 
@@ -19,13 +20,13 @@ description: dbVisitor 基于 JTS 处理 OpenGIS 地理信息类型（WKT/WKB）
 </dependency>
 ```
 
-## OpenGIS 标准格式
+## OpenGIS 标准格式 {#opengis-standard-formats}
 
 OpenGIS 规范定义了两种地理信息表示格式：
 - **WKT**（Well-Known Text）— 字符串形式，如 `POINT (30 10)`
 - **WKB**（Well-Known Binary）— 字节数组 `byte[]` 形式
 
-## 内置处理器
+## 内置处理器 {#built-in-handlers}
 
 根据数据库存储格式和应用层使用类型的不同，选择对应的处理器：
 

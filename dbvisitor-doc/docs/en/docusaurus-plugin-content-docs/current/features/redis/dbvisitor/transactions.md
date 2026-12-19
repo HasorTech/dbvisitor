@@ -3,6 +3,8 @@ id: transactions
 slug: /features/redis/transactions
 sidebar_position: 100
 title: Transaction Support
+description: "dbVisitor — Redis / Transaction Support. JDBC Redis does not provide JDBC commit or rollback. A successful method call alone does not prove that a transaction took effect."
+keywords: ["dbVisitor", "Transaction Support", "Redis", "SUPPORTS", "NEVER", "Transaction annotations", "Transaction templates"]
 ---
 
 JDBC Redis does not provide JDBC commit or rollback. Nontransactional framework calls are available, but configuring a transaction manager does not make multiple commands rollback-safe.

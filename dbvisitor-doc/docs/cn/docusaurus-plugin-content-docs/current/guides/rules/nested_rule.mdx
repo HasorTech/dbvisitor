@@ -1,17 +1,18 @@
 ---
 title: 7.3 规则嵌套
 sidebar_position: 4
-description: 了解如何在 dbVisitor 中嵌套使用规则，实现复杂的逻辑组合。
+description: "了解如何在 dbVisitor 中嵌套使用规则，实现复杂的逻辑组合。在 dbVisitor 中，规则之间可以相互嵌套。"
+keywords: ["dbVisitor", "规则嵌套", "SQL 规则", "encryptMode", "基本用法", "示例 1：AND + MD5", "示例 2：AND + IN"]
 ---
 
-<span id="规则嵌套" />
+<span id="rule-nesting" />
 
 # 7.3 规则嵌套
 
 在 dbVisitor 中，规则之间可以相互嵌套。外层规则决定是否解析其内容，不能理解为所有内层规则都会预先执行。
 利用这一特性，您可以组合不同的规则来实现参数预处理、条件组合等复杂逻辑，而无需在 Java 代码中编写额外的处理逻辑。
 
-## 基本用法
+## 基本用法 {#basic-usage}
 
 嵌套语法的形式是在一个规则的参数或内容部分，再次调用另一个规则 `@{...}`。
 
@@ -19,7 +20,7 @@ description: 了解如何在 dbVisitor 中嵌套使用规则，实现复杂的�
 @{ 外层规则名, ..., @{ 内层规则名, ... } ... }
 ```
 
-### 示例 1：AND + MD5
+### 示例 1：AND + MD5 {#example-1-and-md5}
 
 以下仅演示兼容既有 MD5 字段的参数处理，不建议用 MD5 设计新的密码存储方案。
 
@@ -33,7 +34,7 @@ description: 了解如何在 dbVisitor 中嵌套使用规则，实现复杂的�
 2.  **外层求值**：内层生成的占位符文本参与外层 `@{and}` 规则的拼接。
 3.  **最终 SQL**：`AND password = ?` （实际执行时参数值为 MD5 后的字符串）。
 
-### 示例 2：AND + IN
+### 示例 2：AND + IN {#example-2-and-in}
 
 `@{in}` 规则不会自动补全 `AND`/`OR` 前缀，因此需要嵌套在 `@{and}` 中使用。
 
@@ -46,7 +47,7 @@ select * from users where status = :status
 select * from users where status = ? and id IN (?, ?, ?)
 ```
 
-## 嵌套层级
+## 嵌套层级 {#nesting-levels}
 
 dbVisitor 对嵌套层级没有硬性限制，但出于可读性和维护性考虑，建议不要嵌套过深（超过 3 层）。
 
@@ -70,7 +71,7 @@ dbVisitor 对嵌套层级没有硬性限制，但出于可读性和维护性考�
     - 否则（`@{else}`），执行内含的 `:pwd`，同样生成参数占位符 `?`。
 3.  **最终拼接**：`@{and}` 将结果拼接到 SQL：`AND password = ?`。
 
-## 注意事项
+## 注意事项 {#usage-notes}
 
 :::caution[避免单引号包裹规则]
 **请勿在规则外层包裹单引号**，尤其是当规则（如 `@{md5}`, `@{uuid32}`）本身是用来生成参数占位符的时候。

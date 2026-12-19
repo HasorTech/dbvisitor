@@ -2,6 +2,8 @@
 id: results
 sidebar_position: 2
 title: 命令返回结果
+description: "dbVisitor Redis 命令返回结果。各命令页中的“更新计数”和“结果集”表示 JDBC 返回形式，不表示命令只读或只写。"
+keywords: ["dbVisitor", "命令返回结果", "Redis", "executeUpdate", "DEL", "JDBC", "INCR"]
 ---
 
 各命令页中的“更新计数”和“结果集”表示 JDBC 返回形式，不表示命令只读或只写。

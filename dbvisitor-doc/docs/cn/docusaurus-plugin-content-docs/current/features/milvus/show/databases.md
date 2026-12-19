@@ -2,13 +2,15 @@
 id: databases
 sidebar_position: 1
 title: SHOW DATABASES / DATABASE
+description: "dbVisitor Milvus SHOW DATABASES / DATABASE。SHOW DATABASES 返回数据库名称列表；SHOW DATABASE 返回一行 DATABASE、PROPERTIES。"
+keywords: ["dbVisitor", "SHOW DATABASES / DATABASE", "Milvus", "listDatabases", "describeDatabase", "查看数据库列表", "DATABASES"]
 ---
 
 :::info[说明]
 对应 SDK 方法：`listDatabases`、`describeDatabase`。
 :::
 
-## 查看数据库列表
+## 查看数据库列表 {#show-databases}
 
 ```sql
 SHOW DATABASES;

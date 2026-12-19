@@ -4,7 +4,8 @@ sidebar_position: 62
 toc_min_heading_level: 2
 toc_max_heading_level: 2
 title: Key Generation
-description: How to handle primary keys and application-side IDs in ClickHouse with dbVisitor.
+description: "How to handle primary keys and application-side IDs in ClickHouse with dbVisitor. Generate a business ID before insertion and read it from the entity afterward."
+keywords: ["dbVisitor", "Key Generation", "ClickHouse", "KeyType.UUID32", "selectKey", "Key Strategies", "Key Strategies in Mapper Files"]
 ---
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -33,7 +34,7 @@ For general configuration, see [Generated Keys](../../guides/core/mapper/annotat
 
 INSERT can bind an application-assigned ID directly. `selectKey` can run an additional query before or after insertion and fill its value into a parameter property. ClickHouse does not return JDBC generated keys; `useGeneratedKeys` cannot retrieve an auto-increment ID.
 
-## Using an Application-Side ID
+## Using an Application-Side ID {#using-an-application-side-id}
 
 ```sql
 CREATE TABLE event_log (id String, event_name String)

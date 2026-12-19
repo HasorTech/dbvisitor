@@ -2,13 +2,15 @@
 id: drop-database
 sidebar_position: 3
 title: DROP DATABASE
+description: "dbVisitor Milvus DROP DATABASE。对象名使用 SQL 标识符，不能用值参数代替。"
+keywords: ["dbVisitor", "DROP DATABASE", "Milvus", "dropDatabase", "删除数据库", "SQL"]
 ---
 
 :::info[说明]
 对应 SDK 方法：`dropDatabase`。
 :::
 
-## 删除数据库
+## 删除数据库 {#drop-database}
 
 ```text
 DROP DATABASE [IF EXISTS] db_name;

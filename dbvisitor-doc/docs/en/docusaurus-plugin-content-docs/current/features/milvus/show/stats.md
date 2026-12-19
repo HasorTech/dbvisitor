@@ -2,6 +2,8 @@
 id: stats
 sidebar_position: 4
 title: SHOW STATS
+description: "dbVisitor — Milvus / SHOW STATS. These expose the SDK's entity count and statistics details. Native APIs: collection statistics and partition statistics."
+keywords: ["dbVisitor", "SHOW STATS", "Milvus", "getCollectionStats", "getPartitionStats", "STATS", "SDK"]
 ---
 
 :::info[Note]

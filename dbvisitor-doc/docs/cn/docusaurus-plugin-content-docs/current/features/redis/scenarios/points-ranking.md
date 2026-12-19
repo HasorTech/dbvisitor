@@ -2,11 +2,13 @@
 id: points-ranking
 sidebar_position: 6
 title: 积分排行榜
+description: "dbVisitor Redis 积分排行榜。用 Sorted Set 保存用户编号与积分，按积分从高到低读取榜单。"
+keywords: ["dbVisitor", "积分排行榜", "Redis", "数据结构", "数据映射", "Mapper", "ZRANGE"]
 ---
 
 用 Sorted Set 保存用户编号与积分，按积分从高到低读取榜单。
 
-## 数据结构
+## 数据结构 {#data-structure}
 
 键 `demo:ranking:points`，成员是用户编号，score 是积分。
 
@@ -15,7 +17,7 @@ title: 积分排行榜
 | u1002 | 20.25 |
 | u1001 | 10.75 |
 
-## 数据映射
+## 数据映射 {#mapping}
 
 ZRANGE ... WITHSCORES 返回 ELEMENT、SCORE 两列，一行映射为一个 RankEntry。
 
@@ -48,7 +50,7 @@ public class RankEntry {
 }
 ```
 
-## Mapper
+## Mapper {#mapper}
 
 ```java title="PointsRankingMapper.java"
 package com.example.redis;
@@ -72,9 +74,9 @@ public interface PointsRankingMapper {
 }
 ```
 
-## 调用示例
+## 调用示例 {#calling-the-mapper}
 
-在[已创建的 Session](about.md#创建-session) 中执行：
+在[已创建的 Session](about.md#create-a-session) 中执行：
 
 ```java
 PointsRankingMapper mapper = session.createMapper(PointsRankingMapper.class);
@@ -90,7 +92,7 @@ Long rank = mapper.rank(key, "u1002");
 
 从空榜单开始，`updated = 10.75`；top 的两行依次为 u1002 / 20.25、u1001 / 10.75。`rank = 0`，展示给用户的名次为 rank + 1。
 
-## 注意事项
+## 注意事项 {#notes}
 
 - top 的参数是最后一个下标，包含该位置：取前 10 名传 9。rank 在成员不存在时返回 null。
 - 使用 ZADD INCR 保留小数增量；当前 ZINCRBY 的增量按整数读取。积分使用 Double，不适合要求十进制精确计算的金额。

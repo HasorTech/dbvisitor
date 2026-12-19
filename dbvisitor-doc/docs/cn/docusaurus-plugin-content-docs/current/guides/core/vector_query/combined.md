@@ -2,28 +2,29 @@
 id: combined
 sidebar_position: 5
 title: 组合查询
-description: 将普通字段条件、KNN 排序和距离范围过滤组合成业务查询。
+description: "使用 dbVisitor 和 PostgreSQL pgvector 在指定分类内检索向量，通过 orderByCosine 返回最相似的前 K 条记录，或通过 vectorByCosine 筛选距离低于阈值的全部结果。"
+keywords: ["dbVisitor", "PostgreSQL", "pgvector", "KNN", "orderByCosine", "vectorByCosine", "向量查询", "余弦距离"]
 ---
 
 # 组合查询
 
-以下示例以 PostgreSQL pgvector 为背景。Milvus 等数据源有不同的度量与组合限制，应阅读相应驱动手册。
+以下示例使用 [PostgreSQL pgvector](../../../features/postgresql/vectors.mdx#vector-mapping)。切换到 Milvus 时，先核对[向量字段支持的度量与范围约束](../../../features/milvus/query/select.md#metrics-and-range-constraints)，再选择距离函数和阈值。
 
 组合查询用于把普通字段条件和向量查询放在同一个查询中。常见做法是先用业务字段缩小候选集，再使用 `orderBy*` 做近邻排序，或使用 `vectorBy*` 做距离范围过滤。
 
-## 适合场景
+## 适合场景 {#suitable-for}
 
 - 只在某个分类、租户、状态或时间范围内做相似性查询。
 - 需要同时满足业务过滤条件和向量相似条件。
 - 需要在候选集内返回 Top-K 或阈值范围结果。
 
-## 不适合场景
+## 不适合场景 {#not-suitable-for}
 
 - 需要跨多路召回结果做复杂重排；可使用 [编程式 API](../jdbc/about) 编写完整 SQL。
 - 业务过滤条件与向量查询没有关联，分别查询再合并更清晰。
 - 需要数据库之外的模型打分、重排或融合。
 
-## 组合模式
+## 组合模式 {#combination-pattern}
 
 ```text title='普通条件 + 向量查询'
 普通字段条件
@@ -39,7 +40,7 @@ tenant_id / category / status / create_time
 
 普通字段条件始终属于 `WHERE`。`orderBy*` 属于 `ORDER BY`，`vectorBy*` 也属于 `WHERE`。
 
-## 普通条件 + KNN 排序
+## 普通条件 + KNN 排序 {#scalar-predicates-knn-ordering}
 
 ```java title='分类内 Top-K'
 List<Float> target = List.of(0.1f, 0.2f, 0.3f);
@@ -62,7 +63,7 @@ LIMIT 10
 
 这种写法适合“在指定范围内找最相似的 N 条”。
 
-## 普通条件 + 距离范围过滤
+## 普通条件 + 距离范围过滤 {#scalar-predicates-distance-range-filtering}
 
 ```java title='分类内范围过滤'
 List<Float> target = Arrays.asList(0.1f, 0.2f, 0.3f);
@@ -83,7 +84,7 @@ WHERE category = ?
 
 这种写法适合“在指定范围内找出全部足够相似的记录”。
 
-## 动态组合条件
+## 动态组合条件 {#dynamic-condition-composition}
 
 构造器 API 的条件方法可以按 boolean 参数动态控制是否进入 SQL。下例假定向量字段配置了 `PgVectorTypeHandler`，`request.getVector()` 返回 `List<Float>`；范围条件通过字段的 TypeHandler 绑定参数。
 
@@ -110,7 +111,7 @@ if (target != null) {
 List<ProductVector> rows = query.initPage(10, 0).queryForList();
 ```
 
-## 选择组合方式
+## 选择组合方式 {#choose-a-combination}
 
 | 目标 | 推荐写法 |
 | --- | --- |
@@ -119,7 +120,7 @@ List<ProductVector> rows = query.initPage(10, 0).queryForList();
 | 查询条件可选 | 使用带 `boolean` 参数的条件方法 |
 | 需要复杂重排 | 使用编程式 API 写完整 SQL |
 
-## 深入阅读
+## 深入阅读 {#further-reading}
 
 - [KNN 近邻排序](./knn) — `orderBy*` 的用法和参数要求。
 - [距离范围过滤](./range) — `vectorBy*` 的用法和阈值含义。

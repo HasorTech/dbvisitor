@@ -3,11 +3,13 @@ id: vectors
 slug: /features/elastic/vectors
 sidebar_position: 50
 title: Vector Operations
+description: "dbVisitor — Elasticsearch / Vector Operations. Elasticsearch vector queries depend on the server version and field mapping."
+keywords: ["dbVisitor", "Vector Operations", "Elasticsearch", "dense_vector", "script_score", "Choose the Search Path", "Vector Type Mapping"]
 ---
 
 # Vector Operations
 
-## Choose the Search Path
+## Choose the Search Path {#choose-the-search-path}
 
 Elasticsearch vector queries depend on the server version and field mapping. An API method name alone does not select the server's vector engine.
 
@@ -40,7 +42,7 @@ PUT /product_index
 
 The similarity setting determines the index metric. Calling orderByL2 does not change a cosine index into an L2 index.
 
-## Restrict the Vector Candidates
+## Restrict the Vector Candidates {#restrict-the-vector-candidates}
 
 To search only electronics documents, place the filter inside knn.filter and bind the vector as a numeric List:
 
@@ -108,7 +110,7 @@ Hamming, Jaccard, and BM25 range filters are not available through the builder A
 
 The ES 7 builder puts scalar predicates in `script_score.query`, scoring only matching documents. `eq(...).orderByCosine(...)` restricts the candidate set; range filters can also combine scalar predicates. For ES 8, use the candidate-filtering command above rather than assuming ES 7 behavior.
 
-## Read Vector Values
+## Read Vector Values {#read-vector-values}
 
 Read `_DOC` for the whole document. Read `embedding` as a numeric List; use `Number.floatValue()` when Float elements are needed:
 

@@ -2,6 +2,8 @@
 id: users
 sidebar_position: 4
 title: User Management
+description: "Look up MongoDB user management commands in dbVisitor for creating and updating accounts, changing passwords and granting or revoking roles."
+keywords: ["dbVisitor", "User Management", "MongoDB", "createUser", "updateUser", "grantRolesToUser", "dropUser"]
 ---
 
 

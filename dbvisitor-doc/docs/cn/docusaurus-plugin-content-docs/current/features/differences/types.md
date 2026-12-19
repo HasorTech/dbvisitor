@@ -2,6 +2,8 @@
 id: types
 sidebar_position: 8
 title: 8. 类型处理器
+description: "对照 dbVisitor 在各数据源上的类型转换能力，核对日期时间精度、时区、空值、JSON 序列化、数组读写以及自定义字段处理器的支持范围。"
+keywords: ["dbVisitor", "TypeHandler", "JSON", "NULL", "JDBC", "时区转换", "数组读写"]
 hide_table_of_contents: true
 ---
 

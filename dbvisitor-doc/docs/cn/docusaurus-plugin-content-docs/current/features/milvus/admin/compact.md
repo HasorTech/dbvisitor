@@ -2,6 +2,8 @@
 id: compact
 sidebar_position: 7
 title: COMPACT
+description: "dbVisitor Milvus COMPACT。驱动不轮询完成、不隐式 FLUSH、不把压缩当作 commit。"
+keywords: ["dbVisitor", "COMPACT", "Milvus", "COMPACTION_ID", "压缩任务", "ResultSet", "executeQuery"]
 ---
 
 :::info[说明]

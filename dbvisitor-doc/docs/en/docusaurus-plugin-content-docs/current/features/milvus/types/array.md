@@ -2,6 +2,8 @@
 id: array
 sidebar_position: 4
 title: ARRAY
+description: "dbVisitor — Milvus / ARRAY. Declare an element type and maximum capacity, for example ARRAY<INT64>(16) or ARRAY<VARCHAR(30)>(8)."
+keywords: ["dbVisitor", "ARRAY", "Milvus", "INT64", "BOOL"]
 ---
 
 Declare an element type and maximum capacity, for example `ARRAY<INT64>(16)` or `ARRAY<VARCHAR(30)>(8)`. Capacity is 1–4096 elements; VARCHAR length is measured in UTF-8 bytes.

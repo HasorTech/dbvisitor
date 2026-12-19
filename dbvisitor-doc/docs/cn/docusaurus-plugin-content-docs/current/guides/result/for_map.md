@@ -2,10 +2,11 @@
 id: for_map
 sidebar_position: 2
 title: 9.2 List/Map
-description: 使用 Map 接收查询结果是最通用的方式，每行数据用 Map 表示列名到值的映射，无需定义实体类。
+description: "使用 Map 接收查询结果是最通用的方式，每行数据用 Map 表示列名到值的映射，无需定义实体类。"
+keywords: ["dbVisitor", "List/Map", "结果接收", "LinkedHashMap", "列名大小写敏感", "MySQL"]
 ---
 
-<span id="使用-listmap-接收数据" />
+<span id="receive-data-with-listmap" />
 
 # 9.2 List/Map
 
@@ -15,7 +16,7 @@ description: 使用 Map 接收查询结果是最通用的方式，每行数据�
 Map<String, Object> data = jdbc.queryForMap("select * from users where id = 1");
 ```
 
-## 如何使用
+## 如何使用 {#how-to-use}
 
 ```java title='例：编程式 API'
 List<Map<String, Object>> result = jdbc.queryForList("select * from users");
@@ -50,7 +51,7 @@ List<Map<String, Object>> result = lambda.query(User.class)
 | `caseinsensitivemap` | LinkedCaseInsensitiveMap | 列名大小写不敏感 |
 :::
 
-## 列名大小写敏感
+## 列名大小写敏感 {#column-name-case-sensitivity}
 
 不同数据库返回的列名大小写可能不同。例如 Oracle 常见返回大写列名，MySQL 常见返回小写列名。为了让 `row.get("id")`、`row.get("ID")` 都能工作，dbVisitor 默认使用大小写不敏感的 Map。
 

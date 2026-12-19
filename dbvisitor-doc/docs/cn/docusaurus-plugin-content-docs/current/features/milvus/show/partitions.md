@@ -2,6 +2,8 @@
 id: partitions
 sidebar_position: 5
 title: SHOW PARTITIONS / PARTITION
+description: "dbVisitor Milvus SHOW PARTITIONS / PARTITION。返回 PARTITION（VARCHAR）分区名称，不是实体统计数。"
+keywords: ["dbVisitor", "SHOW PARTITIONS / PARTITION", "Milvus", "listPartitions", "PARTITION", "PARTITIONS"]
 ---
 
 :::info[说明]

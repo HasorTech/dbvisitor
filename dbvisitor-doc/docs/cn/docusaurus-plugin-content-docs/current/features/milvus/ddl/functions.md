@@ -3,13 +3,15 @@ id: functions
 slug: /features/milvus/sql/functions
 sidebar_position: 16
 title: FUNCTION 定义
+description: "dbVisitor Milvus FUNCTION 定义。FUNCTION 是 CREATE TABLE 或 ALTER TABLE 中的定义子句，不是可以独立执行的语句。"
+keywords: ["dbVisitor", "FUNCTION 定义", "Milvus", "createCollection", "DESCRIPTION", "FUNCTION", "ANALYZE"]
 ---
 
 :::info[说明]
 对应 SDK 方法：`createCollection`。
 :::
 
-## 语法
+## 语法 {#syntax}
 
 ```text
 FUNCTION function_name USING { BM25 | TEXTEMBEDDING }

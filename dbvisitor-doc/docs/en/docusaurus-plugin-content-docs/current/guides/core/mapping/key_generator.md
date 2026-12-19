@@ -2,7 +2,8 @@
 id: key_generator
 sidebar_position: 8
 title: Key Generators
-description: Key generators decide how to produce unique primary keys in dbVisitor.
+description: "Key generators decide how to produce unique primary keys in dbVisitor. Key generators decide how primary keys are produced."
+keywords: ["dbVisitor", "Key Generators", "Object Mapping", "keyType", "GeneratedKeyHandlerFactory", "Via annotations", "Key Strategies"]
 ---
 
 # Key Generators
@@ -100,7 +101,7 @@ Both &lt;id&gt; and &lt;mapping&gt; tags can set `keyType`.
 | Sequence::xxxx  | Fetch the next value from sequence `xxxx`, assign it, then insert. See [Sequence keys](../../../features/differences/mapping-keys#key-generators) for support. |
 | (class name)    | Custom generator: fully qualified class implementing `GeneratedKeyHandlerFactory`.          |
 
-## Custom generator
+## Custom generator {#custom-generator}
 
 ```java title='Example 1: generate key before insert'
 public class MyKeySeqHolder implements GeneratedKeyHandlerFactory {

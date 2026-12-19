@@ -3,6 +3,8 @@ id: about
 sidebar_position: 0
 hide_table_of_contents: true
 title: Milvus
+description: "dbVisitor — Milvus. Use SQL-style commands and the Builder API to operate Milvus collections and vectors."
+keywords: ["dbVisitor", "Milvus", "dbVisitor Usage", "Language Basics", "Data Types", "SQL", "API"]
 ---
 
 # Milvus
@@ -10,7 +12,7 @@ title: Milvus
 Use SQL-style commands and the Builder API to operate Milvus collections and vectors. Connection setup is described in [JDBC Milvus](../../drivers/milvus/connection.mdx).
 
 
-## dbVisitor Usage
+## dbVisitor Usage {#dbvisitor-usage}
 
 - [Programmatic API](/docs/features/milvus/programmatic): queries, writes, multiple results, and stored routine differences.
 - [Mapper API](dbvisitor/mapper.md): annotations, Mapper reads and writes, and execution differences.

@@ -3,6 +3,8 @@ id: pagination
 slug: /features/milvus/pagination
 sidebar_position: 34
 title: Pagination
+description: "dbVisitor — Milvus / Pagination. Add a Page argument to a Mapper method. The entity mapping is shown in Entity Mapping."
+keywords: ["dbVisitor", "Pagination", "Milvus", "dbVisitor Usage", "Scalar ordering", "Page size and totals", "OFFSET"]
 ---
 
 # Pagination
@@ -14,7 +16,7 @@ SELECT COUNT(*) FROM book_vectors WHERE word_count > 0;
 ```
 
 
-## dbVisitor Usage
+## dbVisitor Usage {#dbvisitor-usage}
 
 Add a Page argument to a Mapper method. The entity mapping is shown in [Entity Mapping](query.mdx#entity-mapping).
 
@@ -30,19 +32,19 @@ List<BookVector> rows = mapper.findPage(page);
 
 Page numbering starts at zero. Page appends LIMIT/OFFSET, so omit existing pagination, a trailing semicolon, and WITH options. For queries with WITH, specify pagination in the command and do not pass Page.
 
-## Notes
+## Notes {#notes}
 
 ### Scalar ordering {#scalar-ordering}
 
 Milvus does not provide scalar ORDER BY. Pages from separate requests are not a stable snapshot.
 
-### Page size and totals
+### Page size and totals {#page-size-and-totals}
 
 Page controls the returned range; fetchSize controls internal fetches. KNN totals are not TopK counts; do not request automatic totals for vector-range queries. See [SELECT](../query/select.md#pagination).
 
 Counts and page reads are separate requests; concurrent writes can change their results. See [9.5 Pagination](../../../guides/result/page_object.mdx) for the common API.
 
-## Fluent Iteration
+## Fluent Iteration {#fluent-iteration}
 
 iteratorByBatch and iteratorForLimit issue separate LIMIT/OFFSET queries and release each result set after reading the page. They do not share a server snapshot; concurrent writes can affect later pages. A negative limit in iteratorForLimit means traversal without a total limit.
 

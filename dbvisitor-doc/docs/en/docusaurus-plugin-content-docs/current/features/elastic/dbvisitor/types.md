@@ -3,14 +3,15 @@ id: types
 slug: /features/elastic/types
 sidebar_position: 80
 title: Type Support
-description: Elasticsearch type support
+description: "dbVisitor — Elasticsearch / Type Support. The table recommends Java property types for common Elasticsearch fields."
+keywords: ["dbVisitor", "Type Support", "Elasticsearch", "ignore_above", "_source", "Type Mappings", "Text Length"]
 ---
 
 # Type Support
 
 The table recommends Java property types for common Elasticsearch fields. See [Java/JDBC types](../../../guides/types/java-jdbc.md).
 
-## Type Mappings
+## Type Mappings {#type-mappings}
 
 | Elasticsearch field type | Java type | Description |
 | --- | --- | --- |
@@ -30,7 +31,7 @@ The table recommends Java property types for common Elasticsearch fields. See [J
 
 The `keyword` setting `ignore_above` controls indexing, not write rejection. With `ignore_above: 100`, a 101-character value remains in `_source`, but that field is excluded from exact-match searches and aggregations. [ignore_above reference](https://www.elastic.co/guide/en/elasticsearch/reference/7.17/ignore-above.html)
 
-## Example: Bind a Boolean and Read Its Field
+## Example: Bind a Boolean and Read Its Field {#example-bind-a-boolean-and-read-its-field}
 
 ```java
 jdbcTemplate.execute("PUT /type_example");
@@ -42,7 +43,7 @@ Boolean enabled = jdbcTemplate.queryForObject(
         new Object[] { 1 }, (rs, rowNum) -> rs.getBoolean("enabled"));
 ```
 
-## Limits
+## Limits {#limits}
 
 - Date mapping does not preserve millisecond precision.
 - `BigInteger`, exact decimals, and arbitrary binary content are not guaranteed to round-trip losslessly.

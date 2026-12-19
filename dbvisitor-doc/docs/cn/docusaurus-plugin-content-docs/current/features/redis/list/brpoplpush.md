@@ -2,6 +2,8 @@
 id: brpoplpush
 sidebar_position: 10
 title: BRPOPLPUSH
+description: "通过 dbVisitor 执行 Redis BRPOPLPUSH，等待源列表有元素后将尾部元素移到目标列表头部。语法为 BRPOPLPUSH source destination timeout。"
+keywords: ["dbVisitor", "BRPOPLPUSH", "Redis", "列表", "结果集", "JDBC", "BLMOVE"]
 ---
 
 :::info[说明]
@@ -10,7 +12,7 @@ title: BRPOPLPUSH
 
 等待源列表有元素后将尾部元素移到目标列表头部。
 
-## 语法
+## 语法 {#syntax}
 
 ```text
 BRPOPLPUSH source destination timeout
@@ -20,13 +22,13 @@ BRPOPLPUSH source destination timeout
 
 新代码可使用 [BLMOVE](blmove.md) 的 `RIGHT LEFT` 形式。
 
-## 返回结果
+## 返回结果 {#results}
 
 | 返回形式 | 行数 | 内容 |
 | --- | --- | --- |
 | 结果集 | 1 | ELEMENT 字段，STRING 类型 |
 
-## 示例
+## 示例 {#example}
 
 ```text
 RPUSH demo:queue first second

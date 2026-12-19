@@ -2,7 +2,8 @@
 id: custom-handler
 sidebar_position: 2
 title: 8.2 Custom Type Handlers
-description: When the type handlers provided by dbVisitor do not meet your needs, you can create your own custom type handler.
+description: "When the type handlers provided by dbVisitor do not meet your needs, you can create your own custom type handler."
+keywords: ["dbVisitor", "Custom Type Handlers", "TypeHandlerRegistry.DEFAULT", "EnumTypeHandler", "Explicit Reference", "Implicit Reference", "Type Binding"]
 ---
 
 <span id="custom-type-handlers" />
@@ -48,7 +49,7 @@ public class MyDateTypeHandler extends AbstractTypeHandler<String> {
 }
 ```
 
-## Explicit Reference
+## Explicit Reference {#explicit-reference}
 
 Explicit reference is the most common usage—you specify the type handler directly in SQL or code.
 
@@ -96,7 +97,7 @@ jdbc.queryForList("select * from users where id > ?", 2, User.class);
 </mapper>
 ```
 
-## Implicit Reference
+## Implicit Reference {#implicit-reference}
 
 Implicit reference is used to replace the default type handlers provided by dbVisitor, or to add default support for a new type. This is achieved through registration, without needing to explicitly specify the handler at each usage point.
 
@@ -119,9 +120,9 @@ jdbc.queryForList("select * from user_table where name = ?", arg, User.class);
 `TypeHandlerRegistry.DEFAULT` is the global type handler registry. Create a new instance if you need custom behavior.
 :::
 
-## Type Binding
+## Type Binding {#type-binding}
 
-### Bind to a Java Type
+### Bind to a Java Type {#bind-to-a-java-type}
 
 ```text title='Query example'
 select * from users where name = #{name, javaType=java.lang.String}
@@ -146,7 +147,7 @@ TypeHandlerRegistry typeRegistry = ...;
 typeRegistry.registerHandler(MyStringTypeHandler.class, new MyStringTypeHandler());
 ```
 
-### Bind to a JDBC Type
+### Bind to a JDBC Type {#bind-to-a-jdbc-type}
 
 ```text title='Query example'
 select * from users where name = #{name, jdbcType=varchar}
@@ -171,7 +172,7 @@ TypeHandlerRegistry typeRegistry = ...;
 typeRegistry.registerHandler(MyStringTypeHandler.class, new MyStringTypeHandler());
 ```
 
-### Cross-Type Binding
+### Cross-Type Binding {#cross-type-binding}
 
 ```text title='Query example'
 select * from users where name = #{name, jdbcType=nvarchar, javaType=java.lang.String}
@@ -196,7 +197,7 @@ TypeHandlerRegistry typeRegistry = ...;
 typeRegistry.registerHandler(MyStringTypeHandler.class, new MyStringTypeHandler());
 ```
 
-## Handler Constructor Arguments
+## Handler Constructor Arguments {#handler-constructor-arguments}
 
 dbVisitor allows custom type handlers to have a constructor that takes a `Class` parameter.
 
@@ -211,7 +212,7 @@ public class MyTypeHandler extends AbstractTypeHandler<Object> {
 }
 ```
 
-### @NoCache Annotation
+### @NoCache Annotation {#nocache-annotation}
 
 The registry `TypeHandlerRegistry` has a caching mechanism to speed up TypeHandler creation and retrieval.
 

@@ -2,14 +2,15 @@
 id: write
 sidebar_position: 32
 title: Waiting for Data Changes
-description: Wait for ClickHouse mutations and inspect their progress and failures.
+description: "Wait for ClickHouse mutations and inspect their progress and failures. An ALTER TABLE mutation can return before changed data becomes visible."
+keywords: ["dbVisitor", "Waiting for Data Changes", "ClickHouse", "executeUpdate", "is_done", "Reproduce the Scenario", "Wait Before Reading"]
 ---
 
 # Waiting for Data Changes
 
 An ALTER TABLE mutation can return before changed data becomes visible. If an application updates an event and immediately reads it, it may still see the old value.
 
-## Reproduce the Scenario
+## Reproduce the Scenario {#reproduce-the-scenario}
 
 ```sql
 CREATE TABLE event_log (id String, event_name String)
@@ -48,7 +49,7 @@ A successful update or delete does not mean the JDBC return value is the number 
 
 The Builder API and BaseMapper also use the driver's return value. To verify a change, wait for completion and query the target records; do not use `return value == 1` as a business check that exactly one record changed.
 
-## Inspect Progress and Failures
+## Inspect Progress and Failures {#inspect-progress-and-failures}
 
 For asynchronous work, query the table's mutation records rather than inferring completion from an update count:
 

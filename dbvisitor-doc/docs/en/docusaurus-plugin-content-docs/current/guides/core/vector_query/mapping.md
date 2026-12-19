@@ -2,26 +2,27 @@
 id: mapping
 sidebar_position: 2
 title: Vector Type Mapping
-description: Configure vector fields, entity types, and TypeHandler so vector values can be written, read, and queried.
+description: "Configure vector fields, entity types, and TypeHandler so vector values can be written, read, and queried."
+keywords: ["dbVisitor", "Vector Type Mapping", "Vector Query", "PgVectorTypeHandler", "SqlArg", "Suitable For", "Not Suitable For"]
 ---
 
 # Vector Type Mapping
 
 Vector Query requires the database field, Java field, and TypeHandler to match. The field type controls how the database stores vectors, the Java type controls how application code passes vectors, and the TypeHandler converts between them.
 
-## Suitable For
+## Suitable For {#suitable-for}
 
 - PostgreSQL pgvector, Milvus, ElasticSearch, or another data source with vector capability is used.
 - The entity should represent vectors as `List<Float>`.
 - The field will be queried later through `orderBy*` or `vectorBy*`.
 
-## Not Suitable For
+## Not Suitable For {#not-suitable-for}
 
 - The vector field is only used in handwritten SQL and does not need object mapping.
 - The database driver requires a dedicated vector object and application code already uses that object directly.
 - Vector dimensions, indexes, or embedding generation are not decided yet.
 
-## Mapping Relationship
+## Mapping Relationship {#mapping-relationship}
 
 ```text title='Vector field mapping'
 Database field
@@ -35,7 +36,7 @@ List<Float> embedding
 
 dbVisitor does not generate embeddings and does not replace database vector indexes. It maps vector fields into objects and generates vector query SQL through the builder API.
 
-## Create Table
+## Create Table {#create-table}
 
 The example below uses PostgreSQL + pgvector.
 
@@ -52,7 +53,7 @@ CREATE TABLE product_vector (
 
 The vector field dimension must match the actual embedding dimension. Dimension mismatches are usually reported by the database or driver during write or query execution.
 
-## Entity Mapping
+## Entity Mapping {#entity-mapping}
 
 ```java title='ProductVector.java'
 @Table("product_vector")
@@ -73,7 +74,7 @@ public class ProductVector {
 
 Handler selection and conversion behavior are covered in [Vector Type Handlers](../../types/vector-handler).
 
-## Write Vectors
+## Write Vectors {#write-vectors}
 
 After mapping is configured, inserting vector fields is the same as inserting regular entity fields.
 
@@ -88,7 +89,7 @@ lambda.insert(ProductVector.class)
       .executeSumResult();
 ```
 
-## Update Vectors
+## Update Vectors {#update-vectors}
 
 ```java title='Update vector'
 List<Float> newVector = Arrays.asList(0.9f, 0.8f, 0.7f);
@@ -99,7 +100,7 @@ lambda.update(ProductVector.class)
       .doUpdate();
 ```
 
-## Read Vectors
+## Read Vectors {#read-vectors}
 
 ```java title='Read vector'
 ProductVector loaded = lambda.query(ProductVector.class)
@@ -109,7 +110,7 @@ ProductVector loaded = lambda.query(ProductVector.class)
 List<Float> vector = loaded.getEmbedding();
 ```
 
-## Argument Types
+## Argument Types {#argument-types}
 
 Both `vectorBy*` and `orderBy*` convert vector arguments through the entity field mapping TypeHandler. After a PostgreSQL field is configured with `PgVectorTypeHandler`, pass `List<Float>` directly.
 
@@ -119,7 +120,7 @@ List<Float> target = List.of(0.1f, 0.2f, 0.3f);
 
 Without entity mapping or a field TypeHandler, use `SqlArg` to specify the handler explicitly, or pass the database driver's dedicated vector type.
 
-## Further Reading
+## Further Reading {#further-reading}
 
 - [KNN Ordering](./knn), use `orderBy*` for Top-K query.
 - [Distance Range Filtering](./range), use `vectorBy*` for threshold filtering.

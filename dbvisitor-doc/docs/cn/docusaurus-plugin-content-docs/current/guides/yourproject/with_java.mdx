@@ -3,7 +3,8 @@ id: with_java
 sidebar_position: 2
 hide_table_of_contents: true
 title: 3.2 普通项目
-description: 如何在一个普通项目上使用 dbVisitor。
+description: "在普通 Java 项目中用 dbVisitor 和 H2 创建内存表、写入订单，通过 JdbcTemplate 按订单号查询状态并处理订单不存在的情况。附 Maven 配置、完整代码和运行结果。"
+keywords: ["dbVisitor", "普通 Java 项目", "H2 内存数据库", "JdbcTemplate", "按订单号查询", "参数化查询", "queryForObject", "Maven"]
 ---
 import {projectVars as Vars} from '@site/plugins/projectVars';
 
@@ -13,43 +14,81 @@ export const Highlight = ({children, color}) => (
 
 # 3.2 普通项目
 
-普通 Java 项目是指不使用任何框架或容器的 Java 项目，它通常是一个简单的 Java 应用程序。
+用一个 `main` 方法在 H2 内存数据库中建表、写入一笔订单，再按订单号查询两次。整个示例在一个 Java 进程中运行，无需安装数据库服务。
 
-:::tip[提示]
-dbvisitor 也可以很好的和任何 Java 项目整合使用，包括 Spring Boot、Quarkus 等，因此也可以在这些项目中手动创建 dbVisitor 入口对象。
-:::
+## 引入依赖 {#dependencies}
 
-## 引入依赖
+准备 JDK 17 和 Maven 3.9，在空目录下新建 `pom.xml`。示例使用 dbVisitor 正式版 <Highlight color="rgb(227 17 108)">{Vars.lastReleaseVer}</Highlight> 和 H2 驱动。其他构建工具见[引入依赖](./buildtools.md)。
 
-依赖配置见[引入依赖](./buildtools)。
-
-依赖包，最新正式版：<Highlight color="rgb(227 17 108)">{Vars.lastReleaseVer}</Highlight>
-
-```xml title='Maven 依赖'
-<dependency>
-  <groupId>net.hasor</groupId>
-  <artifactId>dbvisitor</artifactId>
-  <version>@project.lastReleaseVer@</version>
-</dependency>
+```xml title="pom.xml"
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>example</groupId>
+  <artifactId>order-query</artifactId>
+  <version>1.0</version>
+  <properties>
+    <maven.compiler.release>17</maven.compiler.release>
+  </properties>
+  <dependencies>
+    <dependency>
+      <groupId>net.hasor</groupId>
+      <artifactId>dbvisitor</artifactId>
+      <version>@project.lastReleaseVer@</version>
+    </dependency>
+    <dependency>
+      <groupId>com.h2database</groupId>
+      <artifactId>h2</artifactId>
+      <version>2.2.224</version>
+      <scope>runtime</scope>
+    </dependency>
+  </dependencies>
+</project>
 ```
 
-## 如何使用
+## 用 JdbcTemplate 按订单号查询 {#how-to-use}
 
-在普通项目中使用 dbVisitor 只需要项目中可以提供 DataSource 或者 Connection 即可开始使用。
+新建 `src/main/java/example/OrderQuery.java`。建表、写入和查询共用一个 `Connection`，退出 `try` 块时关闭连接，H2 随即释放这个内存数据库。
 
-```java title='创建常用入口'
-DataSource dataSource = ...;
+```java title="src/main/java/example/OrderQuery.java"
+package example;
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.SQLException;
+import net.hasor.dbvisitor.jdbc.core.JdbcTemplate;
 
-JdbcTemplate jdbc = new JdbcTemplate(dataSource);
+public class OrderQuery {
+    public static void main(String[] args) throws SQLException {
+        try (Connection conn = DriverManager.getConnection("jdbc:h2:mem:orders")) {
+            JdbcTemplate jdbc = new JdbcTemplate(conn);
+            jdbc.executeUpdate("CREATE TABLE orders (id INT PRIMARY KEY, status VARCHAR(20) NOT NULL)");
+            jdbc.executeUpdate("INSERT INTO orders (id, status) VALUES (?, ?)", new Object[] {1, "PAID"});
 
-Configuration config = new Configuration();
-Session session = config.newSession(dataSource);
-
-LambdaTemplate lambda = new LambdaTemplate(dataSource);
+            String sql = "SELECT status FROM orders WHERE id = ?";
+            for (int id = 1; id <= 2; id++) {
+                String status = jdbc.queryForObject(sql, new Object[] {id}, String.class);
+                System.out.println(id + " -> " + (status == null ? "NOT FOUND" : status));
+            }
+        }
+    }
+}
 ```
 
-dbVisitor 的 API 提供分为以下几种：
-- dbVisitor 支持通过原始 SQL 方式利用 [编程式 API](../api/jdbc) 来访问数据库。
-- dbVisitor 支持通过 [构造器 API](../api/lambda) 方式用同一种 API 来访问所有框架支持的数据库。
-- dbVisitor 支持通过 [Mapper API](../api/mapper) 用 Java 接口组织数据访问层（含 BaseMapper 通用 CRUD）。
-- dbVisitor 支持使用 [文件 Mapper](../api/file_mapper) 统一管理 SQL 语句。
+在 `pom.xml` 所在目录编译并运行程序。
+
+```bash
+mvn -q compile org.codehaus.mojo:exec-maven-plugin:3.5.0:java -Dexec.mainClass=example.OrderQuery
+```
+
+```text
+1 -> PAID
+2 -> NOT FOUND
+```
+
+`?` 是[位置参数](../args/position.md#usage)，dbVisitor 按数组顺序绑定值。两次查询使用同一条 SQL，只有订单号不同。
+订单 1 的状态为 `PAID`。表中没有订单 2，`queryForObject` 返回 `null`。由于 `status` 列不允许为空，这里的 `null` 可以明确表示订单不存在。
+
+## 接下来 {#next-steps}
+
+- 继续写 SQL 时，查看[参数化查询](../core/jdbc/query.mdx#arguments)和[单行查询](../core/jdbc/query.mdx#one)。
+- 如果希望用 Java 接口管理 SQL 或用链式方法构造条件，参考 [API 选择指南](../api/about.md#quick-decision)。
+- 在 Hasor 应用中，按 [Hasor 整合](./with_hasor.mdx#how-to-use)配置数据源和 Mapper，或继续实现[按订单号查询的 HTTP 接口](https://www.hasor.net/cn/hasor/docs/guides/data-access#order-api)。

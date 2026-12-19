@@ -2,6 +2,8 @@
 id: dependencies
 sidebar_position: 1
 title: Add Dependencies
+description: "dbVisitor — Milvus JDBC / Add Dependencies. Starting with 6.8.1, the driver provides a regular package and an alone package with the same database capabilities."
+keywords: ["dbVisitor", "Add Dependencies", "Milvus JDBC", "pom.xml", "Regular Package", "Maven", "Gradle"]
 ---
 
 <span id="1-versions-and-dependencies" />
@@ -18,11 +20,11 @@ Starting with 6.8.1, the driver provides a regular package and an `alone` packag
 
 Milvus is an exception: both packages embed the Milvus SDK so its Protobuf references can be relocated together. The regular package does **not** allow an independently selected Milvus SDK version; adding another SDK JAR does not safely replace the embedded one. Both packages embed and relocate Jackson and Protobuf.
 
-## Regular Package
+## Regular Package {#regular-package}
 
 For Maven/Gradle application development, use either configuration below. No classifier is needed.
 
-### Maven
+### Maven {#maven}
 
 ```xml
 <dependency>
@@ -32,7 +34,7 @@ For Maven/Gradle application development, use either configuration below. No cla
 </dependency>
 ```
 
-### Gradle
+### Gradle {#gradle}
 
 ```groovy
 repositories {
@@ -46,7 +48,7 @@ dependencies {
 
 For manual loading, the regular JAR must be accompanied by the external dependencies declared in its POM.
 
-## Standalone Package
+## Standalone Package {#standalone-package}
 
 Choose `alone` when you want a single driver JAR and do not need to customize its embedded SDK version. It can be used both in JDBC tools and in application code. Shading bundles the runtime dependencies; it does not mean every dependency has its package names relocated.
 

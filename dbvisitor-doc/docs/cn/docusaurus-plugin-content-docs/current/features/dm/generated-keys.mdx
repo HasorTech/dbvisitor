@@ -4,12 +4,13 @@ sidebar_position: 62
 toc_min_heading_level: 2
 toc_max_heading_level: 2
 title: 主键生成
-description: 达梦数据库下使用 dbVisitor 处理自增主键、sequence 和主键回填的方式。
+description: "达梦数据库下使用 dbVisitor 处理自增主键、sequence 和主键回填的方式。达梦数据库的自增列适合通过 JDBC generated keys 回填；sequence 适合在 INSERT 前取得主键。"
+keywords: ["dbVisitor", "主键生成", "达梦", "keyColumn", "使用自增列", "使用序列", "JDBC"]
 ---
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-<span id="达梦自增主键回填" />
+<span id="dameng-auto-generated-key-backfill" />
 
 # 主键生成
 
@@ -19,7 +20,7 @@ import TabItem from '@theme/TabItem';
 通用配置见[主键生成与回填](../../guides/core/mapper/annotation_insert#generated-keys)。
 :::
 
-## 使用自增列
+## 使用自增列 {#using-an-auto-increment-column}
 
 ```sql
 CREATE TABLE user_info (
@@ -89,7 +90,7 @@ int insertUser(UserInfo user);
 需要回填主键时，多个实体逐条插入、分别回填。需要一起提交或回滚时，见[多条写入一致性](./transactions.mdx#write-consistency)。
 :::
 
-## 使用序列
+## 使用序列 {#using-a-sequence}
 
 下面使用普通主键列和序列，与上面的自增列示例独立：
 

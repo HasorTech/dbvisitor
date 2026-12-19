@@ -2,11 +2,13 @@
 id: connection
 sidebar_position: 2
 title: 建立连接
+description: "dbVisitor Elasticsearch JDBC 建立连接。将地址替换为实际数据库地址；启用认证时，取消认证配置的注释，并从应用配置中提供自己的凭据，不要将真实密码写入源码。"
+keywords: ["dbVisitor", "建立连接", "Elasticsearch JDBC", "customElastic", "Properties", "配置连接参数", "用户名与密码"]
 ---
 
-<span id="依赖与版本" />
+<span id="dependencies-and-versions" />
 
-<span id="jdbc-连接" />
+<span id="jdbc-connection" />
 
 使用 `DriverManager.getConnection(...)` 建立 JDBC 连接：
 
@@ -26,7 +28,7 @@ try (java.sql.Connection connection = java.sql.DriverManager.getConnection(url, 
 
 默认端口为 `9200`，索引在命令中指定，不在 JDBC URL 的数据库路径中指定。多主机示例为 `jdbc:dbvisitor:elastic://host1:9200;host2:9200`。高级客户端配置见[连接参数](params.md)中的 `customElastic`。
 
-## 配置连接参数
+## 配置连接参数 {#configure-connection-parameters}
 
 参数可通过 `properties.setProperty("参数名", "参数值")` 配置，也可放在 URL 的 `?name=value&other=value` 部分；已有查询参数时用 `&` 追加。同名参数以 URL 为准，覆盖 `Properties`。URL 解析不会执行百分号解码；密码、token 以及包含 `&` 的值应放在 `Properties` 中，并避免记录到日志。
 
@@ -35,11 +37,11 @@ try (java.sql.Connection connection = java.sql.DriverManager.getConnection(url, 
 连接建立后的命令执行与结果读取见[查询操作](../../features/elastic/dbvisitor/query.mdx)和[数据写入](../../features/elastic/dbvisitor/write.mdx)。
 
 
-## 用户名与密码
+## 用户名与密码 {#username-and-password}
 
 在 `Properties` 中设置 `user` 和 `password`，使用 HTTP Basic 认证。认证本身不会启用 HTTPS；需要加密传输时使用下方 TLS 配置。
 
-## 多节点连接
+## 多节点连接 {#multiple-nodes}
 
 使用 `jdbc:dbvisitor:elastic://host1:9200;host2:9200` 提供同一集群的节点。REST 客户端负责向节点发送请求，这不是读写分离配置。
 

@@ -2,6 +2,8 @@
 id: eval
 sidebar_position: 8
 title: EVAL
+description: "dbVisitor Redis EVAL。在 Redis 服务端执行 Lua 脚本。numkeys 表示后续键参数的数量，在 Lua 中通过 KEYS 读取；其余参数通过 ARGV 读取。"
+keywords: ["dbVisitor", "EVAL", "Redis", "KEYS", "ARGV", "getObject", "SDK"]
 ---
 
 :::info[说明]
@@ -10,7 +12,7 @@ title: EVAL
 
 在 Redis 服务端执行 Lua 脚本。
 
-## 语法
+## 语法 {#syntax}
 
 ```text
 EVAL script numkeys [key ...] [arg ...]
@@ -18,13 +20,13 @@ EVAL script numkeys [key ...] [arg ...]
 
 `numkeys` 表示后续键参数的数量，在 Lua 中通过 `KEYS` 读取；其余参数通过 `ARGV` 读取。脚本访问的键应全部显式传入。
 
-## 返回结果
+## 返回结果 {#results}
 
 返回一行 `VALUE`。`getObject()` 保留 SDK 返回的数字、字符串、null 或列表；嵌套列表不会展开为表格列。
 
 脚本、键或参数绑定为 `byte[]` 时使用二进制接口；字符串回复保留为 `byte[]`，可用 `getBytes()` 读取。
 
-## 示例
+## 示例 {#example}
 
 ```java
 Integer sum = jdbc.queryForObject(

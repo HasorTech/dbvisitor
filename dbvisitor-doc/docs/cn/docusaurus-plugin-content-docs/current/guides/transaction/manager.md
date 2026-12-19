@@ -2,16 +2,17 @@
 id: manager
 sidebar_position: 4
 title: 10.4 跨 API 事务
-description: 让 JdbcTemplate、Mapper 和构造器 API 共享同一个事务，统一提交或回滚。
+description: "让 JdbcTemplate、Mapper 和构造器 API 共享同一个事务，统一提交或回滚。同一段业务可以混用 JdbcTemplate、Mapper、BaseMapper 和构造器 API，无需为每种 API 分别开启事务。"
+keywords: ["dbVisitor", "跨 API 事务", "数据库事务", "JdbcTemplate", "DataSource", "共享事务的条件", "接口能力"]
 ---
 
-<span id="事务管理器" />
+<span id="transaction-manager" />
 
 # 10.4 跨 API 事务
 
 同一段业务可以混用 `JdbcTemplate`、Mapper、BaseMapper 和构造器 API，无需为每种 API 分别开启事务。例如，先用 JdbcTemplate 新增订单，再用构造器 API 扣减库存，两次写入可以一起提交或回滚。
 
-## 共享事务的条件
+## 共享事务的条件 {#conditions-for-sharing-a-transaction}
 
 - 各 API 和事务管理器使用同一个 `DataSource` 实例，仅连接地址相同不够。
 - 操作在同一个线程的事务范围内执行；新建线程不会自动加入当前事务。
@@ -19,7 +20,7 @@ description: 让 JdbcTemplate、Mapper 和构造器 API 共享同一个事务，
 
 注解式事务、模板事务和编程式事务都适用。dbVisitor 通过线程上下文让各 API 复用当前事务连接，最终由 `TransactionManager` 统一提交或回滚。内部调用另开事务时，其行为由[事务传播](./propagation)决定。
 
-## 接口能力
+## 接口能力 {#interface-capabilities}
 
 | 方法 | 作用 |
 |---|---|
@@ -48,7 +49,7 @@ description: 让 JdbcTemplate、Mapper 和构造器 API 共享同一个事务，
 | `setRollback()` | 标记提交时改为回滚 |
 | `setReadOnly()` | 标记只读；提交时按回滚处理 |
 
-## 本地事务管理器
+## 本地事务管理器 {#local-transaction-manager}
 
 默认实现是 `LocalTransactionManager`：
 
@@ -69,7 +70,7 @@ TransactionManager txManager = TransactionHelper.txManager(dataSource);
 
 `LocalTransactionManager` 绑定一个 `DataSource`，并通过线程上下文复用当前事务连接。事务中的 `JdbcTemplate`、Mapper 等访问同一个 `DataSource` 时，会拿到当前线程绑定的连接。
 
-## 事务栈
+## 事务栈 {#transaction-stack}
 
 同一个事务管理器可以连续 `begin` 多次。每次 `begin` 都会产生一个 `TransactionStatus`，并压入事务栈。
 
@@ -118,7 +119,7 @@ txManager.commit(tranA);
 
 这能避免事务栈残留，但业务代码仍建议显式按栈顶顺序提交或回滚，可读性更好。
 
-## 传播行为如何影响连接
+## 传播行为如何影响连接 {#how-propagation-affects-connections}
 
 `begin(Propagation, Isolation)` 会根据当前线程是否已有事务，决定是否开启新连接、复用连接、挂起连接或创建保存点。
 
@@ -132,7 +133,7 @@ txManager.commit(tranA);
 | `NEVER` | 抛出异常 | 不允许在事务中运行 |
 | `MANDATORY` | 加入已有事务 | 没有事务时抛出异常 |
 
-## 提交、回滚和只读标记
+## 提交、回滚和只读标记 {#commit-rollback-and-read-only-markers}
 
 `TransactionTemplateManager` 和 `TransactionInterceptor` 都遵循同一个规则：如果 `TransactionStatus` 被标记为回滚或只读，最后调用 `commit(...)` 时会实际执行回滚。
 
@@ -163,7 +164,7 @@ try {
 
 如果 `quantity <= 0`，`commit(tran)` 会走回滚逻辑。
 
-## 和三种使用方式的关系
+## 和三种使用方式的关系 {#relationship-to-the-three-apis}
 
 ```text
 @Transactional

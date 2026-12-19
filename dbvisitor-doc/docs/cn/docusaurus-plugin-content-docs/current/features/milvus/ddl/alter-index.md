@@ -2,13 +2,15 @@
 id: alter-index
 sidebar_position: 9
 title: ALTER INDEX
+description: "dbVisitor Milvus ALTER INDEX。SET 的属性值可通过 ? 绑定，属性名不能绑定。"
+keywords: ["dbVisitor", "ALTER INDEX", "Milvus", "alterIndexProperties", "dropIndexProperties", "修改索引属性", "PROPERTIES"]
 ---
 
 :::info[说明]
 对应 SDK 方法：`alterIndexProperties`、`dropIndexProperties`。
 :::
 
-## 修改索引属性
+## 修改索引属性 {#alter-index-properties}
 
 ```text
 ALTER INDEX index_name ON [TABLE] table_name

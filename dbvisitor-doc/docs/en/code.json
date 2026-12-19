@@ -89,6 +89,9 @@
   "dbv.phil.zero.desc": {
     "message": "Complex or simple, free integration, use anywhere"
   },
+  "dbv.arch.alt": {
+    "message": "dbVisitor connects Java APIs to databases through application and protocol adapters"
+  },
   "dbv.arch.title": {
     "message": "Dual-Layer Adapter Architecture"
   },

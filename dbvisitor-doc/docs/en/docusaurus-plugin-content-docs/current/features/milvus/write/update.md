@@ -3,13 +3,15 @@ id: update
 slug: /features/milvus/sql/mutations
 sidebar_position: 3
 title: UPDATE
+description: "dbVisitor — Milvus / UPDATE. Pages do not form a transaction and cannot be rolled back together. Concurrent writes to the same SET field follow Milvus write semantics."
+keywords: ["dbVisitor", "UPDATE", "Milvus", "queryIterator", "searchIteratorV2", "Update Data", "Basic Update (Scalar Filtering)"]
 ---
 
 :::info[Note]
 SDK methods: `query`, `queryIterator`, `search`, `searchIteratorV2`, `upsert`.
 :::
 
-## Syntax
+## Syntax {#syntax}
 
 ```text
 UPDATE collection_name [PARTITION partition_name]
@@ -19,11 +21,11 @@ UPDATE collection_name [PARTITION partition_name]
     [LIMIT row_count];
 ```
 
-## Update Data
+## Update Data {#update-data}
 
 > **Note**: UPDATE uses Milvus 2.6.2+ native partial update. The driver selects primary keys page by page and writes only the primary key and SET fields, without collecting the entire selection or rewriting untouched fields. Pages do not form a transaction and cannot be rolled back together. Concurrent writes to the same SET field follow Milvus write semantics.
 
-### 1. Basic Update (Scalar Filtering)
+### 1. Basic Update (Scalar Filtering) {#basic-update-scalar-filtering}
 
 Use the scalar WHERE syntax in this manual. Omitting WHERE and vector conditions updates the entire collection; specify conditions or LIMIT as needed. Primary-key updates are prohibited. SET assigns values/constants/parameters, not per-row expressions such as `age = age + 1`.
 
@@ -35,7 +37,7 @@ UPDATE table_name SET age = 20 WHERE id = 1;
 UPDATE table_name SET status = 'active' WHERE age > 18;
 ```
 
-### 2. KNN Update (Nearest Neighbor Update)
+### 2. KNN Update (Nearest Neighbor Update) {#knn-update-nearest-neighbor-update}
 
 Update the K records closest to the target vector.
 Underlying mechanism: iterate selected primary keys by distance -> partial upsert each page.
@@ -45,7 +47,7 @@ Underlying mechanism: iterate selected primary keys by distance -> partial upser
 UPDATE table_name SET status = 1 ORDER BY vector_col <-> [0.1, 0.2] LIMIT 1;
 ```
 
-### 3. Range Update
+### 3. Range Update {#range-update}
 
 Update all records falling within a specified distance (radius) of the target vector.
 Can use `vector_range` function or `<->` comparison expression.
@@ -60,7 +62,7 @@ UPDATE table_name SET tag = 'A' WHERE vector_col <-> [0.1, 0.2] < 0.5;
 ```
 
 
-## Paged Writes, Cancellation, and Retries
+## Paged Writes, Cancellation, and Retries {#paged-writes-cancellation-and-retries}
 
 - UPDATE/DELETE take LIMIT from SQL itself. SELECT overwrite_find_limit/skip hints and JDBC maxRows do not cap DML writes. Explicit vector UPDATE/DELETE LIMIT currently accepts at most Integer.MAX_VALUE; scalar LIMIT uses long. Omitted LIMIT still imposes no driver total cap.
 - UPDATE, scalar DELETE with LIMIT, and KNN/range DELETE use iterators. Omitted LIMIT has no arbitrary total cap. Scalar DELETE without LIMIT uses server-side filter deletion directly.

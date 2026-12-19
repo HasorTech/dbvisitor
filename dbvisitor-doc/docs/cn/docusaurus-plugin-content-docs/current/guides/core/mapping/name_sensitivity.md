@@ -2,7 +2,8 @@
 id: name_sensitivity
 sidebar_position: 4
 title: 名称敏感性
-description: 使用 dbVisitor ORM 映射数据库表，处理大小写敏感性问题。
+description: "使用 dbVisitor ORM 映射数据库表，处理大小写敏感性问题。某些数据库的设置对于表名的拼写具有很强的敏感性，例如：users 和 USERS 在敏感性数据库中可能表示了不同的表。"
+keywords: ["dbVisitor", "名称敏感性", "对象映射", "caseInsensitive", "useDelimited", "结果列大小写", "关键字处理"]
 ---
 
 # 名称敏感性
@@ -10,7 +11,7 @@ description: 使用 dbVisitor ORM 映射数据库表，处理大小写敏感性�
 某些数据库的设置对于表名的拼写具有很强的敏感性，例如：users 和 USERS 在敏感性数据库中可能表示了不同的表。
 在 dbVisitor 中`caseInsensitive` 控制映射查找是否忽略大小写；`useDelimited` 控制生成 SQL 时是否引用标识符。两者不会改变数据库本身的大小写规则。
 
-<span id="名称大小写敏感" />
+<span id="case-sensitivity" />
 
 ## 结果列大小写 {#result-column-case}
 
@@ -34,7 +35,7 @@ public class Users {
 }
 ```
 
-## 关键字处理
+## 关键字处理 {#reserved-words}
 
 通过 useDelimited 属性可以在使用 [构造器 API](../lambda/about) 操作数据库生成 SQL 时对名称增加限定符来解决名称关键字问题。
 

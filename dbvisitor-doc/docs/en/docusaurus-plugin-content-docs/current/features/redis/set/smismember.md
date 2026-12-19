@@ -2,6 +2,8 @@
 id: smismember
 sidebar_position: 9
 title: SMISMEMBER
+description: "dbVisitor Redis SMISMEMBER. Check membership for several members in order. Syntax — SMISMEMBER key member [member ...]. ResultSet — RESULT field, BOOLEAN type."
+keywords: ["dbVisitor", "SMISMEMBER", "Redis", "set", "ResultSet", "JDBC"]
 ---
 
 :::info[Note]
@@ -10,19 +12,19 @@ Official reference: [SMISMEMBER](https://redis.io/docs/latest/commands/smismembe
 
 Check membership for several members in order.
 
-## Syntax
+## Syntax {#syntax}
 
 ```text
 SMISMEMBER key member [member ...]
 ```
 
-## Results
+## Results {#results}
 
 | Return | Rows | Content |
 | --- | --- | --- |
 | ResultSet | multiple | RESULT field, BOOLEAN type |
 
-## Example
+## Example {#example}
 
 ```text
 SADD demo:tags java jdbc

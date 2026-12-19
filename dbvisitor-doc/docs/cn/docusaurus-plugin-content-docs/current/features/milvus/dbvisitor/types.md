@@ -3,14 +3,15 @@ id: types
 slug: /features/milvus/types
 sidebar_position: 80
 title: 类型支持
-description: Milvus 类型支持
+description: "dbVisitor Milvus 类型支持。向量类型和维度以集合 schema 为准。Java/JDBC 类型见 Java/JDBC 类型关系。"
+keywords: ["dbVisitor", "类型支持", "Milvus", "max_length", "getObject", "类型映射", "向量类型"]
 ---
 
 # 类型支持
 
 下表给出 Milvus 字段的 Java 属性类型建议。向量类型和维度以集合 schema 为准。Java/JDBC 类型见 [Java/JDBC 类型关系](../../../guides/types/java-jdbc.md)。
 
-## 类型映射
+## 类型映射 {#type-mappings}
 
 向量字段的用法见[向量类型](#vector-types)。
 
@@ -54,7 +55,7 @@ description: Milvus 类型支持
 
 数组中的元素不能为 `null`，因此 `new Integer[] { 1, null }` 不能写入 `ARRAY<INT32>` 字段。
 
-## 示例：数组、JSON 与浮点向量
+## 示例：数组、JSON 与浮点向量 {#example-array-json-and-float-vector}
 
 ```sql
 CREATE TABLE type_example (
@@ -106,7 +107,7 @@ try (PreparedStatement ps = conn.prepareStatement(
 
 各向量类型的编码及维度限制见 [SQL 类型](../types/fields.md)。BinaryVector 不是通用 BLOB 列。
 
-## 从日期文本读取年月
+## 从日期文本读取年月 {#reading-a-year-and-month-from-date-text}
 
 `VARCHAR` 保存完整日期（如 `2024-03-01`）时，读取为 `YearMonth` 需要显式指定转换；不要将完整日期当作 `2024-03` 格式的年月文本。
 
@@ -123,13 +124,13 @@ YearMonth month = jdbcTemplate.queryForObject(
 
 属性映射的配置方式见[基础类型处理器](../../../guides/types/handlers/about.md)。
 
-## 使用限制
+## 使用限制 {#limits}
 
 - `BigDecimal` 写入 `DOUBLE` 会损失精度；`INT64` 只覆盖有符号 64 位整数。
 - 日期时间以 `VARCHAR` 或 `INT64` 保存，Milvus 没有原生日期类型。
 - Milvus 没有通用 `BLOB`／`VARBINARY`；`BinaryVector` 只保存定维位向量。
 
-## 实体映射
+## 实体映射 {#entity-mapping}
 
 实体须匹配已有集合，包括单字段主键。字段改名和类型转换不会创建字段，也不会改变 Milvus 字段类型。
 

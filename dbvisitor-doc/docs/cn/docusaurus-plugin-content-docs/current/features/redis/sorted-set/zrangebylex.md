@@ -2,6 +2,8 @@
 id: zrangebylex
 sidebar_position: 21
 title: ZRANGEBYLEX
+description: "通过 dbVisitor 执行 Redis ZRANGEBYLEX，按字典序升序读取范围。语法为 ZRANGEBYLEX key min max [LIMIT offset count]。结果集，ELEMENT 字段，STRING 类型。"
+keywords: ["dbVisitor", "ZRANGEBYLEX", "Redis", "有序集合", "结果集", "JDBC", "ZRANGE"]
 ---
 
 :::info[说明]
@@ -10,7 +12,7 @@ title: ZRANGEBYLEX
 
 按字典序升序读取范围。
 
-## 语法
+## 语法 {#syntax}
 
 ```text
 ZRANGEBYLEX key min max [LIMIT offset count]
@@ -22,13 +24,13 @@ ZRANGEBYLEX key min max [LIMIT offset count]
 
 也可使用 [ZRANGE ... BYLEX](zrange.md)。
 
-## 返回结果
+## 返回结果 {#results}
 
 | 返回形式 | 行数 | 内容 |
 | --- | --- | --- |
 | 结果集 | 多行 | ELEMENT 字段，STRING 类型 |
 
-## 示例
+## 示例 {#example}
 
 ```text
 ZADD demo:letters 0 alice 0 bob

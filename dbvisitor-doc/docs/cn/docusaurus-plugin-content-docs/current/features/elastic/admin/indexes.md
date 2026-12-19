@@ -2,11 +2,13 @@
 id: indexes
 sidebar_position: 1
 title: 索引与映射
+description: "dbVisitor Elasticsearch 索引与映射。索引配置通过 REST 请求管理，不由实体注解自动创建。"
+keywords: ["dbVisitor", "索引与映射", "Elasticsearch", "创建索引与字段", "设置、别名与刷新", "关闭、打开与删除", "REST"]
 ---
 
 索引配置通过 REST 请求管理，不由实体注解自动创建。
 
-## 创建索引与字段
+## 创建索引与字段 {#create-indexes-and-fields}
 
 ```text
 PUT /user_info {"mappings":{"properties":{"uid":{"type":"keyword"},"name":{"type":"keyword"}}}}
@@ -16,7 +18,7 @@ PUT /user_info/_mapping {"properties":{"age":{"type":"integer"}}}
 
 以上为 ES 7 无类型 Mapping。ES 6 使用对应版本的类型路径与 Mapping 结构。
 
-## 设置、别名与刷新
+## 设置、别名与刷新 {#settings-aliases-and-refresh}
 
 ```text
 GET /user_info/_settings
@@ -25,7 +27,7 @@ POST /_aliases {"actions":[{"add":{"index":"user_info","alias":"users"}}]}
 POST /user_info/_refresh
 ```
 
-## 关闭、打开与删除
+## 关闭、打开与删除 {#close-open-and-drop}
 
 ```text
 POST /user_info/_close

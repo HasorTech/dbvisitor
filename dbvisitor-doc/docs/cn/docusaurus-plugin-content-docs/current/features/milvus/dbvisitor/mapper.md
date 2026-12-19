@@ -3,6 +3,8 @@ id: mapper
 slug: /features/milvus/mapper
 sidebar_position: 20
 title: Mapper API
+description: "dbVisitor Milvus Mapper API。不支持 DISTINCT 和通用 SQL 聚合投影。"
+keywords: ["dbVisitor", "Mapper API", "Milvus", "DISTINCT", "useGeneratedKeys", "方法注解", "Mapper 读写"]
 ---
 
 ## 方法注解 {#annotations}

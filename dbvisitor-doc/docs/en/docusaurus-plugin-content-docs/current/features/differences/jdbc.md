@@ -2,6 +2,8 @@
 id: jdbc
 sidebar_position: 1
 title: 1. Programmatic API
+description: "Check which dbVisitor data sources support native commands, batches, key-value queries, multiple results and stored procedure calls through JdbcTemplate."
+keywords: ["dbVisitor", "JdbcTemplate", "queryForPairs", "multipleExecute", "JDBC", "batch writes", "stored procedures"]
 hide_table_of_contents: true
 ---
 

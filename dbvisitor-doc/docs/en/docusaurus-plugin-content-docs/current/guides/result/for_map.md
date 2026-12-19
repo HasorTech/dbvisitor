@@ -2,7 +2,8 @@
 id: for_map
 sidebar_position: 2
 title: 9.2 List/Map
-description: List/Map is a common structure that represents datasets as collections of maps, making it adaptable to varying shapes.
+description: "List/Map is a common structure that represents datasets as collections of maps, making it adaptable to varying shapes."
+keywords: ["dbVisitor", "List/Map", "Result Handling", "LinkedHashMap", "How to Use", "Column Name Case Sensitivity", "MySQL"]
 ---
 
 <span id="receive-data-with-listmap" />
@@ -15,7 +16,7 @@ Using `Map` to receive query results is the most versatile approach. Each row is
 Map<String, Object> data = jdbc.queryForMap("select * from users where id = 1");
 ```
 
-## How to Use
+## How to Use {#how-to-use}
 
 ```java title='Example: Programmatic API'
 List<Map<String, Object>> result = jdbc.queryForList("select * from users");
@@ -50,7 +51,7 @@ List<Map<String, Object>> result = lambda.query(User.class)
 | `caseinsensitivemap` | LinkedCaseInsensitiveMap | Column name case-insensitive |
 :::
 
-## Column Name Case Sensitivity
+## Column Name Case Sensitivity {#column-name-case-sensitivity}
 
 Different databases may return column names with different casing. Oracle often returns uppercase column names, while MySQL often returns lowercase names. dbVisitor uses a case-insensitive Map by default so both `row.get("id")` and `row.get("ID")` can work.
 

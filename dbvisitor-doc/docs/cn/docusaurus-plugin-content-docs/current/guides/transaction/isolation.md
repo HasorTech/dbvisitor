@@ -2,10 +2,11 @@
 id: isolation
 sidebar_position: 6
 title: 10.6 隔离级别
-description: dbVisitor 事务隔离级别详解。
+description: "了解 dbVisitor 的 Isolation 如何映射到 JDBC 事务隔离级别，通过并发读写示例比较脏读、不可重复读和幻读，判断何时沿用数据库默认值。"
+keywords: ["dbVisitor", "JDBC", "Isolation", "READ_COMMITTED", "REPEATABLE_READ", "SERIALIZABLE", "事务隔离", "脏读", "幻读"]
 ---
 
-<span id="隔离级别" />
+<span id="isolation-levels" />
 
 # 10.6 隔离级别
 
@@ -34,7 +35,7 @@ TransactionStatus tran = txManager.begin(
 );
 ```
 
-## 如何选择
+## 如何选择 {#how-to-choose}
 
 | 想达到的效果 | 常用隔离级别 |
 |---|---|
@@ -59,7 +60,7 @@ mysql> select * from students;
 +----+-------+
 ```
 
-## DEFAULT
+## DEFAULT {#default}
 
 默认事务隔离级别，具体使用的隔离级别由数据库驱动决定。
 - 常量 `Isolation.DEFAULT`
@@ -71,7 +72,7 @@ public void createOrder(long orderId) {
 }
 ```
 
-## 脏读 (Read Uncommitted)
+## 脏读 (Read Uncommitted) {#read-uncommitted}
 
 最低的隔离级别。事务 A 可以读到事务 B 更新后但**未提交**的数据。如果事务 B 回滚，事务 A 读到的就是脏数据。
 - 常量 `Isolation.READ_UNCOMMITTED`
@@ -92,7 +93,7 @@ public List<OrderInfo> queryFastButWeakConsistent() {
 | T5 | rollback | | |
 | T6 | | select * from students where id=1 | 读回 'Alice' |
 
-## 不可重复读 (Read Committed)
+## 不可重复读 (Read Committed) {#read-committed}
 
 事务 A 只能读取到其他事务**已提交**的数据。但在同一事务中，两次相同查询可能返回不同结果（因为期间有其他事务提交了修改）。
 - 常量 `Isolation.READ_COMMITTED`
@@ -116,7 +117,7 @@ public void payOrder(long orderId) {
 | T7 | | select * from students where id=1 | 读到 'bob'（不可重复读） |
 | T8 | | commit | |
 
-## 可重复读 (Repeatable Read)
+## 可重复读 (Repeatable Read) {#repeatable-read}
 
 防止同一事务重复读取已有行时受到其他事务已提交修改的影响。自身写入、范围内新增行和锁定读的行为还取决于数据库实现。
 - 常量 `Isolation.REPEATABLE_READ`
@@ -146,7 +147,7 @@ public OrderSummary buildOrderSummary(long orderId) {
 | T7 | | update students set name='alice' where id=99 | 更新成功 |
 | T8 | | select * from students where id=99 | 出现数据（幻读） |
 
-## 可串行化 (Serializable)
+## 可串行化 (Serializable) {#serializable}
 
 要求已提交事务的效果等价于按某种顺序串行执行，不意味着事务必须逐个运行。它排除脏读、不可重复读、幻读及不可串行化结果。
 - 常量 `Isolation.SERIALIZABLE`
@@ -163,7 +164,7 @@ public void allocateUniqueNumber(String bizType) {
 数据库可能通过锁或并发冲突检测实现此级别，并不等同于全库排他锁。需要考虑等待、死锁或序列化失败；发生可重试冲突时，应按数据库要求重试整个事务。详见 [PostgreSQL 事务隔离说明](https://www.postgresql.org/docs/current/transaction-iso.html)。
 :::
 
-## 各级别对比
+## 各级别对比 {#isolation-comparison}
 
 下表描述标准允许的现象；数据库可以提供更强保证，例如 PostgreSQL 的 Repeatable Read 不允许幻读。
 
@@ -174,8 +175,9 @@ public void allocateUniqueNumber(String bizType) {
 | REPEATABLE_READ | - | - | 可能 |
 | SERIALIZABLE | - | - | - |
 
-## 深入阅读
+## 深入阅读 {#further-reading}
 
+- [事务传播](./propagation.md#how-to-choose)决定同一线程中的方法是共享事务、独立提交还是使用保存点。
 - [注解式事务](./annotation)：在 `@Transactional` 上指定隔离级别。
 - [模板事务](./template)：在 `execute` 的第三个参数中指定隔离级别。
 - [跨 API 事务](./manager)：了解不同 API 如何共享事务连接及其隔离级别。

@@ -2,16 +2,17 @@
 id: string-handler
 sidebar_position: 4
 title: 字符类型
-description: dbVisitor 处理字符类型的类型处理器。
+description: "dbVisitor 基础类型处理器 字符类型。字符类型处理器位于 net.hasor.dbvisitor.types.handler.string 包中。"
+keywords: ["dbVisitor", "字符类型", "基础类型处理器", "StringTypeHandler", "java.lang.String", "常见处理器", "类型转换"]
 ---
 
-<span id="字符类型处理器" />
+<span id="stringchar-type-handlers" />
 
 # 字符类型
 
 字符类型处理器位于 `net.hasor.dbvisitor.types.handler.string` 包中。
 
-## 常见处理器
+## 常见处理器 {#common-handlers}
 
 | 类型处理器 | Java 类型 | 作用 |
 |---|---|---|
@@ -20,21 +21,21 @@ description: dbVisitor 处理字符类型的类型处理器。
 | `NStringTypeHandler` | `java.lang.String` | 以 getNString/setNString 方式处理字符串数据 |
 | `NClobAsStringTypeHandler` | `java.lang.String` | 以 getNClob/setNClob 方式处理字符串数据 |
 
-## 字符类型
+## 字符类型 {#character-types}
 
 | 类型处理器 | Java 类型 | 作用 |
 |---|---|---|
 | `StringAsCharTypeHandler` | `java.lang.Character` | 以 getString/setString 方式处理，对于字符串只识别第一个字符 |
 | `NStringAsCharTypeHandler` | `java.lang.Character` | 以 getNString/setNString 方式处理，对于字符串只识别第一个字符 |
 
-## 类型转换
+## 类型转换 {#type-conversions}
 
 | 类型处理器 | Java 类型 | 作用 |
 |---|---|---|
 | `StringAsUrlTypeHandler` | `java.net.URL` | 处理 URL 类型数据的读写 |
 | `StringAsUriTypeHandler` | `java.net.URI` | 处理 URI 类型数据的读写 |
 
-## 特殊支持
+## 特殊支持 {#special-support}
 
 | 类型处理器 | Java 类型 | 作用 |
 |---|---|---|

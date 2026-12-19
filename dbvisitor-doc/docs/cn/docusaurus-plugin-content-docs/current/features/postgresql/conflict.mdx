@@ -2,7 +2,8 @@
 id: conflict
 sidebar_position: 35
 title: 插入冲突
-description: PostgreSQL 插入冲突的处理方式、dbVisitor 用法和注意事项。
+description: "PostgreSQL 插入冲突的处理方式、dbVisitor 用法和注意事项。冲突处理用于决定 INSERT 遇到主键或唯一约束冲突时应当报错、忽略还是更新，常见于任务重放、数据同步、重复导入和“存在则更新”场景。"
+keywords: ["dbVisitor", "插入冲突", "PostgreSQL", "Update", "Ignore", "处理方式", "CONFLICT"]
 ---
 
 # 插入冲突
@@ -19,7 +20,7 @@ description: PostgreSQL 插入冲突的处理方式、dbVisitor 用法和注意�
 
 Ignore 不指定冲突目标；Update 使用实体映射中的主键列作为冲突目标。
 
-## 如何使用
+## 如何使用 {#usage}
 
 假设 `UserInfo` 映射到下表，`id` 配置为实体主键。表中已经有一条 Alice：
 
@@ -50,7 +51,7 @@ int rows = lambda.insert(UserInfo.class)
 
 将策略改为 `Ignore` 可跳过冲突行；省略配置或使用 `Into` 则执行普通 INSERT。需要指定其他唯一键、条件或更新表达式时，应使用 Mapper 或 JdbcTemplate 编写完整 `ON CONFLICT`。通用 API 说明见[新增操作](../../guides/core/lambda/insert.md#conflict)。
 
-## 注意事项
+## 注意事项 {#notes}
 
 - Update 必须配置实体主键，且至少提供一个可更新的非主键列。
 - 映射主键必须对应 PostgreSQL 可用于 `ON CONFLICT` 的有效唯一约束。

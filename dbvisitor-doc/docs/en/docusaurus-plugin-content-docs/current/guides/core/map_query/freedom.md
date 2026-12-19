@@ -2,27 +2,28 @@
 id: freedom
 sidebar_position: 3
 title: Freedom Map Mode
-description: Build SQL directly from table names, column names, and Map data without entity classes or object mapping.
+description: "Build SQL directly from table names, column names, and Map data without entity classes or object mapping."
+keywords: ["dbVisitor", "Freedom Map Mode", "Map Query", "allowEmptyWhere", "Suitable For", "Not Suitable For", "Mode Relationship"]
 ---
 
 # Freedom Map Mode
 
 Freedom Map Mode does not need entity classes and does not read object mapping. It is a peer Map API entrance alongside Mapped Map Mode; the difference is that table and column names are provided directly by the caller.
 
-## Suitable For
+## Suitable For {#suitable-for}
 
 - There is no entity class, or temporary tables, dynamic tables, or sync tasks should not have entity mappings.
 - Table names and column names come from task metadata, configuration, or runtime rules.
 - The target is a non-traditional tabular source such as MongoDB, ElasticSearch, or Milvus, while the unified builder API is still preferred.
 - Map keys should be organized by database column names rather than Java property names.
 
-## Not Suitable For
+## Not Suitable For {#not-suitable-for}
 
 - Entity-field TypeHandler, write policy, primary-key configuration, or field filtering should be reused.
 - Field names need compile-time checks or object-mapping validation.
 - Table or column names come directly from user input and cannot be allowlisted.
 
-## Mode Relationship
+## Mode Relationship {#mode-relationship}
 
 ```text title='Freedom Map Mode'
 Caller provides table name
@@ -38,7 +39,7 @@ SQL identifiers enter the statement directly
 
 Freedom Map Mode reuses the builder API without entity mapping; conditions, sorting, grouping and paging still depend on the dialect and data source. Redis does not support this builder; use native commands.
 
-## Entrance
+## Entrance {#entrance}
 
 ```java title='Freedom Map entrances'
 MapQuery query = lambda.queryFreedom("users");
@@ -53,7 +54,7 @@ Use the three-argument entrance when catalog or schema must be explicit:
 MapQuery query = lambda.queryFreedom("catalog_name", "schema_name", "users");
 ```
 
-## Query By Database Columns
+## Query By Database Columns {#query-by-database-columns}
 
 Field names are normally interpreted as database column names. Freedom Map Mode does not check them against entity mapping and does not automatically filter unknown columns.
 
@@ -72,7 +73,7 @@ SELECT id, login_name, email FROM users WHERE login_name = ?
 
 If camel-case-to-underscore conversion is enabled, Map keys are converted according to that option; otherwise keys are used as provided.
 
-## Insert, Update, And Delete
+## Insert, Update, And Delete {#insert-update-and-delete}
 
 ```java title='Freedom insert'
 Map<String, Object> row = new HashMap<>();
@@ -103,7 +104,7 @@ int rows = lambda.deleteFreedom("users")
 
 See [Map Insert, Update, And Delete](./write) for more write and update differences.
 
-## Identifier Safety
+## Identifier Safety {#identifier-safety}
 
 SQL values are still bound as parameters; table and column names are SQL identifiers and cannot be bound like values.
 
@@ -115,14 +116,14 @@ Table:      queryFreedom("users") -> users is a SQL identifier
 
 If table or column names come from external input, validate them with an allowlist first.
 
-## Boundaries
+## Boundaries {#boundaries}
 
 - Any Map key may become a column name.
 - If the column name is wrong, the database usually reports the error when SQL executes.
 - Type handling mainly follows Map values and runtime types; entity-field TypeHandler configuration is not used.
 - UPDATE and DELETE without WHERE are blocked unless `allowEmptyWhere()` is explicit.
 
-## Further Reading
+## Further Reading {#further-reading}
 
 - [Mapped Map Mode](./mapped), Map entrance that reuses object mapping.
 - [Map Insert, Update, And Delete](./write), Map mutation operations.

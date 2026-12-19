@@ -2,6 +2,8 @@
 id: procedures
 sidebar_position: 11
 title: 存储过程与函数
+description: "dbVisitor MySQL 存储过程与函数。标量值可以通过 IN、OUT、INOUT 参数传递。"
+keywords: ["dbVisitor", "存储过程与函数", "MySQL", "传入参数与读取返回值", "读取函数值", "OUT", "INOUT"]
 ---
 
 ## 传入参数与读取返回值 {#parameters}

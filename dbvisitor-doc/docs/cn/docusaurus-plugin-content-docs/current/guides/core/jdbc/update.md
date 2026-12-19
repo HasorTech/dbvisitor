@@ -2,14 +2,15 @@
 id: update
 sidebar_position: 3
 title: 更新
-description: 用于执行无结果集的 SQL 语句，例如：INSERT、UPDATE、DELETE 或 DDL 操作。
+description: "用于执行无结果集的 SQL 语句，例如：INSERT、UPDATE、DELETE 或 DDL 操作。"
+keywords: ["dbVisitor", "更新", "编程式 API", "executeUpdate", "先看场景", "执行 INSERT", "执行 UPDATE"]
 ---
 
 # 更新
 
 `executeUpdate` 用于执行无结果集的 SQL 语句，例如 INSERT、UPDATE、DELETE 或 DDL。
 
-## 先看场景
+## 先看场景 {#start-by-scenario}
 
 | 你的目标 | 推荐入口 |
 | --- | --- |
@@ -19,7 +20,7 @@ description: 用于执行无结果集的 SQL 语句，例如：INSERT、UPDATE�
 | 执行 SQL 文件或多条脚本 | [脚本](./execute) |
 | 需要更复杂的参数绑定 | [参数传递](../../args/about) |
 
-## 执行 INSERT
+## 执行 INSERT {#execute-insert}
 
 ```java title='不使用参数'
 int res = jdbc.executeUpdate("insert into users (id, name) values(2, 'Alice')");
@@ -38,7 +39,7 @@ args.put("name", "Alice");
 int res = jdbc.executeUpdate("insert into users (id, name) values(:id, :name)", args);
 ```
 
-## 执行 UPDATE
+## 执行 UPDATE {#execute-update}
 
 ```java title='使用位置参数'
 Object[] args = new Object[] { "Alice", 2 };
@@ -50,13 +51,13 @@ Map<String, Object> args = CollectionUtils.asMap("id", 2, "name", "Alice");
 int res = jdbc.executeUpdate("update users set name = :name where id = :id", args);
 ```
 
-## 执行 DELETE
+## 执行 DELETE {#execute-delete}
 
 ```java title='使用位置参数'
 int res = jdbc.executeUpdate("delete from users where id = ?", new Object[] { 2 });
 ```
 
-## 执行 DDL
+## 执行 DDL {#execute-ddl}
 
 ```java
 int res = jdbc.executeUpdate("create table user_back(id bigint, name varchar(120));");
@@ -66,11 +67,11 @@ int res = jdbc.executeUpdate("create table user_back(id bigint, name varchar(120
 如果要执行 SQL 文件、多条脚本或不需要参数的脚本资源，优先阅读 [脚本](./execute)。
 :::
 
-## 参数传递
+## 参数传递 {#arguments}
 
 `executeUpdate` 支持无参数、位置参数、名称参数，也支持自定义参数设置逻辑。以下示例展示常见用法，完整参数能力见 [参数传递](../../args/about)。
 
-## 返回值
+## 返回值 {#return-value}
 
 **JdbcTemplate** 在执行 SQL 语句时是基于 **PreparedStatement** 或者 **Statement**。
 该方法要求 SQL 必须是一个 SQL 数据操作语言（Data Manipulation Language，DML）语句。
@@ -87,7 +88,7 @@ int res = jdbc.executeUpdate("create table user_back(id bigint, name varchar(120
 这部分资料需要参考应用程序所选择的驱动程序。
 :::
 
-## 相关内容
+## 相关内容 {#related}
 
 - [批量化](./batch)：多组参数或多条 SQL 的批量写入。
 - [脚本](./execute)：执行 SQL 脚本文件或多条脚本。

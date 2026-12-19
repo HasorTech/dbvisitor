@@ -2,9 +2,11 @@
 id: dependencies
 sidebar_position: 1
 title: 引入依赖
+description: "dbVisitor Elasticsearch JDBC 引入依赖。从 6.8.1 起，驱动提供普通包和 alone 包，两者的数据库访问能力相同。"
+keywords: ["dbVisitor", "引入依赖", "Elasticsearch JDBC", "pom.xml", "普通包", "Maven", "Gradle"]
 ---
 
-<span id="依赖与版本" />
+<span id="dependencies-and-versions" />
 
 从 6.8.1 起，驱动提供普通包和 `alone` 包，两者的数据库访问能力相同。
 
@@ -18,11 +20,11 @@ title: 引入依赖
 
 普通包将 Elasticsearch REST Client（`org.elasticsearch.client:elasticsearch-rest-client`）作为外部依赖，可通过 Maven 依赖管理或 Gradle 版本约束选择兼容版本。更换版本后需验证兼容性，并非任意跨大版本替换都能工作。 Jackson 在两种包中均已内置并隔离，不随外部 Jackson 依赖的版本调整而变化。
 
-## 普通包
+## 普通包 {#regular-package}
 
 在 Maven/Gradle 管理的应用中，选择下面任意一种完整配置即可，无需填写 classifier。
 
-### Maven
+### Maven {#maven}
 
 ```xml
 <dependency>
@@ -32,7 +34,7 @@ title: 引入依赖
 </dependency>
 ```
 
-### Gradle
+### Gradle {#gradle}
 
 ```groovy
 repositories {
@@ -46,7 +48,7 @@ dependencies {
 
 手动加载普通 JAR 时，还需要补齐 POM 声明的外部依赖。
 
-## alone 单包
+## alone 单包 {#standalone-package}
 
 希望一个 JAR 即可使用、不需要自定义内置 SDK 版本时，可以选择 `alone`。它既适合 JDBC 工具，也可用于编程开发。这里的 shaded 指合并运行依赖，并不表示所有依赖都做了包名重定位。
 

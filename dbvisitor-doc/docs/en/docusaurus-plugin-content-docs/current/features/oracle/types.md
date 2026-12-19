@@ -2,14 +2,15 @@
 id: types
 sidebar_position: 80
 title: Type Support
-description: Oracle type support
+description: "dbVisitor — Oracle / Type Support. The table recommends Java property types for common columns. Use wrapper types for nullable fields."
+keywords: ["dbVisitor", "Type Support", "Oracle", "@Column", "VARCHAR2", "Type Mappings", "Basic Types: Empty Strings"]
 ---
 
 # Type Support
 
 The table recommends Java property types for common columns. Use wrapper types for nullable fields. See [Java/JDBC types](../../guides/types/java-jdbc.md) and [enum mapping](../../guides/types/enum-handler.md).
 
-## Type Mappings
+## Type Mappings {#type-mappings}
 
 | Database field type | Java type | Description |
 | --- | --- | --- |
@@ -33,7 +34,7 @@ The table recommends Java property types for common columns. Use wrapper types f
 | VARCHAR2(2000) | Map / List / Bean | When storing JSON text, see [JSON Field Mapping](../../guides/core/mapping/json-field.md). |
 | CLOB | Map / List / Bean | When storing JSON text, see [JSON Field Mapping](../../guides/core/mapping/json-field.md). |
 
-## Example: Declare Entity Properties for Table Fields
+## Example: Declare Entity Properties for Table Fields {#example-declare-entity-properties-for-table-fields}
 
 These are field declarations inside an entity, with column names set by `@Column`. Handlers are selected from property types and mapping configuration; these ordinary numeric properties do not require explicit JDBC types.
 

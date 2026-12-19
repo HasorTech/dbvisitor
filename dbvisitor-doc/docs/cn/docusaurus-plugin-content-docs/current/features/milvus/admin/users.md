@@ -2,13 +2,15 @@
 id: users
 sidebar_position: 8
 title: 用户语句
+description: "dbVisitor Milvus 用户语句。CREATE USER 的密码以及 ALTER USER 的新旧密码均可写 ?，用 PreparedStatement.setString() 绑定；用户名仍是 SQL 标识符，不能作为值参数绑定。"
+keywords: ["dbVisitor", "用户语句", "Milvus", "createUser", "updatePassword", "用户管理", "用户和角色说明"]
 ---
 
 :::info[说明]
 对应 SDK 方法：`createUser`、`updatePassword`、`updateUser`、`dropUser`。
 :::
 
-## 用户管理
+## 用户管理 {#user-management}
 
 ```text
 CREATE USER [IF NOT EXISTS] username PASSWORD 'password' [WITH (description='...')];

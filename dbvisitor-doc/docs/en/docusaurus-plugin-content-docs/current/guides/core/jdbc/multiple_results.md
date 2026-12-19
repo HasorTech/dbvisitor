@@ -2,14 +2,15 @@
 id: multiple_results
 sidebar_position: 6
 title: Multiple Results
-description: JdbcTemplate.multipleExecute lets you capture all results when SQL produces multiple result sets or values.
+description: "JdbcTemplate.multipleExecute lets you capture all results when SQL produces multiple result sets or values."
+keywords: ["dbVisitor", "Multiple Results", "Programmatic API", "net.demo.dto.User", "multipleExecute", "When It Happens", "Return Value"]
 ---
 
 # Multiple Results
 
 The **multipleExecute** series of methods in **JdbcTemplate** solves the problem of SQL statements producing multiple values that are hard to identify and retrieve.
 
-## When It Happens
+## When It Happens {#when-it-happens}
 - Sending multiple **unsplit** SQL statements in a single request.
   ```sql title="Example: send the entire block to MySQL"
   set @userName = convert(? USING utf8);
@@ -29,7 +30,7 @@ The **multipleExecute** series of methods in **JdbcTemplate** solves the problem
   ```
 - Other situations that produce multiple result sets.
 
-## Usage
+## Usage {#usage}
 
 ```java title='One argument, two result sets: matches vs mismatches'
 String multipleSql = " set @userName = convert(? USING utf8);" +
@@ -40,7 +41,7 @@ Map<String, Object> result = jdbc.multipleExecute(multipleSql, "muhammad");
 
 - See **[Arguments](../../args/about)** for all supported binding styles.
 
-## Return Value
+## Return Value {#return-value}
 
 - By default, each result set is represented as **[List/Map](../../result/for_map)**: a `List<Map<String, Object>>` stored alongside update counts in the returned `Map<String, Object>`. Without an explicit name, keys are `#result-set-N` or `#update-count-N`, where N is the result's position starting at 1.
 - You can embed rules in SQL to control how each result set is handled.

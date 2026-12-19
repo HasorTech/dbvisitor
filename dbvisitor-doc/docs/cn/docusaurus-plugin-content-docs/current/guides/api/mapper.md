@@ -3,7 +3,8 @@ id: mapper
 sidebar_position: 3
 hide_table_of_contents: true
 title: 4.3 Mapper API
-description: Mapper API 通过 Java 接口组织不同数据源的访问。SQL/DSL 可以来自方法注解、BaseMapper 通用 CRUD 或 Mapper 文件。
+description: "Mapper API 通过 Java 接口组织不同数据源的访问。SQL/DSL 可以来自方法注解、BaseMapper 通用 CRUD 或 Mapper 文件。"
+keywords: ["dbVisitor", "Mapper API", "API 选择指南", "BaseMapper", "@Query", "先选写法", "三种常见写法"]
 ---
 
 import Tabs from '@theme/Tabs';
@@ -15,7 +16,7 @@ Mapper API 用 Java 接口组织数据访问层。**它不是单一的某种写�
 
 Mapper 可组织关系型 SQL，也可通过相应驱动执行 NoSQL 的 DSL 或原生命令，保持接口调用、参数绑定与结果映射方式一致。`BaseMapper` 的通用操作由方言生成，使用前按[数据源差异](../../features/overview.md)确认支持范围。
 
-## 先选写法
+## 先选写法 {#pick-your-approach}
 
 | 你的情况 | 推荐写法 | 说明 |
 |---------|---------|------|
@@ -24,9 +25,9 @@ Mapper 可组织关系型 SQL，也可通过相应驱动执行 NoSQL 的 DSL 或
 | 条件组合复杂，但希望挂在 Mapper 接口上 | **BaseMapper 切换** | `mapper.query()` 进入构造器 API |
 | SQL/DSL 长或需要集中维护 | **Mapper 文件** | XML 集中管理命令，接口方法引用文件中的语句 |
 
-## 三种常见写法
+## 三种常见写法 {#three-common-styles}
 
-### 方法注解
+### 方法注解 {#method-annotations}
 
 ```java
 @SimpleMapper
@@ -41,7 +42,7 @@ public interface UserMapper {
 
 适合 SQL 短小的场景。详细用法：[方法注解](../core/mapper/about)
 
-### BaseMapper（通用 CRUD）
+### BaseMapper（通用 CRUD） {#basemapper-common-crud}
 
 ```java
 @SimpleMapper
@@ -67,7 +68,7 @@ List<User> result = mapper.query()
 
 适合单表 CRUD 为主的场景。详细用法：[BaseMapper 通用 CRUD](../core/mapper/about#base-mapper)
 
-### Mapper 文件
+### Mapper 文件 {#mapper-file}
 
 ```java
 @RefMapper("/mapper/userMapper.xml")
@@ -88,7 +89,7 @@ public interface UserMapper {
 
 适合 SQL 长、动态片段多的场景。详细用法：[文件 Mapper](./file_mapper)
 
-## 最小示例
+## 最小示例 {#minimal-example}
 
 先从已有的 `DataSource` 或 `Connection` 创建 `Session`，再由 `Session` 创建 Mapper 接口实例。
 
@@ -126,12 +127,12 @@ User user = mapper.selectById(1L);
 </TabItem>
 </Tabs>
 
-## 不适合场景
+## 不适合场景 {#not-best-for}
 
 - 只是临时执行一两条 SQL，不需要 DAO 接口 → [编程式 API](./jdbc)
 - 查询主要依赖链式条件组合，不想维护 SQL 字符串 → [构造器 API](./lambda)
 
-## 深入阅读
+## 深入阅读 {#learn-more}
 
 - [Mapper API 核心](../core/mapper/about)：方法注解、BaseMapper、调用构造器、调用文件 Mapper 的完整说明
 - [方法注解](../core/mapper/about)：`@Query`、`@Insert`、`@Update`、`@Delete`、`@Call` 等注解

@@ -2,6 +2,8 @@
 id: zscan
 sidebar_position: 33
 title: ZSCAN
+description: "dbVisitor Redis ZSCAN. Read one cursor batch of members and scores. Syntax — ZSCAN key cursor [MATCH pattern] [COUNT count]."
+keywords: ["dbVisitor", "ZSCAN", "Redis", "sorted set", "ResultSet", "JDBC", "MATCH"]
 ---
 
 :::info[Note]
@@ -10,7 +12,7 @@ Official reference: [ZSCAN](https://redis.io/docs/latest/commands/zscan/).
 
 Read one cursor batch of members and scores.
 
-## Syntax
+## Syntax {#syntax}
 
 ```text
 ZSCAN key cursor [MATCH pattern] [COUNT count]
@@ -18,7 +20,7 @@ ZSCAN key cursor [MATCH pattern] [COUNT count]
 
 Start with cursor `0`. `MATCH` filters members; `COUNT` hints at scan work, not a fixed page size.
 
-## Results
+## Results {#results}
 
 | Return | Rows | Content |
 | --- | --- | --- |
@@ -28,7 +30,7 @@ Start with cursor `0`. `MATCH` filters members; `COUNT` hints at scan work, not 
 The cursor is attached to each result row, so empty batches lose the continuation cursor. Use a Redis client for guaranteed complete traversal; an empty batch does not mean completion.
 :::
 
-## Example
+## Example {#example}
 
 ```text
 ZADD demo:ranking 10 alice 20 bob

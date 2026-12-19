@@ -2,6 +2,8 @@
 id: name-sensitivity
 sidebar_position: 61
 title: Name Sensitivity
+description: "dbVisitor — SQL Server / Name Sensitivity. SQL Server name casing depends on the collation. Use distinct names when separate tables are needed."
+keywords: ["dbVisitor", "Name Sensitivity", "SQL Server", "user_info", "Table and Column Names", "Result Column Case", "SQL"]
 ---
 
 ## Table and Column Names {#database-names}

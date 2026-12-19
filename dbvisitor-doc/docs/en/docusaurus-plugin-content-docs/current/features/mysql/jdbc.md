@@ -3,6 +3,8 @@ id: jdbc
 slug: /features/mysql/programmatic
 sidebar_position: 10
 title: Programmatic API
+description: "dbVisitor — MySQL / Programmatic API. Stored procedures: scalar IN / OUT / INOUT parameters and directly returned result sets are supported."
+keywords: ["dbVisitor", "Programmatic API", "MySQL", "Stored Procedures and Functions", "OUT", "INOUT", "JDBC"]
 ---
 
 ## Stored Procedures and Functions {#routines}

@@ -2,6 +2,8 @@
 id: procedures
 sidebar_position: 11
 title: 存储过程调用
+description: "dbVisitor SQL Server 存储过程调用。标量值可以通过 IN、OUT、INOUT 参数传递。"
+keywords: ["dbVisitor", "存储过程调用", "SQL Server", "传入参数与读取返回值", "OUT", "INOUT", "JDBC"]
 ---
 
 ## 传入参数与读取返回值 {#parameters}

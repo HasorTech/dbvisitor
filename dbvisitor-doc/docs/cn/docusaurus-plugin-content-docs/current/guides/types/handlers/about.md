@@ -2,7 +2,8 @@
 id: about
 sidebar_position: 1
 title: 基础类型处理器
-description: dbVisitor 基础类型处理器概览与命名规则。
+description: "查找 dbVisitor 基础类型处理器，了解 Java 与 JDBC 类型组合匹配优先于单一类型匹配的规则，并根据类名识别类型转换方向和数据库适用范围。"
+keywords: ["dbVisitor", "TypeHandler", "Java", "JDBC", "PostgreSQL", "Oracle", "类型转换", "匹配优先级"]
 ---
 
 # 基础类型处理器

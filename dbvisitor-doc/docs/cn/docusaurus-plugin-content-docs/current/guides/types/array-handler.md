@@ -2,10 +2,11 @@
 id: array-handler
 sidebar_position: 8
 title: 8.8 数组类型处理器
-description: dbVisitor 处理 SQL 数组的类型处理器。
+description: "dbVisitor 处理 SQL 数组的类型处理器。数组类型处理器位于 net.hasor.dbvisitor.types.handler.array 包中。"
+keywords: ["dbVisitor", "数组类型处理器", "ArrayTypeHandler", "java.sql.Array", "数组元素类型映射", "JDBC", "getConnection"]
 ---
 
-<span id="数组类型处理器" />
+<span id="array-type-handlers" />
 
 # 8.8 数组类型处理器
 
@@ -24,7 +25,7 @@ description: dbVisitor 处理 SQL 数组的类型处理器。
 通用 ArrayTypeHandler 读取非空的 Double 元素数组时会转成 Float 数组；需要保留双精度时，请直接使用 JDBC `getArray()` 并自行转换，或配置专用处理器。调用者提供的 SQL Array 由调用者负责 `free()`。
 :::
 
-## 数组元素类型映射
+## 数组元素类型映射 {#array-element-type-mapping}
 
 
 在创建 java.sql.Array 类型时需要指定元素类型，例如：

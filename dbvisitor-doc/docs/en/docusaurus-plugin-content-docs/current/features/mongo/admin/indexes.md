@@ -2,6 +2,8 @@
 id: indexes
 sidebar_position: 3
 title: Index Management
+description: "dbVisitor — MongoDB / Index Management. Provide name when creating an index and use that name when dropping it."
+keywords: ["dbVisitor", "Index Management", "MongoDB", "createIndex", "getIndexes"]
 ---
 
 Provide `name` when creating an index and use that name when dropping it.

@@ -2,10 +2,11 @@
 id: named
 sidebar_position: 3
 title: 6.2 名称参数
-description: 在 SQL 语句使用 :name、&name 或 #{...} 写法，可以将 SQL 中的参数进行名称化。
+description: "通过 dbVisitor 将 Map 或 Java Bean 中的值绑定到 SQL 命名参数，使用 OGNL 读取嵌套属性、数组元素和集合中的指定项。"
+keywords: ["dbVisitor", "OGNL", "Map", "Java Bean", "SQL", "命名参数", "嵌套属性", "集合索引"]
 ---
 
-<span id="名称参数" />
+<span id="named-arguments" />
 
 # 6.2 名称参数
 
@@ -17,7 +18,7 @@ select * from users where id > &id   and name = &name
 select * from users where id > #{id} and name = #{name}
 ```
 
-## 基本用法
+## 基本用法 {#basic-usage}
 
 ```java title='例1：使用 Map 作为参数容器'
 Map<String, Object> args = CollectionUtils.asMap(
@@ -47,7 +48,7 @@ jdbcTemplate.queryForList("select * from users where id > :id and name = :name",
 
 命名参数使用 OGNL 取值，支持嵌套属性、数组/集合索引等。复杂表达式使用 `#{...}` 包裹，避免表达式中的空格或运算符与 SQL 边界混淆。表达式应由应用定义，不接受用户提交的任意 OGNL 文本。
 
-### 嵌套属性
+### 嵌套属性 {#nested-properties}
 
 ```json title='例：提取嵌套结构中参数'
 {
@@ -73,7 +74,7 @@ select * from user_table where age > :p.cfg_id.array[1].age order by id
 select * from user_table where age > #{p.cfg_id.array[1].age} order by id
 ```
 
-### 数组和集合索引
+### 数组和集合索引 {#array-and-collection-indexing}
 
 OGNL 表达式可以通过方括号 `[index]` 直接访问 List、数组中的元素。
 
@@ -99,7 +100,7 @@ jdbcTemplate.queryForList(
 insert into users (id, name, email) values (#{id}, #{name}, #{name})
 ```
 
-## 参数选项
+## 参数选项 {#argument-options}
 
 ```text title='例1：为参数指定 TypeHandler'
 select * from users where
@@ -117,7 +118,7 @@ select * from users where
 - 有关更多参数选项的信息请到 **[参数选项](./options)** 查看。
 :::
 
-## 忽略规则
+## 忽略规则 {#ignore-rule}
 
 冒号后加空格，可以将字段冒号与名称参数分开：
 

@@ -3,15 +3,17 @@ id: create-index
 slug: /features/milvus/sql/indexes
 sidebar_position: 8
 title: CREATE INDEX
+description: "dbVisitor — Milvus / CREATE INDEX. Each statement creates an index on one field; multi-field composite indexes and IF NOT EXISTS are not supported."
+keywords: ["dbVisitor", "CREATE INDEX", "Milvus", "createIndex", "index_name", "Index Options and Boundaries", "SDK"]
 ---
 
 :::info[Note]
 SDK methods: `createIndex`.
 :::
 
-## Create Index
+## Create Index {#create-index}
 
-### Syntax
+### Syntax {#syntax}
 
 ```text
 CREATE INDEX [index_name] ON [TABLE] table_name (field_name)
@@ -21,13 +23,13 @@ CREATE INDEX [index_name] ON [TABLE] table_name (field_name)
 
 Each statement creates an index on one field; multi-field composite indexes and `IF NOT EXISTS` are not supported. When `index_name` is omitted, naming is left to the SDK and server. Specify a name when you need to alter or drop the index later. `index_type` accepts an identifier or string, such as `HNSW` or `'HNSW'`. Collection, field and index names cannot be bound with `?`.
 
-### Example
+### Example {#example}
 
 ```sql
 CREATE INDEX index_name ON TABLE table_name (vector_col) USING 'IVF_FLAT' WITH (nlist = 1024, metric_type = 'L2');
 ```
 
-### Index Options and Boundaries
+### Index Options and Boundaries {#index-options-and-boundaries}
 
 USING is resolved against the SDK IndexType enum; omission keeps SDK AUTOINDEX. Common FloatVector types include FLAT, IVF_FLAT, IVF_SQ8, IVF_PQ, HNSW, SCANN, DISKANN and AUTOINDEX. Common scalar types include STL_SORT, TRIE, INVERTED and BITMAP. RNSG and ANNOY are not supported.
 

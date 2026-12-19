@@ -2,13 +2,15 @@
 id: mapper-files
 sidebar_position: 4
 title: 4. Mapper Files
+description: "Check XML Mapper support in dbVisitor for native commands, selectKey, generated keys, scrollable results and stored procedure cursors by data source."
+keywords: ["dbVisitor", "XML Mapper", "selectKey", "statementType", "fetchSize", "resultSetType", "generated keys", "cursors"]
 hide_table_of_contents: true
 ---
 
 import CapabilityTable from '@site/src/components/CapabilityTable';
 import matrix from '@site/src/data/capabilities/tables/mapper-files.json';
 
-General usage: [5.4 Mapper Files](../../guides/core/file/about). Status links explain differences for each data source.Shared parameter capabilities are listed under [Parameters and Rules](./parameters.md).
+General usage: [5.4 Mapper Files](../../guides/core/file/about). Status links explain differences for each data source. Shared parameter capabilities are listed under [Parameters and Rules](./parameters.md).
 
 <CapabilityTable matrix={matrix} showCounts={false} />
 

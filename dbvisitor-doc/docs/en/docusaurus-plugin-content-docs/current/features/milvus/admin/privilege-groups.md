@@ -2,6 +2,8 @@
 id: privilege-groups
 sidebar_position: 11
 title: Privilege Group Statements
+description: "dbVisitor — Milvus / Privilege Group Statements. ADD/DROP lists require at least one SQL identifier."
+keywords: ["dbVisitor", "Privilege Group Statements", "Milvus", "createPrivilegeGroup", "dropPrivilegeGroup", "Privilege Group Definitions", "SDK"]
 ---
 
 :::info[Note]

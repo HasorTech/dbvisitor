@@ -3,6 +3,8 @@ id: transactions
 slug: /features/elastic/transactions
 sidebar_position: 100
 title: Transaction Support
+description: "dbVisitor — Elasticsearch / Transaction Support. JDBC Elastic does not provide database commit or rollback."
+keywords: ["dbVisitor", "Transaction Support", "Elasticsearch", "SUPPORTS", "NEVER", "Transaction annotations", "Transaction templates"]
 ---
 
 JDBC Elastic does not provide database commit or rollback. The framework can organize request calls, but cannot turn multiple document writes into a rollback-capable transaction.

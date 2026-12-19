@@ -3,7 +3,8 @@ id: file_mapper
 sidebar_position: 6
 hide_table_of_contents: true
 title: 4.6 文件 Mapper
-description: 文件 Mapper 把 Mapper 接口背后的 SQL 放到 XML 文件中集中维护。
+description: "文件 Mapper 把 Mapper 接口背后的 SQL 放到 XML 文件中集中维护。文件 Mapper 不是独立于 Mapper API 的另一套 DAO 形态。"
+keywords: ["dbVisitor", "文件 Mapper", "API 选择指南", "resultMap", "适合场景", "不适合场景", "最小示例"]
 ---
 
 import Tabs from '@theme/Tabs';
@@ -13,20 +14,20 @@ import TabItem from '@theme/TabItem';
 
 文件 Mapper 不是独立于 Mapper API 的另一套 DAO 形态。它通常和 Mapper 接口配合使用，把接口方法背后的 SQL 从注解迁移到 XML 文件中。
 
-## 适合场景
+## 适合场景 {#best-for}
 
 - SQL 较长，不适合放在 Java 注解中。
 - 动态 SQL 片段多，需要集中维护。
 - 希望 SQL 和 Java 代码分离，便于 review 或交给数据库相关角色维护。
 - 需要复用 SQL 片段、配置 `resultMap`、配置 XML 形式的对象映射。
 
-## 不适合场景
+## 不适合场景 {#not-best-for}
 
 - SQL 很短，直接用方法注解更直观。
 - 只是常规单表 CRUD，优先使用 [Mapper API（BaseMapper）](./mapper)。
 - 希望完全通过链式 API 生成 SQL，优先使用 [构造器 API](./lambda)。
 
-## 最小示例
+## 最小示例 {#minimal-example}
 
 ```java title='Mapper 接口'
 @RefMapper("/mapper/userMapper.xml")
@@ -94,7 +95,7 @@ UserMapper mapper = session.createMapper(UserMapper.class);
 List<User> users = mapper.listUsers("ACTIVE", "A");
 ```
 
-## 动态 SQL 选择
+## 动态 SQL 选择 {#dynamic-sql-choices}
 
 Mapper 文件中有两类动态 SQL 能力：
 
@@ -103,7 +104,7 @@ Mapper 文件中有两类动态 SQL 能力：
 | 规则系统 | `@{and}`、`@{in}`、`@{set}` 等，写法更轻量。 | [SQL 规则](../rules/about) |
 | XML 标签 | `<if>`、`<choose>`、`<foreach>` 等，兼容 MyBatis 风格。 | [动态 SQL 标签](../core/file/dynamic_sql) |
 
-## 深入阅读
+## 深入阅读 {#learn-more}
 
 - [Mapper 文件](../core/file/about)：XML 文件结构、标签和映射能力。
 - [SQL 标签](../core/file/statements)：`select`、`insert`、`update`、`execute` 等标签。

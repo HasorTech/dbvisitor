@@ -2,7 +2,8 @@
 id: java-jdbc
 sidebar_position: 1
 title: 8.1 Java/JDBC Type Mapping
-description: Java-to-JDBC type mapping used by dbVisitor ORM.
+description: "Java-to-JDBC type mapping used by dbVisitor ORM. byte[] is a primitive array and Byte[] is a boxed array."
+keywords: ["dbVisitor", "Java/JDBC Type Mapping", "Type Handlers", "java.lang.Boolean", "Types.BIT", "Default Mapping Table", "Further Reading"]
 ---
 
 <span id="javajdbc-type-mapping" />
@@ -11,7 +12,7 @@ description: Java-to-JDBC type mapping used by dbVisitor ORM.
 
 When no JDBC type is explicitly specified, dbVisitor automatically selects the JDBC type corresponding to the Java type from the mapping table.
 
-## Default Mapping Table
+## Default Mapping Table {#default-mapping-table}
 
 | Java Type | JDBC Type |
 |---|---|
@@ -40,7 +41,7 @@ When no JDBC type is explicitly specified, dbVisitor automatically selects the J
 
 `byte[]` is a primitive array and `Byte[]` is a boxed array. General JDBC parameter binding treats both as binary values, not as a database `ARRAY`. If an adapter assigns schema-specific semantics, its data-source documentation states that explicitly. For example, Milvus uses the target vector schema to distinguish numeric elements, packed encodings, and Int8 components.
 
-## Further Reading
+## Further Reading {#further-reading}
 
 The table above describes default type selection for parameter binding; it does not mean every database supports the corresponding storage types. For database column types, JDBC result types, available Java mappings and usage limits, see the data source's type support documentation:
 

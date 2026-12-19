@@ -3,6 +3,8 @@ id: pagination
 slug: /features/elastic/pagination
 sidebar_position: 34
 title: Pagination
+description: "dbVisitor — Elasticsearch / Pagination. Elasticsearch uses from and size for search pages and _count for totals."
+keywords: ["dbVisitor", "Pagination", "Elasticsearch", "_count", "after_key", "dbVisitor Usage"]
 ---
 
 # Pagination
@@ -14,7 +16,7 @@ POST /user_info/_count {"query":{"match_all":{}}}
 ```
 Map `uid` as keyword and ensure unique values in the application.
 
-## dbVisitor Usage
+## dbVisitor Usage {#dbvisitor-usage}
 
 Add a Page argument to a Mapper method. The entity mapping is shown in [Entity Mapping](query.mdx#entity-mapping).
 
@@ -35,7 +37,7 @@ Page numbering starts at zero. For ordinary searches, Page overrides from/size a
 
 `composite` aggregations page result buckets through `after_key`. The Page total counts buckets, not documents. An exact total requires traversing all buckets; see [Aggregations](../query/search.md#aggregations).
 
-## Notes
+## Notes {#notes}
 
 Deep pages of ordinary searches are subject to the server result window. The driver does not switch to search_after or scroll. `queryForList` reads only this search response, not the entire index.
 

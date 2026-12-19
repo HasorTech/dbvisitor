@@ -2,6 +2,8 @@
 id: zrangebylex
 sidebar_position: 21
 title: ZRANGEBYLEX
+description: "dbVisitor Redis ZRANGEBYLEX. Read a lexicographical range in ascending order. Syntax — ZRANGEBYLEX key min max [LIMIT offset count]. ResultSet — ELEMENT field, STRING type."
+keywords: ["dbVisitor", "ZRANGEBYLEX", "Redis", "sorted set", "ResultSet", "JDBC", "ZRANGE"]
 ---
 
 :::info[Note]
@@ -10,7 +12,7 @@ Official reference: [ZRANGEBYLEX](https://redis.io/docs/latest/commands/zrangeby
 
 Read a lexicographical range in ascending order.
 
-## Syntax
+## Syntax {#syntax}
 
 ```text
 ZRANGEBYLEX key min max [LIMIT offset count]
@@ -22,13 +24,13 @@ Members must have equal scores. `[value` is inclusive and `(value` exclusive; `-
 
 [ZRANGE ... BYLEX](zrange.md) is also available.
 
-## Results
+## Results {#results}
 
 | Return | Rows | Content |
 | --- | --- | --- |
 | ResultSet | multiple | ELEMENT field, STRING type |
 
-## Example
+## Example {#example}
 
 ```text
 ZADD demo:letters 0 alice 0 bob

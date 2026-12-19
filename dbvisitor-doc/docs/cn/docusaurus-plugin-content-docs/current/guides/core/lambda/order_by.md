@@ -2,14 +2,15 @@
 id: order_by
 sidebar_position: 8
 title: 排序
-description: 使用 LambdaTemplate 通过如下方式可以构建排序查询。
+description: "用 dbVisitor 的 LambdaTemplate 按调用顺序组合多列排序，分别设置升降序和空值位置，查看 MySQL 实现 NULLS FIRST 与 NULLS LAST 的 SQL。"
+keywords: ["dbVisitor", "LambdaTemplate", "ORDER BY", "OrderType", "OrderNullsStrategy", "MySQL", "多列排序", "空值顺序"]
 ---
 
 # 排序
 
-使用 LambdaTemplate 通过如下方式可以构建排序查询。
+`LambdaTemplate` 按 `orderBy` 的调用顺序生成排序条件。先指定主排序字段，再指定取值相同时的次排序字段。空值排在前面还是后面由 [OrderNullsStrategy](#null-ordering) 控制。
 
-## 基础排序
+## 基础排序 {#basic-ordering}
 
 ```java title='排序用法'
 LambdaTemplate lambda = ...
@@ -26,7 +27,7 @@ result = lambda.query(User.class)
 //   select * from users where id >= 100 order by name;
 ```
 
-## 多列排序
+## 多列排序 {#multiple-columns}
 
 ```java title='多个排序列'
 LambdaTemplate lambda = ...

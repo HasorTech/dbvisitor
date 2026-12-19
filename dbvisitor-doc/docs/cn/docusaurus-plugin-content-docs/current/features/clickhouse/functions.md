@@ -2,6 +2,8 @@
 id: functions
 sidebar_position: 12
 title: 函数查询
+description: "dbVisitor ClickHouse 函数查询。ClickHouse 函数通过 SELECT 执行。"
+keywords: ["dbVisitor", "函数查询", "ClickHouse", "标量函数与表函数", "SQL", "UDF"]
 ---
 
 ## 标量函数与表函数 {#functions}

@@ -2,7 +2,8 @@
 id: query
 sidebar_position: 2
 title: 查询
-description: 查询是执行带有结果的SQL语句并获取结果集的操作。
+description: "查询是执行带有结果的SQL语句并获取结果集的操作。JdbcTemplate 提供多种读取结果集的 API；方法名称并不会把连接或数据库操作强制设为只读。"
+keywords: ["dbVisitor", "查询", "编程式 API", "queryForList", "queryForObject", "先选方法", "查询结果集"]
 ---
 import TagRed from '@site/src/components/tags/TagRed';
 import TagGray from '@site/src/components/tags/TagGray';
@@ -13,7 +14,7 @@ import TabItem from '@theme/TabItem';
 
 JdbcTemplate 提供多种读取结果集的 API；方法名称并不会把连接或数据库操作强制设为只读。大多数接口接受 SQL 字符串和参数（对象或数组），返回由结果集构建的对象；部分接口支持回调/映射器以自定义处理过程。
 
-## 先选方法
+## 先选方法 {#choose-a-method-first}
 
 | 你的目标 | 推荐方法 |
 | --- | --- |

@@ -2,6 +2,8 @@
 id: builder
 sidebar_position: 30
 title: Builder API
+description: "dbVisitor — SQL Server / Builder API. Ignore and Update use MERGE, matching the mapped primary-key columns."
+keywords: ["dbVisitor", "Builder API", "SQL Server", "Ignore", "Update", "Write Conflicts", "Pagination"]
 ---
 
 ## Write Conflicts {#conflicts}

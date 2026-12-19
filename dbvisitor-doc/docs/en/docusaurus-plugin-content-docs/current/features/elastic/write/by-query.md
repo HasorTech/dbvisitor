@@ -2,6 +2,8 @@
 id: by-query
 sidebar_position: 2
 title: Update and Delete by Query
+description: "dbVisitor — Elasticsearch / Update and Delete by Query. Bind uid followed by the new name for the update, and uid for the delete."
+keywords: ["dbVisitor", "Update and Delete by Query", "Elasticsearch", "_update_by_query", "_delete_by_query"]
 ---
 
 :::info[Note]

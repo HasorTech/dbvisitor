@@ -2,7 +2,8 @@
 id: gis-handler
 sidebar_position: 6
 title: 8.6 Geospatial Type Handler
-description: Type handlers in dbVisitor for reading/writing OpenGIS geospatial data (WKT/WKB) based on JTS.
+description: "Type handlers in dbVisitor for reading/writing OpenGIS geospatial data (WKT/WKB) based on JTS."
+keywords: ["dbVisitor", "Geospatial Type Handler", "Type Handlers", "JtsGeometryWktAsWkbTypeHandler", "JtsGeometryWkbAsWktTypeHandler", "OpenGIS Standard Formats", "Built-in Handlers"]
 ---
 
 <span id="geospatial-type-handlers" />
@@ -19,13 +20,13 @@ Geospatial type handlers are located in the `net.hasor.dbvisitor.types.handler.g
 </dependency>
 ```
 
-## OpenGIS Standard Formats
+## OpenGIS Standard Formats {#opengis-standard-formats}
 
 The OpenGIS specification defines two geospatial data representation formats:
 - **WKT** (Well-Known Text) — string form, e.g. `POINT (30 10)`
 - **WKB** (Well-Known Binary) — byte array `byte[]` form
 
-## Built-in Handlers
+## Built-in Handlers {#built-in-handlers}
 
 Choose the appropriate handler based on the database storage format and application-level type:
 

@@ -3,14 +3,15 @@ id: types
 slug: /features/mongo/types
 sidebar_position: 80
 title: 类型支持
-description: MongoDB 类型支持
+description: "dbVisitor MongoDB 类型支持。Java/JDBC 类型见 Java/JDBC 类型关系。"
+keywords: ["dbVisitor", "类型支持", "MongoDB", "java.sql.Date", "Timestamp", "类型映射", "向量类型"]
 ---
 
 # 类型支持
 
 下表给出常用 BSON 类型的 Java 属性类型建议。Java/JDBC 类型见 [Java/JDBC 类型关系](../../../guides/types/java-jdbc.md)。
 
-## 类型映射
+## 类型映射 {#type-mappings}
 
 向量字段的用法见[向量类型](#vector-types)。
 
@@ -34,7 +35,7 @@ BSON date 存储时间点，而 `java.sql.Date` 目标只表达日期。需要�
 
 向量字段映射与读写见[向量操作](vectors.md#vector-mapping)。
 
-## 示例：绑定布尔值并按字段读取
+## 示例：绑定布尔值并按字段读取 {#example-bind-a-boolean-and-read-its-field}
 
 ```java
 jdbcTemplate.execute("use test");
@@ -46,7 +47,7 @@ Boolean enabled = jdbcTemplate.queryForObject(
         new Object[] { 1 }, (rs, rowNum) -> rs.getBoolean("enabled"));
 ```
 
-## 使用限制
+## 使用限制 {#limits}
 
 - 默认数值映射不保证 `BigInteger` 和精确小数的无损往返。
 - 第一列是文档元数据；业务字段按字段名、`RowMapper` 或实体读取。

@@ -2,7 +2,8 @@
 id: where_builder
 sidebar_position: 6
 title: 条件构造器
-description: 条件构造器可以用于 query、update、delete 三类操作中，用于生成 WHERE 语句后面的条件部分。
+description: "条件构造器可以用于 query、update、delete 三类操作中，用于生成 WHERE 语句后面的条件部分。"
+keywords: ["dbVisitor", "条件构造器", "构造器 API", "条件参数", "比较与集合条件", "条件样本", "API"]
 ---
 
 # 条件构造器

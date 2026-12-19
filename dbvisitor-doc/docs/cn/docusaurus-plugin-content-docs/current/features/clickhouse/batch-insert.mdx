@@ -3,7 +3,8 @@ id: batch-insert
 sidebar_position: 33
 hide_table_of_contents: true
 title: 批量插入
-description: 通过构造器 API 一次提交多条 ClickHouse 事件。
+description: "通过构造器 API 一次提交多条 ClickHouse 事件。导入多条事件时，先收集记录再统一提交，避免每条事件都调用一次插入。"
+keywords: ["dbVisitor", "批量插入", "ClickHouse", "EventLog", "KeyType.UUID32", "KeyType", "UUID32"]
 ---
 
 # 批量插入

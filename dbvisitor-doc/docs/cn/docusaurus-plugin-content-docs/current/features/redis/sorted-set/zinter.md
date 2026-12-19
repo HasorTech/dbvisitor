@@ -2,6 +2,8 @@
 id: zinter
 sidebar_position: 13
 title: ZINTER
+description: "通过 dbVisitor 执行 Redis ZINTER，读取交集，并汇总成员分数。结果集，ELEMENT 字段，STRING 类型, SCORE 字段，DOUBLE 类型（当使用 WITHSCORES 时）。"
+keywords: ["dbVisitor", "ZINTER", "Redis", "有序集合", "结果集", "JDBC", "WEIGHTS"]
 ---
 
 :::info[说明]
@@ -10,7 +12,7 @@ title: ZINTER
 
 读取交集，并汇总成员分数。
 
-## 语法
+## 语法 {#syntax}
 
 ```text
 ZINTER numkeys key [key ...] [WEIGHTS weight [weight ...]] [AGGREGATE SUM|MIN|MAX] [WITHSCORES]
@@ -20,13 +22,13 @@ ZINTER numkeys key [key ...] [WEIGHTS weight [weight ...]] [AGGREGATE SUM|MIN|MA
 
 `WEIGHTS` 按键顺序指定权重，个数与源键相同；默认权重 1。`AGGREGATE` 选择求和、最小或最大分数，默认 `SUM`。
 
-## 返回结果
+## 返回结果 {#results}
 
 | 返回形式 | 行数 | 内容 |
 | --- | --- | --- |
 | 结果集 | 多行 | ELEMENT 字段，STRING 类型<br/>SCORE 字段，DOUBLE 类型（当使用 WITHSCORES 时） |
 
-## 示例
+## 示例 {#example}
 
 ```text
 ZADD demo:ranking 10 alice 20 bob

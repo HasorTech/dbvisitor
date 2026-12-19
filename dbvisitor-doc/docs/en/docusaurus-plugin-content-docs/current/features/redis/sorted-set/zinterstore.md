@@ -2,6 +2,8 @@
 id: zinterstore
 sidebar_position: 15
 title: ZINTERSTORE
+description: "dbVisitor Redis ZINTERSTORE. Store an intersection with aggregated scores. Update count — Number of elements in the resulting sorted set."
+keywords: ["dbVisitor", "ZINTERSTORE", "Redis", "sorted set", "Update count", "JDBC", "WEIGHTS"]
 ---
 
 :::info[Note]
@@ -10,7 +12,7 @@ Official reference: [ZINTERSTORE](https://redis.io/docs/latest/commands/zinterst
 
 Store an intersection with aggregated scores.
 
-## Syntax
+## Syntax {#syntax}
 
 ```text
 ZINTERSTORE destination numkeys key [key ...] [WEIGHTS weight [weight ...]] [AGGREGATE SUM|MIN|MAX]
@@ -22,13 +24,13 @@ ZINTERSTORE destination numkeys key [key ...] [WEIGHTS weight [weight ...]] [AGG
 
 The result overwrites the destination; an empty result removes it.
 
-## Results
+## Results {#results}
 
 | Return | Rows | Content |
 | --- | --- | --- |
 | Update count | -- | Number of elements in the resulting sorted set. |
 
-## Example
+## Example {#example}
 
 ```text
 ZADD demo:ranking 10 alice 20 bob

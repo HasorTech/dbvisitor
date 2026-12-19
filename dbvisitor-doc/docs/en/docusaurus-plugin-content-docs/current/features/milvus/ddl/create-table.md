@@ -3,15 +3,17 @@ id: create-table
 slug: /features/milvus/sql/collections
 sidebar_position: 4
 title: CREATE TABLE
+description: "dbVisitor — Milvus / CREATE TABLE. Field definitions must precede function definitions. table_name identifies a collection in the connection's current database."
+keywords: ["dbVisitor", "CREATE TABLE", "Milvus", "createCollection", "function_definition", "Create Table (Collection)", "Partition and Clustering Keys"]
 ---
 
 :::info[Note]
 SDK methods: `createCollection`.
 :::
 
-## Create Table (Collection)
+## Create Table (Collection) {#create-table-collection}
 
-### Syntax
+### Syntax {#syntax}
 
 ```text
 CREATE TABLE [IF NOT EXISTS] table_name (
@@ -28,7 +30,7 @@ Field definitions must precede function definitions. See [Data Types and Field C
 
 `table_name` identifies a collection in the connection's current database. `IF NOT EXISTS` skips creation when the collection exists, without validating or changing its schema. It is not schema synchronization or migration. Successful creation or skipping returns JDBC update count `0`. This command neither creates indexes nor loads the collection.
 
-### Example
+### Example {#example}
 
 ```sql
 CREATE TABLE example_vectors (

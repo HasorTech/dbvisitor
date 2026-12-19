@@ -3,14 +3,15 @@ id: about
 sidebar_position: 0
 hide_table_of_contents: true
 title: Oracle
-description: Oracle 在 dbVisitor 中的方言能力、主键回填、IDENTITY、序列和 MERGE 冲突策略。
+description: "Oracle 在 dbVisitor 中的方言能力、主键回填、IDENTITY、序列和 MERGE 冲突策略。"
+keywords: ["dbVisitor", "Oracle", "IDENTITY", "ROWNUM", "API 支持与边界", "快速了解差异", "主键生成"]
 ---
 
 # Oracle
 
 Oracle 可使用 JdbcTemplate、注解/XML Mapper、Lambda、BaseMapper、对象映射和 JDBC 事务。手写 SQL 保留 Oracle 语义；构造器通过 Oracle 方言生成 SQL，但并非每个通用接口都适用。
 
-## API 支持与边界
+## API 支持与边界 {#api-support-and-boundaries}
 
 | 能力 | 使用边界 |
 | --- | --- |
@@ -22,7 +23,7 @@ Oracle 可使用 JdbcTemplate、注解/XML Mapper、Lambda、BaseMapper、对象
 | 事务 | 支持提交与回滚；隔离级别、保存点释放等操作受 Oracle JDBC 限制，不能直接套用所有数据库的事务选项 |
 | 数组、游标和专有类型 | 使用 Oracle JDBC 对应的注册、读取和类型处理方式 |
 
-## 快速了解差异
+## 快速了解差异 {#quick-overview-of-differences}
 
 | 关注点 | Oracle 行为 |
 |--------|------------|
@@ -33,7 +34,7 @@ Oracle 可使用 JdbcTemplate、注解/XML Mapper、Lambda、BaseMapper、对象
 | 存储过程 | 支持 |
 | 序列 | 支持 `seq.NEXTVAL` |
 
-## 主键生成
+## 主键生成 {#key-generation}
 
 Oracle 12c+ 的 `IDENTITY` 列通过 JDBC generated keys 回填。**关键配置**：必须显式指定 `keyColumn`，否则 Oracle JDBC 驱动只返回 `ROWID` 而非业务主键列。
 
@@ -50,7 +51,7 @@ Mapper 文件可以用 `selectKey` 在 INSERT 前获取序列值：
 
 构造器 API 支持 `KeyType.Sequence` + `@KeySeq` 自动获取并赋值，见[主键生成](./generated-keys.mdx)。
 
-## 专题
+## 专题 {#special-topics}
 
 - [编程式 API](/docs/features/oracle/programmatic)：查询、写入、多结果及存储过程与函数差异。
 - [Mapper API](mapper.md)：方法注解、Mapper 读写及执行差异。
@@ -63,6 +64,6 @@ Mapper 文件可以用 `selectKey` 在 INSERT 前获取序列值：
 - [类型支持](./types.md)：Java 值、存储方式及读回边界。
 - [事务支持](./transactions.mdx)：中途失败的影响及事务处理。
 
-## 相关文档
+## 相关文档 {#related-documentation}
 
 通用用法见 [核心 API](../../guides/overview)。

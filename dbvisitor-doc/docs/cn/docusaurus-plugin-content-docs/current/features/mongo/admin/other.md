@@ -2,6 +2,8 @@
 id: other
 sidebar_position: 5
 title: USE 与 SHOW
+description: "dbVisitor MongoDB USE 与 SHOW。use <database>: 切换当前数据库。"
+keywords: ["dbVisitor", "USE 与 SHOW", "MongoDB", "Java", "dbVisitor 开发文档"]
 ---
 
 

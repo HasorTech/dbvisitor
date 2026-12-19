@@ -2,6 +2,8 @@
 id: update
 sidebar_position: 2
 title: 更新与替换
+description: "dbVisitor MongoDB 更新与替换。updateOne 修改一条匹配文档，updateMany 修改全部匹配文档；$set、$inc 由数据库执行。"
+keywords: ["dbVisitor", "更新与替换", "MongoDB", "updateOne", "updateMany", "replaceOne"]
 ---
 
 :::info[说明]

@@ -2,6 +2,8 @@
 id: results
 sidebar_position: 9
 title: 9. 结果接收
+description: "比较各数据源通过 dbVisitor 的编程式 API、Mapper、构造器及 XML 文件接收结果的能力，检查逐行映射、行回调和整组结果提取的支持情况。"
+keywords: ["dbVisitor", "RowMapper", "RowCallbackHandler", "ResultSetExtractor", "Mapper", "结果映射", "行回调"]
 hide_table_of_contents: true
 ---
 

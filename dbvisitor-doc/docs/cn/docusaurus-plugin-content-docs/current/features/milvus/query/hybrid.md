@@ -3,13 +3,15 @@ id: hybrid
 slug: /features/milvus/sql/hybrid
 sidebar_position: 3
 title: HYBRID
+description: "dbVisitor Milvus HYBRID。至少提供两路候选检索，reranker 必填。普通融合检索还必须指定外层 LIMIT；启用分组时改为必填 group_limit。"
+keywords: ["dbVisitor", "HYBRID", "Milvus", "hybridSearch", "round_decimal", "ResultSet", "SQL"]
 ---
 
 :::info[说明]
 对应 SDK 方法：`hybridSearch`。
 :::
 
-## 语法
+## 语法 {#syntax}
 
 ```text
 SELECT { * | field_name [, ...] }

@@ -3,6 +3,8 @@ id: jdbc
 slug: /features/redis/programmatic
 sidebar_position: 10
 title: 编程式 API
+description: "dbVisitor Redis 编程式 API。executeUpdate 执行 SET、HSET、DEL 等命令。"
+keywords: ["dbVisitor", "编程式 API", "Redis", "executeUpdate", "HSET", "更新", "查询"]
 ---
 
 ## 更新 {#updates}

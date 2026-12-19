@@ -2,7 +2,8 @@
 id: annotation
 sidebar_position: 1
 title: 10.1 Annotation-Based Transactions
-description: Declare transaction boundaries on methods or classes with @Transactional.
+description: "Declare transaction boundaries on methods or classes with @Transactional. This is the usual approach in the Service layer."
+keywords: ["dbVisitor", "Annotation-Based Transactions", "rollBack", "TransactionHelper.support", "Suitable For", "Not Suitable For", "Basic Usage"]
 ---
 
 <span id="annotation-based-transactions" />
@@ -11,19 +12,19 @@ description: Declare transaction boundaries on methods or classes with @Transact
 
 Annotation-based transactions place boundaries on methods or classes, removing manual `begin`, `commit`, and `rollBack` calls from business code. This is the usual approach in the Service layer.
 
-## Suitable For
+## Suitable For {#suitable-for}
 
 - A business method naturally defines a transaction boundary.
 - Automatic rollback on exceptions and commit on normal return are desired.
 - The project uses Spring, Solon, Guice, or Hasor, or can create proxies with `TransactionHelper.support()`.
 
-## Not Suitable For
+## Not Suitable For {#not-suitable-for}
 
 - Methods are not invoked through a proxy.
 - One method must start multiple transactions according to runtime conditions.
 - You need manual control over the commit or rollback order of transaction statuses.
 
-## Basic Usage
+## Basic Usage {#basic-usage}
 
 ```java title='OrderService.java'
 import net.hasor.dbvisitor.jdbc.JdbcTemplate;
@@ -54,11 +55,11 @@ Behavior:
 - When `createOrder` returns normally, both inserts commit together.
 - If either SQL statement throws, the transaction is marked for rollback and neither insert commits.
 
-## Enable Annotation-Based Transactions
+## Enable Annotation-Based Transactions {#enable-annotation-based-transactions}
 
 `@Transactional` is only a marker; an interceptor or proxy must handle the invocation for it to take effect.
 
-### Plain Java Programs
+### Plain Java Programs {#plain-java-programs}
 
 ```java title='Create a proxy with TransactionHelper.support'
 import javax.sql.DataSource;
@@ -82,13 +83,13 @@ Do not expect `this.createOrder(...)` within the class to trigger a transaction;
 
 This page uses dbVisitor's own `@Transactional`. When using Spring annotations and transaction managers, follow Spring's rollback rules; do not mix the two annotation systems.
 
-### Framework Projects
+### Framework Projects {#framework-projects}
 
 - Spring projects can use Spring transaction management; [Spring integration](../yourproject/with_spring#tran)。
 - Solon projects can enable transactions through the integration; [Solon integration](../yourproject/with_solon#tran)。
 - Guice and Hasor projects can inject dbVisitor transaction objects; [Guice integration](../yourproject/with_guice#inject), [Hasor integration](../yourproject/with_hasor#inject)。
 
-## Specify Propagation and Isolation
+## Specify Propagation and Isolation {#specify-propagation-and-isolation}
 
 ```java title='Start an independent transaction with READ_COMMITTED isolation'
 import net.hasor.dbvisitor.transaction.Isolation;
@@ -109,7 +110,7 @@ public void writeAuditLog(long orderId, String action) throws java.sql.SQLExcept
 
 When invoked within an outer transaction, this method suspends it and starts an independent transaction on a new connection. This suits audit logs or operation records that should commit independently even if the outer transaction fails.
 
-## Control Rollback Rules
+## Control Rollback Rules {#control-rollback-rules}
 
 By default, exceptions from business methods trigger rollback. Use `noRollbackFor` or `noRollbackForClassName` to exclude specific exceptions:
 
@@ -129,7 +130,7 @@ public void reserveStock(long skuId, int quantity) throws java.sql.SQLException 
 
 `IllegalArgumentException` still propagates, but this exception does not mark the transaction for rollback.
 
-## Annotation Attributes
+## Annotation Attributes {#annotation-attributes}
 
 | Attribute | Type | Default | Description |
 |---|---|---|---|
@@ -139,7 +140,7 @@ public void reserveStock(long skuId, int quantity) throws java.sql.SQLException 
 | `noRollbackFor` | `Class<? extends Throwable>[]` | `{}` | Exception types that do not trigger rollback |
 | `noRollbackForClassName` | `String[]` | `{}` | Fully qualified exception names that do not trigger rollback |
 
-## Further Reading
+## Further Reading {#further-reading}
 
 - [Propagation](./propagation): Choose between `REQUIRED`, `REQUIRES_NEW`, and `NESTED`.
 - [Isolation](./isolation): Decide when to set an explicit isolation level.

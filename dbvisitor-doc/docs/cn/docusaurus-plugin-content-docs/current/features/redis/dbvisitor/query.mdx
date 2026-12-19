@@ -3,6 +3,8 @@ id: query
 slug: /features/redis/query
 sidebar_position: 31
 title: 查询操作
+description: "dbVisitor Redis 查询操作。Redis 命令与 SQL 使用同一套执行 API，直接传入 GET、HGETALL 等命令即可。"
+keywords: ["dbVisitor", "查询操作", "Redis", "HGETALL", "FIELD", "执行查询命令", "通过 Mapper 查询"]
 ---
 
 import Tabs from '@theme/Tabs';
@@ -62,7 +64,7 @@ NameMapper mapper = session.createMapper(NameMapper.class);
 String name = mapper.load("user:1001:name");
 ```
 
-## 将 Hash 读取为 Map
+## 将 Hash 读取为 Map {#read-a-hash-as-a-map}
 
 ```java
 Map<String, String> fields = jdbc.queryForPairs(

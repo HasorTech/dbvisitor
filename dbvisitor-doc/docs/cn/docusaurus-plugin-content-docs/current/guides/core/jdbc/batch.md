@@ -2,7 +2,8 @@
 id: batch
 sidebar_position: 4
 title: 批量化
-description: 了解使用 JdbcTemplate 的批量操作。
+description: "了解使用 JdbcTemplate 的批量操作。JdbcTemplate 的 executeBatch 方法，将一批命令提交到数据库执行，如果所有命令都成功执行，则返回更新计数的数组。"
+keywords: ["dbVisitor", "批量化", "编程式 API", "用法", "返回值", "JdbcTemplate", "executeBatch"]
 ---
 
 # 批量化
@@ -10,7 +11,7 @@ description: 了解使用 JdbcTemplate 的批量操作。
 **JdbcTemplate** 的 **executeBatch** 方法，将一批命令提交到数据库执行，如果所有命令都成功执行，则返回更新计数的数组。
 数组元素按照命令的顺序进行排序，命令的顺序根据它们执行时 SQL 顺序或者参数顺序排序。
 
-## 用法
+## 用法 {#usage}
 
 批量执行 SQL 命令适用于不需要参数的语句，它们将会通过 **Statement** 接口来执行。比如：下面这个批量 INSERT。
 
@@ -71,7 +72,7 @@ int[] result = jdbc.executeBatch(sql, setter);
 - 想要了解更多参数传递内容请到 **[参数传递](../../args/about)** 页面查看。
 :::
 
-## 返回值
+## 返回值 {#return-values}
 
 返回值会有如下几种种情况：
 - **大于** 或 **等于0** 的数字，表示命令已成功处理，是一个更新计数，给出执行命令时影响数据库中的行数。

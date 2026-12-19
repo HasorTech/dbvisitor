@@ -2,6 +2,8 @@
 id: insert
 sidebar_position: 1
 title: 插入文档
+description: "dbVisitor MongoDB 插入文档。insert 接受单个文档或文档数组。未提供 _id 时生成 ID；回填用法见主键生成。"
+keywords: ["dbVisitor", "插入文档", "MongoDB", "insertOne", "insertMany", "JDBC"]
 ---
 
 :::info[说明]

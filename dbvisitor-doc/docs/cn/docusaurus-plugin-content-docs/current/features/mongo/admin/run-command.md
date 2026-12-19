@@ -2,6 +2,8 @@
 id: run-command
 sidebar_position: 6
 title: 数据库原生命令
+description: "dbVisitor MongoDB 数据库原生命令。runCommand 将文档参数交给 SDK runCommand，返回一次命令响应。"
+keywords: ["dbVisitor", "数据库原生命令", "MongoDB", "runCommand", "org.bson.Document", "SDK", "getMore"]
 ---
 
 `runCommand` 将文档参数交给 SDK `runCommand`，返回一次命令响应。

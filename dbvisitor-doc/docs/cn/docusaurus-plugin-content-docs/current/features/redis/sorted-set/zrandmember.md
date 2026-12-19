@@ -2,6 +2,8 @@
 id: zrandmember
 sidebar_position: 19
 title: ZRANDMEMBER
+description: "通过 dbVisitor 执行 Redis ZRANDMEMBER，随机读取成员，可同时返回分数。语法为 ZRANDMEMBER key [count [WITHSCORES]]。"
+keywords: ["dbVisitor", "ZRANDMEMBER", "Redis", "有序集合", "结果集", "JDBC", "WITHSCORES"]
 ---
 
 :::info[说明]
@@ -10,7 +12,7 @@ title: ZRANDMEMBER
 
 随机读取成员，可同时返回分数。
 
-## 语法
+## 语法 {#syntax}
 
 ```text
 ZRANDMEMBER key [count [WITHSCORES]]
@@ -18,13 +20,13 @@ ZRANDMEMBER key [count [WITHSCORES]]
 
 省略 `count` 时随机读取一个成员；正数去重，负数允许重复。`WITHSCORES` 必须跟在 `count` 后面。
 
-## 返回结果
+## 返回结果 {#results}
 
 | 返回形式 | 行数 | 内容 |
 | --- | --- | --- |
 | 结果集 | 多行 | ELEMENT 字段，STRING 类型<br/>SCORE 字段，DOUBLE 类型（当使用 WITHSCORES 时） |
 
-## 示例
+## 示例 {#example}
 
 ```text
 ZADD demo:ranking 10 alice 20 bob

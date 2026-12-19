@@ -2,6 +2,8 @@
 id: aliases
 sidebar_position: 6
 title: SHOW ALIASES / ALIAS
+description: "dbVisitor — Milvus / SHOW ALIASES / ALIAS. SHOW ALIASES lists aliases for the specified collection, returning ALIAS and TABLE (VARCHAR) per row."
+keywords: ["dbVisitor", "SHOW ALIASES / ALIAS", "Milvus", "listAliases", "describeAlias", "ALIASES", "ALIAS"]
 ---
 
 :::info[Note]

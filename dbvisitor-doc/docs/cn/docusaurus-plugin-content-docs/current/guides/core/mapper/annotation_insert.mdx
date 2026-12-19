@@ -2,13 +2,14 @@
 id: annotation_insert
 sidebar_position: 4
 title: "@Insert"
-description: Insert 注解用来标记在接口方法上，执行 INSERT 语句，支持自增主键回填。
+description: "Insert 注解用来标记在接口方法上，执行 INSERT 语句，支持自增主键回填。新增数据后经常需要把数据库生成的主键回填到参数对象中。"
+keywords: ["dbVisitor", "@Insert", "Mapper API", "Prepared", "Statement", "属性清单", "自增主键回填"]
 ---
 
 import TagRed from '@site/src/components/tags/TagRed';
 import TagGray from '@site/src/components/tags/TagGray';
 
-<span id="insert-注解" />
+<span id="insert-annotation" />
 
 # @Insert
 
@@ -30,7 +31,7 @@ public interface UserMapper {
 }
 ```
 
-## 属性清单
+## 属性清单 {#properties}
 
 | 属性名 | 描述 |
 |---|---|

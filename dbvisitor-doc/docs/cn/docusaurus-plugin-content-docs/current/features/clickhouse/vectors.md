@@ -2,6 +2,8 @@
 id: vectors
 sidebar_position: 50
 title: 向量操作
+description: "dbVisitor ClickHouse 向量操作。向量保存为 Array(Float32)，实体使用 List<Float> 并配置 ChVectorTypeHandler，配置见向量类型处理器。"
+keywords: ["dbVisitor", "向量操作", "ClickHouse", "ChVectorTypeHandler", "orderByL2", "向量类型映射", "KNN 近邻排序"]
 ---
 
 ## 向量类型映射 {#vector-mapping}

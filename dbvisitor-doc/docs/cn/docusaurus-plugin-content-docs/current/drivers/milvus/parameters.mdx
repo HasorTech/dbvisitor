@@ -2,6 +2,8 @@
 id: parameters
 sidebar_position: 4
 title: 参数绑定
+description: "dbVisitor Milvus JDBC 参数绑定。使用 PreparedStatement 为 ? 绑定值，参数序号从 1 开始。"
+keywords: ["dbVisitor", "参数绑定", "Milvus JDBC", "PreparedStatement", "setBoolean", "标量参数", "向量与数组参数"]
 ---
 
 使用 `PreparedStatement` 为 `?` 绑定值，参数序号从 1 开始。表名和字段名直接写在命令中。
@@ -38,7 +40,7 @@ title: 参数绑定
 FLOAT16_VECTOR、BFLOAT16_VECTOR 的 `byte[]` 是小端编码数据，每维占两个字节，不是逐维数值。传入 `float[]` 时由驱动完成编码。`ByteBuffer` 只读取 position 到 limit 之间的数据，不改变其位置。
 :::
 
-## 绑定示例
+## 绑定示例 {#binding-example}
 
 以下片段使用已打开的 `conn`，假定 `items` 已有 `id INT64`、`tags ARRAY<VARCHAR(30)>(8)` 和 `embedding FLOAT_VECTOR(2)` 字段。
 

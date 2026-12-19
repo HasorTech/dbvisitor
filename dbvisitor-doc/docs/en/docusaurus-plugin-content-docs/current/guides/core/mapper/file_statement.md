@@ -2,26 +2,27 @@
 id: file_statement
 sidebar_position: 12
 title: Call File Mapper
-description: Call SQL in XML files from Mapper API, suitable for long SQL, complex dynamic SQL, and centrally maintained statements.
+description: "Call SQL in XML files from Mapper API, suitable for long SQL, complex dynamic SQL, and centrally maintained statements."
+keywords: ["dbVisitor", "Call File Mapper", "Mapper API", "@RefMapper", "Page", "Suitable For", "Not Suitable For"]
 ---
 
 # Call File Mapper
 
 File Mapper keeps SQL in XML files for maintenance. Mapper API maps interface methods or statement IDs to those SQL statements.
 
-## Suitable For
+## Suitable For {#suitable-for}
 
 - SQL is long and hard to read inside annotations.
 - You need to reuse [rules](../../rules/about), dynamic SQL tags, resultMap, or entity mappings.
 - SQL should be centrally maintained in dedicated files, with interfaces keeping only method signatures.
 
-## Not Suitable For
+## Not Suitable For {#not-suitable-for}
 
 - Short SQL – use [method annotations](./about#method-annotations) for clarity.
 - Simple single-table CRUD – prefer [BaseMapper](./about#base-mapper).
 - Conditions composed in code – prefer [Builder API](./lambda_builder).
 
-## Interface Call (Recommended)
+## Interface Call (Recommended) {#interface-call-recommended}
 
 Use `@RefMapper` to bind an interface to an XML file. The XML `namespace` should be the fully qualified interface name, and the statement `id` should match the interface method name.
 
@@ -56,7 +57,7 @@ List<User> users = mapper.listUsers("alice");
 How to obtain a Session depends on your project architecture. See [Framework Integration](../../yourproject/buildtools#integration).
 :::
 
-## Direct Statement Call
+## Direct Statement Call {#direct-statement-call}
 
 If you don't have an interface method, you can also call XML SQL directly via statement ID. The statement ID is typically `namespace + "." + id`.
 
@@ -108,7 +109,7 @@ PageResult<User> users = session.pageStatement(
 
 `PageResult` contains the original pagination info, total record count, and total page count.
 
-## Further Reading
+## Further Reading {#further-reading}
 
 - [Mapper File](../file/about) — XML document structure, tags, dynamic SQL, mapping configuration.
 - [Statement Tags](../file/statements) — `<select>`, `<insert>`, `<update>`, `<delete>` and other tags.

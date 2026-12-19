@@ -2,6 +2,8 @@
 id: results
 sidebar_position: 3
 title: 写入结果
+description: "dbVisitor Elasticsearch 写入结果。写入成功与搜索立即可见是两件事。显式设置 refresh 后，单文档操作按 result 计算，按条件操作读取 updated/deleted。"
+keywords: ["dbVisitor", "写入结果", "Elasticsearch", "wait_for", "Statement.SUCCESS_NO_INFO", "indexRefresh"]
 ---
 
 写入成功与搜索立即可见是两件事。

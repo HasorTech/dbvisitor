@@ -3,6 +3,8 @@ id: builder
 slug: /features/redis/builder
 sidebar_position: 30
 title: Builder API
+description: "dbVisitor — Redis / Builder API. The Redis adapter has no builder dialect. This is a boundary of the Builder API, not of Redis command execution through dbVisitor."
+keywords: ["dbVisitor", "Builder API", "Redis", "SCAN", "Support Scope", "Choosing an API", "API"]
 ---
 
 ## Support Scope {#support}

@@ -2,6 +2,8 @@
 id: results
 sidebar_position: 3
 title: Write Results
+description: "dbVisitor — Elasticsearch / Write Results. Write success and immediate search visibility are separate concerns."
+keywords: ["dbVisitor", "Write Results", "Elasticsearch", "wait_for", "Statement.SUCCESS_NO_INFO", "indexRefresh"]
 ---
 
 Write success and immediate search visibility are separate concerns.

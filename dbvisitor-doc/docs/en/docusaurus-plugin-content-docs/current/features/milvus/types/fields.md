@@ -3,6 +3,8 @@ id: fields
 slug: /features/milvus/sql/types
 sidebar_position: 1
 title: Scalar Types
+description: "Compare Milvus scalar field types in dbVisitor. Use INT64 or VARCHAR(n) for a primary key and specify a length for variable-length strings."
+keywords: ["dbVisitor", "Scalar Types", "Milvus", "INT64", "VARCHAR", "BOOL", "INT8"]
 ---
 
 | Field type | Description |

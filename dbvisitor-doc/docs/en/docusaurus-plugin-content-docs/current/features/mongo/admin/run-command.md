@@ -2,6 +2,8 @@
 id: run-command
 sidebar_position: 6
 title: Database Commands
+description: "dbVisitor — MongoDB / Database Commands. runCommand passes a document argument to SDK runCommand and returns one command response."
+keywords: ["dbVisitor", "Database Commands", "MongoDB", "runCommand", "org.bson.Document", "SDK", "getMore"]
 ---
 
 `runCommand` passes a document argument to SDK `runCommand` and returns one command response.

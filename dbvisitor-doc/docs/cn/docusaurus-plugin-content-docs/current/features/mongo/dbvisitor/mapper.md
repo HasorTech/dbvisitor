@@ -3,6 +3,8 @@ id: mapper
 slug: /features/mongo/mapper
 sidebar_position: 20
 title: Mapper API
+description: "dbVisitor MongoDB Mapper API。查询和写入示例见查询操作与数据写入。查询不存在的集合返回空结果，不会产生“表不存在”异常。"
+keywords: ["dbVisitor", "Mapper API", "MongoDB", "_id", "FORWARD_ONLY", "方法注解", "主键策略"]
 ---
 
 ## 方法注解 {#annotations}

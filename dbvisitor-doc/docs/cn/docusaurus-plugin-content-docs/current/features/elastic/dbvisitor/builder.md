@@ -3,6 +3,8 @@ id: builder
 slug: /features/elastic/builder
 sidebar_position: 30
 title: 构造器 API
+description: "dbVisitor Elasticsearch 构造器 API。构造器生成 Elasticsearch Query DSL。"
+keywords: ["dbVisitor", "构造器 API", "Elasticsearch", "applySelect", "search_after", "查询操作", "分页查询"]
 ---
 
 ## 查询操作 {#queries}

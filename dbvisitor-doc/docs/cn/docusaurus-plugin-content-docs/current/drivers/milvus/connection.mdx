@@ -2,11 +2,13 @@
 id: connection
 sidebar_position: 2
 title: 建立连接
+description: "dbVisitor Milvus JDBC 建立连接。将地址替换为实际数据库地址；启用认证时，取消认证配置的注释，并从应用配置中提供自己的凭据，不要将真实密码写入源码。"
+keywords: ["dbVisitor", "建立连接", "Milvus JDBC", "Properties", "CustomMilvus", "配置连接参数", "用户名与密码"]
 ---
 
-<span id="1-版本与依赖" />
+<span id="1-versions-and-dependencies" />
 
-<span id="jdbc-连接" />
+<span id="jdbc-connection" />
 
 使用 `DriverManager.getConnection(...)` 建立 JDBC 连接：
 
@@ -27,7 +29,7 @@ try (java.sql.Connection connection = java.sql.DriverManager.getConnection(url, 
 
 每个连接使用一个服务地址，默认端口 `19530`；SDK 和 Import REST 共用该地址。`/default` 路径指定数据库。安全连接方式见[TLS 与证书](#tls)和[Zilliz Cloud 连接](#cloud)，不能将明文连接配置直接用于 TLS 端点。
 
-## 配置连接参数
+## 配置连接参数 {#configure-connection-parameters}
 
 参数可通过 `properties.setProperty("参数名", "参数值")` 配置，也可放在 URL 的 `?name=value&other=value` 部分；已有查询参数时用 `&` 追加。同名参数以 URL 为准，覆盖 `Properties`。URL 解析不会执行百分号解码；密码、token 以及包含 `&` 的值应放在 `Properties` 中，并避免记录到日志。
 
@@ -35,7 +37,7 @@ try (java.sql.Connection connection = java.sql.DriverManager.getConnection(url, 
 
 连接建立后，见[执行命令](execution.mdx)和[读取结果](results.md)。
 
-## 用户名与密码 {#用户名与密码认证}
+## 用户名与密码 {#username-and-password-authentication}
 
 ```java
 Properties props = new Properties();
@@ -116,6 +118,6 @@ public class MyMilvusFactory implements net.hasor.dbvisitor.adapter.milvus.Custo
 
 Import REST 使用 JDBC 地址和认证/TLS 属性，不读取自定义 SDK 客户端的内部配置；自定义工厂也应同步配置这些属性。Cloud 标准连接使用集群端点，不要求公开管理端口。
 
-## 连接池
+## 连接池 {#connection-pools}
 
 使用 HikariCP 时，需显式设置 `connectionTestQuery`，因为当前公共驱动未实现 `Connection.isValid()`。6.8.1 起使用 `PING` 探测服务端，旧版使用 `SHOW TABLES`。`SELECT 1` 只在本地返回常量，不用于检测服务端连接。保持自动提交模式，不配置事务隔离级别。连接 URL、认证和 TLS 仍按普通 JDBC 连接配置，应用结束时关闭连接池。

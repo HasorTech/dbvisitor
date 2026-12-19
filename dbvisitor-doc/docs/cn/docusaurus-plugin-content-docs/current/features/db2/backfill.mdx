@@ -2,14 +2,15 @@
 id: backfill
 sidebar_position: 63
 title: 数据回填
-description: 使用 FINAL TABLE / OLD TABLE 读取插入、更新和删除时的字段值。
+description: "dbVisitor DB2 数据回填。使用 FINAL TABLE / OLD TABLE 读取插入、更新和删除时的字段值。"
+keywords: ["dbVisitor", "数据回填", "DB2", "create_time", "createTime", "准备表", "插入后获取默认时间"]
 ---
 
 # 数据回填
 
 需要获取新增记录的默认时间、更新后的年龄或删除前的名字时，可以使用 `FINAL TABLE / OLD TABLE`。写入语句直接返回这些值，不需要再执行一次 SELECT。
 
-## 准备表
+## 准备表 {#prepare-the-table}
 
 ```sql
 CREATE TABLE user_info (
@@ -20,7 +21,7 @@ CREATE TABLE user_info (
 );
 ```
 
-## 插入后获取默认时间
+## 插入后获取默认时间 {#return-the-inserted-timestamp}
 
 ```java
 Map<String, Object> saved = jdbcTemplate.queryForMap(
@@ -34,7 +35,7 @@ Map<String, Object> saved = jdbcTemplate.queryForMap(
 
 结果包含 `id` 和数据库生成的 `create_time`。这里使用查询方法，是因为写入语句同时返回了字段。
 
-### 写回实体属性
+### 写回实体属性 {#assign-values-to-an-entity}
 
 使用 Mapper 文件时，可以将返回列直接写回参数对象的 `id` 和 `createTime` 属性：
 
@@ -52,7 +53,7 @@ Map<String, Object> saved = jdbcTemplate.queryForMap(
 
 对象需有 `Long id`、`Timestamp createTime` 属性及 getter/setter。`keyProperty` 指定接收属性，不要求这些属性都是主键。
 
-## 更新后获取字段
+## 更新后获取字段 {#return-updated-values}
 
 修改指定记录并获取新的年龄。使用 `queryForList`，未匹配 ID 时返回空列表：
 
@@ -66,7 +67,7 @@ List<Map<String, Object>> changed = jdbcTemplate.queryForList(
         new Object[] { 19, 1001L });
 ```
 
-## 删除时获取字段
+## 删除时获取字段 {#return-deleted-values}
 
 ```java
 List<Map<String, Object>> deleted = jdbcTemplate.queryForList(

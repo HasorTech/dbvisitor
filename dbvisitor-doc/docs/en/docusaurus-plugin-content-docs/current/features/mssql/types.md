@@ -2,14 +2,15 @@
 id: types
 sidebar_position: 80
 title: Type Support
-description: SQL Server type support
+description: "dbVisitor — SQL Server / Type Support. The table recommends Java property types for common columns."
+keywords: ["dbVisitor", "Type Support", "SQL Server", "TINYINT", "SMALLINT", "Type Mappings", "Limits"]
 ---
 
 # Type Support
 
 The table recommends Java property types for common columns. Use wrapper types for nullable fields. See [Java/JDBC types](../../guides/types/java-jdbc.md) and [enum mapping](../../guides/types/enum-handler.md).
 
-## Type Mappings
+## Type Mappings {#type-mappings}
 
 | Database field type | Java type | Description |
 | --- | --- | --- |
@@ -33,7 +34,7 @@ The table recommends Java property types for common columns. Use wrapper types f
 | NVARCHAR(2000) | Map / List / Bean | When storing JSON text, see [JSON Field Mapping](../../guides/core/mapping/json-field.md). |
 | NVARCHAR(MAX) | Map / List / Bean | When storing JSON text, see [JSON Field Mapping](../../guides/core/mapping/json-field.md). |
 
-## Limits
+## Limits {#limits}
 
 - SQL Server `TINYINT` is unsigned; use `SMALLINT` for negative values.
 

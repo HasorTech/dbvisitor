@@ -3,7 +3,8 @@ id: about
 sidebar_position: 0
 hide_table_of_contents: true
 title: H2
-description: H2 usage with dbVisitor.
+description: "dbVisitor — H2. Use JdbcTemplate, method annotations, Mapper files, or the Builder API with H2. For an in-memory database, use jdbc:h2:mem:demo;DB_CLOSE_DELAY=-1."
+keywords: ["dbVisitor", "H2", "JdbcTemplate", "API", "JVM"]
 ---
 
 # H2

@@ -2,7 +2,8 @@
 id: batch
 sidebar_position: 4
 title: Batches
-description: Learn how to run batch statements with JdbcTemplate.
+description: "Learn how to run batch statements with JdbcTemplate. The executeBatch method of JdbcTemplate submits a batch of commands to the database for execution."
+keywords: ["dbVisitor", "Batches", "Programmatic API", "Statement", "java.sql.Statement.SUCCESS_NO_INFO", "Return Values", "executeBatch"]
 ---
 
 # Batches
@@ -10,7 +11,7 @@ description: Learn how to run batch statements with JdbcTemplate.
 The **executeBatch** method of **JdbcTemplate** submits a batch of commands to the database for execution. If all commands execute successfully, it returns an array of update counts.
 The array elements are sorted in command order, following the SQL execution order or argument order.
 
-## Usage
+## Usage {#usage}
 
 Batch execution with no arguments runs via `Statement`. Example bulk INSERT:
 
@@ -71,7 +72,7 @@ int[] result = jdbc.executeBatch(sql, setter);
 - See **[Arguments](../../args/about)** for more options.
 :::
 
-## Return Values
+## Return Values {#return-values}
 
 Possible outcomes:
 - **>= 0**: command succeeded and the number indicates affected rows.

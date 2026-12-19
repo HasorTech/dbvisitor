@@ -2,14 +2,15 @@
 id: about
 sidebar_position: 1
 title: 5.3 构造器 API
-description: 通过编程方式生成 SQL，屏蔽数据库方言差异，支持实体模式和 Map 查询模式。
+description: "通过编程方式生成 SQL，屏蔽数据库方言差异，支持实体模式和 Map 查询模式。LambdaTemplate 是 dbVisitor 的构造器 API 核心类，通过编程方式构建 SQL 语句，自动处理数据库方言差异。"
+keywords: ["dbVisitor", "构造器 API", "核心 API", "LambdaTemplate", "allowEmptyWhere", "先选模式", "原理"]
 ---
 
 # 5.3 构造器 API
 
 `LambdaTemplate` 是 dbVisitor 的构造器 API 核心类，通过编程方式构建 SQL 语句，**自动处理数据库方言差异**。
 
-## 先选模式
+## 先选模式 {#choose-a-mode-first}
 
 | 模式 | 是否需要对象映射 | 适合场景 |
 | --- | --- | --- |

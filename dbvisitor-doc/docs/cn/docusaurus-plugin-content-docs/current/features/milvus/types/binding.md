@@ -2,9 +2,11 @@
 id: binding
 sidebar_position: 5
 title: JSON、ARRAY 与向量绑定
+description: "dbVisitor Milvus JSON、ARRAY 与向量绑定。Java 输入类型与绑定示例见参数绑定。"
+keywords: ["dbVisitor", "JSON、ARRAY 与向量绑定", "Milvus", "类型绑定与 schema", "ByteBuffer", "FP16", "BF16"]
 ---
 
-## 类型绑定与 schema
+## 类型绑定与 schema {#type-binding-and-schema}
 
 Java 输入类型与绑定示例见[参数绑定](../../../drivers/milvus/parameters.mdx#typed-values)。Binary 使用 byte[]/ByteBuffer/字节 List；FP16/BF16 数值输入经官方 Float16Utils 编码，byte[]/ByteBuffer 是小端原始编码；Sparse 使用非空 Map&lt;Number,Number>，索引为 [0,4294967295) 内的整数，权重有限。ByteBuffer 只消费 remaining，不改变其位置。同一个 byte[] 的含义由目标字段 schema 决定：FloatVector 按有符号数值逐元素转换，Binary/FP16/BF16 按打包编码解释，Int8Vector 则是一维一个有符号字节。
 

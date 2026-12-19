@@ -2,7 +2,8 @@
 id: for_extractor
 sidebar_position: 4
 title: 9.4 ResultSetExtractor
-description: 使用 ResultSetExtractor 接口，自定义 ResultSet 结果集的处理。
+description: "使用 ResultSetExtractor 接口，自定义 ResultSet 结果集的处理。ResultSetExtractor 接口提供对 ResultSet 的完全控制，适用于需要自定义遍历逻辑的场景（如转换为 Map、聚合统计等）。"
+keywords: ["dbVisitor", "ResultSetExtractor", "结果接收", "ResultSet", "内置实现", "RowMapper"]
 ---
 
 <span id="resultsetextractor" />
@@ -31,7 +32,7 @@ public class UserResultSetExtractor implements ResultSetExtractor<Map<Integer, S
 }
 ```
 
-## 如何使用
+## 如何使用 {#how-to-use}
 
 ```java title='例：编程式 API'
 // 使用 query() 方法，返回值由 Extractor 泛型决定

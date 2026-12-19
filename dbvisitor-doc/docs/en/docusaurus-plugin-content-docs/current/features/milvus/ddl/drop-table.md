@@ -2,13 +2,15 @@
 id: drop-table
 sidebar_position: 6
 title: DROP TABLE
+description: "dbVisitor — Milvus / DROP TABLE. Object names are SQL identifiers, not value parameters. A successful operation returns update count 0."
+keywords: ["dbVisitor", "DROP TABLE", "Milvus", "dropCollection", "SQL"]
 ---
 
 :::info[Note]
 SDK methods: `dropCollection`.
 :::
 
-## Drop Table
+## Drop Table {#drop-table}
 
 ```text
 DROP TABLE [IF EXISTS] table_name;

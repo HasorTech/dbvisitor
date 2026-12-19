@@ -3,6 +3,8 @@ id: jdbc
 slug: /features/db2/programmatic
 sidebar_position: 10
 title: 编程式 API
+description: "dbVisitor DB2 编程式 API。call 可以收集存储过程通过 WITH RETURN TO CLIENT 游标返回的结果集。"
+keywords: ["dbVisitor", "编程式 API", "DB2", "multipleExecute", "多结果", "存储过程与函数", "CLIENT"]
 ---
 
 ## 多结果 {#multiple-results}

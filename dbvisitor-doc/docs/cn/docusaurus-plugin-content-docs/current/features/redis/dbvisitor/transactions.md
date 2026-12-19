@@ -3,6 +3,8 @@ id: transactions
 slug: /features/redis/transactions
 sidebar_position: 100
 title: 事务支持
+description: "dbVisitor Redis 事务支持。JDBC Redis 没有提供 JDBC 事务提交与回滚。"
+keywords: ["dbVisitor", "事务支持", "Redis", "SUPPORTS", "NEVER", "注解式事务", "模板事务"]
 ---
 
 JDBC Redis 没有提供 JDBC 事务提交与回滚。可以使用框架的非事务调用方式，但不能把事务管理器配置视为多条命令的回滚保障。

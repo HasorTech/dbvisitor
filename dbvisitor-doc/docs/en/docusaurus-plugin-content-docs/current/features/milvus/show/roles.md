@@ -2,6 +2,8 @@
 id: roles
 sidebar_position: 21
 title: SHOW ROLES / ROLE
+description: "dbVisitor — Milvus / SHOW ROLES / ROLE. SHOW ROLE calls SDK describeRole and returns one row with VARCHAR columns ROLE, DESCRIPTION, and GRANTS."
+keywords: ["dbVisitor", "SHOW ROLES / ROLE", "Milvus", "listRoles", "describeRole", "ROLE", "SDK"]
 ---
 
 :::info[Note]

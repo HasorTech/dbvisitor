@@ -2,6 +2,8 @@
 id: connection
 sidebar_position: 2
 title: Connect to the Database
+description: "dbVisitor — MongoDB JDBC / Connect to the Database. Replace the endpoint with your database address."
+keywords: ["dbVisitor", "Connect to the Database", "MongoDB JDBC", "Properties", "customMongo", "Configure Connection Parameters", "Username and Password"]
 ---
 
 <span id="dependencies-and-versions" />
@@ -27,7 +29,7 @@ try (java.sql.Connection connection = java.sql.DriverManager.getConnection(url, 
 
 The `/testdb` path selects the database and is also used as the default authentication database; match it to the account. For multiple hosts, use `jdbc:dbvisitor:mongo://host1:27017;host2:27017/testdb`. This is the adapter URL, not an arbitrary MongoDB client URI.
 
-## Configure Connection Parameters
+## Configure Connection Parameters {#configure-connection-parameters}
 
 Set options with `properties.setProperty("name", "value")`, or append `?name=value&other=value` to the URL (use `&` if a query string already exists). For the same key, URL values override `Properties`. The URL parser does not percent-decode values; put passwords, tokens and values containing `&` in `Properties`, and avoid logging credentials.
 
@@ -36,11 +38,11 @@ See [Connection Parameters](params.md) for names, defaults, units and restrictio
 After connecting, see [Query Operations](../../features/mongo/dbvisitor/query.mdx) and [Data Writes](../../features/mongo/dbvisitor/write.mdx) for command execution and result handling.
 
 
-## Username and Password
+## Username and Password {#username-and-password}
 
 Set `user`, `password` and, when needed, `mechanism=SCRAM-SHA-256` in `Properties`. The database in the JDBC URL is also the authentication database. When the account belongs to `admin` but commands use `testdb`, configure a native URI with `authSource=admin` through `customMongo`; adding `authSource` to the JDBC URL does not configure authentication.
 
-## Multiple Nodes
+## Multiple Nodes {#multiple-nodes}
 
 Use `jdbc:dbvisitor:mongo://host1:27017;host2:27017/testdb` to supply seed addresses for the MongoDB client. Do not combine unrelated databases. Configure options such as a required replica-set name or a `mongodb+srv://` URI through `customMongo`.
 

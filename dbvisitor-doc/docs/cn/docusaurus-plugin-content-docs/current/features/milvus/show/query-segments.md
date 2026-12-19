@@ -2,6 +2,8 @@
 id: query-segments
 sidebar_position: 17
 title: SHOW QUERY SEGMENTS
+description: "dbVisitor Milvus SHOW QUERY SEGMENTS。使用 executeQuery() 或 execute() 读取结果集。"
+keywords: ["dbVisitor", "SHOW QUERY SEGMENTS", "Milvus", "getQuerySegmentInfo", "executeQuery", "SDK"]
 ---
 
 :::info[说明]

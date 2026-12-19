@@ -3,6 +3,8 @@ id: jdbc
 slug: /features/h2/programmatic
 sidebar_position: 10
 title: Programmatic API
+description: "dbVisitor — H2 / Programmatic API. call can collect the result set from a single query. multipleExecute cannot collect all results from semicolon-separated SELECT statements."
+keywords: ["dbVisitor", "Programmatic API", "H2", "multipleExecute", "Multiple Results", "Stored Procedures and Functions", "ALIAS"]
 ---
 
 ## Multiple Results {#multiple-results}

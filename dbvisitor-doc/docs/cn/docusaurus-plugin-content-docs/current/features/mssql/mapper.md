@@ -2,6 +2,8 @@
 id: mapper
 sidebar_position: 20
 title: Mapper API
+description: "dbVisitor SQL Server Mapper API。支持手工赋值、IDENTITY 主键回填和复合主键。"
+keywords: ["dbVisitor", "Mapper API", "SQL Server", "useGeneratedKeys", "keyProperty", "主键策略", "分页查询"]
 ---
 
 ## 主键策略 {#keys}

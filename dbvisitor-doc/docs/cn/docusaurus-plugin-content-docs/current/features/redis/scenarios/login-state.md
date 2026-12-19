@@ -2,11 +2,13 @@
 id: login-state
 sidebar_position: 2
 title: 登录状态
+description: "dbVisitor Redis 登录状态。用登录令牌定位用户状态，设置有效期，并在退出登录时删除。"
+keywords: ["dbVisitor", "登录状态", "Redis", "current.userId", "数据结构", "数据映射", "Mapper"]
 ---
 
 用登录令牌定位用户状态，设置有效期，并在退出登录时删除。
 
-## 数据结构
+## 数据结构 {#data-structure}
 
 键 `demo:login:{token}`，String 值保存用户信息 JSON，存活时间 1800 秒。
 
@@ -14,7 +16,7 @@ title: 登录状态
 {"userId":"u1001","displayName":"mali"}
 ```
 
-## 数据映射
+## 数据映射 {#mapping}
 
 登录状态整体保存为 JSON，不保存密码。
 
@@ -47,7 +49,7 @@ public class LoginState {
 }
 ```
 
-## Mapper
+## Mapper {#mapper}
 
 ```java title="LoginStateMapper.java"
 package com.example.redis;
@@ -76,9 +78,9 @@ public interface LoginStateMapper {
 }
 ```
 
-## 调用示例
+## 调用示例 {#calling-the-mapper}
 
-在[已创建的 Session](about.md#创建-session) 中执行：
+在[已创建的 Session](about.md#create-a-session) 中执行：
 
 ```java
 LoginStateMapper mapper = session.createMapper(LoginStateMapper.class);
@@ -98,7 +100,7 @@ LoginState missing = mapper.load(key);
 
 `saved`、`renewed`、`removed` 均为 `1`；`current.userId` 为 `u1001`，退出后 `missing` 为 `null`。renew 从调用时重新计算 3600 秒，不是在原剩余时间上加 3600 秒。
 
-## 注意事项
+## 注意事项 {#notes}
 
 - 令牌由登录流程生成并妥善保管；此例只展示状态存储，不代替身份验证。
 - load 返回 null 表示状态已失效或不存在；renew 返回 0 表示键已不存在，不应继续视为登录有效。

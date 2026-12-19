@@ -2,6 +2,8 @@
 id: copy
 sidebar_position: 1
 title: COPY
+description: "dbVisitor Redis COPY. Copy a key, optionally to another logical database. Syntax — COPY source destination [DB database] [REPLACE]."
+keywords: ["dbVisitor", "COPY", "Redis", "keys", "Update count", "JDBC", "DB"]
 ---
 
 :::info[Note]
@@ -10,7 +12,7 @@ Official reference: [COPY](https://redis.io/docs/latest/commands/COPY/).
 
 Copy a key, optionally to another logical database.
 
-## Syntax
+## Syntax {#syntax}
 
 ```text
 COPY source destination [DB database] [REPLACE]
@@ -18,13 +20,13 @@ COPY source destination [DB database] [REPLACE]
 
 `DB` selects the destination logical database, defaulting to the current one. `REPLACE` allows overwriting an existing destination.
 
-## Results
+## Results {#results}
 
 | Return | Rows | Content |
 | --- | --- | --- |
 | Update count | -- | 1 if successful; 0 if failed |
 
-## Example
+## Example {#example}
 
 ```text
 SET demo:original hello

@@ -2,7 +2,8 @@
 id: insert
 sidebar_position: 2
 title: Insert
-description: Insert data with dbVisitor Builder API using either entity beans or Maps as containers.
+description: "Insert data with dbVisitor Builder API using either entity beans or Maps as containers. You can insert data using an entity bean or a Map as the container."
+keywords: ["dbVisitor", "Insert", "Builder API", "getGeneratedKeys", "RETURNING", "Auto-Generated Key Backfill", "Batching"]
 ---
 
 # Insert
@@ -158,7 +159,7 @@ dbVisitor provides three conflict strategies to avoid redundant code logic in wr
 - Replace (Update): uses Merge or ON CONFLICT and other database-specific syntax to auto-update on write conflict.
 - Ignore (Ignore): uses Ignore or other database-provided statements to skip conflicting records according to database semantics, not suppress all write errors.
 
-### Default Strategy (INTO)
+### Default Strategy (INTO) {#default-strategy-into}
 
 The default strategy uses a plain `insert into` statement; when a conflict occurs the database will typically error out.
 
@@ -170,7 +171,7 @@ int result = lambda.insert(User.class)
                    .executeSumResult();
 ```
 
-### Replace Strategy (UPDATE)
+### Replace Strategy (UPDATE) {#replace-strategy-update}
 
 Implementation depends on the specific database dialect, for example:
 
@@ -190,7 +191,7 @@ int result = lambda.insert(User.class)
                    .executeSumResult();
 ```
 
-### Ignore Strategy (IGNORE)
+### Ignore Strategy (IGNORE) {#ignore-strategy-ignore}
 
 Implementation depends on the specific database dialect, for example:
 

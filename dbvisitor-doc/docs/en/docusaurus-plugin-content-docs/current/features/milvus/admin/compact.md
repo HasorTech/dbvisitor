@@ -2,6 +2,8 @@
 id: compact
 sidebar_position: 7
 title: COMPACT
+description: "dbVisitor — Milvus / COMPACT. COMPACT submits a native asynchronous compaction task and returns a one-row ResultSet with a BIGINT COMPACTION_ID."
+keywords: ["dbVisitor", "COMPACT", "Milvus", "COMPACTION_ID", "Compaction tasks", "ResultSet", "executeQuery"]
 ---
 
 :::info[Note]

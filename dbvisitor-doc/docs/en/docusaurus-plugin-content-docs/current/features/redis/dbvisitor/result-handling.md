@@ -3,6 +3,8 @@ id: result-handling
 slug: /features/redis/result-handling
 sidebar_position: 91
 title: Result Handling
+description: "dbVisitor — Redis / Result Handling. Once a Redis command returns a result set, dbVisitor can process it with all three result-handling interfaces."
+keywords: ["dbVisitor", "Result Handling", "Redis", "ELEMENT", "SCORE", "API Support", "Programmatic API"]
 ---
 
 Once a Redis command returns a result set, dbVisitor can process it with all three result-handling interfaces. Availability depends on the API entry point.
@@ -18,7 +20,7 @@ Once a Redis command returns a result set, dbVisitor can process it with all thr
 
 The builder API does not translate query conditions into Redis commands, so it cannot initiate these queries. This is not a limitation of the three handlers; use native commands instead.
 
-## Programmatic API
+## Programmatic API {#programmatic-api}
 
 For example, `ZRANGE scores 0 -1 WITHSCORES` returns the `ELEMENT` and `SCORE` columns.
 
@@ -47,7 +49,7 @@ Map<String, Double> scores = jdbcTemplate.query(
 
 See [Commands and Result Sets](./results.mdx) for column names.
 
-## Mapper API and Mapper Files
+## Mapper API and Mapper Files {#mapper-api-and-mapper-files}
 
 Use the `resultRowMapper`, `resultRowCallback`, or `resultSetExtractor` attribute of `@Query` to specify a handler class. A Mapper file's `<select>` supports the same attributes.
 

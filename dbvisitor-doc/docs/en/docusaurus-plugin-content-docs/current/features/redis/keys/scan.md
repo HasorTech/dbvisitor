@@ -2,6 +2,8 @@
 id: scan
 sidebar_position: 23
 title: SCAN
+description: "dbVisitor Redis SCAN. Read one batch of key names and its continuation cursor. Syntax — SCAN cursor [MATCH pattern] [COUNT count] [TYPE type]."
+keywords: ["dbVisitor", "SCAN", "Redis", "keys", "ResultSet", "JDBC", "MATCH"]
 ---
 
 :::info[Note]
@@ -10,7 +12,7 @@ Official reference: [SCAN](https://redis.io/docs/latest/commands/scan/).
 
 Read one batch of key names and its continuation cursor.
 
-## Syntax
+## Syntax {#syntax}
 
 ```text
 SCAN cursor [MATCH pattern] [COUNT count] [TYPE type]
@@ -18,7 +20,7 @@ SCAN cursor [MATCH pattern] [COUNT count] [TYPE type]
 
 Start with cursor `0`. `MATCH` filters names, `COUNT` hints at scan work, and `TYPE` accepts Redis type names such as `string`, `hash`, `list`, `set` and `zset`.
 
-## Results
+## Results {#results}
 
 | Return | Rows | Content |
 | --- | --- | --- |
@@ -28,7 +30,7 @@ Start with cursor `0`. `MATCH` filters names, `COUNT` hints at scan work, and `T
 The cursor is attached to result rows, so empty batches lose the continuation cursor. COUNT also caps returned rows and may truncate a batch. Do not use this path for complete traversal. Use [KEYS](keys.md) for pattern-based key retrieval, or a Redis client to manage cursors yourself.
 :::
 
-## Example
+## Example {#example}
 
 ```text
 SET demo:message hello

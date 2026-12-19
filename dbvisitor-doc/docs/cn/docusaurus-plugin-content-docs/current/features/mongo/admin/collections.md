@@ -2,6 +2,8 @@
 id: collections
 sidebar_position: 1
 title: 集合与视图
+description: "dbVisitor MongoDB 集合与视图。使用数据库方法创建集合或视图，使用集合方法重命名或删除。"
+keywords: ["dbVisitor", "集合与视图", "MongoDB", "createView", "createCollection", "viewOn"]
 ---
 
 使用数据库方法创建集合或视图，使用集合方法重命名或删除。

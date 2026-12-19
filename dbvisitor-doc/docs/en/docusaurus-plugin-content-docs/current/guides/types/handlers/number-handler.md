@@ -2,7 +2,8 @@
 id: number-handler
 sidebar_position: 3
 title: Numeric Types
-description: Type handlers for numeric values in dbVisitor.
+description: "Choose numeric handlers in dbVisitor, check why NumberTypeHandler is read-only and map PostgreSQL money columns to Java BigDecimal values."
+keywords: ["dbVisitor", "NumberTypeHandler", "BigDecimal", "BigInteger", "PostgreSQL", "money", "PgMoneyAsBigDecimalTypeHandler", "numeric types"]
 ---
 
 <span id="numeric-type-handlers" />
@@ -11,7 +12,7 @@ description: Type handlers for numeric values in dbVisitor.
 
 Numeric type handlers are located in the `net.hasor.dbvisitor.types.handler.number` package.
 
-## Primitive Types
+## Primitive Types {#primitive-types}
 
 | Handler | Java Type | Purpose |
 |---|---|---|
@@ -22,7 +23,7 @@ Numeric type handlers are located in the `net.hasor.dbvisitor.types.handler.numb
 | `FloatTypeHandler` | `java.lang.Float`, `float` | Reads/writes float type data |
 | `DoubleTypeHandler` | `java.lang.Double`, `double` | Reads/writes double type data |
 
-## Object Types
+## Object Types {#object-types}
 
 | Handler | Java Type | Purpose |
 |---|---|---|
@@ -30,7 +31,7 @@ Numeric type handlers are located in the `net.hasor.dbvisitor.types.handler.numb
 | `BigDecimalTypeHandler` | `java.math.BigDecimal` | Reads/writes BigDecimal type data |
 | `BigIntegerTypeHandler` | `java.math.BigInteger` | Reads/writes BigInteger type data |
 
-## Type Conversions
+## Type Conversions {#type-conversions}
 
 | Handler | Java Type | Purpose |
 |---|---|---|
@@ -38,7 +39,7 @@ Numeric type handlers are located in the `net.hasor.dbvisitor.types.handler.numb
 | `StringAsBigDecimalTypeHandler` | `java.math.BigDecimal` | Reads/writes database string type using BigDecimal, suitable for very large numbers |
 | `StringAsBigIntegerTypeHandler` | `java.math.BigInteger` | Reads/writes database string type using BigInteger, suitable for very large numbers |
 
-## Special Support
+## Special Support {#special-support}
 
 | Handler | Java Type | Purpose |
 |---|---|---|

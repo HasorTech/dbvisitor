@@ -2,6 +2,8 @@
 id: vectors
 sidebar_position: 50
 title: Vector Operations
+description: "dbVisitor — ClickHouse / Vector Operations. Store vectors as Array(Float32) and map them to List<Float> with ChVectorTypeHandler."
+keywords: ["dbVisitor", "Vector Operations", "ClickHouse", "ChVectorTypeHandler", "orderByL2", "Vector Type Mapping", "KNN Ordering"]
 ---
 
 ## Vector Type Mapping {#vector-mapping}

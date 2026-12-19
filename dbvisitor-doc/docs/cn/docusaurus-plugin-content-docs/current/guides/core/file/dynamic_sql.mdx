@@ -2,7 +2,8 @@
 id: dynamic_sql
 sidebar_position: 4
 title: 动态 SQL
-description: dbVisitor 工具提供基于 XML 动态 SQL 配置，并且采用了大家熟悉的 MyBatis 风格。
+description: "dbVisitor 工具提供基于 XML 动态 SQL 配置，并且采用了大家熟悉的 MyBatis 风格。"
+keywords: ["dbVisitor", "动态 SQL", "Mapper 文件", "if 标签", "标签属性", "where 标签（例：1）", "XML"]
 ---
 import TagRed from '@site/src/components/tags/TagRed';
 import TagGray from '@site/src/components/tags/TagGray';
@@ -41,7 +42,7 @@ import TagGray from '@site/src/components/tags/TagGray';
 - 了解 [AND 规则](../../rules/dynamic_rule#and)
 :::
 
-### 标签属性
+### 标签属性 {#attributes}
 
 | 属性名  | 描述                                                     |
 |------|--------------------------------------------------------|
@@ -63,7 +64,7 @@ import TagGray from '@site/src/components/tags/TagGray';
 </select>
 ```
 
-### 标签属性
+### 标签属性 {#attributes-1}
 
 &lt;choose&gt; 和 &lt;otherwise&gt; 不含有任何属性。&lt;when&gt; 属性如下：
 
@@ -94,7 +95,7 @@ where
 
 这是一个无效 SQL，若想避免此类问题可以选择 &lt;where&gt; 。
 
-### where 标签（例：1）
+### where 标签（例：1） {#where-tag-example-1}
 
 当 &lt;if&gt; 条件成立 &lt;where&gt; 中会输出有效内容，一旦出现有效内容 &lt;where&gt; 会自动增加 where 语句。
 
@@ -114,7 +115,7 @@ select * from users;
 select * from users where age = ?
 ```
 
-### where 标签（例：2）
+### where 标签（例：2） {#where-tag-example-2}
 
 下面这个例子 &lt;where&gt; 中多个条件，如果第一个条件匹配失败有可能出现 and 作为开头的情况。
 而 &lt;where&gt; 将会自动检测如果是 `and` 或 `or` 开头语句则自动去掉它们。
@@ -133,7 +134,7 @@ select * from users where age = ?
 </select>
 ```
 
-### set 标签
+### set 标签 {#set-tag}
 
 对于动态更新列语句可以选择 &lt;set&gt;，例如：
 
@@ -150,7 +151,7 @@ select * from users where age = ?
 
 `<set>` 只清理首尾分隔符，不会自动补充更新列。所有字段都为空时，应在调用前拒绝这次更新。
 
-### trim 标签
+### trim 标签 {#trim-tag}
 
 &lt;trim&gt; 可以替代 &lt;where&gt; 和 &lt;set&gt;，它的设计目标是为了解决一些特定场景。
 

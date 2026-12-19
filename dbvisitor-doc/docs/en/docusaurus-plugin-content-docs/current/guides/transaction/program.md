@@ -2,7 +2,8 @@
 id: program
 sidebar_position: 3
 title: 10.3 Programmatic Transactions
-description: Use TransactionManager directly to begin, commit, and roll back transactions.
+description: "Use TransactionManager directly to begin, commit, and roll back transactions. Programmatic transactions use TransactionManager directly."
+keywords: ["dbVisitor", "Programmatic Transactions", "Suitable For", "Not Suitable For", "Basic Usage", "TransactionManager", "JdbcTemplate"]
 ---
 
 <span id="programmatic-transactions" />
@@ -11,20 +12,20 @@ description: Use TransactionManager directly to begin, commit, and roll back tra
 
 Programmatic transactions use TransactionManager directly. This provides the most flexibility but is also easier to misuse; use it when precise control over transaction state is needed.
 
-## Suitable For
+## Suitable For {#suitable-for}
 
 - You need to retain TransactionStatus manually.
 - One method must explicitly begin and finish multiple transactions.
 - You need to inspect state through hasTransaction() or isTopTransaction(...).
 
-## Not Suitable For
+## Not Suitable For {#not-suitable-for}
 
 - For regular Service methods, prefer [Annotation-Based Transactions](./annotation).
 - To wrap a code block, prefer [Transaction Templates](./template).
 
 The following snippets belong in methods that declare the required exceptions. JdbcTemplate and the transaction manager must use the same DataSource.
 
-## Basic Usage
+## Basic Usage {#basic-usage}
 
 ```java title='Manual Commit and Rollback'
 import net.hasor.dbvisitor.transaction.TransactionManager;
@@ -61,7 +62,7 @@ Behavior:
 - If both statements succeed, commit(tran) commits the transaction.
 - If SQL fails and the transaction is unfinished, attempt rollback. A failed commit does not mean rollback succeeded; inspect the exception and database state to determine the outcome.
 
-## Specify Propagation and Isolation
+## Specify Propagation and Isolation {#specify-propagation-and-isolation}
 
 ```java title='Begin an Independent Transaction'
 import net.hasor.dbvisitor.transaction.Isolation;
@@ -91,7 +92,7 @@ try {
 
 REQUIRES_NEW suspends any existing transaction on the current thread and creates a new connection for this transaction.
 
-## Roll Back Only a Nested Scope
+## Roll Back Only a Nested Scope {#roll-back-only-a-nested-scope}
 
 NESTED creates a savepoint within an existing transaction. Inner rollback returns to that savepoint without directly ending the outer transaction.
 
@@ -145,7 +146,7 @@ Behavior:
 - The outer order and items may still commit.
 - If the outer transaction rolls back, successful nested work rolls back with it.
 
-## Obtain TransactionManager
+## Obtain TransactionManager {#obtain-transactionmanager}
 
 ```java title='Method 1: Obtain via TransactionHelper'
 TransactionManager txManager = TransactionHelper.txManager(dataSource);
@@ -167,13 +168,13 @@ public class OrderService {
 }
 ```
 
-## Usage Notes
+## Usage Notes {#usage-notes}
 
 - Call commit(...) or rollBack(...) once on an unfinished transaction.
 - If the target is not at the top of the stack, dbVisitor first processes scopes opened after it.
 - TransactionManager implements Closeable, but explicit commit or rollBack calls make ordinary transaction boundaries clearer.
 
-## Further Reading
+## Further Reading {#further-reading}
 
 - [Cross-API Transactions](./manager): Let different APIs join a transaction opened programmatically.
 - [Propagation](./propagation): Understand each Propagation value's effect on connections, savepoints, and suspension.

@@ -2,6 +2,8 @@
 id: builder
 sidebar_position: 30
 title: Builder API
+description: "dbVisitor — PostgreSQL / Builder API. Ignore uses ON CONFLICT DO NOTHING; Update uses ON CONFLICT (primary_key_columns) DO UPDATE."
+keywords: ["dbVisitor", "Builder API", "PostgreSQL", "Ignore", "Update", "Write Conflicts", "Pagination"]
 ---
 
 ## Write Conflicts {#conflicts}

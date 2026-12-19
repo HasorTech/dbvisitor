@@ -3,14 +3,15 @@ id: about
 sidebar_position: 0
 hide_table_of_contents: true
 title: Receiving Results
-description: dbVisitor provides multiple ways to receive and process query results, from simple List/Map to full custom ResultSet control.
+description: "dbVisitor provides multiple ways to receive and process query results, from simple List/Map to full custom ResultSet control."
+keywords: ["dbVisitor", "Receiving Results", "RowCallbackHandler", "ResultSetExtractor", "Quick Reference", "Basics: Direct Mapping to Entity or Map", "Fetch a Single Column or Single Value"]
 ---
 
 # Receiving Results
 
 dbVisitor provides multiple ways to process query results. Most scenarios are handled by default mapping; for special requirements, you can customize result processing.
 
-## Quick Reference
+## Quick Reference {#quick-reference}
 
 | Your Need | Recommended Approach | Description |
 |---------|---------|------|
@@ -23,7 +24,7 @@ dbVisitor provides multiple ways to process query results. Most scenarios are ha
 | Full control over ResultSet | `ResultSetExtractor` | Custom aggregation logic |
 | Pagination | `PageObject` + `pageBySample` | Includes total record count and total pages |
 
-## Basics: Direct Mapping to Entity or Map
+## Basics: Direct Mapping to Entity or Map {#basics-direct-mapping-to-entity-or-map}
 
 ```java title='Query entity object list'
 List<User> users = jdbc.queryForList("select * from users where age > ?", 18, User.class);
@@ -38,7 +39,7 @@ Map<String, Object> row = jdbc.queryForMap("select * from users where id = ?", 1
 List<Map<String, Object>> rows = jdbc.queryForList("select * from users");
 ```
 
-## Fetch a Single Column or Single Value
+## Fetch a Single Column or Single Value {#fetch-a-single-column-or-single-value}
 
 ```java title='Fetch all values of a single column'
 List<String> names = jdbc.queryForList("select name from users", String.class);
@@ -48,7 +49,7 @@ List<String> names = jdbc.queryForList("select name from users", String.class);
 int count = jdbc.queryForObject("select count(*) from users", Integer.class);
 ```
 
-## Row-by-Row Processing (for Large Data Volumes)
+## Row-by-Row Processing (for Large Data Volumes) {#row-by-row-processing-for-large-data-volumes}
 
 `RowCallbackHandler` consumes rows without collecting a result list in the framework. The driver may still buffer results; configure its cursor or fetchSize for large queries and avoid accumulating data in the callback:
 
@@ -59,7 +60,7 @@ jdbc.query("select * from users", (RowCallbackHandler) (rs, rowNum) -> {
 });
 ```
 
-## Fully Custom ResultSet Processing
+## Fully Custom ResultSet Processing {#fully-custom-resultset-processing}
 
 ```java
 ResultSetExtractor<Map<Integer, String>> extractor = rs -> {
@@ -73,7 +74,7 @@ ResultSetExtractor<Map<Integer, String>> extractor = rs -> {
 Map<Integer, String> idNames = jdbc.query("select * from users", extractor);
 ```
 
-## Result Processing in the Builder API
+## Result Processing in the Builder API {#result-processing-in-the-builder-api}
 
 LambdaTemplate supports the same result processing approaches:
 
@@ -96,7 +97,7 @@ Map<Integer, String> result = lambda.query(User.class).query(extractor);
 lambda.query(User.class).query((rs, rowNum) -> { ... });
 ```
 
-## Pagination Results
+## Pagination Results {#pagination-results}
 
 ```java
 PageObject page = new PageObject(0, 20); // Page 0, 20 records per page
@@ -113,7 +114,7 @@ long totalRecords = result.getTotalCount();
 long totalPages = result.getTotalPage();
 ```
 
-## Further Reading
+## Further Reading {#further-reading}
 
 - [RowMapper](./for_mapper): Row-by-row mapping, including built-in `BeanMappingRowMapper`, `ColumnMapRowMapper`, `SingleColumnRowMapper`
 - [Map Structures](./for_map): Receive data directly as `Map<String, Object>` without defining entity classes

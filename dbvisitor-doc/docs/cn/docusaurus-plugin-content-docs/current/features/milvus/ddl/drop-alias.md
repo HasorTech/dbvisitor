@@ -2,6 +2,8 @@
 id: drop-alias
 sidebar_position: 15
 title: DROP ALIAS
+description: "dbVisitor Milvus DROP ALIAS。对象名使用 SQL 标识符，不能用值参数代替。"
+keywords: ["dbVisitor", "DROP ALIAS", "Milvus", "dropAlias", "SQL", "ALIAS"]
 ---
 
 :::info[说明]

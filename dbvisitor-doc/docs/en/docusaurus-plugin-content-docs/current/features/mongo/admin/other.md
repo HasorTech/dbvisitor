@@ -2,6 +2,8 @@
 id: other
 sidebar_position: 5
 title: USE and SHOW
+description: "dbVisitor — MongoDB / USE and SHOW. use <database>: Switch current database. show dbs / show databases: Show all databases."
+keywords: ["dbVisitor", "USE and SHOW", "MongoDB", "Java", "dbVisitor documentation"]
 ---
 
 

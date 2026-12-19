@@ -2,7 +2,8 @@
 id: conflict
 sidebar_position: 35
 title: Insert Conflicts
-description: PostgreSQL insert-conflict strategies, dbVisitor usage, and limitations.
+description: "PostgreSQL insert-conflict strategies, dbVisitor usage, and limitations. PostgreSQL performs detection and writing in one statement; a preliminary query is unnecessary."
+keywords: ["dbVisitor", "Insert Conflicts", "PostgreSQL", "Update", "Ignore", "Strategies", "CONFLICT"]
 ---
 
 # Insert Conflicts
@@ -19,7 +20,7 @@ Conflict handling decides whether an INSERT encountering a primary-key or unique
 
 Ignore does not specify a conflict target. Update uses mapped primary-key columns as the conflict target.
 
-## Usage
+## Usage {#usage}
 
 Assume `UserInfo` maps to this table, with `id` marked as the entity primary key. Alice already exists:
 
@@ -50,7 +51,7 @@ With `Update`, row 1001 becomes Bob, age 20. With `Ignore`, Alice remains unchan
 
 Use `Ignore` to skip a conflicting row. Omitting the strategy or selecting `Into` produces a regular INSERT. To use another unique key, a condition, or a custom update expression, write complete `ON CONFLICT` SQL with Mapper or JdbcTemplate. See [Insert Operations](../../guides/core/lambda/insert.md#conflict) for the common API.
 
-## Notes
+## Notes {#notes}
 
 - Update requires an entity primary-key mapping and at least one updatable non-primary-key column.
 - Mapped primary-key columns must correspond to a valid PostgreSQL uniqueness constraint usable by `ON CONFLICT`.

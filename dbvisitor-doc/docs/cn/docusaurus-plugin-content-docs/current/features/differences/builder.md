@@ -2,6 +2,8 @@
 id: builder
 sidebar_position: 3
 title: 3. 构造器 API
+description: "对照各数据源的 dbVisitor 构造器能力，检查写入冲突处理、条件组合、分页统计、分组聚合及多列排序中的空值位置。"
+keywords: ["dbVisitor", "LambdaTemplate", "ORDER BY", "GROUP BY", "构造器 API", "分页", "写入冲突"]
 hide_table_of_contents: true
 ---
 

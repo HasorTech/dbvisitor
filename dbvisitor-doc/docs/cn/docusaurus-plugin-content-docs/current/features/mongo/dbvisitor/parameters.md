@@ -3,6 +3,8 @@ id: parameters
 slug: /features/mongo/parameters
 sidebar_position: 70
 title: 参数与规则
+description: "dbVisitor MongoDB 参数与规则。参数绑定和条件展开在命令发送到 MongoDB 之前完成，不要求使用 SQL。"
+keywords: ["dbVisitor", "参数与规则", "MongoDB", "IN", "通用规则", "SQL 片段规则", "SQL"]
 ---
 
 ## 通用规则 {#general-rules}

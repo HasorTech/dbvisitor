@@ -2,11 +2,13 @@
 id: product-cache
 sidebar_position: 1
 title: 商品缓存
+description: "dbVisitor Redis 商品缓存。将商品摘要缓存为 JSON；命中时直接还原为商品对象，未命中时再查业务数据库。"
+keywords: ["dbVisitor", "商品缓存", "Redis", "@BindTypeHandler", "数据结构", "数据映射", "Mapper"]
 ---
 
 将商品摘要缓存为 JSON；命中时直接还原为商品对象，未命中时再查业务数据库。
 
-## 数据结构
+## 数据结构 {#data-structure}
 
 键 `demo:cache:product:p1001`，String 值保存 JSON，存活时间 300 秒。
 
@@ -14,7 +16,7 @@ title: 商品缓存
 {"productId":"p1001","name":"USB-C Hub","priceCents":12900}
 ```
 
-## 数据映射
+## 数据映射 {#mapping}
 
 `@BindTypeHandler` 让 ProductCache 整体作为一个 JSON 值读写，不需要把每个属性映射为 Redis 字段。
 
@@ -56,7 +58,7 @@ public class ProductCache {
 }
 ```
 
-## Mapper
+## Mapper {#mapper}
 
 ```java title="ProductCacheMapper.java"
 package com.example.redis;
@@ -81,9 +83,9 @@ public interface ProductCacheMapper {
 }
 ```
 
-## 调用示例
+## 调用示例 {#calling-the-mapper}
 
-在[已创建的 Session](about.md#创建-session) 中执行：
+在[已创建的 Session](about.md#create-a-session) 中执行：
 
 ```java
 ProductCacheMapper mapper = session.createMapper(ProductCacheMapper.class);
@@ -102,7 +104,7 @@ ProductCache missing = mapper.load(key);
 
 `saved`、`removed` 均为 `1`；`cached` 的三个属性与写入值一致，`missing` 为 `null`。
 
-## 注意事项
+## 注意事项 {#notes}
 
 - 缓存未命中时由业务查询数据库，再调用 save；不要把缓存当作商品数据的唯一来源。
 - 数据库中的商品发生修改后应使缓存失效。save 会覆盖整个 JSON，并重新设置有效期。

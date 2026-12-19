@@ -3,6 +3,8 @@ id: parameters
 slug: /features/redis/parameters
 sidebar_position: 70
 title: Parameters and Rules
+description: "dbVisitor — Redis / Parameters and Rules. Positional parameters can bind non-null values, but Redis String and Hash values cannot store SQL NULL."
+keywords: ["dbVisitor", "Parameters and Rules", "Redis", "IN", "NULL Parameters", "Parameter Reuse", "General Rules"]
 ---
 
 ## NULL Parameters {#null-values}

@@ -2,6 +2,8 @@
 id: jdbc
 sidebar_position: 1
 title: 1. 编程式 API
+description: "比较各数据源通过 dbVisitor 的 JdbcTemplate 执行原生命令、批量写入、键值查询、读取多个结果集和调用存储过程的支持范围。"
+keywords: ["dbVisitor", "JdbcTemplate", "queryForPairs", "multipleExecute", "JDBC", "批量写入", "存储过程"]
 hide_table_of_contents: true
 ---
 

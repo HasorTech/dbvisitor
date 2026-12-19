@@ -2,6 +2,8 @@
 id: zrevrangebyscore
 sidebar_position: 32
 title: ZREVRANGEBYSCORE
+description: "dbVisitor Redis ZREVRANGEBYSCORE. Read a score range in descending order. ResultSet — ELEMENT field, STRING type, SCORE field, DOUBLE type (when using WITHSCORES)."
+keywords: ["dbVisitor", "ZREVRANGEBYSCORE", "Redis", "sorted set", "ResultSet", "JDBC", "WITHSCORES"]
 ---
 
 :::info[Note]
@@ -10,7 +12,7 @@ Official reference: [ZREVRANGEBYSCORE](https://redis.io/docs/latest/commands/zre
 
 Read a score range in descending order.
 
-## Syntax
+## Syntax {#syntax}
 
 ```text
 ZREVRANGEBYSCORE key max min [WITHSCORES] [LIMIT offset count]
@@ -20,13 +22,13 @@ Numeric bounds are inclusive; `(10` excludes 10. `-inf/+inf` mean no lower/upper
 
 Bounds are ordered `max min`. `LIMIT offset count` skips offset matching members and returns at most count.
 
-## Results
+## Results {#results}
 
 | Return | Rows | Content |
 | --- | --- | --- |
 | ResultSet | multiple | ELEMENT field, STRING type<br/>SCORE field, DOUBLE type (when using WITHSCORES) |
 
-## Example
+## Example {#example}
 
 ```text
 ZADD demo:ranking 10 alice 20 bob

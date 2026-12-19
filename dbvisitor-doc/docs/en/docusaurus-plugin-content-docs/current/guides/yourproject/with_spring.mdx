@@ -3,7 +3,8 @@ id: with_spring
 sidebar_position: 3
 hide_table_of_contents: true
 title: 3.3 Spring Integration
-description: Integration of dbVisitor ORM tool and Spring Boot.
+description: "Integration of dbVisitor ORM tool and Spring Boot. First, add the dependency, latest stable version: @project.lastReleaseVer@."
+keywords: ["dbVisitor", "Spring Integration", "Your Project", "MapperScannerConfigurer", "dbvisitor.mapper-packages", "What is Spring", "Features"]
 ---
 import TagRed from '@site/src/components/tags/TagRed';
 import TagGray from '@site/src/components/tags/TagGray';
@@ -17,13 +18,13 @@ export const Highlight = ({children, color}) => (
 
 # 3.3 Spring Integration
 
-## What is Spring
+## What is Spring {#what-is-spring}
 
 Spring is a widely used Java application framework that provides an IoC container, transaction management, and Spring Boot auto-configuration.
 
 - Spring Project URL: https://spring.io/
 
-## Features
+## Features {#features}
 
 - Extensive version support
     - SpringBoot 2/3
@@ -33,7 +34,7 @@ Spring is a widely used Java application framework that provides an IoC containe
     - Annotation-based
     - Spring XML configuration
 
-## Configuration Method
+## Configuration Method {#configuration-method}
 
 First, add the dependency, latest stable version: <Highlight color="rgb(227 17 108)">{Vars.lastReleaseVer}</Highlight>
 
@@ -186,7 +187,7 @@ public class TxExample {
 }
 ```
 
-## Relevant Classes
+## Relevant Classes {#relevant-classes}
 - net.hasor.dbvisitor.jdbc.JdbcOperations
 - net.hasor.dbvisitor.jdbc.JdbcTemplate
 - net.hasor.dbvisitor.lambda.LambdaOperations
@@ -204,9 +205,9 @@ public class TxExample {
 - [Example Project based on XML configuration using MapperScannerConfigurer](https://gitee.com/hasortech/dbvisitor/tree/main/dbvisitor-example/spring-xml2/)
 :::
 
-## Configuration Items
+## Configuration Items {#configuration-items}
 
-### application.properties Configuration
+### application.properties Configuration {#application-properties-configuration}
 
 | Property Name | Description |
 |---|---|
@@ -227,7 +228,7 @@ public class TxExample {
 | dbvisitor.ignore-nonexist-statement | <TagGray/> Whether to ignore missing mappings during the mapping of Mapper interface methods to XML. Default is `false`. Missing mappings will report an error. |
 | dbvisitor.dialect | <TagGray/> **[Database Dialect](../../features/differences/builder)** used by default. |
 
-### @MapperScan Annotation Attributes
+### @MapperScan Annotation Attributes {#mapperscan-annotation-attributes}
 
 | Property Name | Description |
 |---|---|
@@ -246,7 +247,7 @@ public class TxExample {
 Annotation configuration has higher priority than configuration file (application.properties is recommended for simpler configuration).
 :::
 
-### ConfigurationBean Attributes
+### ConfigurationBean Attributes {#configurationbean-attributes}
 
 | Property Name | Description |
 |---|---|
@@ -264,7 +265,7 @@ Annotation configuration has higher priority than configuration file (applicatio
 | dialectName | Refer to dbvisitor.dialect config |
 | ignoreNonExistStatement | Refer to dbvisitor.ignore-nonexist-statement config |
 
-### SessionBean Attributes
+### SessionBean Attributes {#sessionbean-attributes}
 
 | Property Name | Description |
 |---|---|
@@ -274,14 +275,14 @@ Annotation configuration has higher priority than configuration file (applicatio
 | dsAdapterClass | dsAdapter type name (Class type). Equivalent to dsAdapterName attribute. |
 | dsAdapterName | dsAdapter type name (String type). Equivalent to dsAdapterClass attribute. |
 
-### MapperBean Attributes
+### MapperBean Attributes {#mapperbean-attributes}
 
 | Property Name | Description |
 |---|---|
 | session | Session used by MapperBean to create Mapper object. |
 | mapperInterface | Specific Mapper created by MapperBean. |
 
-### MapperScannerConfigurer Attributes
+### MapperScannerConfigurer Attributes {#mapperscannerconfigurer-attributes}
 
 | Property Name | Description |
 |---|---|

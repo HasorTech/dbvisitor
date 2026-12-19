@@ -2,6 +2,8 @@
 id: builder
 sidebar_position: 30
 title: 构造器 API
+description: "dbVisitor PostgreSQL 构造器 API。Ignore 使用 ON CONFLICT DO NOTHING；Update 使用 ON CONFLICT (主键列) DO UPDATE。"
+keywords: ["dbVisitor", "构造器 API", "PostgreSQL", "Ignore", "Update", "写入冲突", "分页查询"]
 ---
 
 ## 写入冲突 {#conflicts}

@@ -2,7 +2,8 @@
 id: bytes-handler
 sidebar_position: 6
 title: Byte Array Types
-description: Type handlers for byte arrays in dbVisitor.
+description: "dbVisitor — Basic Type Handlers / Byte Array Types. Byte array type handlers are located in the net.hasor.dbvisitor.types.handler.bytes package."
+keywords: ["dbVisitor", "Byte Array Types", "Basic Type Handlers", "BytesTypeHandler", "BytesAsBytesWrapTypeHandler", "Handler List"]
 ---
 
 <span id="byte-array-type-handlers" />
@@ -11,7 +12,7 @@ description: Type handlers for byte arrays in dbVisitor.
 
 Byte array type handlers are located in the `net.hasor.dbvisitor.types.handler.bytes` package.
 
-## Handler List
+## Handler List {#handler-list}
 
 | Handler | Java Type | Purpose |
 |---|---|---|

@@ -3,6 +3,8 @@ id: result-handling
 slug: /features/redis/result-handling
 sidebar_position: 91
 title: 结果接收
+description: "dbVisitor Redis 结果接收。Redis 命令返回结果集后，可以使用 dbVisitor 的三个结果处理接口。"
+keywords: ["dbVisitor", "结果接收", "Redis", "ELEMENT", "SCORE", "API 支持", "编程式 API"]
 ---
 
 Redis 命令返回结果集后，可以使用 dbVisitor 的三个结果处理接口。不同 API 的接入情况如下。
@@ -18,7 +20,7 @@ Redis 命令返回结果集后，可以使用 dbVisitor 的三个结果处理接
 
 构造器 API 不会将查询条件转换为 Redis 命令，因此不能从该入口发起查询。这不是三个结果处理接口的限制；改用原生命令即可处理结果。
 
-## 编程式 API
+## 编程式 API {#programmatic-api}
 
 例如，`ZRANGE scores 0 -1 WITHSCORES` 返回 `ELEMENT`、`SCORE` 两列。
 
@@ -47,7 +49,7 @@ Map<String, Double> scores = jdbcTemplate.query(
 
 各命令的列名见[命令与结果集](./results.mdx)。
 
-## Mapper API 与 Mapper 文件
+## Mapper API 与 Mapper 文件 {#mapper-api-and-mapper-files}
 
 方法注解使用 `@Query` 的 `resultRowMapper`、`resultRowCallback`、`resultSetExtractor` 属性指定处理器类；Mapper 文件的 `<select>` 使用同名属性。
 

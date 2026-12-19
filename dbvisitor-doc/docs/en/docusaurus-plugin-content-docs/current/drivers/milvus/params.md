@@ -3,7 +3,8 @@ id: params
 hide_table_of_contents: true
 sidebar_position: 4
 title: Parameter Configuration
-description: Connection parameter names, accepted values, defaults and constraints.
+description: "Configure a dbVisitor Milvus JDBC connection. Check accepted values, defaults and constraints for connection addresses, credentials and client options."
+keywords: ["dbVisitor", "Parameter Configuration", "Milvus JDBC", "JDBC URL", "Properties", "connection properties", "caPemPath"]
 ---
 
 <span id="properties" />

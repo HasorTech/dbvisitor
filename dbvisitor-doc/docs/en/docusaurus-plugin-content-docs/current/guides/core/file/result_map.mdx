@@ -2,7 +2,8 @@
 id: result_map
 sidebar_position: 5
 title: Mapping Result Sets
-description: Map results and tables via entity and resultMap tags in mapper XML.
+description: "Map results and tables via entity and resultMap tags in mapper XML. Using the Builder API requires entity or Object Mapping annotations."
+keywords: ["dbVisitor", "Mapping Result Sets", "Mapper Files", "resultMap", "createTime", "When to Use resultMap", "resultMap tag"]
 ---
 import TagRed from '@site/src/components/tags/TagRed';
 import TagGray from '@site/src/components/tags/TagGray';
@@ -14,7 +15,7 @@ Use either `<resultMap>` or `<entity>` to map query results:
 - [&lt;resultMap&gt;](./result_map): map SQL result sets.
 - [&lt;entity&gt;](./entity_map): map a concrete table.
 
-## When to Use resultMap
+## When to Use resultMap {#when-to-use-resultmap}
 
 | Scenario | Is resultMap recommended? |
 | --- | --- |
@@ -29,7 +30,7 @@ Use either `<resultMap>` or `<entity>` to map query results:
 - If the SELECT uses aliases, functions, CASE, or columns from multiple tables, `resultMap` is safer.
 :::
 
-## resultMap tag
+## resultMap tag {#resultmap-tag}
 
 ```xml title='Define and use resultMap'
 <resultMap id="user_resultMap" type="com.example.dto.UserBean">
@@ -49,7 +50,7 @@ Use either `<resultMap>` or `<entity>` to map query results:
 </select>
 ```
 
-### Attributes
+### Attributes {#attributes}
 
 **resultMap tag**
 

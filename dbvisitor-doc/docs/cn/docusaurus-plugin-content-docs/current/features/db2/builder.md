@@ -2,6 +2,8 @@
 id: builder
 sidebar_position: 30
 title: 构造器 API
+description: "dbVisitor DB2 构造器 API。Ignore 和 Update 均生成 MERGE，按实体映射的主键列匹配。"
+keywords: ["dbVisitor", "构造器 API", "DB2", "Ignore", "Update", "写入冲突", "分页查询"]
 ---
 
 ## 写入冲突 {#conflicts}
@@ -15,5 +17,5 @@ title: 构造器 API
 构造器使用 `ROWNUMBER() OVER()` 为查询结果编号，再筛选当前页；总数单独查询。
 
 :::caution 稳定翻页
-当前分页改写没有把排序放入 `OVER(...)` 中。需要严格按指定顺序翻页时，使用显式的 `ROW_NUMBER() OVER(ORDER BY ...)` SQL，见[分页查询](pagination.mdx#dbvisitor-用法)。
+当前分页改写没有把排序放入 `OVER(...)` 中。需要严格按指定顺序翻页时，使用显式的 `ROW_NUMBER() OVER(ORDER BY ...)` SQL，见[分页查询](pagination.mdx#dbvisitor-usage)。
 :::

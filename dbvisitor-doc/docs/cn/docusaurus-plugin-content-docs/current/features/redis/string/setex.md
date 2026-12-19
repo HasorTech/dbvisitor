@@ -2,6 +2,8 @@
 id: setex
 sidebar_position: 16
 title: SETEX
+description: "通过 dbVisitor 执行 Redis SETEX，写入字符串并设置秒级过期时间。语法为 SETEX key seconds value。更新计数，如果操作成功，则返回 1；否则返回 0。（当状态为 “OK” 时，表示操作成功）。"
+keywords: ["dbVisitor", "SETEX", "Redis", "字符串", "更新计数", "JDBC", "EX"]
 ---
 
 :::info[说明]
@@ -10,7 +12,7 @@ title: SETEX
 
 写入字符串并设置秒级过期时间。
 
-## 语法
+## 语法 {#syntax}
 
 ```text
 SETEX key seconds value
@@ -18,13 +20,13 @@ SETEX key seconds value
 
 也可用 [SET](set.md) 的 `EX`、`PX` 或 `NX` 选项表达。
 
-## 返回结果
+## 返回结果 {#results}
 
 | 返回形式 | 行数 | 内容 |
 | --- | --- | --- |
 | 更新计数 | -- | 如果操作成功，则返回 1；否则返回 0。（当状态为 “OK” 时，表示操作成功） |
 
-## 示例
+## 示例 {#example}
 
 ```text
 SETEX demo:message 60 hello

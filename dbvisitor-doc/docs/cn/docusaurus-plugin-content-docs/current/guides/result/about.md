@@ -3,14 +3,15 @@ id: about
 sidebar_position: 0
 hide_table_of_contents: true
 title: 接收结果
-description: dbVisitor 提供了多种方式接收和处理查询结果，从简单的 List/Map 到完全自定义的 ResultSet 控制。
+description: "dbVisitor 提供了多种方式接收和处理查询结果，从简单的 List/Map 到完全自定义的 ResultSet 控制。"
+keywords: ["dbVisitor", "接收结果", "RowCallbackHandler", "ResultSetExtractor", "场景速查", "基础：直接映射到实体或 Map", "取单列或单值"]
 ---
 
 # 接收结果
 
 dbVisitor 提供了多种方式处理查询结果。大部分场景用默认映射即可；特殊需求时可以自定义结果处理。
 
-## 场景速查
+## 场景速查 {#quick-reference}
 
 | 你的需求 | 推荐方式 | 说明 |
 |---------|---------|------|
@@ -23,7 +24,7 @@ dbVisitor 提供了多种方式处理查询结果。大部分场景用默认映�
 | 完全控制 ResultSet | `ResultSetExtractor` | 自定义聚合逻辑 |
 | 分页 | `PageObject` + `pageBySample` | 含总记录数和总页数 |
 
-## 基础：直接映射到实体或 Map
+## 基础：直接映射到实体或 Map {#basics-direct-mapping-to-entity-or-map}
 
 ```java title='查询实体对象列表'
 List<User> users = jdbc.queryForList("select * from users where age > ?", 18, User.class);
@@ -38,7 +39,7 @@ Map<String, Object> row = jdbc.queryForMap("select * from users where id = ?", 1
 List<Map<String, Object>> rows = jdbc.queryForList("select * from users");
 ```
 
-## 取单列或单值
+## 取单列或单值 {#fetch-a-single-column-or-single-value}
 
 ```java title='取某一列的所有值'
 List<String> names = jdbc.queryForList("select name from users", String.class);
@@ -48,7 +49,7 @@ List<String> names = jdbc.queryForList("select name from users", String.class);
 int count = jdbc.queryForObject("select count(*) from users", Integer.class);
 ```
 
-## 逐行处理（适合大数据量）
+## 逐行处理（适合大数据量） {#row-by-row-processing-for-large-data-volumes}
 
 通过 `RowCallbackHandler` 逐行消费，框架不额外收集结果列表。驱动仍可能缓存结果；大查询还需配置驱动的游标或 fetchSize，并避免在回调中积攒数据：
 
@@ -59,7 +60,7 @@ jdbc.query("select * from users", (RowCallbackHandler) (rs, rowNum) -> {
 });
 ```
 
-## 完全自定义 ResultSet 处理
+## 完全自定义 ResultSet 处理 {#fully-custom-resultset-processing}
 
 ```java
 ResultSetExtractor<Map<Integer, String>> extractor = rs -> {
@@ -73,7 +74,7 @@ ResultSetExtractor<Map<Integer, String>> extractor = rs -> {
 Map<Integer, String> idNames = jdbc.query("select * from users", extractor);
 ```
 
-## 构造器 API 中的结果处理
+## 构造器 API 中的结果处理 {#result-processing-in-the-builder-api}
 
 LambdaTemplate 支持同样的结果处理方式：
 
@@ -96,7 +97,7 @@ Map<Integer, String> result = lambda.query(User.class).query(extractor);
 lambda.query(User.class).query((rs, rowNum) -> { ... });
 ```
 
-## 分页结果
+## 分页结果 {#pagination-results}
 
 ```java
 PageObject page = new PageObject(0, 20); // 第 0 页，每页 20 条
@@ -113,7 +114,7 @@ long totalRecords = result.getTotalCount();
 long totalPages = result.getTotalPage();
 ```
 
-## 深入阅读
+## 深入阅读 {#further-reading}
 
 - [RowMapper](./for_mapper)：逐行映射，包括内置的 `BeanMappingRowMapper`、`ColumnMapRowMapper`、`SingleColumnRowMapper`
 - [Map 结构](./for_map)：不定义实体类，直接用 `Map<String, Object>` 接收数据

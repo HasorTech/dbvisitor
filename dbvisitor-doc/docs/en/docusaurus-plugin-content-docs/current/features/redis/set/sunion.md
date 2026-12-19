@@ -2,6 +2,8 @@
 id: sunion
 sidebar_position: 16
 title: SUNION
+description: "dbVisitor Redis SUNION. Read the union of input sets. Syntax — SUNION key [key ...]. ResultSet — ELEMENT field, STRING type."
+keywords: ["dbVisitor", "SUNION", "Redis", "set", "ResultSet", "JDBC"]
 ---
 
 :::info[Note]
@@ -10,19 +12,19 @@ Official reference: [SUNION](https://redis.io/docs/latest/commands/sunion/).
 
 Read the union of input sets.
 
-## Syntax
+## Syntax {#syntax}
 
 ```text
 SUNION key [key ...]
 ```
 
-## Results
+## Results {#results}
 
 | Return | Rows | Content |
 | --- | --- | --- |
 | ResultSet | multiple | ELEMENT field, STRING type |
 
-## Example
+## Example {#example}
 
 ```text
 SADD demo:tags java jdbc

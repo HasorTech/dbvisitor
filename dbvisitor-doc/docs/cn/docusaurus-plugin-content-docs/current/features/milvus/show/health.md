@@ -2,6 +2,8 @@
 id: health
 sidebar_position: 15
 title: SHOW HEALTH
+description: "dbVisitor Milvus SHOW HEALTH。使用 executeQuery() 或 execute() 读取结果集。"
+keywords: ["dbVisitor", "SHOW HEALTH", "Milvus", "checkHealth", "executeQuery", "RPC"]
 ---
 
 :::info[说明]

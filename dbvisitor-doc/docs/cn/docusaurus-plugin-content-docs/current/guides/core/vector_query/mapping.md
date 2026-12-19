@@ -2,26 +2,27 @@
 id: mapping
 sidebar_position: 2
 title: 向量类型映射
-description: 配置向量字段、实体类型和 TypeHandler，让向量数据可以被写入、读取和查询。
+description: "配置向量字段、实体类型和 TypeHandler，让向量数据可以被写入、读取和查询。向量查询依赖数据库字段、Java 字段和 TypeHandler 三者保持一致。"
+keywords: ["dbVisitor", "向量类型映射", "向量查询", "PgVectorTypeHandler", "SqlArg", "适合场景", "不适合场景"]
 ---
 
 # 向量类型映射
 
 向量查询依赖数据库字段、Java 字段和 TypeHandler 三者保持一致。字段类型决定数据库如何存储向量，Java 类型决定业务代码如何传递向量，TypeHandler 负责两者之间的转换。
 
-## 适合场景
+## 适合场景 {#suitable-for}
 
 - 使用 PostgreSQL pgvector、Milvus、ElasticSearch 等支持向量能力的数据源。
 - 希望在实体中用 `List<Float>` 表示向量字段。
 - 希望后续通过 `orderBy*` 或 `vectorBy*` 对该字段进行向量查询。
 
-## 不适合场景
+## 不适合场景 {#not-suitable-for}
 
 - 向量字段只在手写 SQL 中使用，不需要对象映射。
 - 数据库驱动已经要求使用专用向量对象，并且业务代码也直接维护该对象。
 - 向量维度、索引和 embedding 生成流程尚未确定。
 
-## 映射关系
+## 映射关系 {#mapping-relationship}
 
 ```text title='向量字段映射'
 数据库字段
@@ -35,7 +36,7 @@ List<Float> embedding
 
 dbVisitor 不生成 embedding，也不替代数据库的向量索引。它负责把向量字段纳入对象映射，并在构造器 API 中生成对应的向量查询 SQL。
 
-## 建表
+## 建表 {#create-table}
 
 以下示例使用 PostgreSQL + pgvector。
 
@@ -52,7 +53,7 @@ CREATE TABLE product_vector (
 
 向量字段维度需要和实际写入的 embedding 维度一致。维度不一致时，错误通常由数据库或驱动在写入、查询时抛出。
 
-## 实体映射
+## 实体映射 {#entity-mapping}
 
 ```java title='ProductVector.java'
 @Table("product_vector")
@@ -73,7 +74,7 @@ public class ProductVector {
 
 处理器选择与转换行为见[向量类型处理器](../../types/vector-handler)。
 
-## 写入向量
+## 写入向量 {#write-vectors}
 
 完成映射后，新增向量字段与普通实体字段一致。
 
@@ -88,7 +89,7 @@ lambda.insert(ProductVector.class)
       .executeSumResult();
 ```
 
-## 更新向量
+## 更新向量 {#update-vectors}
 
 ```java title='更新向量'
 List<Float> newVector = Arrays.asList(0.9f, 0.8f, 0.7f);
@@ -99,7 +100,7 @@ lambda.update(ProductVector.class)
       .doUpdate();
 ```
 
-## 读取向量
+## 读取向量 {#read-vectors}
 
 ```java title='读取向量'
 ProductVector loaded = lambda.query(ProductVector.class)
@@ -109,7 +110,7 @@ ProductVector loaded = lambda.query(ProductVector.class)
 List<Float> vector = loaded.getEmbedding();
 ```
 
-## 参数类型
+## 参数类型 {#argument-types}
 
 `vectorBy*` 和 `orderBy*` 的向量参数都会经过实体字段映射中的 TypeHandler。PostgreSQL 字段配置 `PgVectorTypeHandler` 后，可以直接传 `List<Float>`。
 
@@ -119,7 +120,7 @@ List<Float> target = List.of(0.1f, 0.2f, 0.3f);
 
 没有实体映射或字段 TypeHandler 时，应使用 `SqlArg` 显式指定处理器，或传入数据库驱动提供的专用向量类型。
 
-## 深入阅读
+## 深入阅读 {#further-reading}
 
 - [KNN 近邻排序](./knn) — 使用 `orderBy*` 做 Top-K 查询。
 - [距离范围过滤](./range) — 使用 `vectorBy*` 做阈值过滤。

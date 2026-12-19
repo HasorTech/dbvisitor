@@ -3,7 +3,8 @@ id: with_solon
 sidebar_position: 4
 hide_table_of_contents: true
 title: 3.4 Solon 整合
-description: dbVisitor ORM 工具和 Solon 整合使用。
+description: "用 dbvisitor-solon-plugin 配置 Solon 数据源与 Mapper 扫描，按数据源名称注入 Mapper，并用 @Tran 控制事务。"
+keywords: ["dbVisitor", "Solon", "dbvisitor-solon-plugin", "solon.dataSources", "@Inject", "@Db", "@Tran", "多数据源", "事务"]
 ---
 import TagRed from '@site/src/components/tags/TagRed';
 import TagGray from '@site/src/components/tags/TagGray';
@@ -15,20 +16,20 @@ export const Highlight = ({children, color}) => (
 
 # 3.4 Solon 整合
 
-## 什么是 Solon
+## 什么是 Solon {#what-is-solon}
 
 Solon 是一个轻量级 Java 应用框架，提供依赖注入、配置、Web、事务和插件扩展能力。
 
 - Solon 项目地址：https://solon.noear.org/
 
-## 特性
+## 特性 {#features}
 
 - 自动配置数据源
 - Mapper 接口注入
 - 支持多数据源
 - 支持事务控制
 
-## 配置方法
+## 配置方法 {#configuration-method}
 
 首先引入依赖包，最新正式版：<Highlight color="rgb(227 17 108)">{Vars.lastReleaseVer}</Highlight>
 
@@ -117,7 +118,7 @@ public class TxExample {
 }
 ```
 
-## 配置项说明
+## 配置项说明 {#configuration-items}
 
 | 属性名                     | 描述                                |
 |-------------------------|--------------------------------------|

@@ -3,6 +3,8 @@ id: jdbc
 slug: /features/elastic/programmatic
 sidebar_position: 10
 title: 编程式 API
+description: "dbVisitor Elasticsearch 编程式 API。executeUpdate 接收 HTTP 方法、路径和请求体组成的命令，不写关系型 INSERT / UPDATE / DELETE。"
+keywords: ["dbVisitor", "编程式 API", "Elasticsearch", "executeUpdate", "_search", "更新", "查询"]
 ---
 
 ## 更新 {#updates}

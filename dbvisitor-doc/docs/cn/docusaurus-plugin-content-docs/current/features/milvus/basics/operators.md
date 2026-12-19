@@ -2,9 +2,11 @@
 id: operators
 sidebar_position: 4
 title: 运算符
+description: "dbVisitor Milvus 运算符。算术运算符两侧建议保留空格，避免连字符被识别为名称的一部分。"
+keywords: ["dbVisitor", "运算符", "Milvus", "rangeNotBetween", "rangeNotOpenClosed", "标量表达式", "Milvus 2.6.2 参数限制"]
 ---
 
-## 标量表达式
+## 标量表达式 {#scalar-expressions}
 
 | 表达式 | 执行语义 |
 | --- | --- |

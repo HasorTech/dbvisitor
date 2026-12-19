@@ -2,27 +2,28 @@
 id: freedom
 sidebar_position: 3
 title: 自由 Map 模式
-description: 不依赖实体类和对象映射，直接使用表名、列名和 Map 数据构造 SQL。
+description: "不依赖实体类和对象映射，直接使用表名、列名和 Map 数据构造 SQL。自由 Map 模式不需要实体类，也不读取对象映射。"
+keywords: ["dbVisitor", "自由 Map 模式", "Map 查询模式", "allowEmptyWhere", "适合场景", "不适合场景", "模式关系"]
 ---
 
 # 自由 Map 模式
 
 自由 Map 模式不需要实体类，也不读取对象映射。它和映射 Map 模式同属于 Map API 入口，区别是表名、列名都由调用者直接提供。
 
-## 适合场景
+## 适合场景 {#suitable-for}
 
 - 没有实体类，或不希望为临时表、动态表、同步任务维护实体映射。
 - 表名、列名来自配置中心、任务元数据或运行时规则。
 - 操作对象是 MongoDB、ElasticSearch、Milvus 这类非传统表结构的数据源，同时仍希望使用统一的构造器 API。
 - 需要按数据库列名直接组织 Map，而不是按 Java 属性名组织 Map。
 
-## 不适合场景
+## 不适合场景 {#not-suitable-for}
 
 - 需要复用实体字段上的 TypeHandler、写入策略、主键配置或字段过滤规则。
 - 希望字段名有编译期检查或对象映射校验。
 - 表名、列名直接来自用户输入，且无法建立白名单。
 
-## 模式关系
+## 模式关系 {#mode-relationship}
 
 ```text title='自由 Map 模式'
 调用者提供表名
@@ -38,7 +39,7 @@ SQL 标识符直接进入语句
 
 自由 Map 模式复用构造器 API，但具体的条件、排序、分组和分页能力仍取决于方言与数据源。Redis 不支持这套构造器，应使用命令方式。自由 Map 模式不读取实体类映射。
 
-## 入口写法
+## 入口写法 {#entrance}
 
 ```java title='自由 Map 入口'
 MapQuery query = lambda.queryFreedom("users");
@@ -53,7 +54,7 @@ MapDelete delete = lambda.deleteFreedom("users");
 MapQuery query = lambda.queryFreedom("catalog_name", "schema_name", "users");
 ```
 
-## 按数据库列名查询
+## 按数据库列名查询 {#query-by-database-columns}
 
 自由 Map 模式中的字段名默认按数据库列名理解，不会去实体映射里校验字段是否存在，也不会自动过滤未知列。
 
@@ -72,7 +73,7 @@ SELECT id, login_name, email FROM users WHERE login_name = ?
 
 如果启用了驼峰转下划线配置，内部会按配置把 Map key 转成列名；否则 key 会按传入内容作为列名使用。
 
-## 写入、更新、删除
+## 写入、更新、删除 {#insert-update-and-delete}
 
 ```java title='自由模式写入'
 Map<String, Object> row = new HashMap<>();
@@ -103,7 +104,7 @@ int rows = lambda.deleteFreedom("users")
 
 更多写入和更新差异见 [Map 写入、更新和删除](./write)。
 
-## 标识符安全
+## 标识符安全 {#identifier-safety}
 
 SQL 参数值仍按参数绑定处理；表名、列名属于 SQL 标识符，不能像值一样用 `?` 绑定。
 
@@ -115,14 +116,14 @@ SQL 参数值仍按参数绑定处理；表名、列名属于 SQL 标识符，�
 
 外部输入的表名、列名应先做白名单校验，尤其是配置驱动或用户可控字段。
 
-## 边界
+## 边界 {#boundaries}
 
 - Map 中的任意 key 都可能成为列名。
 - 写错列名时，错误通常由数据库在执行 SQL 时返回。
 - 类型处理以 Map 值和运行时类型为主，不会使用实体字段上的 TypeHandler 配置。
 - 没有 WHERE 的更新和删除默认会被拦截，需要显式 `allowEmptyWhere()`。
 
-## 深入阅读
+## 深入阅读 {#further-reading}
 
 - [映射 Map 模式](./mapped) — 复用对象映射的 Map 入口。
 - [Map 写入、更新和删除](./write) — Map 数据变更操作。

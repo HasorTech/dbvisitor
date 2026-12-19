@@ -3,11 +3,13 @@ id: about
 sidebar_position: 0
 hide_table_of_contents: true
 title: Elasticsearch
+description: "dbVisitor — Elasticsearch. Use REST requests with JdbcTemplate and Mappers. The builder API also supports basic document operations."
+keywords: ["dbVisitor", "Elasticsearch", "Using dbVisitor", "Command Basics", "Query Commands", "REST", "JdbcTemplate"]
 ---
 
 Use REST requests with JdbcTemplate and Mappers. The builder API also supports basic document operations. See [JDBC Elasticsearch](../../drivers/elastic/connection.mdx) for connections.
 
-## Using dbVisitor
+## Using dbVisitor {#using-dbvisitor}
 
 - [Programmatic API](/docs/features/elastic/programmatic): queries, writes, multiple results, and stored routine differences.
 - [Mapper API](dbvisitor/mapper.md): annotations, Mapper reads and writes, and execution differences.
@@ -23,18 +25,18 @@ Use REST requests with JdbcTemplate and Mappers. The builder API also supports b
 - [Reading Results](dbvisitor/results.mdx): Read result columns and map returned values.
 - [Transaction Support](dbvisitor/transactions.md): Transaction API behavior and isolation-level settings.
 
-## Command Basics
+## Command Basics {#command-basics}
 
 [Request Format and Parameters](basics/requests.md) · [Hint Support](basics/hints.md) · [Command Results](basics/results.md)
 
-## Query Commands
+## Query Commands {#query-commands}
 
 [Search and Count](query/search.md) · [Multi-search and Multi-get](query/multiple.md) · [Document Source and Query Explanation](query/document.md)
 
-## Write Commands
+## Write Commands {#write-commands}
 
 [Document Writes and Deletes](write/documents.md) · [Update and Delete by Query](write/by-query.md) · [Write Results](write/results.md)
 
-## Management Commands
+## Management Commands {#management-commands}
 
 [Indexes and Mappings](admin/indexes.md) · [Cluster Information](admin/cluster.md)

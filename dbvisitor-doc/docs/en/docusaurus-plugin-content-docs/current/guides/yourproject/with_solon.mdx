@@ -3,7 +3,8 @@ id: with_solon
 sidebar_position: 4
 hide_table_of_contents: true
 title: 3.4 Solon Integration
-description: Integration of dbVisitor ORM tool and Solon.
+description: "Configure Solon data sources and Mapper scanning with dbvisitor-solon-plugin, inject a Mapper for a named data source and manage transactions with @Tran."
+keywords: ["dbVisitor", "Solon", "dbvisitor-solon-plugin", "solon.dataSources", "@Inject", "@Db", "@Tran", "multiple data sources", "transactions"]
 ---
 import TagRed from '@site/src/components/tags/TagRed';
 import TagGray from '@site/src/components/tags/TagGray';
@@ -15,20 +16,20 @@ export const Highlight = ({children, color}) => (
 
 # 3.4 Solon Integration
 
-## What is Solon
+## What is Solon {#what-is-solon}
 
 Solon is a lightweight Java application framework that provides dependency injection, configuration, web, transaction, and plugin extension capabilities.
 
 - Solon Project URL: https://solon.noear.org/
 
-## Features
+## Features {#features}
 
 - Auto-configure Datasource
 - Mapper Interface Injection
 - Multi-datasource Support
 - Support Transaction Control
 
-## Configuration Method
+## Configuration Method {#configuration-method}
 
 First, add the dependency, latest stable version: <Highlight color="rgb(227 17 108)">{Vars.lastReleaseVer}</Highlight>
 
@@ -117,7 +118,7 @@ public class TxExample {
 }
 ```
 
-## Configuration Items
+## Configuration Items {#configuration-items}
 
 | Property Name | Description |
 |---|---|

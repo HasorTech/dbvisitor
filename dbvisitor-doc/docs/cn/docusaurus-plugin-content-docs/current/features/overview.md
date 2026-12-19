@@ -3,7 +3,8 @@ id: overview
 sidebar_position: 0
 title: 数据源差异
 hide_table_of_contents: true
-description: 按功能查看 dbVisitor 在各数据源上的支持情况与使用差异。
+description: "按功能查看 dbVisitor 在各数据源上的支持情况与使用差异。按核心 API 的章节查看数据源差异；点击功能名查看通用用法，点击带下划线的状态查看该数据源的具体行为。"
+keywords: ["dbVisitor", "数据源差异", "API", "Java", "dbVisitor 开发文档"]
 ---
 
 按核心 API 的章节查看数据源差异；点击功能名查看通用用法，点击带下划线的状态查看该数据源的具体行为。

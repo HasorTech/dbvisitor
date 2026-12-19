@@ -2,7 +2,8 @@
 id: document
 sidebar_position: 2
 title: 文档结构
-description: 了解 Mapper 文件是以 XML 形式保存，它的基本结构和可用的 XML 元素。
+description: "了解 Mapper 文件是以 XML 形式保存，它的基本结构和可用的 XML 元素。使用 XML DTD 或者 XML Schema 可以验证 Mapper 文件的正确性。"
+keywords: ["dbVisitor", "文档结构", "Mapper 文件", "createTime", "create_time", "属性", "标签"]
 ---
 import TagRed from '@site/src/components/tags/TagRed';
 import TagGray from '@site/src/components/tags/TagGray';
@@ -20,7 +21,7 @@ Mapper 文件是以 XML 形式保存，它的基本结构如下：
 </mapper>
 ```
 
-## 属性
+## 属性 {#attributes}
 
 | 属性名                      | 描述                                                                                                  |
 |--------------------------|-----------------------------------------------------------------------------------------------------|
@@ -30,7 +31,7 @@ Mapper 文件是以 XML 形式保存，它的基本结构如下：
 | autoMapping              | <TagGray/> 用于决定是否进行 **自动映射**。默认是 `true` 自动映射。                                                       |
 | useDelimited             | <TagGray/> (v5.3.4+)，用于决定在生成 SQL 语句时，表名/列名 是否强制使用限定符。默认：false 不使用。                                  |
 
-## 标签
+## 标签 {#tags}
 
 在根元素下可以使用的顶层 Xml 元素有如下几个：
 
@@ -42,7 +43,7 @@ Mapper 文件是以 XML 形式保存，它的基本结构如下：
 - [&lt;execute&gt; 标签](./statements#execute)，可以用来执行任意的 SQL 语句。
 - [&lt;sql&gt; 标签](./statements#sql)，代码片段，可在同一个 Mapper 文件内进行引用。
 
-## 验证文档
+## 验证文档 {#validate-the-document}
 
 使用 XML DTD 或者 XML Schema 可以验证 Mapper 文件的正确性。
 

@@ -2,6 +2,8 @@
 id: builder
 sidebar_position: 30
 title: Builder API
+description: "dbVisitor — ClickHouse / Builder API. The builder supports inserts, updates, and deletes, but the JDBC affected-row count need not equal the actual number of matched rows."
+keywords: ["dbVisitor", "Builder API", "ClickHouse", "Ignore", "Update", "Data Writes", "Write Conflicts"]
 ---
 
 ## Data Writes {#writes}

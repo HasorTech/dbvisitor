@@ -2,14 +2,15 @@
 id: backfill
 sidebar_position: 63
 title: Data Backfill
-description: Read inserted, updated, and deleted values with RETURNING.
+description: "dbVisitor — PostgreSQL / Data Backfill. Read inserted, updated, and deleted values with RETURNING."
+keywords: ["dbVisitor", "Data Backfill", "PostgreSQL", "RETURNING", "create_time", "Prepare the Table", "Return the Inserted Timestamp"]
 ---
 
 # Data Backfill
 
 Use `RETURNING` when you need the generated timestamp after an insert, the new value after an update, or the old value when deleting a row. The write itself returns these values; no second SELECT is needed.
 
-## Prepare the Table
+## Prepare the Table {#prepare-the-table}
 
 ```sql
 CREATE TABLE user_info (
@@ -20,7 +21,7 @@ CREATE TABLE user_info (
 );
 ```
 
-## Return the Inserted Timestamp
+## Return the Inserted Timestamp {#return-the-inserted-timestamp}
 
 ```java
 Map<String, Object> saved = jdbcTemplate.queryForMap(
@@ -34,7 +35,7 @@ Map<String, Object> saved = jdbcTemplate.queryForMap(
 
 The returned row contains `id` and `create_time`, including the timestamp assigned by the database. Use query methods here because the statement returns columns.
 
-### Assign Values to an Entity
+### Assign Values to an Entity {#assign-values-to-an-entity}
 
 With a Mapper file, assign the returned columns to the parameter object's `id` and `createTime` properties:
 
@@ -52,7 +53,7 @@ With a Mapper file, assign the returned columns to the parameter object's `id` a
 
 The object needs `Long id` and `Timestamp createTime` properties with getters and setters. `keyProperty` names the receiving properties; they need not all be primary keys.
 
-## Return Updated Values
+## Return Updated Values {#return-updated-values}
 
 Update one record and retrieve its new age. `queryForList` also handles a missing ID by returning an empty list:
 
@@ -65,7 +66,7 @@ List<Map<String, Object>> changed = jdbcTemplate.queryForList(
         new Object[] { 19, 1001L });
 ```
 
-## Return Deleted Values
+## Return Deleted Values {#return-deleted-values}
 
 ```java
 List<Map<String, Object>> deleted = jdbcTemplate.queryForList(

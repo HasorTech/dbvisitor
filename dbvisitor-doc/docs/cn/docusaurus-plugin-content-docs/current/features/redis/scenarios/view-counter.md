@@ -2,19 +2,21 @@
 id: view-counter
 sidebar_position: 4
 title: 浏览计数
+description: "dbVisitor Redis 浏览计数。每次访问执行 INCR，由 Redis 对一个计数值加一。"
+keywords: ["dbVisitor", "浏览计数", "Redis", "数据结构", "数据映射", "Mapper", "INCR"]
 ---
 
 每次访问执行 INCR，由 Redis 对一个计数值加一。
 
-## 数据结构
+## 数据结构 {#data-structure}
 
 键 `demo:views:article:a1001`，String 值保存整数，例如 `2`。
 
-## 数据映射
+## 数据映射 {#mapping}
 
 只需要 Long，不定义实体类。GET 在键不存在时返回 null；INCR 在键不存在时从 0 开始加一。
 
-## Mapper
+## Mapper {#mapper}
 
 ```java title="ViewCounterMapper.java"
 package com.example.redis;
@@ -33,9 +35,9 @@ public interface ViewCounterMapper {
 }
 ```
 
-## 调用示例
+## 调用示例 {#calling-the-mapper}
 
-在[已创建的 Session](about.md#创建-session) 中执行：
+在[已创建的 Session](about.md#create-a-session) 中执行：
 
 ```java
 ViewCounterMapper mapper = session.createMapper(ViewCounterMapper.class);
@@ -49,7 +51,7 @@ Long total = mapper.count(key);
 
 从不存在的键开始，`before = null`、`first = 1`、`second = 2`、`total = 2`。
 
-## 注意事项
+## 注意事项 {#notes}
 
 - INCR 返回新数值，Mapper 必须使用 @Query，而不是把它当成更新行数。
 - 不要用 GET 后再 SET 模拟加一，否则并发访问可能丢失计数。键中只能保存 64 位整数。

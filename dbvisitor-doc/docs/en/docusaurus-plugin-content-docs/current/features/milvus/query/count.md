@@ -2,13 +2,15 @@
 id: count
 sidebar_position: 2
 title: COUNT / SELECT COUNT(*)
+description: "dbVisitor — Milvus / COUNT / SELECT COUNT(*). Both use the same native Milvus count request, without scanning results on the client."
+keywords: ["dbVisitor", "COUNT / SELECT COUNT(*)", "Milvus", "COUNT", "queryForCount", "Count Statistics", "Aggregation and Deduplication Limits"]
 ---
 
 :::info[Note]
 SDK methods: `query`.
 :::
 
-## Syntax
+## Syntax {#syntax}
 
 ```text
 { COUNT | SELECT COUNT(*) } FROM collection_name
@@ -16,7 +18,7 @@ SDK methods: `query`.
     [WITH (option = value [, ...])];
 ```
 
-## Count Statistics
+## Count Statistics {#count-statistics}
 
 Use `COUNT FROM ...` or `SELECT COUNT(*) FROM ...` to count entities in a collection or partition. Both use the same native Milvus count request, without scanning results on the client.
 The result is one row with `COUNT` (BIGINT), read using `rs.getLong("COUNT")`; an empty match returns 0. Append WITH for [query-level options](select.md#query-options); ignore_growing=true also excludes growing segments from counts.

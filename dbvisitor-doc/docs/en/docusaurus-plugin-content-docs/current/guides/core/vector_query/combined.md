@@ -2,28 +2,29 @@
 id: combined
 sidebar_position: 5
 title: Combined Queries
-description: Compose scalar predicates, KNN ordering, and distance range filtering into business queries.
+description: "Combine category filters with PostgreSQL pgvector in dbVisitor. Use orderByCosine for the nearest K matches or vectorByCosine for a distance threshold."
+keywords: ["dbVisitor", "PostgreSQL", "pgvector", "KNN", "orderByCosine", "vectorByCosine", "vector queries", "cosine distance"]
 ---
 
 # Combined Queries
 
-The examples below use PostgreSQL pgvector. Data sources such as Milvus have different metric and composition constraints; consult the corresponding driver manual.
+These examples use [PostgreSQL pgvector](../../../features/postgresql/vectors.mdx#vector-mapping). For Milvus, check the [metrics and range constraints for your vector field](../../../features/milvus/query/select.md#metrics-and-range-constraints) before choosing a distance function or threshold.
 
 Combined queries put ordinary field predicates and vector query in the same query. A common pattern is to narrow candidates with business fields, then use `orderBy*` for nearest-neighbor ordering or `vectorBy*` for distance range filtering.
 
-## Suitable For
+## Suitable For {#suitable-for}
 
 - Similarity search only within a category, tenant, status, or time range.
 - Results must satisfy both business predicates and vector similarity predicates.
 - The query needs Top-K or threshold results within a candidate set.
 
-## Not Suitable For
+## Not Suitable For {#not-suitable-for}
 
 - Complex reranking across multiple retrieval paths is required; use [JdbcTemplate](../jdbc/about).
 - Business filtering and vector query are unrelated and clearer as separate queries.
 - Model scoring, reranking, or fusion outside the database is required.
 
-## Combination Pattern
+## Combination Pattern {#combination-pattern}
 
 ```text title='Scalar predicates + vector query'
 Scalar predicates
@@ -39,7 +40,7 @@ Candidate records
 
 Ordinary field predicates always belong to `WHERE`. `orderBy*` belongs to `ORDER BY`, and `vectorBy*` also belongs to `WHERE`.
 
-## Scalar Predicates + KNN Ordering
+## Scalar Predicates + KNN Ordering {#scalar-predicates-knn-ordering}
 
 ```java title='Top-K within a category'
 List<Float> target = List.of(0.1f, 0.2f, 0.3f);
@@ -62,7 +63,7 @@ LIMIT 10
 
 This form is for "find the N most similar records in a specified scope".
 
-## Scalar Predicates + Distance Range Filtering
+## Scalar Predicates + Distance Range Filtering {#scalar-predicates-distance-range-filtering}
 
 ```java title='Range filtering within a category'
 List<Float> target = Arrays.asList(0.1f, 0.2f, 0.3f);
@@ -83,7 +84,7 @@ WHERE category = ?
 
 This form is for "find all sufficiently similar records in a specified scope".
 
-## Dynamic Condition Composition
+## Dynamic Condition Composition {#dynamic-condition-composition}
 
 Builder API condition methods can use a boolean parameter to control whether the condition is emitted into SQL. The example assumes `PgVectorTypeHandler` is configured on the vector field and `request.getVector()` returns `List<Float>`; range conditions bind parameters through the field's TypeHandler.
 
@@ -110,7 +111,7 @@ if (target != null) {
 List<ProductVector> rows = query.initPage(10, 0).queryForList();
 ```
 
-## Choose A Combination
+## Choose A Combination {#choose-a-combination}
 
 | Goal | Recommended Form |
 | --- | --- |
@@ -119,7 +120,7 @@ List<ProductVector> rows = query.initPage(10, 0).queryForList();
 | Optional query conditions | Use condition methods with a `boolean` parameter |
 | Complex reranking | Use JdbcTemplate and handwritten SQL |
 
-## Further Reading
+## Further Reading {#further-reading}
 
 - [KNN Ordering](./knn), `orderBy*` usage and argument requirements.
 - [Distance Range Filtering](./range), `vectorBy*` usage and threshold meaning.

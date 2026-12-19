@@ -2,6 +2,8 @@
 id: count
 sidebar_position: 2
 title: Count and Distinct
+description: "dbVisitor — MongoDB / Count and Distinct. Counting calls SDK countDocuments; distinct values use distinct."
+keywords: ["dbVisitor", "Count and Distinct", "MongoDB", "countDocuments", "executeUpdate", "SDK"]
 ---
 
 Counting calls SDK `countDocuments`; distinct values use `distinct`.

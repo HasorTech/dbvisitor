@@ -2,6 +2,8 @@
 id: parameters
 sidebar_position: 70
 title: Parameters and Rules
+description: "dbVisitor — Oracle / Parameters and Rules. The binding method does not change this behavior: writing \"\" does not return the same empty string when read."
+keywords: ["dbVisitor", "Parameters and Rules", "Oracle", "VARCHAR2", "Empty String Parameters", "Parameter Reuse", "JDBC"]
 ---
 
 ## Empty String Parameters {#empty-strings}

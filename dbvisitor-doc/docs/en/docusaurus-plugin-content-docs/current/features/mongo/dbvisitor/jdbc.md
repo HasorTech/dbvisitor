@@ -3,6 +3,8 @@ id: jdbc
 slug: /features/mongo/programmatic
 sidebar_position: 10
 title: Programmatic API
+description: "dbVisitor — MongoDB / Programmatic API. Run commands such as find and aggregate, then use JdbcTemplate to read beans, Maps, scalars, or lists."
+keywords: ["dbVisitor", "Programmatic API", "MongoDB", "executeUpdate", "executeBatch", "Updates", "Queries"]
 ---
 
 ## Updates {#updates}

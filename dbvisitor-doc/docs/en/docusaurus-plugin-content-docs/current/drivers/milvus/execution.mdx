@@ -2,11 +2,13 @@
 id: execution
 sidebar_position: 3
 title: Execute Commands
+description: "dbVisitor — Milvus JDBC / Execute Commands. This standalone example creates books_demo and its index, writes one record, then searches it."
+keywords: ["dbVisitor", "Execute Commands", "Milvus JDBC", "Execute Commands Through JDBC", "Control Paged Writes", "Execution Controls", "fetchSize"]
 ---
 
 # Execute Commands
 
-## Execute Commands Through JDBC
+## Execute Commands Through JDBC {#execute-commands-through-jdbc}
 
 This standalone example creates books_demo and its index, writes one record, then searches it. Use a new collection name when running it in an existing database.
 
@@ -67,7 +69,7 @@ public class MilvusJdbcExample {
 }
 ```
 
-## Control Paged Writes
+## Control Paged Writes {#control-paged-writes}
 
 The following fragments use an open connection conn. fetchSize controls the number of records in each internal page, while LIMIT controls the total records selected. Earlier successful pages are not rolled back on failure.
 

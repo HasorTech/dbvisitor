@@ -2,7 +2,8 @@
 id: pagination
 sidebar_position: 34
 title: 分页查询
-description: ClickHouse 分页原理、dbVisitor 用法和注意事项。
+description: "ClickHouse 分页原理、dbVisitor 用法和注意事项。偏移分页先跳过 页码 × 每页条数 条记录，再取出一页。"
+keywords: ["dbVisitor", "分页查询", "ClickHouse", "Page", "dbVisitor 用法"]
 ---
 
 # 分页查询
@@ -27,7 +28,7 @@ SELECT COUNT(*) FROM (
 ) AS TEMP_T
 ```
 
-## dbVisitor 用法
+## dbVisitor 用法 {#dbvisitor-usage}
 
 ```java
 List<UserInfo> rows = lambda.query(UserInfo.class)
@@ -38,7 +39,7 @@ List<UserInfo> rows = lambda.query(UserInfo.class)
 
 `initPage(每页条数, 页码)` 的页码从 0 开始。需要复用分页状态时，可改用 `usePage(PageObject.of(页码, 每页条数))`；Mapper 方法也可以接收 `Page` 参数。分页对象、总数读取和各 API 的接入方式见 [9.5 分页](../../guides/result/page_object.mdx)。
 
-## 注意事项
+## 注意事项 {#notes}
 
 - 没有稳定排序时，连续翻页可能重复或遗漏记录。
 - 较大 offset 会增加扫描成本。

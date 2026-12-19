@@ -3,6 +3,8 @@ id: builder
 slug: /features/redis/builder
 sidebar_position: 30
 title: 构造器 API
+description: "dbVisitor Redis 构造器 API。Redis 适配器没有构造器方言，因此不支持构造器的写入操作、写入冲突、查询操作、Map 查询模式、分页查询、条件构造器、条件参数、分组和排序。"
+keywords: ["dbVisitor", "构造器 API", "Redis", "SCAN", "支持范围", "选择用法", "API"]
 ---
 
 ## 支持范围 {#support}

@@ -3,6 +3,8 @@ id: generated-keys
 slug: /features/mongo/generated-keys
 sidebar_position: 62
 title: 主键生成
+description: "dbVisitor MongoDB 主键生成。插入文档未提供 _id 时，由 MongoDB 插入流程生成；适配器返回该 ID，供 Mapper 写入实体属性。"
+keywords: ["dbVisitor", "主键生成", "MongoDB", "_ID", "useGeneratedKeys", "主键策略", "使用自动生成 ID"]
 ---
 
 import Tabs from '@theme/Tabs';
@@ -55,7 +57,7 @@ int insert(UserInfo item);
 生成键结果集的列名是 `_ID`；需要显式指定返回列时，设置 `keyColumn = "_ID"`。查询文档中的主键字段则使用 `_id`。
 :::
 
-## 使用已有 ID
+## 使用已有 ID {#use-an-assigned-id}
 
 ObjectId 与内容相同的十六进制字符串不是同一种值。查询已有 ObjectId 时，对绑定的字符串使用 ObjectId 包装：
 

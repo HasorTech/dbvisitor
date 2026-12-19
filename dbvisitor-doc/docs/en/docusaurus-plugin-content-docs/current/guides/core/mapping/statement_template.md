@@ -2,7 +2,8 @@
 id: statement_template
 sidebar_position: 7
 title: Statement Templates
-description: Statement templates control how SQL fragments are generated when using the Builder API.
+description: "Statement templates control how SQL fragments are generated when using the Builder API. When using the Builder API, statement templates shape the generated SQL fragments."
+keywords: ["dbVisitor", "Statement Templates", "Object Mapping", "ST_GeomFromText", "ST_AsText", "Template attributes", "API"]
 ---
 
 # Statement Templates
@@ -70,7 +71,7 @@ int result = lambda.delete(UserPoints.class)
 // SQL: DELETE FROM user_points WHERE ( ST_AsText(point) = ? )
 ```
 
-### Template attributes
+### Template attributes {#template-attributes}
 
 | Attribute          | Description                                               |
 |--------------------|-----------------------------------------------------------|

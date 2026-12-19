@@ -2,6 +2,8 @@
 id: version
 sidebar_position: 14
 title: SHOW VERSION
+description: "dbVisitor — Milvus / SHOW VERSION. Use executeQuery() or execute() to read the ResultSet. Returns one row."
+keywords: ["dbVisitor", "SHOW VERSION", "Milvus", "getServerVersionV2", "executeQuery", "ResultSet", "VERSION"]
 ---
 
 :::info[Note]

@@ -2,7 +2,8 @@
 id: conflict
 sidebar_position: 35
 title: Duplicate Records
-description: Read the latest version when MergeTree contains repeated business IDs.
+description: "dbVisitor — ClickHouse / Duplicate Records. Read the latest version when MergeTree contains repeated business IDs."
+keywords: ["dbVisitor", "Duplicate Records", "ClickHouse", "Ignore", "Update", "Read the Latest Version", "Insert conflict strategies"]
 ---
 
 # Duplicate Records
@@ -27,7 +28,7 @@ List<Map<String, Object>> records = jdbcTemplate.queryForList(
 
 This returns two rows, not one updated row. Setting `@Column(primary = true)` does not change this behavior.
 
-## Read the Latest Version
+## Read the Latest Version {#read-the-latest-version}
 
 If the business needs the latest version of each event, assign increasing version numbers and select the name associated with the largest version:
 

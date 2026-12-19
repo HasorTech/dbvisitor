@@ -3,6 +3,8 @@ id: parameters
 slug: /features/mongo/parameters
 sidebar_position: 70
 title: Parameters and Rules
+description: "dbVisitor — MongoDB / Parameters and Rules. Parameter binding and conditional expansion run before the command reaches MongoDB."
+keywords: ["dbVisitor", "Parameters and Rules", "MongoDB", "IN", "General Rules", "SQL Fragment Rules", "SQL"]
 ---
 
 ## General Rules {#general-rules}

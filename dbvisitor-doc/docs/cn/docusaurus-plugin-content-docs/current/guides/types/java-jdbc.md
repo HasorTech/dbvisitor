@@ -2,16 +2,17 @@
 id: java-jdbc
 sidebar_position: 1
 title: 8.1 Java/JDBC 类型关系
-description: dbVisitor ORM 工具 Java类型映射表介绍。
+description: "dbVisitor ORM 工具 Java类型映射表介绍。在没有明确指定 JDBC 类型时，dbVisitor 会根据下面表格中的映射自动选择 Java 类型对应的 JDBC 类型作为参数。"
+keywords: ["dbVisitor", "Java/JDBC 类型关系", "类型处理器", "java.lang.Boolean", "Types.BIT", "默认映射表", "延伸阅读"]
 ---
 
-<span id="javajdbc-类型关系" />
+<span id="javajdbc-type-mapping" />
 
 # 8.1 Java/JDBC 类型关系
 
 在没有明确指定 JDBC 类型时，dbVisitor 会根据下面表格中的映射自动选择 Java 类型对应的 JDBC 类型作为参数。
 
-## 默认映射表
+## 默认映射表 {#default-mapping-table}
 
 | Java 类型 | JDBC 类型 |
 |---|---|
@@ -40,7 +41,7 @@ description: dbVisitor ORM 工具 Java类型映射表介绍。
 
 `byte[]` 是基本类型数组，`Byte[]` 是包装类型数组；通用 JDBC 参数绑定默认都将它们作为二进制值，而不是数据库 `ARRAY`。特定适配器若依据目标字段赋予其他语义，会在对应数据源文档中明确说明。例如 Milvus 会根据向量字段 schema 区分数值序列、打包编码和 Int8 分量。
 
-## 延伸阅读
+## 延伸阅读 {#further-reading}
 
 上表说明参数绑定时的默认类型选择，不代表各数据库都支持对应的存储类型。数据库列类型、JDBC 结果类型、可用 Java 映射及具体使用限制，请参阅各数据源的类型支持文档：
 

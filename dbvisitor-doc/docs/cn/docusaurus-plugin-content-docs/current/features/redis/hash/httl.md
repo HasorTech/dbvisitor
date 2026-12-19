@@ -2,6 +2,8 @@
 id: httl
 sidebar_position: 19
 title: HTTL
+description: "通过 dbVisitor 执行 Redis HTTL，读取字段剩余存活秒数。语法为 HTTL key FIELDS numfields field [field ...]。结果集，RESULT 字段，LONG 类型。"
+keywords: ["dbVisitor", "HTTL", "Redis", "哈希表", "结果集", "JDBC", "RESULT"]
 ---
 
 :::info[说明]
@@ -10,7 +12,7 @@ title: HTTL
 
 读取字段剩余存活秒数。
 
-## 语法
+## 语法 {#syntax}
 
 ```text
 HTTL key FIELDS numfields field [field ...]
@@ -20,13 +22,13 @@ HTTL key FIELDS numfields field [field ...]
 
 `-1` 表示没有过期时间，`-2` 表示字段不存在。
 
-## 返回结果
+## 返回结果 {#results}
 
 | 返回形式 | 行数 | 内容 |
 | --- | --- | --- |
 | 结果集 | 多行 | RESULT 字段，LONG 类型 |
 
-## 示例
+## 示例 {#example}
 
 ```text
 HSET demo:user name mali

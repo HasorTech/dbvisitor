@@ -3,6 +3,8 @@ id: parameters
 slug: /features/elastic/parameters
 sidebar_position: 70
 title: 参数与规则
+description: "dbVisitor Elasticsearch 参数与规则。参数绑定和条件展开在命令发送到 Elasticsearch 之前完成，不要求使用 SQL。"
+keywords: ["dbVisitor", "参数与规则", "Elasticsearch", "IN", "通用规则", "SQL 片段规则", "SQL"]
 ---
 
 ## 通用规则 {#general-rules}

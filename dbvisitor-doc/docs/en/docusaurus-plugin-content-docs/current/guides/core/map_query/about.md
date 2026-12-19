@@ -2,21 +2,22 @@
 id: about
 sidebar_position: 1
 title: 5.5 Map Query Mode
-description: Map Query Mode uses Map as the row data carrier, including mapped Map mode and mapping-free Freedom Map mode.
+description: "Map Query Mode uses Map as the row data carrier, including mapped Map mode and mapping-free Freedom Map mode."
+keywords: ["dbVisitor", "Map Query Mode", "Core API", "MapQuery", "MapInsert", "Suitable For", "Not Suitable For"]
 ---
 
 # 5.5 Map Query Mode
 
 Map Query Mode is a way to use the [Builder API](../lambda/about) with `Map<String, Object>` as the data carrier. **Mapped Map Mode** reuses entity object mapping, while **Freedom Map Mode** uses table and column names directly.
 
-## Suitable For
+## Suitable For {#suitable-for}
 
 - Data comes from dynamic forms, imports, messages, or intermediate transformation results.
 - Query, insert, update, and delete operations should use the same builder API with Map data.
 - Object mapping already exists, but the application layer does not want entity objects.
 - There is no entity class, or table and column names come from configuration or runtime rules.
 
-## Not Suitable For
+## Not Suitable For {#not-suitable-for}
 
 - Compile-time field checks are required. Use [LambdaTemplate Entity Mode](../lambda/about) and method references.
 - Only one-row primary-key operations are needed. Start with [BaseMapper](../mapper/about#base-mapper).
@@ -49,7 +50,7 @@ No entity mapping
 
 Both modes use the same `MapQuery`, `MapInsert`, `MapUpdate`, and `MapDelete` APIs. Shared capabilities include conditions, ordering, grouping, paging, insert, update, delete, and unsafe-update protection.
 
-## Query And Write Entrances
+## Query And Write Entrances {#query-and-write-entrances}
 
 | Operation | Mapped Map Mode | Freedom Map Mode |
 | --- | --- | --- |
@@ -60,7 +61,7 @@ Both modes use the same `MapQuery`, `MapInsert`, `MapUpdate`, and `MapDelete` AP
 
 See [Map Insert, Update, And Delete](./write) for operation details.
 
-## Field Sources
+## Field Sources {#field-sources}
 
 ```text title='Field interpretation'
 Mapped Map Mode
@@ -74,7 +75,7 @@ login_name -> SQL identifier
 
 Mapped Map Mode reads object mapping, so it can reuse column conversion, field filtering, TypeHandler, and write policies. Freedom Map Mode does not read entity mapping; the caller provides table and column names directly.
 
-## Further Reading
+## Further Reading {#further-reading}
 
 - [Mapped Map Mode](./mapped), entity mapping exists, but Map is used as the row carrier.
 - [Freedom Map Mode](./freedom), no entity class, table and column names are provided directly.

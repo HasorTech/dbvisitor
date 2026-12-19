@@ -3,13 +3,15 @@ id: select
 slug: /features/milvus/sql/select
 sidebar_position: 1
 title: SELECT
+description: "dbVisitor Milvus SELECT。子句按模板顺序书写。没有距离排序和向量范围条件时执行标量 Query；出现其中之一时执行向量 Search。"
+keywords: ["dbVisitor", "SELECT", "Milvus", "queryIterator", "searchIteratorV2", "常量查询", "标量查询 (Query)"]
 ---
 
 :::info[说明]
 对应 SDK 方法：`query`、`queryIterator`、`search`、`searchIteratorV2`。
 :::
 
-## 语法
+## 语法 {#syntax}
 
 ```text
 SELECT { * | field_name [, ...] }
@@ -28,7 +30,7 @@ SELECT { * | field_name [, ...] }
 本适配器统一使用 `SELECT` 语法进行标量查询（Query）和向量相似度搜索（Search）。
 
 
-## 常量查询
+## 常量查询 {#constant-queries}
 
 从 6.8.1 起，可省略 `FROM` 查询一个字符串、数字、布尔值、`NULL` 或绑定参数：
 
@@ -40,7 +42,7 @@ SELECT ?;
 
 返回一行一列，不访问服务端，不支持多列、函数或算术表达式。需要探测服务端连接时使用 `PING`，成功返回 `PONG`，失败抛出异常。
 
-## 标量查询 (Query)
+## 标量查询 (Query) {#scalar-query-query}
 
 用于精确匹配或范围过滤。
 ```sql
@@ -78,7 +80,7 @@ WITH 参数在 WHERE、LIMIT/OFFSET 后依次绑定，不能把布尔值写成 `
 `timezone` 只传入 SDK 请求，不修改 JVM/JDBC 时区，也不改变 VARCHAR 字段的存储类型。`overwrite_find_as_count` 将 SELECT 改为 COUNT 时仍保留这两项标量选项。Hybrid 不接受这两项外层选项，其时区应按路设置，见 [Hybrid Search](hybrid.md#hybrid)。API 对照：[Query](https://milvus.io/api-reference/java/v2.6.x/v2/Vector/query.md)、[QueryIterator](https://milvus.io/api-reference/java/v2.6.x/v2/Vector/queryIterator.md)。
 
 
-## 向量搜索 (Search)
+## 向量搜索 (Search) {#vector-search-search}
 
 使用特有的 `<->` 运算符或 `vector_range` 函数表示向量距离计算。
 
@@ -98,7 +100,7 @@ SELECT * FROM table_name WHERE vector_col <-> [0.1, 0.2] < 0.8 LIMIT 5;
 ```
 
 
-## 距离类型与范围约束
+## 距离类型与范围约束 {#metrics-and-range-constraints}
 
 | 距离算子 | Milvus metric | 结果排序 |
 | --- | --- | --- |
@@ -130,7 +132,7 @@ SELECT、UPDATE、DELETE 使用相同映射。字段类型、索引和 metric �
 迭代器参数对照：[QueryIterator](https://milvus.io/api-reference/java/v2.6.x/v2/Vector/queryIterator.md)、[SearchIterator](https://milvus.io/api-reference/java/v2.6.x/v2/Vector/searchIterator.md)。
 
 
-## 高级搜索参数 (WITH 子句)
+## 高级搜索参数 (WITH 子句) {#advanced-search-parameters-with-clause}
 
 本节描述向量 SELECT 的搜索参数；标量 SELECT/COUNT 仅接受[查询级选项](#query-options)，不接受索引搜索或分组参数。
 
@@ -189,6 +191,6 @@ SELECT id,category,score FROM books ORDER BY HYBRID (
 分组能否用于特定向量类型、索引、字段和重排策略，取决于服务端支持的组合。参数语义参阅[官方分组搜索说明](https://blog.milvus.io/docs/v2.6.x/grouping-search.md)。
 
 
-## JDBC 结果元数据
+## JDBC 结果元数据 {#jdbc-result-metadata}
 
 列顺序遵循 SELECT，空结果保留 schema 元数据。Int8/16/32/64 对应 TINYINT/SMALLINT/INTEGER/BIGINT，Float/Double/Bool/VarChar 对应标准类型；JSON 为 OTHER（JsonElement），FloatVector/Array 为 ARRAY（List/getArray），Binary/FP16/BF16/Int8Vector 为 VARBINARY（byte[]/getBytes），Sparse 为 OTHER（SPARSE_FLOAT_VECTOR，SortedMap&lt;Long,Float>）。getArray 元素类型、isNullable、isAutoIncrement 来自 schema。向量 score 为 Float，不作为存储字段发送；向量 SELECT * 包含它，显式投影仅指定 score 时返回；标量查询不生成 score。

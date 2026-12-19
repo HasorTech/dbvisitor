@@ -2,14 +2,15 @@
 id: types
 sidebar_position: 80
 title: Type Support
-description: Recommended Java property types for Dameng database types
+description: "Recommended Java property types for Dameng database types. The table recommends Java property types for common Dameng columns."
+keywords: ["dbVisitor", "Type Support", "Dameng", "NUMBER", "INTEGER", "Common Types", "Interval Types"]
 ---
 
 # Type Support
 
 The table recommends Java property types for common Dameng columns. Use wrapper types for nullable fields. `NUMBER` precision does not select a Java type automatically. See [Java/JDBC types](../../guides/types/java-jdbc.md).
 
-## Common Types
+## Common Types {#common-types}
 
 | Database column type | Java type | Notes |
 | --- | --- | --- |
@@ -50,7 +51,7 @@ The table recommends Java property types for common Dameng columns. Use wrapper 
 
 Scale-zero `NUMERIC`, `DECIMAL`, `DEC`, and `NUMBER` columns may also map to integer types, but the application must ensure that values have no fractional part and fit the selected Java range. Prefer `BigDecimal` when the complete column range must be preserved.
 
-## Interval Types
+## Interval Types {#interval-types}
 
 Dameng JDBC provides extension objects for interval types. The official driver also permits reading and writing them with `getString` and `setString`. Use `String` when the entity only needs to preserve the complete literal value:
 
@@ -72,7 +73,7 @@ Dameng JDBC provides extension objects for interval types. The official driver a
 
 When individual year, month, day, hour, minute, or second components are required, use the Dameng JDBC extension object through a custom mapping. dbVisitor does not automatically convert those proprietary objects to `java.time.Duration` or `Period`.
 
-## Example: Declare Entity Properties
+## Example: Declare Entity Properties {#example-declare-entity-properties}
 
 ```java
 import java.math.BigDecimal;
@@ -96,7 +97,7 @@ private Timestamp createdAt;  // TIMESTAMP(6)
 private byte[] payload;       // BLOB
 ```
 
-## Boundaries
+## Boundaries {#boundaries}
 
 - `BFILE` is a read-only server-side file, not a `BLOB`.
 - Use a custom mapping or `RowMapper` for zoned time types and `XMLTYPE`.

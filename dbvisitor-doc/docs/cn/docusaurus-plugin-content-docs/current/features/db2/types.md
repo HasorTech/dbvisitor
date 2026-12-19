@@ -2,14 +2,15 @@
 id: types
 sidebar_position: 80
 title: 类型支持
-description: DB2 类型支持
+description: "dbVisitor DB2 类型支持。Java/JDBC 类型见 Java/JDBC 类型关系；枚举见枚举映射。"
+keywords: ["dbVisitor", "类型支持", "DB2", "Types.ARRAY", "类型映射", "数组类型", "JDBC"]
 ---
 
 # 类型支持
 
 下表给出常用字段的 Java 属性类型建议；可空字段使用包装类型。Java/JDBC 类型见 [Java/JDBC 类型关系](../../guides/types/java-jdbc.md)；枚举见[枚举映射](../../guides/types/enum-handler.md)。
 
-## 类型映射
+## 类型映射 {#type-mappings}
 
 | 数据库字段类型 | Java 类型 | 说明 |
 | --- | --- | --- |

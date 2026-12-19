@@ -2,14 +2,15 @@
 id: about
 sidebar_position: 1
 title: 5.2 Mapper API
-description: Mapper API 通过 Java 接口组织 DAO，适合把 SQL 调用收束到业务接口中。
+description: "Mapper API 通过 Java 接口组织 DAO，适合把 SQL 调用收束到业务接口中。Mapper API 用 Java 接口组织数据访问层；SQL 可以写在方法注解里，也可以放在 Mapper XML 文件中。"
+keywords: ["dbVisitor", "Mapper API", "核心 API", "@Param", "@RefMapper", "先选写法", "最小示例"]
 ---
 
 # 5.2 Mapper API
 
 Mapper API 用 Java 接口组织数据访问层；SQL 可以写在方法注解里，也可以放在 Mapper XML 文件中。
 
-## 先选写法
+## 先选写法 {#choose-a-style-first}
 
 | 你的目标 | 推荐方式 | 入口 |
 | --- | --- | --- |
@@ -22,7 +23,7 @@ Mapper API 用 Java 接口组织数据访问层；SQL 可以写在方法注解�
 单表 CRUD 优先使用 [BaseMapper](#base-mapper)。Mapper API 负责将接口方法绑定到注解 SQL、XML SQL、BaseMapper 或构造器能力。
 :::
 
-## 最小示例
+## 最小示例 {#minimal-example}
 
 ```java title='UserMapper.java'
 @SimpleMapper
@@ -61,7 +62,7 @@ List<User> users = mapper.listByCondition("alice", 18);
 Session 的获取方式取决于项目架构，详见 [框架整合](../../yourproject/buildtools#integration)。
 :::
 
-## 和其它核心 API 的关系
+## 和其它核心 API 的关系 {#relationship-to-other-core-apis}
 
 | 能力 | 在 Mapper API 中怎么体现 |
 | --- | --- |
@@ -171,7 +172,7 @@ BaseMapper<User> baseMapper = session.createBaseMapper(User.class);
 
 由应用创建的 Session 在使用后关闭；由整合框架管理的 Session 交给框架管理生命周期。事务用法见[跨 API 事务](../../transaction/manager.md)。
 
-## 深入阅读
+## 深入阅读 {#further-reading}
 
 - [方法注解](#method-annotations) — 使用 `@Query`、`@Insert`、`@Update`、`@Delete` 等在接口方法上声明 SQL。
 - [调用文件 Mapper](./file_statement) — Mapper 方法如何调用 XML 文件中的 SQL。

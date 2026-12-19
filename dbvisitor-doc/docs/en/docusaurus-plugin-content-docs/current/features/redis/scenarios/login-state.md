@@ -2,11 +2,13 @@
 id: login-state
 sidebar_position: 2
 title: Login State
+description: "dbVisitor — Redis / Login State. Use a login token to locate expiring user state and delete it on logout."
+keywords: ["dbVisitor", "Login State", "Redis", "current.userId", "Data Structure", "Mapping", "Mapper"]
 ---
 
 Use a login token to locate expiring user state and delete it on logout.
 
-## Data Structure
+## Data Structure {#data-structure}
 
 Key `demo:login:{token}` stores user-state JSON in a String with an 1800-second lifetime.
 
@@ -14,7 +16,7 @@ Key `demo:login:{token}` stores user-state JSON in a String with an 1800-second 
 {"userId":"u1001","displayName":"mali"}
 ```
 
-## Mapping
+## Mapping {#mapping}
 
 Store login state as one JSON value, without passwords.
 
@@ -47,7 +49,7 @@ public class LoginState {
 }
 ```
 
-## Mapper
+## Mapper {#mapper}
 
 ```java title="LoginStateMapper.java"
 package com.example.redis;
@@ -76,7 +78,7 @@ public interface LoginStateMapper {
 }
 ```
 
-## Calling the Mapper
+## Calling the Mapper {#calling-the-mapper}
 
 Run inside the [Session created above](about.md#create-a-session):
 
@@ -98,7 +100,7 @@ LoginState missing = mapper.load(key);
 
 `saved`, `renewed` and `removed` are `1`; `current.userId` is `u1001`, and `missing` is `null` after logout. renew sets a fresh 3600-second lifetime rather than adding 3600 seconds to the remaining lifetime.
 
-## Notes
+## Notes {#notes}
 
 - The login flow generates and protects the token. This example covers state storage, not authentication.
 - A null load result means missing or expired state. renew returning 0 means the key is absent and must not be treated as a valid login.

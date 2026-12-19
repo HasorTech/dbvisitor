@@ -2,7 +2,8 @@
 id: insert
 sidebar_position: 2
 title: 新增操作
-description: 使用 dbVisitor 构造器新增数据时允许使用实体 Bean 或者使用 Map 作为新数据的容器。
+description: "使用 dbVisitor 构造器新增数据时允许使用实体 Bean 或者使用 Map 作为新数据的容器。"
+keywords: ["dbVisitor", "新增操作", "构造器 API", "getGeneratedKeys", "RETURNING", "自增主键回填", "批量化"]
 ---
 
 # 新增操作
@@ -159,7 +160,7 @@ dbVisitor 中对于这种情况可以配置冲突策略，这样就可以避免�
 - 替换(Update)，使用 Merge 或者 ON CONFLICT 等数据库特定语言来实现数据写入冲突是自动更新。
 - 忽略(Ignore)，使用 Ignore 或者其它数据库提供的专用语句来实现写入错误时忽略报错。
 
-### 默认策略(INTO)
+### 默认策略(INTO) {#default-strategy-into}
 
 默认策略下将会使用普通的 `insert into` 语句进行数据插入，当遇到数据冲突通常数据库会报错。
 
@@ -171,7 +172,7 @@ int result = lambda.insert(User.class)
                    .executeSumResult();
 ```
 
-### 替换策略(UPDATE)
+### 替换策略(UPDATE) {#replace-strategy-update}
 
 替换策略的实现是根据具体数据库方言实现决定，如：
 
@@ -191,7 +192,7 @@ int result = lambda.insert(User.class)
                    .executeSumResult();
 ```
 
-### 忽略策略(IGNORE)
+### 忽略策略(IGNORE) {#ignore-strategy-ignore}
 
 忽略策略的实现是根据具体数据库方言实现决定，如：
 

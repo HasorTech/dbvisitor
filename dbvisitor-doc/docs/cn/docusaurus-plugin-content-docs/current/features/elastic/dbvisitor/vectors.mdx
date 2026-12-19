@@ -3,11 +3,13 @@ id: vectors
 slug: /features/elastic/vectors
 sidebar_position: 50
 title: 向量操作
+description: "dbVisitor Elasticsearch 向量操作。Elasticsearch 向量查询取决于服务端版本和字段 Mapping，不能只根据 API 方法名判断实际检索方式。"
+keywords: ["dbVisitor", "向量操作", "Elasticsearch", "dense_vector", "script_score", "选择检索方式", "向量类型映射"]
 ---
 
 # 向量操作
 
-## 选择检索方式
+## 选择检索方式 {#choose-the-search-path}
 
 Elasticsearch 向量查询取决于服务端版本和字段 Mapping，不能只根据 API 方法名判断实际检索方式。
 
@@ -18,7 +20,7 @@ Elasticsearch 向量查询取决于服务端版本和字段 Mapping，不能只�
 | Elastic7Dialect | 使用 script_score 评分并按 _score 降序返回，不是原生 knn。 |
 | Elastic8Dialect | 生成顶层 knn，k=10、num_candidates=100；initPage 不会修改这两个值。 |
 
-<span id="配置向量字段" />
+<span id="configure-the-vector-field" />
 
 ## 向量类型映射 {#vector-mapping}
 
@@ -40,7 +42,7 @@ PUT /product_index
 
 索引的 similarity 决定检索度量；调用 orderByL2 不会把 cosine 索引改成 L2 索引。
 
-## 限定向量候选范围
+## 限定向量候选范围 {#restrict-the-vector-candidates}
 
 只检索 electronics 分类时，将条件放在 knn.filter 中，并将查询向量绑定为数值 List：
 
@@ -108,7 +110,7 @@ Hamming、Jaccard 和 BM25 尚不能通过构造器 API 进行范围过滤。
 
 ES 7 构造器把标量条件放入 `script_score.query`，仅对符合条件的文档评分。`eq(...).orderByCosine(...)` 可以限定候选范围；范围过滤也可组合标量条件。ES 8 的候选过滤写法见上方“限定向量候选范围”，不能套用 ES 7 的行为。
 
-## 读取向量值
+## 读取向量值 {#read-vector-values}
 
 整篇文档可读 `_DOC`。单独读取 `embedding` 时按数值 List 接收；需要 Float 元素时使用 `Number.floatValue()` 转换：
 

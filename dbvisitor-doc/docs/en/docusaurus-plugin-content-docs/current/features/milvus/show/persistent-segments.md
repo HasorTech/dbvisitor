@@ -2,6 +2,8 @@
 id: persistent-segments
 sidebar_position: 16
 title: SHOW PERSISTENT SEGMENTS
+description: "dbVisitor — Milvus / SHOW PERSISTENT SEGMENTS. Use executeQuery() or execute() to read the ResultSet."
+keywords: ["dbVisitor", "SHOW PERSISTENT SEGMENTS", "Milvus", "getPersistentSegmentInfo", "executeQuery", "ResultSet", "SDK"]
 ---
 
 :::info[Note]

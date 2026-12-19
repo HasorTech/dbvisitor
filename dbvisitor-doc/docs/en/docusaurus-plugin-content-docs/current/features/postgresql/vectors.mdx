@@ -2,7 +2,8 @@
 id: vectors
 sidebar_position: 50
 title: Vector Operations
-description: PostgreSQL vector field mapping, distance thresholds, and matching search indexes.
+description: "PostgreSQL vector field mapping, distance thresholds, and matching search indexes. PostgreSQL uses the pgvector extension to store and search vectors."
+keywords: ["dbVisitor", "Vector Operations", "PostgreSQL", "PgVectorTypeHandler", "PGobject", "Vector Type Mapping", "Distance Range Filtering"]
 ---
 
 # Vector Operations
@@ -49,7 +50,7 @@ List<VectorItem> rows = lambda.query(VectorItem.class)
 
 Here, `target` is the query vector. The condition is `embedding <=> ? < 0.2`. `orderByCosine` sorts distance ascending, placing higher similarity first.
 
-## Query by Inner Product
+## Query by Inner Product {#query-by-inner-product}
 
 pgvector's `<#>` returns the **negative inner product**. `orderByIP` sorts this value ascending, placing larger actual inner products first.
 

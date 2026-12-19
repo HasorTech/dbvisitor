@@ -2,7 +2,8 @@
 id: enum-handler
 sidebar_position: 4
 title: 8.4 Enum Type Handler
-description: Usage and custom mapping of the dbVisitor enum type handler.
+description: "Usage and custom mapping of the dbVisitor enum type handler. dbVisitor automatically selects EnumTypeHandler for enum types, so no intervention is usually needed."
+keywords: ["dbVisitor", "Enum Type Handler", "Type Handlers", "EnumTypeHandler", "EnumOfValue", "Explicit Declaration", "Map Numeric Values to Enums"]
 ---
 
 <span id="enum-type-handler" />
@@ -32,7 +33,7 @@ jdbc.queryForList("select * from users where user_type = #{userType}", userInfo)
 By default, `EnumTypeHandler` maps using the enum's `name()` value to match database fields (string-based).
 :::
 
-## Explicit Declaration
+## Explicit Declaration {#explicit-declaration}
 
 ```java title='Explicitly specify in parameter passing'
 jdbc.queryForList(

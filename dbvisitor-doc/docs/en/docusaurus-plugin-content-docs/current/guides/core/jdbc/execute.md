@@ -2,7 +2,8 @@
 id: execute
 sidebar_position: 7
 title: Scripts
-description: Use JdbcTemplate.execute to run arbitrary SQL statements or load SQL scripts.
+description: "Use JdbcTemplate.execute to run arbitrary SQL statements or load SQL scripts. Use JdbcTemplate's execute method to run arbitrary SQL statements."
+keywords: ["dbVisitor", "Scripts", "Programmatic API", "loadSQL", "loadSplitSQL", "JdbcTemplate", "SQL"]
 ---
 
 # Scripts
@@ -13,7 +14,7 @@ Use JdbcTemplate's execute method to run arbitrary SQL statements.
 Script-loading methods (`loadSQL` / `loadSplitSQL`) do **not** bind arguments. The `execute(sql, args)` overload does support binding; see [Arguments](../../args/about).
 :::
 
-## Usage
+## Usage {#usage}
 
 - Execute inline SQL
     ```java

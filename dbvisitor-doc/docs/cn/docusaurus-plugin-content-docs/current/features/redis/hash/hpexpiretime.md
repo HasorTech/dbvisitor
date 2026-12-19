@@ -2,6 +2,8 @@
 id: hpexpiretime
 sidebar_position: 8
 title: HPEXPIRETIME
+description: "通过 dbVisitor 执行 Redis HPEXPIRETIME，读取字段的毫秒级过期时间戳。结果集，RESULT 字段，LONG 类型。"
+keywords: ["dbVisitor", "HPEXPIRETIME", "Redis", "哈希表", "结果集", "JDBC", "RESULT"]
 ---
 
 :::info[说明]
@@ -10,7 +12,7 @@ title: HPEXPIRETIME
 
 读取字段的毫秒级过期时间戳。
 
-## 语法
+## 语法 {#syntax}
 
 ```text
 HPEXPIRETIME key FIELDS numfields field [field ...]
@@ -20,13 +22,13 @@ HPEXPIRETIME key FIELDS numfields field [field ...]
 
 `-1` 表示没有过期时间，`-2` 表示字段不存在。
 
-## 返回结果
+## 返回结果 {#results}
 
 | 返回形式 | 行数 | 内容 |
 | --- | --- | --- |
 | 结果集 | 多行 | RESULT 字段，LONG 类型 |
 
-## 示例
+## 示例 {#example}
 
 ```text
 HSET demo:user name mali

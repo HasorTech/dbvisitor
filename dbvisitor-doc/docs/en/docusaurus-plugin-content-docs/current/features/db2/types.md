@@ -2,14 +2,15 @@
 id: types
 sidebar_position: 80
 title: Type Support
-description: DB2 type support
+description: "dbVisitor — DB2 / Type Support. The table recommends Java property types for common columns. Use wrapper types for nullable fields."
+keywords: ["dbVisitor", "Type Support", "DB2", "Types.ARRAY", "Type Mappings", "Array Types", "JDBC"]
 ---
 
 # Type Support
 
 The table recommends Java property types for common columns. Use wrapper types for nullable fields. See [Java/JDBC types](../../guides/types/java-jdbc.md) and [enum mapping](../../guides/types/enum-handler.md).
 
-## Type Mappings
+## Type Mappings {#type-mappings}
 
 | Database field type | Java type | Description |
 | --- | --- | --- |

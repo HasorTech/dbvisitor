@@ -3,6 +3,8 @@ id: fields
 slug: /features/milvus/sql/types
 sidebar_position: 1
 title: 标量类型
+description: "对照 Milvus 标量类型与字段定义，了解 INT64 和 VARCHAR 主键的选择，以及定义字符串字段时如何指定长度。"
+keywords: ["dbVisitor", "标量类型", "Milvus", "INT64", "VARCHAR", "BOOL", "INT8"]
 ---
 
 | 字段类型 | 说明 |

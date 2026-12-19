@@ -3,6 +3,8 @@ id: jdbc
 slug: /features/h2/programmatic
 sidebar_position: 10
 title: 编程式 API
+description: "dbVisitor H2 编程式 API。call 可以收集单条查询返回的结果集，但不能用 multipleExecute 一次收集分号分隔的多条 SELECT 结果。"
+keywords: ["dbVisitor", "编程式 API", "H2", "multipleExecute", "多结果", "存储过程与函数", "ALIAS"]
 ---
 
 ## 多结果 {#multiple-results}

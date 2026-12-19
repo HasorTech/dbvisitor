@@ -2,6 +2,8 @@
 id: alter-function
 sidebar_position: 17
 title: ALTER TABLE … FUNCTION
+description: "dbVisitor Milvus ALTER TABLE … FUNCTION。online_docs 必须已具有符合函数要求的输入、输出字段；TextEmbedding 还需上述模型服务配置。"
+keywords: ["dbVisitor", "ALTER TABLE … FUNCTION", "Milvus", "addCollectionFunction", "alterCollectionFunction", "在线函数管理", "API"]
 ---
 
 :::info[说明]

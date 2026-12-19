@@ -2,6 +2,8 @@
 id: privilege-groups
 sidebar_position: 11
 title: 权限组语句
+description: "dbVisitor Milvus 权限组语句。ADD/DROP 的列表至少包含一个 SQL 标识符；组名和权限名均不是 ? 值参数。"
+keywords: ["dbVisitor", "权限组语句", "Milvus", "createPrivilegeGroup", "dropPrivilegeGroup", "权限组定义", "SDK"]
 ---
 
 :::info[说明]

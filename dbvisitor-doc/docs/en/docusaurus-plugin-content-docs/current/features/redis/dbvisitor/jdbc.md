@@ -3,6 +3,8 @@ id: jdbc
 slug: /features/redis/programmatic
 sidebar_position: 10
 title: Programmatic API
+description: "dbVisitor — Redis / Programmatic API. executeUpdate runs commands such as SET, HSET, and DEL. SET overwrites the existing value."
+keywords: ["dbVisitor", "Programmatic API", "Redis", "executeUpdate", "HSET", "Updates", "Queries"]
 ---
 
 ## Updates {#updates}

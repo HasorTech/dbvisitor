@@ -2,29 +2,30 @@
 id: program
 sidebar_position: 3
 title: 10.3 编程式事务
-description: 直接使用 TransactionManager 手动控制事务的开启、提交和回滚。
+description: "直接使用 TransactionManager 手动控制事务的开启、提交和回滚。编程式事务直接使用 TransactionManager。"
+keywords: ["dbVisitor", "编程式事务", "数据库事务", "TransactionManager", "TransactionStatus", "适合", "不适合"]
 ---
 
-<span id="编程式事务" />
+<span id="programmatic-transactions" />
 
 # 10.3 编程式事务
 
 编程式事务直接使用 `TransactionManager`。它最灵活，也最容易写错，适合需要精确控制事务状态的场景。
 
-## 适合
+## 适合 {#suitable-for}
 
 - 需要手动保留 `TransactionStatus`。
 - 一个方法里要显式开启多个事务，并控制它们的提交或回滚。
 - 想直接观察 `hasTransaction()`、`isTopTransaction(...)` 等事务状态。
 
-## 不适合
+## 不适合 {#not-suitable-for}
 
 - 常规 Service 方法事务，优先用 [注解式事务](./annotation)。
 - 只想包住一段代码，优先用 [模板事务](./template)。
 
 以下是可放入抛出异常的方法中的片段。JdbcTemplate 与事务管理器必须使用同一个 DataSource。
 
-## 基本用法
+## 基本用法 {#basic-usage}
 
 ```java title='手动提交和回滚'
 import net.hasor.dbvisitor.transaction.TransactionManager;
@@ -61,7 +62,7 @@ try {
 - 两个 SQL 都成功，`commit(tran)` 提交事务。
 - SQL 失败且事务未完成时，尝试回滚；提交失败不等于已回滚，需根据异常和数据库状态判断结果。
 
-## 指定传播行为和隔离级别
+## 指定传播行为和隔离级别 {#specify-propagation-and-isolation}
 
 ```java title='开启独立事务'
 import net.hasor.dbvisitor.transaction.Isolation;
@@ -91,7 +92,7 @@ try {
 
 `REQUIRES_NEW` 会在当前线程已经有事务时挂起旧事务，并创建一个新连接执行当前事务。
 
-## 只回滚内层嵌套事务
+## 只回滚内层嵌套事务 {#roll-back-only-a-nested-scope}
 
 `NESTED` 会在已有事务中创建保存点。内层回滚只回滚到保存点，不会直接结束外层事务。
 
@@ -145,7 +146,7 @@ try {
 - 外层订单和明细仍然可以继续提交。
 - 如果外层最终回滚，内层已经成功的保存点也会随外层一起回滚。
 
-## 获取 TransactionManager
+## 获取 TransactionManager {#obtain-transactionmanager}
 
 ```java title='方式 1：通过 TransactionHelper 获取'
 TransactionManager txManager = TransactionHelper.txManager(dataSource);
@@ -167,13 +168,13 @@ public class OrderService {
 }
 ```
 
-## 注意事项
+## 注意事项 {#usage-notes}
 
 - `commit(...)` 和 `rollBack(...)` 只能对未完成的事务调用一次。
 - 如果提交或回滚的事务不在栈顶，dbVisitor 会先处理它之后开启的事务。
 - `TransactionManager` 实现了 `Closeable`，但常规代码中更推荐显式 `commit` 或 `rollBack`，让事务边界一眼可见。
 
-## 深入阅读
+## 深入阅读 {#further-reading}
 
 - [跨 API 事务](./manager)：手动开启事务后，让不同 API 参与同一事务。
 - [传播行为](./propagation)：了解每个 `Propagation` 对连接、保存点、挂起的影响。

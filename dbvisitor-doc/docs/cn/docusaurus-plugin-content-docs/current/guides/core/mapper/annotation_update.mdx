@@ -2,13 +2,14 @@
 id: annotation_update
 sidebar_position: 5
 title: "@Update"
-description: Update 注解用来标记在接口方法上，执行 UPDATE 语句。
+description: "在 dbVisitor 的 Mapper 方法中用 @Update 修改指定用户的名称，通过 @Param 分别绑定更新值与 WHERE 条件，并配置 JDBC 执行方式与超时。"
+keywords: ["dbVisitor", "@Update", "@Param", "Mapper", "WHERE", "statementType", "timeout", "参数绑定"]
 ---
 
 import TagRed from '@site/src/components/tags/TagRed';
 import TagGray from '@site/src/components/tags/TagGray';
 
-<span id="update-注解" />
+<span id="update-annotation" />
 
 # @Update
 
@@ -31,7 +32,7 @@ public interface UserMapper {
 }
 ```
 
-## 属性清单
+## 属性清单 {#properties}
 
 | 属性名 | 描述 |
 |---|---|

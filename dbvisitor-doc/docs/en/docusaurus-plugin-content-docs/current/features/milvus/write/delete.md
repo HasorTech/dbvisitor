@@ -2,13 +2,15 @@
 id: delete
 sidebar_position: 4
 title: DELETE
+description: "dbVisitor — Milvus / DELETE. Confirm the scope before executing it. Scalar DELETE without LIMIT directly submits a server filter."
+keywords: ["dbVisitor", "DELETE", "Milvus", "queryIterator", "searchIteratorV2", "Delete Data", "Basic Delete (Scalar Filtering)"]
 ---
 
 :::info[Note]
 SDK methods: `query`, `queryIterator`, `search`, `searchIteratorV2`, `delete`.
 :::
 
-## Syntax
+## Syntax {#syntax}
 
 ```text
 DELETE FROM [TABLE] collection_name [PARTITION partition_name]
@@ -17,13 +19,13 @@ DELETE FROM [TABLE] collection_name [PARTITION partition_name]
     [LIMIT row_count];
 ```
 
-## Delete Data
+## Delete Data {#delete-data}
 
 > **Note**: DELETE without WHERE deletes all records in the collection, or only in the specified PARTITION. Confirm the scope before executing it. Scalar DELETE without LIMIT directly submits a server filter. With LIMIT it selects primary keys page by page before deletion. Vector DELETE searches primary keys page by page before deleting, without whole-SQL atomicity or rollback.
 
 For scalar DELETE without WHERE, the driver builds a `primary_key IS NOT NULL` filter using the collection's actual primary-key field. Milvus primary keys cannot be NULL, so this covers all records, including negative, zero, and string keys; the field does not need to be named `id`. This conversion applies only when WHERE is omitted and never rewrites a supplied condition. It does not substitute `1=1`, which the native Milvus 2.6.2 execution path does not support as an always-true filter. Existing LIMIT, partition, and JDBC fetchSize semantics are preserved; fetchSize controls the read page size, not the total deletion limit.
 
-### 1. Basic Delete (Scalar Filtering)
+### 1. Basic Delete (Scalar Filtering) {#basic-delete-scalar-filtering}
 
 Use the scalar WHERE syntax documented here.
 
@@ -48,7 +50,7 @@ DELETE FROM table_name WHERE age > 18 AND status = 'inactive';
 DELETE FROM table_name PARTITION partition_name WHERE age > 10;
 ```
 
-### 2. KNN Delete (Nearest Neighbor Delete)
+### 2. KNN Delete (Nearest Neighbor Delete) {#knn-delete-nearest-neighbor-delete}
 
 Use ORDER BY for distance ordering. LIMIT caps the selected count; without LIMIT, the driver iterates the complete matching search result.
 Underlying mechanism: select primary keys by distance page by page -> delete each page.
@@ -61,7 +63,7 @@ DELETE FROM table_name ORDER BY vector_col <-> [0.1, 0.2] LIMIT 100;
 DELETE FROM table_name WHERE category = 'book' ORDER BY vector_col <-> [0.1, 0.2] LIMIT 10;
 ```
 
-### 3. Range Delete
+### 3. Range Delete {#range-delete}
 
 Delete all records falling within a specified distance (radius) of the target vector. Can use `vector_range` function or `<->` comparison expression.
 Underlying mechanism: iterate primary keys selected by range search -> delete each page.

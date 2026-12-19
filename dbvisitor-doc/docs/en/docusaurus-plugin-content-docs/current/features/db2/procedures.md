@@ -2,6 +2,8 @@
 id: procedures
 sidebar_position: 11
 title: Stored procedures
+description: "dbVisitor — DB2 / Stored procedures. Use IN/OUT/INOUT parameters for scalar values. Send the complete definition as one statement."
+keywords: ["dbVisitor", "Stored procedures", "DB2", "Passing and receiving parameters", "OUT", "INOUT", "JDBC"]
 ---
 
 ## Passing and receiving parameters {#parameters}

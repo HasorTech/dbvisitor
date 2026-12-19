@@ -2,6 +2,8 @@
 id: mapper
 sidebar_position: 20
 title: Mapper API
+description: "dbVisitor — H2 / Mapper API. Assigned keys, IDENTITY key retrieval, and composite keys are supported."
+keywords: ["dbVisitor", "Mapper API", "H2", "useGeneratedKeys", "keyProperty", "Key Strategies", "Pagination"]
 ---
 
 ## Key Strategies {#keys}

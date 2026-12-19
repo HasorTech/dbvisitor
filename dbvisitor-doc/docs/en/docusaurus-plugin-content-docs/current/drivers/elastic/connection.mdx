@@ -2,6 +2,8 @@
 id: connection
 sidebar_position: 2
 title: Connect to the Database
+description: "dbVisitor — Elasticsearch JDBC / Connect to the Database. Replace the endpoint with your database address."
+keywords: ["dbVisitor", "Connect to the Database", "Elasticsearch JDBC", "customElastic", "Properties", "Configure Connection Parameters", "Username and Password"]
 ---
 
 <span id="dependencies-and-versions" />
@@ -26,7 +28,7 @@ try (java.sql.Connection connection = java.sql.DriverManager.getConnection(url, 
 
 The default port is `9200`; select the index in commands, not in the JDBC URL database path. For multiple hosts, use `jdbc:dbvisitor:elastic://host1:9200;host2:9200`. For advanced client configuration, see `customElastic` in [Connection Parameters](params.md).
 
-## Configure Connection Parameters
+## Configure Connection Parameters {#configure-connection-parameters}
 
 Set options with `properties.setProperty("name", "value")`, or append `?name=value&other=value` to the URL (use `&` if a query string already exists). For the same key, URL values override `Properties`. The URL parser does not percent-decode values; put passwords, tokens and values containing `&` in `Properties`, and avoid logging credentials.
 
@@ -35,11 +37,11 @@ See [Connection Parameters](params.md) for names, defaults, units and restrictio
 After connecting, see [Query Operations](../../features/elastic/dbvisitor/query.mdx) and [Data Writes](../../features/elastic/dbvisitor/write.mdx) for command execution and result handling.
 
 
-## Username and Password
+## Username and Password {#username-and-password}
 
 Set `user` and `password` in `Properties` to use HTTP Basic authentication. For encrypted transport, use the TLS configuration below; authentication alone does not enable HTTPS.
 
-## Multiple Nodes
+## Multiple Nodes {#multiple-nodes}
 
 Use `jdbc:dbvisitor:elastic://host1:9200;host2:9200` to provide nodes from the same cluster. The REST client manages requests to these nodes; this is not a read/write splitting configuration.
 

@@ -2,6 +2,8 @@
 id: transactions
 sidebar_position: 10
 title: 10. 数据库事务
+description: "按数据源查看 dbVisitor 的跨 API 事务共享、七种传播行为及隔离级别支持情况，了解 JDBC 驱动和数据库对具体事务场景的限制。"
+keywords: ["dbVisitor", "JdbcTemplate", "Session", "JDBC", "REQUIRES_NEW", "NESTED", "事务传播", "隔离级别"]
 hide_table_of_contents: true
 ---
 

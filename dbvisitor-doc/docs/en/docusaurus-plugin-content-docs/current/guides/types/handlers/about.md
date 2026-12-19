@@ -2,7 +2,8 @@
 id: about
 sidebar_position: 1
 title: Basic Type Handlers
-description: Overview of dbVisitor basic type handlers and naming conventions.
+description: "Find a dbVisitor type handler by Java and JDBC type. Check combined matches before single-type matches and identify database-specific handlers by name."
+keywords: ["dbVisitor", "TypeHandler", "Java", "JDBC", "PostgreSQL", "Oracle", "type conversion", "matching priority"]
 ---
 
 <span id="basic-type-handlers" />

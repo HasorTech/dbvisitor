@@ -2,6 +2,8 @@
 id: find
 sidebar_position: 1
 title: 文档查询
+description: "dbVisitor MongoDB 文档查询。第一个参数是过滤条件，第二个是投影。链式方法支持 sort、skip、limit、hint；不支持任意 mongosh 链式调用。"
+keywords: ["dbVisitor", "文档查询", "MongoDB", "findOne", "_JSON", "组合条件", "SQL"]
 ---
 
 :::info[说明]
@@ -15,7 +17,7 @@ test.user_info.findOne({uid: ?})
 
 第一个参数是过滤条件，第二个是投影。链式方法支持 `sort`、`skip`、`limit`、`hint`；不支持任意 mongosh 链式调用。
 
-## 组合条件
+## 组合条件 {#combined-conditions}
 
 ```text
 test.user_info.find({$or: [{name: ?}, {uid: ?}]})

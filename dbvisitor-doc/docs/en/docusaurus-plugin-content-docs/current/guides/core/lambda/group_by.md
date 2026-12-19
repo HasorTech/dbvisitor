@@ -2,7 +2,8 @@
 id: group_by
 sidebar_position: 7
 title: Group By
-description: Build grouped queries with the where builder.
+description: "dbVisitor — Builder API / Group By. Use the Builder API to construct grouped queries as follows."
+keywords: ["dbVisitor", "Group By", "Builder API", "Aggregate functions", "API", "LambdaTemplate", "getId"]
 ---
 
 # Group By
@@ -26,7 +27,7 @@ result = lambda.query(User.class)
 select status from users where id >= 100 and id <= 500 group by status;
 ```
 
-## Aggregate functions
+## Aggregate functions {#aggregate-functions}
 
 ```java title='Group and sum' {14,15}
 class UserGroupBy{

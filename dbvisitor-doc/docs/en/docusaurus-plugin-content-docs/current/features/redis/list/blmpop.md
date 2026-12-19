@@ -2,6 +2,8 @@
 id: blmpop
 sidebar_position: 4
 title: BLMPOP
+description: "dbVisitor Redis BLMPOP. Wait for elements and pop from the first nonempty list. numkeys must match the key count."
+keywords: ["dbVisitor", "BLMPOP", "Redis", "list", "ResultSet", "JDBC", "COUNT"]
 ---
 
 :::info[Note]
@@ -10,7 +12,7 @@ Official reference: [BLMPOP](https://redis.io/docs/latest/commands/blmpop/).
 
 Wait for elements and pop from the first nonempty list.
 
-## Syntax
+## Syntax {#syntax}
 
 ```text
 BLMPOP timeout numkeys key [key ...] LEFT|RIGHT [COUNT count]
@@ -20,7 +22,7 @@ BLMPOP timeout numkeys key [key ...] LEFT|RIGHT [COUNT count]
 
 `timeout` is in seconds. Use a nonnegative integer literal; `0` waits indefinitely. The example inserts elements before waiting.
 
-## Results
+## Results {#results}
 
 | Return | Rows | Content |
 | --- | --- | --- |
@@ -30,7 +32,7 @@ BLMPOP timeout numkeys key [key ...] LEFT|RIGHT [COUNT count]
 When all source lists are empty (or a blocking call times out), the current driver can fail rather than reliably return an empty ResultSet. Use a Redis client when this case must be handled.
 :::
 
-## Example
+## Example {#example}
 
 ```text
 RPUSH demo:queue first second

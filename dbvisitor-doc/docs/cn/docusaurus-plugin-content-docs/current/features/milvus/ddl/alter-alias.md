@@ -2,6 +2,8 @@
 id: alter-alias
 sidebar_position: 14
 title: ALTER ALIAS
+description: "dbVisitor Milvus ALTER ALIAS。别名改指向由 Milvus 执行，不复制实体。"
+keywords: ["dbVisitor", "ALTER ALIAS", "Milvus", "alterAlias", "ResultSet", "SQL", "ALIAS"]
 ---
 
 :::info[说明]

@@ -2,6 +2,8 @@
 id: alter-table
 sidebar_position: 5
 title: ALTER TABLE
+description: "dbVisitor — Milvus / ALTER TABLE. Without IN DATABASE, the collection is renamed within the current connection's database."
+keywords: ["dbVisitor", "ALTER TABLE", "Milvus", "renameCollection", "addCollectionField", "Rename Table", "Online Field and Property Changes"]
 ---
 
 :::info[Note]
@@ -27,7 +29,7 @@ Database and collection names are SQL identifiers, not `?` value parameters. Aft
 Grant inheritance, alias associations and load-state requirements depend on the target server. Check how those objects are used before renaming.
 
 
-## Online Field and Property Changes
+## Online Field and Property Changes {#online-field-and-property-changes}
 
 ```text
 ALTER TABLE table_name ADD [COLUMN] field_definition;

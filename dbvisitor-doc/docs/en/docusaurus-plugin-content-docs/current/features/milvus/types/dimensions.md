@@ -2,9 +2,11 @@
 id: dimensions
 sidebar_position: 2
 title: Length, Capacity and Dimensions
+description: "dbVisitor — Milvus / Length, Capacity and Dimensions. In VARCHAR(n), n is a UTF-8 byte limit, not a Java character count."
+keywords: ["dbVisitor", "Length, Capacity and Dimensions", "Milvus", "ARRAY", "FloatVector", "FP16"]
 ---
 
-## Length, Capacity and Dimensions
+## Length, Capacity and Dimensions {#length-capacity-and-dimensions}
 
 In `VARCHAR(n)`, n is a UTF-8 byte limit, not a Java character count. Account for encoded length when storing Chinese or other multibyte characters. `ARRAY<element_type>(max_capacity)` limits element count, not bytes; arrays do not have to fill that capacity.
 

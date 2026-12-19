@@ -2,6 +2,8 @@
 id: zmpop
 sidebar_position: 1
 title: ZMPOP
+description: "通过 dbVisitor 执行 Redis ZMPOP，从第一个非空有序集合弹出低分或高分成员。结果集，KEY 字段，STRING 类型, ELEMENT 字段，STRING 类型, SCORE 字段，DOUBLE 类型。"
+keywords: ["dbVisitor", "ZMPOP", "Redis", "有序集合", "结果集", "JDBC", "COUNT"]
 ---
 
 :::info[说明]
@@ -10,7 +12,7 @@ title: ZMPOP
 
 从第一个非空有序集合弹出低分或高分成员。
 
-## 语法
+## 语法 {#syntax}
 
 ```text
 ZMPOP numkeys key [key ...] MIN|MAX [COUNT count]
@@ -18,7 +20,7 @@ ZMPOP numkeys key [key ...] MIN|MAX [COUNT count]
 
 `numkeys` 与键个数一致；从第一个非空键弹出，`MIN/MAX` 选择最低/最高分；`COUNT` 最多弹出数量，默认 1。
 
-## 返回结果
+## 返回结果 {#results}
 
 | 返回形式 | 行数 | 内容 |
 | --- | --- | --- |
@@ -28,7 +30,7 @@ ZMPOP numkeys key [key ...] MIN|MAX [COUNT count]
 当前所有源集合为空（或阻塞超时）时可能报错，不会可靠地返回空结果集。需要处理此情况时使用 Redis 客户端。
 :::
 
-## 示例
+## 示例 {#example}
 
 ```text
 ZADD demo:ranking 10 alice 20 bob

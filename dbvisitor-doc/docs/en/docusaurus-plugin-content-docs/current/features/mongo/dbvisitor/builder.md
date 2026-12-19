@@ -3,6 +3,8 @@ id: builder
 slug: /features/mongo/builder
 sidebar_position: 30
 title: Builder API
+description: "dbVisitor — MongoDB / Builder API. Ignore and Update use MongoDB upserts, locating documents by the mapped primary-key field."
+keywords: ["dbVisitor", "Builder API", "MongoDB", "Ignore", "Update", "Write Conflicts", "Query"]
 ---
 
 ## Write Conflicts {#conflicts}

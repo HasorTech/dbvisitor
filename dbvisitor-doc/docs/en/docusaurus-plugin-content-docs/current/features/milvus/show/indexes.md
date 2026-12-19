@@ -2,6 +2,8 @@
 id: indexes
 sidebar_position: 3
 title: SHOW INDEXES / INDEX
+description: "dbVisitor — Milvus / SHOW INDEXES / INDEX. Index details return four columns: INDEX, FIELD, ID, and PARAMS."
+keywords: ["dbVisitor", "SHOW INDEXES / INDEX", "Milvus", "listIndexes", "describeIndex", "Show Indexes", "FIELD"]
 ---
 
 :::info[Note]

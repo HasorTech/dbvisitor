@@ -2,6 +2,8 @@
 id: release
 sidebar_position: 3
 title: RELEASE
+description: "dbVisitor Milvus RELEASE。释放集合或分区占用的内存，不删除实体。默认等待 NotLoad 状态；sync=false 只提交请求，不等待完成。"
+keywords: ["dbVisitor", "RELEASE", "Milvus", "releaseCollection", "releasePartitions", "NotLoad", "PARTITION"]
 ---
 
 :::info[说明]

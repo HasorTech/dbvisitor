@@ -2,6 +2,8 @@
 id: indexes
 sidebar_position: 3
 title: SHOW INDEXES / INDEX
+description: "dbVisitor Milvus SHOW INDEXES / INDEX。索引详情返回 INDEX、FIELD、ID、PARAMS 四列；集合没有索引时返回保留列元数据的空结果集。"
+keywords: ["dbVisitor", "SHOW INDEXES / INDEX", "Milvus", "listIndexes", "describeIndex", "查看索引", "FIELD"]
 ---
 
 :::info[说明]

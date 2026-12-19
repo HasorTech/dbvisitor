@@ -3,13 +3,15 @@ id: insert
 slug: /features/milvus/sql/insert
 sidebar_position: 1
 title: INSERT
+description: "dbVisitor — Milvus / INSERT. INSERT calls native insert; UPSERT calls native upsert without a preliminary existence query."
+keywords: ["dbVisitor", "INSERT", "Milvus", "Insert Data", "Multi-row writes and generated keys", "UPSERT", "SDK"]
 ---
 
 :::info[Note]
 SDK methods: `insert`.
 :::
 
-## Syntax
+## Syntax {#syntax}
 
 ```text
 INSERT INTO collection_name
@@ -23,7 +25,7 @@ INSERT calls native insert; UPSERT calls native upsert without a preliminary exi
 INSERT/UPSERT accepts multiple VALUES tuples with explicit columns, or VALUES ? bound to an Iterable/Iterator of Maps (columns optional), Lists or Object[] (columns required). INSERT SELECT is unsupported. Counts reflect SDK acknowledgements; RETURN_GENERATED_KEYS additionally exposes the standard JDBC key cursor.
 
 
-## Insert Data
+## Insert Data {#insert-data}
 
 ```sql
 -- Insert into default partition

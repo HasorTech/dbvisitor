@@ -2,6 +2,8 @@
 id: find
 sidebar_position: 1
 title: Document Queries
+description: "dbVisitor — MongoDB / Document Queries. The first argument is the filter and the second is the projection."
+keywords: ["dbVisitor", "Document Queries", "MongoDB", "findOne", "_JSON", "Combined Conditions", "SQL"]
 ---
 
 :::info[Note]
@@ -15,7 +17,7 @@ test.user_info.findOne({uid: ?})
 
 The first argument is the filter and the second is the projection. Supported chained methods are `sort`, `skip`, `limit` and `hint`, not arbitrary mongosh method chains.
 
-## Combined Conditions
+## Combined Conditions {#combined-conditions}
 
 ```text
 test.user_info.find({$or: [{name: ?}, {uid: ?}]})

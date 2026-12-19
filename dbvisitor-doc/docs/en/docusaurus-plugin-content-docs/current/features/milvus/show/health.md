@@ -2,6 +2,8 @@
 id: health
 sidebar_position: 15
 title: SHOW HEALTH
+description: "dbVisitor — Milvus / SHOW HEALTH. Use executeQuery() or execute() to read the ResultSet. IS_HEALTHY=false still returns reasons and quota states."
+keywords: ["dbVisitor", "SHOW HEALTH", "Milvus", "checkHealth", "executeQuery", "ResultSet", "RPC"]
 ---
 
 :::info[Note]

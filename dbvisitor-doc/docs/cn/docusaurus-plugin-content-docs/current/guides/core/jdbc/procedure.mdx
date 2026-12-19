@@ -2,7 +2,8 @@
 id: procedure
 sidebar_position: 5
 title: 存储过程调用
-description: dbVisitor 支持存储过程调用以及输入、输出参数处理。
+description: "dbVisitor 支持存储过程调用以及输入、输出参数处理。各节是独立示例；同名过程不能重复创建。"
+keywords: ["dbVisitor", "存储过程调用", "编程式 API", "执行存储过程", "使用名称参数", "获取 OUT 参数值", "MySQL"]
 ---
 import TOCInline from '@theme/TOCInline';
 
@@ -47,7 +48,7 @@ List<UserDTO> result = (List<UserDTO>)res.get("res");
 如果存储过程有意或者无意产生多个结果集，可以通过使用多个 **[RESULT 规则](../../rules/result_rule#result-set)** 来分别处理它们。
 :::
 
-## 使用名称参数
+## 使用名称参数 {#named-arguments}
 
 ```java title='执行存储过程'
 JdbcTemplate jdbc = ...

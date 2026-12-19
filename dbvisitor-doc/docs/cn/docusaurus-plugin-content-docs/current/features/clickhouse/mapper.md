@@ -2,6 +2,8 @@
 id: mapper
 sidebar_position: 20
 title: Mapper API
+description: "dbVisitor ClickHouse Mapper API。方法注解直接执行 ClickHouse SQL。"
+keywords: ["dbVisitor", "Mapper API", "ClickHouse", "useGeneratedKeys", "方法注解", "Mapper 读写", "主键策略"]
 ---
 
 ## 方法注解 {#annotations}

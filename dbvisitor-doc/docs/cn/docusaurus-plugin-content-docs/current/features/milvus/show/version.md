@@ -2,6 +2,8 @@
 id: version
 sidebar_position: 14
 title: SHOW VERSION
+description: "dbVisitor Milvus SHOW VERSION。使用 executeQuery() 或 execute() 读取结果集。"
+keywords: ["dbVisitor", "SHOW VERSION", "Milvus", "getServerVersionV2", "executeQuery", "VERSION"]
 ---
 
 :::info[说明]

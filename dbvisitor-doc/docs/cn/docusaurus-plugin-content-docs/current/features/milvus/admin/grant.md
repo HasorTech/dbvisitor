@@ -2,13 +2,15 @@
 id: grant
 sidebar_position: 10
 title: GRANT / REVOKE
+description: "dbVisitor Milvus GRANT / REVOKE。权限名和 GRANT/REVOKE 的对象类型按 SDK 原样传递，示例的对象类型是 Collection，不是 TABLE；应使用服务端认可的大小写和权限名。"
+keywords: ["dbVisitor", "GRANT / REVOKE", "Milvus", "grantRole", "revokeRole", "授权与撤销", "显式数据库范围的授权"]
 ---
 
 :::info[说明]
 对应 SDK 方法：`grantRole`、`revokeRole`、`grantPrivilege`、`revokePrivilege`、`grantPrivilegeV2`、`revokePrivilegeV2`。
 :::
 
-## 授权与撤销
+## 授权与撤销 {#grant-revoke}
 
 ```sql
 GRANT ROLE role_name TO username;

@@ -2,6 +2,8 @@
 id: zscan
 sidebar_position: 33
 title: ZSCAN
+description: "通过 dbVisitor 执行 Redis ZSCAN，按游标读取一批成员和分数。结果集，CURSOR 字段，STRING 类型, ELEMENT 字段，STRING 类型, SCORE 字段，DOUBLE 类型。"
+keywords: ["dbVisitor", "ZSCAN", "Redis", "有序集合", "结果集", "JDBC", "MATCH"]
 ---
 
 :::info[说明]
@@ -10,7 +12,7 @@ title: ZSCAN
 
 按游标读取一批成员和分数。
 
-## 语法
+## 语法 {#syntax}
 
 ```text
 ZSCAN key cursor [MATCH pattern] [COUNT count]
@@ -18,7 +20,7 @@ ZSCAN key cursor [MATCH pattern] [COUNT count]
 
 首次 `cursor` 传 `0`；`MATCH` 按成员过滤，`COUNT` 是扫描工作量提示，不是固定页大小。
 
-## 返回结果
+## 返回结果 {#results}
 
 | 返回形式 | 行数 | 内容 |
 | --- | --- | --- |
@@ -28,7 +30,7 @@ ZSCAN key cursor [MATCH pattern] [COUNT count]
 当前游标附在每条结果行上，空批次无法读取后续游标。需要保证完整遍历时使用 Redis 客户端；不要把空批次当作遍历完成。
 :::
 
-## 示例
+## 示例 {#example}
 
 ```text
 ZADD demo:ranking 10 alice 20 bob

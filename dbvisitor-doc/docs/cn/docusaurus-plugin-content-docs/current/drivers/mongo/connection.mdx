@@ -2,11 +2,13 @@
 id: connection
 sidebar_position: 2
 title: 建立连接
+description: "dbVisitor MongoDB JDBC 建立连接。将地址替换为实际数据库地址；启用认证时，取消认证配置的注释，并从应用配置中提供自己的凭据，不要将真实密码写入源码。"
+keywords: ["dbVisitor", "建立连接", "MongoDB JDBC", "Properties", "customMongo", "配置连接参数", "用户名与密码"]
 ---
 
-<span id="依赖与版本" />
+<span id="dependencies-and-versions" />
 
-<span id="jdbc-连接" />
+<span id="jdbc-connection" />
 
 使用 `DriverManager.getConnection(...)` 建立 JDBC 连接：
 
@@ -27,7 +29,7 @@ try (java.sql.Connection connection = java.sql.DriverManager.getConnection(url, 
 
 `/testdb` 指定数据库，同时用于默认认证库，应与账号配置匹配。多主机示例为 `jdbc:dbvisitor:mongo://host1:27017;host2:27017/testdb`。这是适配器 URL，不是可直接透传任意参数的 MongoDB 客户端 URI。
 
-## 配置连接参数
+## 配置连接参数 {#configure-connection-parameters}
 
 参数可通过 `properties.setProperty("参数名", "参数值")` 配置，也可放在 URL 的 `?name=value&other=value` 部分；已有查询参数时用 `&` 追加。同名参数以 URL 为准，覆盖 `Properties`。URL 解析不会执行百分号解码；密码、token 以及包含 `&` 的值应放在 `Properties` 中，并避免记录到日志。
 
@@ -36,11 +38,11 @@ try (java.sql.Connection connection = java.sql.DriverManager.getConnection(url, 
 连接建立后的命令执行与结果读取见[查询操作](../../features/mongo/dbvisitor/query.mdx)和[数据写入](../../features/mongo/dbvisitor/write.mdx)。
 
 
-## 用户名与密码
+## 用户名与密码 {#username-and-password}
 
 在 `Properties` 中设置 `user`、`password`，按需设置 `mechanism=SCRAM-SHA-256`。JDBC URL 中的数据库同时用于认证。如果账号属于 `admin`，而操作数据库是 `testdb`，应通过 `customMongo` 使用带 `authSource=admin` 的原生 URI；直接在 JDBC URL 中添加 `authSource` 不会配置认证库。
 
-## 多节点连接
+## 多节点连接 {#multiple-nodes}
 
 使用 `jdbc:dbvisitor:mongo://host1:27017;host2:27017/testdb` 向 MongoDB 客户端提供种子地址，不要混合无关的数据库实例。需要指定副本集名称或使用 `mongodb+srv://` URI 时，通过 `customMongo` 配置。
 

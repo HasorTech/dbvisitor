@@ -2,7 +2,8 @@
 id: for_extractor
 sidebar_position: 4
 title: 9.4 ResultSetExtractor
-description: Use the ResultSetExtractor interface to customize how a ResultSet is processed.
+description: "Use the ResultSetExtractor interface to customize how a ResultSet is processed. Object-mapping based."
+keywords: ["dbVisitor", "ResultSetExtractor", "Result Handling", "ResultSet", "How to Use", "Built-ins", "RowMapper"]
 ---
 
 <span id="resultsetextractor" />
@@ -31,7 +32,7 @@ public class UserResultSetExtractor implements ResultSetExtractor<Map<Integer, S
 }
 ```
 
-## How to Use
+## How to Use {#how-to-use}
 
 ```java title='Example: Programmatic API'
 // Use query() method; return value is determined by the Extractor generic type

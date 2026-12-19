@@ -2,6 +2,8 @@
 id: resource-groups
 sidebar_position: 5
 title: Resource Group Statements
+description: "dbVisitor — Milvus / Resource Group Statements. CONFIG is optional during creation, preserving SDK default creation behavior when omitted."
+keywords: ["dbVisitor", "Resource Group Statements", "Milvus", "createResourceGroup", "updateResourceGroups", "Resource-group configuration", "CONFIG"]
 ---
 
 :::info[Note]

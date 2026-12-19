@@ -2,6 +2,8 @@
 id: zunionstore
 sidebar_position: 35
 title: ZUNIONSTORE
+description: "通过 dbVisitor 执行 Redis ZUNIONSTORE，将并集和汇总分数保存到目标键。更新计数，结果有序集合中的元素数量。"
+keywords: ["dbVisitor", "ZUNIONSTORE", "Redis", "有序集合", "更新计数", "JDBC", "WEIGHTS"]
 ---
 
 :::info[说明]
@@ -10,7 +12,7 @@ title: ZUNIONSTORE
 
 将并集和汇总分数保存到目标键。
 
-## 语法
+## 语法 {#syntax}
 
 ```text
 ZUNIONSTORE destination numkeys key [key ...] [WEIGHTS weight [weight ...]] [AGGREGATE SUM|MIN|MAX]
@@ -22,13 +24,13 @@ ZUNIONSTORE destination numkeys key [key ...] [WEIGHTS weight [weight ...]] [AGG
 
 目标键会被结果覆盖；结果为空时移除目标键。
 
-## 返回结果
+## 返回结果 {#results}
 
 | 返回形式 | 行数 | 内容 |
 | --- | --- | --- |
 | 更新计数 | -- | 结果有序集合中的元素数量。 |
 
-## 示例
+## 示例 {#example}
 
 ```text
 ZADD demo:ranking 10 alice 20 bob

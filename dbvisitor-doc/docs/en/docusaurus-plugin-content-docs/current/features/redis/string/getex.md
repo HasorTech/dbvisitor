@@ -2,6 +2,8 @@
 id: getex
 sidebar_position: 9
 title: GETEX
+description: "dbVisitor Redis GETEX. Read a string while setting or removing its expiration. ResultSet — VALUE field, STRING type."
+keywords: ["dbVisitor", "GETEX", "Redis", "string", "ResultSet", "JDBC", "PERSIST"]
 ---
 
 :::info[Note]
@@ -10,7 +12,7 @@ Official reference: [GETEX](https://redis.io/docs/latest/commands/getex/).
 
 Read a string while setting or removing its expiration.
 
-## Syntax
+## Syntax {#syntax}
 
 ```text
 GETEX key [EX seconds | PX milliseconds | EXAT unix-seconds | PXAT unix-milliseconds | PERSIST]
@@ -22,13 +24,13 @@ A missing key returns one row with a null `VALUE`.
 
 Expiration arguments support 64-bit integers, as literals or bound Java `long` values. `PXAT` accepts Unix millisecond timestamps directly.
 
-## Results
+## Results {#results}
 
 | Return | Rows | Content |
 | --- | --- | --- |
 | ResultSet | 1 | VALUE field, STRING type |
 
-## Example
+## Example {#example}
 
 ```text
 SET demo:message hello

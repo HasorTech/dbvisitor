@@ -3,6 +3,8 @@ id: mapper
 slug: /features/elastic/mapper
 sidebar_position: 20
 title: Mapper API
+description: "dbVisitor Elasticsearch Mapper API。BaseMapper 根据实体映射生成索引读写请求，支持按主键操作、样本查询及 Map 参数写入。"
+keywords: ["dbVisitor", "Mapper API", "Elasticsearch", "_id", "FORWARD_ONLY", "方法注解", "Mapper 读写"]
 ---
 
 ## 方法注解 {#annotations}

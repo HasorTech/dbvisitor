@@ -2,7 +2,8 @@
 id: escape
 sidebar_position: 8
 title: 6.7 Escaping Parameter Markers
-description: Output literal question marks, colons, and ampersands in SQL or native commands while retaining positional and named parameter binding.
+description: "Output literal question marks, colons, and ampersands in SQL or native commands while retaining positional and named parameter binding."
+keywords: ["dbVisitor", "Escaping Parameter Markers", "Arguments", "Question Marks in Native Commands", "A Colon Next to a Bound Parameter", "JDBC", "XML"]
 ---
 
 When `?`, `:`, or `&` belongs to the command itself rather than a parameter, prefix it with a backslash. dbVisitor removes that backslash during parsing and outputs the literal symbol without consuming a bound argument.
@@ -13,7 +14,7 @@ When `?`, `:`, or `&` belongs to the command itself rather than a parameter, pre
 | `:` | `\:` | `"\\:"` |
 | `&` | `\&` | `"\\&"` |
 
-## Question Marks in Native Commands
+## Question Marks in Native Commands {#question-marks-in-native-commands}
 
 For example, `?refresh=true` in an Elasticsearch request is a URL query string, not a JDBC parameter. With positional arguments:
 
@@ -39,7 +40,7 @@ jdbcTemplate.executeUpdate(
 
 Escape the `&` between URL parameters as well, for example with the Java string `"\\?op_type=create\\&refresh=true"`.
 
-## A Colon Next to a Bound Parameter
+## A Colon Next to a Bound Parameter {#a-colon-next-to-a-bound-parameter}
 
 A colon immediately before `?` or `#{...}` requires neither escaping nor a space:
 
@@ -56,7 +57,7 @@ When using `:name`, separate the field colon from the parameter colon with a spa
 
 If `:name` is literal command text, write `\:name`. Likewise, write `\&name` for literal `&name`.
 
-## Notes
+## Notes {#notes}
 
 - Escape symbols in the **command template**, not in argument values. Continue binding values through `?`, `:name`, or `#{...}`.
 - Write `\\?` in Java strings, but `\?` in ordinary Mapper XML text. XML also requires `&amp;` for an ampersand, for example `\&amp;pretty`.

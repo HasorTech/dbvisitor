@@ -2,6 +2,8 @@
 id: query-segments
 sidebar_position: 17
 title: SHOW QUERY SEGMENTS
+description: "dbVisitor — Milvus / SHOW QUERY SEGMENTS. Use executeQuery() or execute() to read the ResultSet. Each segment occupies one row."
+keywords: ["dbVisitor", "SHOW QUERY SEGMENTS", "Milvus", "getQuerySegmentInfo", "executeQuery", "ResultSet", "SDK"]
 ---
 
 :::info[Note]

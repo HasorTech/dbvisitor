@@ -2,26 +2,27 @@
 id: file_statement
 sidebar_position: 12
 title: 调用文件 Mapper
-description: 在 Mapper API 中调用 XML 文件里的 SQL，适合长 SQL、复杂动态 SQL 和集中维护的语句。
+description: "在 Mapper API 中调用 XML 文件里的 SQL，适合长 SQL、复杂动态 SQL 和集中维护的语句。"
+keywords: ["dbVisitor", "调用文件 Mapper", "Mapper API", "@RefMapper", "Page", "适合场景", "不适合场景"]
 ---
 
 # 调用文件 Mapper
 
 文件 Mapper 把 SQL 放到 XML 中维护，Mapper API 负责把接口方法或 statementId 调用映射到这些 SQL。
 
-## 适合场景
+## 适合场景 {#suitable-for}
 
 - SQL 较长，写在注解中可读性差。
 - 需要复用 [规则](../../rules/about)、动态 SQL 标签、resultMap 或 entity 映射。
 - 希望 SQL 由专门文件集中维护，接口只保留调用签名。
 
-## 不适合场景
+## 不适合场景 {#not-suitable-for}
 
 - SQL 很短，直接使用 [方法注解](./about#method-annotations) 更清楚。
 - 只是单表 CRUD，优先使用 [BaseMapper](./about#base-mapper)。
 - 想用代码方式组合条件，优先使用 [构造器 API](./lambda_builder)。
 
-## 接口调用（推荐）
+## 接口调用（推荐） {#interface-call-recommended}
 
 使用 `@RefMapper` 将接口绑定到 XML 文件。XML 的 `namespace` 建议写接口全限定名，语句 `id` 对应接口方法名。
 
@@ -56,7 +57,7 @@ List<User> users = mapper.listUsers("alice");
 Session 的获取方式取决于项目架构，详见 [框架整合](../../yourproject/buildtools#integration)。
 :::
 
-## 直接调用 statement
+## 直接调用 statement {#direct-statement-call}
 
 如果没有接口方法，也可以通过 statementId 直接调用 XML 中的 SQL。statementId 通常由 `namespace + "." + id` 组成。
 
@@ -108,7 +109,7 @@ PageResult<User> users = session.pageStatement(
 
 `PageResult` 会包含原始分页信息、总记录数、总页数。
 
-## 深入阅读
+## 深入阅读 {#further-reading}
 
 - [Mapper 文件](../file/about) — XML 文档结构、标签、动态 SQL、映射配置。
 - [文档标签](../file/statements) — `<select>`、`<insert>`、`<update>`、`<delete>` 等标签。

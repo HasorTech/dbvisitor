@@ -4,6 +4,7 @@ sidebar_position: 1
 hide_table_of_contents: true
 title: 4.1 API Selection Guide
 description: "Choose a dbVisitor API from three perspectives: whether to hand-write SQL, whether to use Mapper interfaces, and whether object mapping is needed."
+keywords: ["dbVisitor", "API Selection Guide", "JdbcTemplate", "LambdaTemplate", "Quick Decision", "Object Mapping Requirement", "How They Relate"]
 ---
 
 # 4.1 API Selection Guide
@@ -14,7 +15,7 @@ dbVisitor's APIs can be chosen by asking three questions:
 2. Do you want to organize DAO code with Java interfaces?
 3. Are you willing to set up object mapping so dbVisitor can generate SQL automatically?
 
-## Quick Decision
+## Quick Decision {#quick-decision}
 
 | Your situation | Recommended entry | Notes |
 |---|---|---|
@@ -28,7 +29,7 @@ dbVisitor's APIs can be chosen by asking three questions:
 
 All APIs can be mixed within the same DAO. For example, a single Mapper interface can use Method Annotations for short SQL, inherit BaseMapper for single-table CRUD, and reference Mapper files for long SQL — all at the same time.
 
-## Object Mapping Requirement
+## Object Mapping Requirement {#object-mapping-requirement}
 
 | API | Requires object mapping | Notes |
 |---|---|---|
@@ -41,7 +42,7 @@ All APIs can be mixed within the same DAO. For example, a single Mapper interfac
 | Vector Query | Usually | Needs mapped vector fields with TypeHandler configuration; ordering/filtering depends on data source dialect |
 | Map Query Mode (Free Map) | No | Directly uses table names, column names, and Map operations |
 
-## How They Relate
+## How They Relate {#how-they-relate}
 
 | Layer | API | Responsibility |
 |---|---|---|
@@ -53,7 +54,7 @@ All APIs can be mixed within the same DAO. For example, a single Mapper interfac
 
 These APIs are not mutually exclusive. `JdbcTemplate` is more of a low-level execution tool, `Mapper API` is more of a DAO organization style, and `LambdaTemplate` is more of a SQL builder.
 
-## Minimal Getting Started
+## Minimal Getting Started {#minimal-getting-started}
 
 ```java title='With DataSource'
 DataSource dataSource = ...;
@@ -77,7 +78,7 @@ Session session = config.newSession(conn);
 
 Once you have the entry object, choose the specific API based on your scenario: use `JdbcTemplate` for hand-written SQL, `LambdaTemplate` for chainable construction, and `Session` to create Mapper interfaces when needed.
 
-## Common Confusions
+## Common Confusions {#common-confusions}
 
 - Mapper API is not just Method Annotations; it is the interface-based access style. Method Annotations, BaseMapper, and Mapper files can all work with Mapper interfaces.
 - BaseMapper is part of Mapper API, providing common CRUD capabilities. When complex queries are not a good fit, switch to Builder API; complex SQL can go into annotations or Mapper files.
@@ -86,6 +87,6 @@ Once you have the entry object, choose the specific API based on your scenario: 
 - Vector Query is a specialized capability built on top of Builder API; availability depends on whether the database dialect and driver support vectors/KNN.
 - Object mapping is a prerequisite for BaseMapper and LambdaTemplate Entity mode; if you only use JdbcTemplate to execute native SQL, object mapping is not required.
 
-## Next Step
+## Next Step {#next-step}
 
 If you are integrating dbVisitor for the first time, start with [Using in Your Project](../yourproject/buildtools) to learn how to create `Session`, `JdbcTemplate`, or `LambdaTemplate`; then come back here to pick your API entry.

@@ -3,6 +3,8 @@ id: about
 sidebar_position: 0
 hide_table_of_contents: true
 title: Business Scenarios
+description: "dbVisitor — Redis / Business Scenarios. These scenarios use annotation Mappers to execute Redis commands."
+keywords: ["dbVisitor", "Business Scenarios", "Redis", "com.example.redis", "Create a Session", "dataSource", "JDBC"]
 ---
 
 These scenarios use annotation Mappers to execute Redis commands. Choose a data structure for the business need, then read a scalar, a JSON object or multiple result rows.
@@ -16,7 +18,7 @@ These scenarios use annotation Mappers to execute Redis commands. Choose a data 
 | [User Likes](article-likes.md) | Set | List&lt;String&gt; |
 | [Points Ranking](points-ranking.md) | Sorted Set | List&lt;RankEntry&gt; |
 
-## Create a Session
+## Create a Session {#create-a-session}
 
 Configure dataSource using [JDBC Redis](../../../drivers/redis/connection.mdx). Run each page's calling code inside a Session:
 

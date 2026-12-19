@@ -2,9 +2,11 @@
 id: vectors
 sidebar_position: 4
 title: 向量值
+description: "在 dbVisitor 的 Milvus JDBC 驱动中选择向量字段类型，用 PreparedStatement 绑定数值列表或一维数组，检查不同向量的维度与取值限制。"
+keywords: ["dbVisitor", "向量值", "Milvus", "SPARSE_FLOAT_VECTOR", "SEARCH", "向量字段类型", "向量数据格式支持"]
 ---
 
-## 向量字段类型
+## 向量字段类型 {#vector-field-types}
 
 | SQL 类型 | 说明 |
 | --- | --- |
@@ -15,7 +17,7 @@ title: 向量值
 | `SPARSE_FLOAT_VECTOR` | 稀疏浮点向量，无需维度；旧 `(dim)` 仅作兼容解析。 |
 | `INT8_VECTOR(dim)` | 每维一个 -128～127 的有符号整数，读写使用字节编码，支持 KNN/范围和 Hybrid 搜索；使用 HNSW 索引，不自动量化浮点向量。 |
 
-## 向量数据格式支持
+## 向量数据格式支持 {#vector-data-format-support}
 
 在 `INSERT`, `SEARCH` (SELECT ... ORDER BY vector), `DELETE` 等包含向量操作的语句中，支持多种向量表达形式：
 

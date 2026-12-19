@@ -2,6 +2,8 @@
 id: commands
 sidebar_position: 1
 title: 命令格式与参数
+description: "dbVisitor Redis 命令格式与参数。使用 Redis 命令名和参数，不需要转换为 SQL。"
+keywords: ["dbVisitor", "命令格式与参数", "Redis", "SQL", "DEL"]
 ---
 
 使用 Redis 命令名和参数，不需要转换为 SQL。多条命令用换行分隔。

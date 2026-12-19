@@ -2,19 +2,21 @@
 id: article-likes
 sidebar_position: 5
 title: User Likes
+description: "dbVisitor — Redis / User Likes. Use one Set of user IDs per article so repeat likes from the same user do not increase the count."
+keywords: ["dbVisitor", "User Likes", "Redis", "Data Structure", "Mapping", "Mapper", "IDs"]
 ---
 
 Use one Set of user IDs per article so repeat likes from the same user do not increase the count.
 
-## Data Structure
+## Data Structure {#data-structure}
 
 Key `demo:likes:article:a1001` contains Set members such as `u1001` and `u1002`.
 
-## Mapping
+## Mapping {#mapping}
 
 Read members directly as `List<String>`, without an entity. Sets are unordered; SISMEMBER returns RESULT as 0 or 1.
 
-## Mapper
+## Mapper {#mapper}
 
 ```java title="ArticleLikeMapper.java"
 package com.example.redis;
@@ -45,7 +47,7 @@ public interface ArticleLikeMapper {
 }
 ```
 
-## Calling the Mapper
+## Calling the Mapper {#calling-the-mapper}
 
 Run inside the [Session created above](about.md#create-a-session):
 
@@ -64,7 +66,7 @@ int removed = mapper.unlike(key, "u1001");
 
 Starting with an empty set, `first = 1`, `repeated = 0`, `count = 2`, `liked = 1` and `removed = 1`. users contains u1001 and u1002 in no guaranteed order.
 
-## Notes
+## Notes {#notes}
 
 - A repeat like returns 0, not an error; removing an absent like also returns 0.
 - Use count for the number of likes instead of fetching every member of a large set.

@@ -2,7 +2,8 @@
 id: row_callback
 sidebar_position: 3
 title: 9.3 RowCallbackHandler
-description: RowCallbackHandler 用于逐行处理查询结果，而非收集它们。适用于逐行消费；是否流式取数还取决于 JDBC 驱动配置。
+description: "RowCallbackHandler 用于逐行处理查询结果，而非收集它们。适用于逐行消费；是否流式取数还取决于 JDBC 驱动配置。"
+keywords: ["dbVisitor", "RowCallbackHandler", "结果接收", "processRow", "内置实现", "RowMapper"]
 ---
 
 <span id="rowcallbackhandler" />
@@ -32,7 +33,7 @@ public class UserRowCallbackHandler implements RowCallbackHandler {
 }
 ```
 
-## 如何使用
+## 如何使用 {#how-to-use}
 
 :::caution[注意]
 RowCallbackHandler 使用 `query()` 方法（返回 `void`），而**非** `queryForList()`。数据的消费在 `processRow` 中完成。

@@ -2,6 +2,8 @@
 id: bulk
 sidebar_position: 4
 title: Bulk Write
+description: "dbVisitor — MongoDB / Bulk Write. One command combines multiple write operations. The returned count sums inserted, actually modified, deleted and newly upserted documents."
+keywords: ["dbVisitor", "Bulk Write", "MongoDB", "bulkWrite", "JDBC", "insertOne"]
 ---
 
 :::info[Note]

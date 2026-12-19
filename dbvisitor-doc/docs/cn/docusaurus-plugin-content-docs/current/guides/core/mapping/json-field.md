@@ -2,14 +2,15 @@
 id: json-field
 sidebar_position: 6.5
 title: JSON 字段映射
-description: 将 Java 对象、Map 或 List 映射到数据库的一个 JSON 字段。
+description: "将 Java 对象、Map 或 List 映射到数据库的一个 JSON 字段。JSON 字段映射用于将一个 Java 对象、Map 或 List 整体保存到数据库的一个字段，并在读取实体时还原。"
+keywords: ["dbVisitor", "JSON 字段映射", "对象映射", "@Column", "typeHandler", "选择配置方式", "业务对象映射"]
 ---
 
 # JSON 字段映射
 
 JSON 字段映射用于将一个 Java 对象、`Map` 或 `List` 整体保存到数据库的一个字段，并在读取实体时还原。它不会把对象内部属性拆成多个列，也不会创建一对一或一对多关系。
 
-## 选择配置方式
+## 选择配置方式 {#choose-a-configuration}
 
 | Java 属性类型 | 推荐配置 |
 | --- | --- |
@@ -19,7 +20,7 @@ JSON 字段映射用于将一个 Java 对象、`Map` 或 `List` 整体保存到�
 
 业务类的存储约定通常会在多个属性或查询入口中复用，因此默认推荐使用类型级 `@BindTypeHandler`。属性级 `typeHandler` 用于无法在类型上添加注解的场景。
 
-## 业务对象映射
+## 业务对象映射 {#map-a-business-object}
 
 下面将 `UserExtInfo` 整体保存到 `user_details.more_info` 字段。建表语句以 MySQL 为例：
 
@@ -91,7 +92,7 @@ public class UserDetails {
 }
 ```
 
-## 写入和读取
+## 写入和读取 {#write-and-read}
 
 下面的 `lambda` 是已连接数据库的 [LambdaTemplate](../lambda/about.md)：
 
@@ -114,7 +115,7 @@ String city = loaded.getMoreInfo().getCity();
 
 写入后，`more_info` 保存类似 `{"city":"Hangzhou","theme":"dark"}` 的 JSON；查询后，`moreInfo` 被还原为 `UserExtInfo`，`city` 的值为 `"Hangzhou"`。JSON 属性的排列顺序不影响含义。
 
-## Map 和 List 属性
+## Map 和 List 属性 {#map-and-list-properties}
 
 `Map`、`List` 无法直接添加 `@BindTypeHandler`，应在实体属性上配置处理器。使用接口类型作为属性时，可以通过 `specialJavaType` 指定反序列化使用的具体类型：
 
@@ -137,7 +138,7 @@ private Map<String, Object> preferences;
 private List<String> tags;
 ```
 
-## 使用边界
+## 使用边界 {#usage-boundaries}
 
 - `@Table` 只用于外层实体；JSON 对象内部属性不会自动变成数据库列。
 - 写入或更新 JSON 属性时处理整个字段值，不会自动合并某个内部属性的修改。

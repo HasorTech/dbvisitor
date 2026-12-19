@@ -3,7 +3,8 @@ id: lambda
 sidebar_position: 5
 hide_table_of_contents: true
 title: 4.5 构造器 API
-description: 构造器 API 基于 LambdaTemplate，通过统一链式方法与方言生成 SQL 或目标命令，访问支持的关系型、文档、搜索与向量数据源。
+description: "用 dbVisitor 的 LambdaTemplate 组合查询条件和写入操作，了解不同方言如何生成 SQL、MongoDB 命令或 Elasticsearch Query DSL。"
+keywords: ["dbVisitor", "LambdaTemplate", "SQL", "MongoDB", "Elasticsearch", "Query DSL", "构造器 API", "数据库方言"]
 ---
 
 # 4.5 构造器 API
@@ -12,14 +13,14 @@ description: 构造器 API 基于 LambdaTemplate，通过统一链式方法与�
 
 例如，相同的条件构造写法可以由关系型方言生成 SQL，由 MongoDB 方言生成文档命令，或由 Elasticsearch 方言生成 Query DSL。可用操作与条件以[各数据源的构造器能力](../../features/differences/builder.md)为准。
 
-## 适合场景
+## 适合场景 {#best-for}
 
 - 希望减少手写 SQL 或数据源专有命令。
 - 查询条件组合较多，不想手工拼接 WHERE。
 - 希望同一套 API 适配不同数据库方言。
 - 需要在 BaseMapper 的预设 CRUD 之外表达更复杂条件。
 
-## 不适合场景
+## 不适合场景 {#not-best-for}
 
 - SQL 或 DSL 已经固定且很复杂，直接维护命令更清楚。
 - 需要大量数据库专有语法、窗口函数、复杂 JOIN。
@@ -27,7 +28,7 @@ description: 构造器 API 基于 LambdaTemplate，通过统一链式方法与�
 
 这些场景可使用 [JdbcTemplate](./jdbc) 或 [文件 Mapper](./file_mapper)。
 
-## 三种模式
+## 三种模式 {#three-modes}
 
 | 模式 | 是否需要对象映射 | 适合场景 |
 | --- | --- | --- |
@@ -35,7 +36,7 @@ description: 构造器 API 基于 LambdaTemplate，通过统一链式方法与�
 | Map 模式 | 需要 | 有表映射，但数据载体使用 `Map`。 |
 | Freedom 模式 | 不需要 | 没有实体映射，直接使用表名和字符串列名。 |
 
-## 最小示例
+## 最小示例 {#minimal-example}
 
 ```java title='已有 DataSource'
 DataSource dataSource = ...;
@@ -63,7 +64,7 @@ Map<String, Object> row = lambda.queryFreedom("users")
         .queryForObject();
 ```
 
-## 深入阅读
+## 深入阅读 {#learn-more}
 
 - [LambdaTemplate](../core/lambda/about)：构造器 API 的完整说明。
 - [条件构造器](../core/lambda/where_builder)：WHERE 条件构造能力。

@@ -2,6 +2,8 @@
 id: types
 sidebar_position: 8
 title: 8. Type Handlers
+description: "Compare dbVisitor type handling by data source for time precision, time zones, NULL values, JSON serialization, arrays and custom field handlers."
+keywords: ["dbVisitor", "TypeHandler", "JSON", "NULL", "JDBC", "time zones", "array mapping"]
 hide_table_of_contents: true
 ---
 

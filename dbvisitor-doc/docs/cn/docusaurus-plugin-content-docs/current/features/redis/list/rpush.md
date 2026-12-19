@@ -2,6 +2,8 @@
 id: rpush
 sidebar_position: 17
 title: RPUSH
+description: "通过 dbVisitor 执行 Redis RPUSH，依次从右端插入元素。语法为 RPUSH key element [element ...]。更新计数，PUSH 操作后列表的长度。"
+keywords: ["dbVisitor", "RPUSH", "Redis", "列表", "更新计数", "JDBC"]
 ---
 
 :::info[说明]
@@ -10,19 +12,19 @@ title: RPUSH
 
 依次从右端插入元素。
 
-## 语法
+## 语法 {#syntax}
 
 ```text
 RPUSH key element [element ...]
 ```
 
-## 返回结果
+## 返回结果 {#results}
 
 | 返回形式 | 行数 | 内容 |
 | --- | --- | --- |
 | 更新计数 | -- | PUSH 操作后列表的长度。 |
 
-## 示例
+## 示例 {#example}
 
 ```text
 RPUSH demo:queue first second

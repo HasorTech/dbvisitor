@@ -2,7 +2,8 @@
 id: interface
 sidebar_position: 6
 title: 6.5 Interface-based
-description: dbVisitor offers SqlArgSource and PreparedStatement-based argument APIs.
+description: "dbVisitor offers SqlArgSource and PreparedStatement-based argument APIs. The SqlArgSource interface defines common argument access."
+keywords: ["dbVisitor", "Interface-based", "Arguments", "SqlArgSource", "PreparedStatementSetter", "PreparedStatement", "@Param Annotation"]
 ---
 
 <span id="interface-based-arguments" />
@@ -83,7 +84,7 @@ In the Declarative API ([Method Annotations](../core/mapper/about#method-annotat
 List<User> findUsers(@Param("id") int id, @Param("name") String name);
 ```
 
-### Argument Expansion Rules
+### Argument Expansion Rules {#argument-expansion-rules}
 
 When a method has only one Bean or Map parameter and it is **not** annotated with `@Param`, dbVisitor automatically expands its properties/keys as top-level arguments.
 

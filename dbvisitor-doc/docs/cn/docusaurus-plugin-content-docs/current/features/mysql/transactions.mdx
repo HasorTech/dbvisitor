@@ -2,7 +2,8 @@
 id: transactions
 sidebar_position: 100
 title: 事务支持
-description: 多条写入的事务处理和使用注意事项。
+description: "dbVisitor MySQL 事务支持。假设两条记录需要一起保存，第二条失败时，第一条也不能留下。"
+keywords: ["dbVisitor", "事务支持", "MySQL", "dataSource", "status.setRollback", "多条写入一致性", "设置隔离级别"]
 ---
 
 # 事务支持

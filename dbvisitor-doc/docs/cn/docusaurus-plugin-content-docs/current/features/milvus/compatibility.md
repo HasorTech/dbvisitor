@@ -2,9 +2,11 @@
 id: compatibility
 sidebar_position: 21
 title: 版本与支持范围
+description: "dbVisitor Milvus 版本与支持范围。不支持 2.6.2 之前的版本，Milvus 3.0 不在支持范围内。"
+keywords: ["dbVisitor", "版本与支持范围", "Milvus", "版本要求", "支持范围", "TRUNCATE", "SQL"]
 ---
 
-## 版本要求
+## 版本要求 {#versions}
 
 | 组件 | 版本 |
 | --- | --- |
@@ -15,7 +17,7 @@ title: 版本与支持范围
 
 部分语句要求更高的服务端版本：向量可空要求 2.6.18+，TRUNCATE 要求 2.6.11+。具体条件见对应语句页。
 
-## 支持范围
+## 支持范围 {#supported-scope}
 
 通过 SQL 提供实体读写、向量及混合查询、集合和索引管理、导入任务及管理操作。[各语句页](about.md)列出语法和对应 SDK 方法；Import 使用官方 REST API。
 

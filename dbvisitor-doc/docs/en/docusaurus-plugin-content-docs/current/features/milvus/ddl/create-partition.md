@@ -3,6 +3,8 @@ id: create-partition
 slug: /features/milvus/sql/partitions
 sidebar_position: 11
 title: CREATE PARTITION
+description: "dbVisitor — Milvus / CREATE PARTITION. Object names are SQL identifiers, not value parameters. A successful operation returns update count 0."
+keywords: ["dbVisitor", "CREATE PARTITION", "Milvus", "createPartition", "SQL", "PARTITION"]
 ---
 
 :::info[Note]

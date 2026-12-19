@@ -2,6 +2,8 @@
 id: results
 sidebar_position: 3
 title: 命令返回结果
+description: "dbVisitor Elasticsearch 命令返回结果。不能只按 GET/POST 判断返回类型。"
+keywords: ["dbVisitor", "命令返回结果", "Elasticsearch", "_search", "_mget"]
 ---
 
 | 请求 | 返回形式 |

@@ -2,7 +2,8 @@
 id: auto_mapping
 sidebar_position: 8
 title: Auto-Mapping
-description: Auto-mapping behavior for mapper XML in dbVisitor.
+description: "Auto-mapping behavior for mapper XML in dbVisitor. Database columns typically use uppercase letters and underscores, which differs from Java's camelCase convention."
+keywords: ["dbVisitor", "Auto-Mapping", "Mapper Files", "autoMapping", "@Column", "Camel Case", "resultMap"]
 ---
 
 <span id="auto-mapping" />
@@ -23,7 +24,7 @@ With auto-mapping, you do not need to declare a mapping for each column; dbVisit
 - If a property has `@Column`, it is mapped regardless of the `autoMapping` value.
 :::
 
-## Camel Case
+## Camel Case {#camel-case}
 
 Database columns typically use uppercase letters and underscores, which differs from Java's camelCase convention. Use `mapUnderscoreToCamelCase` to bridge this difference.
 

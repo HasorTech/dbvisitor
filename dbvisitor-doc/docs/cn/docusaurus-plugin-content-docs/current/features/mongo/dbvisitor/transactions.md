@@ -3,6 +3,8 @@ id: transactions
 slug: /features/mongo/transactions
 sidebar_position: 100
 title: 事务支持
+description: "dbVisitor MongoDB 事务支持。MongoDB 服务端支持事务，但当前 JDBC Mongo 适配器没有接入数据库事务。"
+keywords: ["dbVisitor", "事务支持", "MongoDB", "SUPPORTS", "NEVER", "注解式事务", "模板事务"]
 ---
 
 MongoDB 服务端支持事务，但当前 JDBC Mongo 适配器没有接入数据库事务。框架的事务配置不会自动补上这项能力。

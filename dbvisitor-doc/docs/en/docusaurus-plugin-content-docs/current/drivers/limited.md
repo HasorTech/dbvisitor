@@ -3,7 +3,8 @@ id: limited
 sidebar_position: 1
 hide_table_of_contents: true
 title: 3. Adapter Limitations
-description: Usage limits of JDBC adapters based on dbvisitor-driver regarding JDBC interface support.
+description: "dbVisitor — Driver Adapters / Adapter Limitations. Usage limits of JDBC adapters based on dbvisitor-driver regarding JDBC interface support."
+keywords: ["dbVisitor", "Adapter Limitations", "Driver Adapters", "Metadata Interface Conventions", "JDBC", "DatabaseMetaData", "API"]
 ---
 JDBC adapters based on dbvisitor-driver have the following usage limits regarding JDBC interface support:
 
@@ -24,7 +25,7 @@ JDBC adapters based on dbvisitor-driver have the following usage limits regardin
 - Savepoint operations are not supported
 - Array, Blob, Clob, and NClob type data is pre-read into memory; please be aware of data size
 
-## Metadata Interface Conventions
+## Metadata Interface Conventions {#metadata-interface-conventions}
 
 The objects available for querying depend on the driver; see each driver's introduction. Empty results retain the standard JDBC column layout.
 

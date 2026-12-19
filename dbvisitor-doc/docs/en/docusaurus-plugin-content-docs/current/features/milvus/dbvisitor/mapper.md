@@ -3,6 +3,8 @@ id: mapper
 slug: /features/milvus/mapper
 sidebar_position: 20
 title: Mapper API
+description: "dbVisitor — Milvus / Mapper API. Annotations use the driver's Milvus SQL and support bean, Map, scalar, and list results, plus COUNT(*)."
+keywords: ["dbVisitor", "Mapper API", "Milvus", "DISTINCT", "useGeneratedKeys", "Method Annotations", "Mapper Reads and Writes"]
 ---
 
 ## Method Annotations {#annotations}

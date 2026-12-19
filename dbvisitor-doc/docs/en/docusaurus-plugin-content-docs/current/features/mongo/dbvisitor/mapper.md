@@ -3,6 +3,8 @@ id: mapper
 slug: /features/mongo/mapper
 sidebar_position: 20
 title: Mapper API
+description: "dbVisitor — MongoDB / Mapper API. Annotations contain MongoDB commands, not relational SQL. Supply _id yourself or retrieve the generated _id after insertion."
+keywords: ["dbVisitor", "Mapper API", "MongoDB", "_id", "FORWARD_ONLY", "Method Annotations", "Key Strategies"]
 ---
 
 ## Method Annotations {#annotations}

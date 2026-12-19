@@ -2,6 +2,8 @@
 id: mapper
 sidebar_position: 20
 title: Mapper API
+description: "dbVisitor — Oracle / Mapper API. Assigned keys, IDENTITY, sequences, and composite keys are supported."
+keywords: ["dbVisitor", "Mapper API", "Oracle", "keyProperty", "keyColumn", "Key Strategies", "Pagination"]
 ---
 
 ## Key Strategies {#keys}

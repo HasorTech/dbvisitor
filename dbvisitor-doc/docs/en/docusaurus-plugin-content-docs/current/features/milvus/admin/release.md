@@ -2,6 +2,8 @@
 id: release
 sidebar_position: 3
 title: RELEASE
+description: "dbVisitor — Milvus / RELEASE. Releases the collection or partition from memory without deleting its entities."
+keywords: ["dbVisitor", "RELEASE", "Milvus", "releaseCollection", "releasePartitions", "NotLoad", "PARTITION"]
 ---
 
 :::info[Note]

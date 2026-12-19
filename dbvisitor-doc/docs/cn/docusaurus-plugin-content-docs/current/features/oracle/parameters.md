@@ -2,6 +2,8 @@
 id: parameters
 sidebar_position: 70
 title: 参数与规则
+description: "dbVisitor Oracle 参数与规则。位置参数、名称参数和 JDBC PreparedStatement 都能绑定字符串，但 Oracle 将 VARCHAR2 的空字符串按 NULL 处理。"
+keywords: ["dbVisitor", "参数与规则", "Oracle", "VARCHAR2", "空字符串参数", "参数复用", "JDBC"]
 ---
 
 ## 空字符串参数 {#empty-strings}

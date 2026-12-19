@@ -2,7 +2,8 @@
 id: isolation
 sidebar_position: 6
 title: 10.6 Isolation Levels
-description: Transaction isolation levels in dbVisitor.
+description: "Compare dirty reads, non-repeatable reads and phantom reads across JDBC isolation levels in dbVisitor and decide when to keep the database default."
+keywords: ["dbVisitor", "JDBC", "Isolation", "READ_COMMITTED", "REPEATABLE_READ", "SERIALIZABLE", "transaction isolation", "dirty reads", "phantom reads"]
 ---
 
 <span id="isolation-levels" />
@@ -34,7 +35,7 @@ TransactionStatus tran = txManager.begin(
 );
 ```
 
-## How to Choose
+## How to Choose {#how-to-choose}
 
 | Desired Effect | Common Isolation Level |
 |---|---|
@@ -59,7 +60,7 @@ mysql> select * from students;
 +----+-------+
 ```
 
-## DEFAULT
+## DEFAULT {#default}
 
 Use the default isolation level determined by the database driver.
 - Constant `Isolation.DEFAULT`
@@ -71,7 +72,7 @@ public void createOrder(long orderId) {
 }
 ```
 
-## Read Uncommitted
+## Read Uncommitted {#read-uncommitted}
 
 At the lowest isolation level, a transaction may read another transaction's uncommitted updates. If the writer rolls back, the reader has observed dirty data.
 - Constant `Isolation.READ_UNCOMMITTED`
@@ -92,7 +93,7 @@ public List<OrderInfo> queryFastButWeakConsistent() {
 | T5 | rollback | | |
 | T6 | | select * from students where id=1 | Reads 'Alice' again |
 
-## Read Committed
+## Read Committed {#read-committed}
 
 Only committed changes from other transactions are visible. Repeated queries within one transaction may return different results if another transaction commits changes between them.
 - Constant `Isolation.READ_COMMITTED`
@@ -116,7 +117,7 @@ public void payOrder(long orderId) {
 | T7 | | select * from students where id=1 | Reads 'bob' (non-repeatable read) |
 | T8 | | commit | |
 
-## Repeatable Read
+## Repeatable Read {#repeatable-read}
 
 Protects repeated reads of existing rows against committed modifications by other transactions. Behavior for own writes, new rows in a range, and locking reads remains database-specific.
 - Constant `Isolation.REPEATABLE_READ`
@@ -146,7 +147,7 @@ Phantom reads usually mean rows appearing or disappearing from repeated range qu
 | T7 | | update students set name='alice' where id=99 | Update succeeds |
 | T8 | | select * from students where id=99 | Data appears after the update |
 
-## Serializable
+## Serializable {#serializable}
 
 Committed transactions must have an effect equivalent to some serial ordering; transactions do not have to run one at a time. This excludes dirty reads, non-repeatable reads, phantom reads, and non-serializable outcomes.
 - Constant `Isolation.SERIALIZABLE`
@@ -163,7 +164,7 @@ public void allocateUniqueNumber(String bizType) {
 Databases may implement this level with locks or concurrency-conflict detection; it does not mean a database-wide exclusive lock. Account for waits, deadlocks, or serialization failures. Retry the whole transaction when required by the database for a retryable conflict. See [PostgreSQL Transaction Isolation](https://www.postgresql.org/docs/current/transaction-iso.html)。
 :::
 
-## Isolation Comparison
+## Isolation Comparison {#isolation-comparison}
 
 The table describes phenomena allowed by the standard. Databases may provide stronger guarantees; for example, PostgreSQL Repeatable Read does not allow phantom reads.
 
@@ -174,8 +175,9 @@ The table describes phenomena allowed by the standard. Databases may provide str
 | REPEATABLE_READ | - | - | Possible |
 | SERIALIZABLE | - | - | - |
 
-## Further Reading
+## Further Reading {#further-reading}
 
+- [Transaction propagation](./propagation.md#how-to-choose) determines whether calls on one thread share a transaction, commit independently or use a savepoint.
 - [Annotation-Based Transactions](./annotation): Set isolation on @Transactional.
 - [Transaction Templates](./template): Set isolation in the third execute argument.
 - [Cross-API Transactions](./manager): Learn how different APIs share a transaction connection and its isolation level.

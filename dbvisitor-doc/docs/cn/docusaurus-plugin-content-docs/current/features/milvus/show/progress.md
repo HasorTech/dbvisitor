@@ -2,13 +2,15 @@
 id: progress
 sidebar_position: 11
 title: SHOW PROGRESS
+description: "dbVisitor Milvus SHOW PROGRESS。加载进度读取当前加载状态，不触发 LOAD，也不表示独立刷新任务的进度。"
+keywords: ["dbVisitor", "SHOW PROGRESS", "Milvus", "getLoadStateV2", "describeIndex", "查看加载进度", "查看索引构建进度"]
 ---
 
 :::info[说明]
 对应 SDK 方法：`getLoadStateV2`、`describeIndex`。
 :::
 
-## 查看加载进度
+## 查看加载进度 {#check-loading-progress}
 
 ```sql
 SHOW PROGRESS OF LOADING ON TABLE table_name;
@@ -16,7 +18,7 @@ SHOW PROGRESS OF LOADING ON TABLE table_name PARTITION partition_name;
 ```
 
 
-## 查看索引构建进度
+## 查看索引构建进度 {#check-index-building-progress}
 
 ```sql
 SHOW PROGRESS OF INDEX ON TABLE table_name;

@@ -2,6 +2,8 @@
 id: bulk
 sidebar_position: 4
 title: 批量命令
+description: "dbVisitor MongoDB 批量命令。一条命令组合多项写入操作。返回插入、实际修改、删除及 upsert 新增的文档数之和。"
+keywords: ["dbVisitor", "批量命令", "MongoDB", "bulkWrite", "JDBC", "insertOne"]
 ---
 
 :::info[说明]

@@ -3,6 +3,8 @@ id: name-sensitivity
 slug: /features/elastic/name-sensitivity
 sidebar_position: 61
 title: Name Sensitivity
+description: "dbVisitor — Elasticsearch / Name Sensitivity. Index names must be lowercase, such as user_info; User_Info cannot name a separate index."
+keywords: ["dbVisitor", "Name Sensitivity", "Elasticsearch", "user_info", "Name", "Index and Field Names", "Result Column Case"]
 ---
 
 ## Index and Field Names {#database-names}

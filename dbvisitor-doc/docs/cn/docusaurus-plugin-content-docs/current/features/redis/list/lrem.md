@@ -2,6 +2,8 @@
 id: lrem
 sidebar_position: 20
 title: LREM
+description: "通过 dbVisitor 执行 Redis LREM，按值移除元素。语法为 LREM key count element。更新计数，移除的元素数量。"
+keywords: ["dbVisitor", "LREM", "Redis", "列表", "更新计数", "JDBC"]
 ---
 
 :::info[说明]
@@ -10,7 +12,7 @@ title: LREM
 
 按值移除元素。
 
-## 语法
+## 语法 {#syntax}
 
 ```text
 LREM key count element
@@ -18,13 +20,13 @@ LREM key count element
 
 `count > 0` 从头部删除，`count < 0` 从尾部删除，绝对值限制删除数量；`0` 删除全部匹配元素。
 
-## 返回结果
+## 返回结果 {#results}
 
 | 返回形式 | 行数 | 内容 |
 | --- | --- | --- |
 | 更新计数 | -- | 移除的元素数量。 |
 
-## 示例
+## 示例 {#example}
 
 ```text
 RPUSH demo:queue first second first

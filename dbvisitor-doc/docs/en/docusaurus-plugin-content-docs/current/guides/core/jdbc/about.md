@@ -2,14 +2,15 @@
 id: about
 sidebar_position: 1
 title: 5.1 Programmatic API
-description: SQL string-based database operation wrapper with automatic connection management and exception handling.
+description: "SQL string-based database operation wrapper with automatic connection management and exception handling."
+keywords: ["dbVisitor", "Programmatic API", "Core API", "JdbcTemplate", "Start by Scenario", "Principle", "User Guide"]
 ---
 
 # 5.1 Programmatic API
 
 `JdbcTemplate` is a database operation wrapper designed by dbVisitor specifically for **SQL string** scenarios. It is stateless and can be created and destroyed at any time.
 
-## Start by Scenario
+## Start by Scenario {#start-by-scenario}
 
 | Goal | Entry |
 | --- | --- |
@@ -34,7 +35,7 @@ int affected = jdbc.executeUpdate("update users set name = ? where id = ?", new 
 How you obtain JdbcTemplate depends on your project architecture. See **[Framework Integration](../../yourproject/buildtools#integration)** for details.
 :::
 
-## Principle
+## Principle {#principle}
 
 JdbcTemplate is based on the Template pattern. Inside the template method, it automatically handles acquiring connections, releasing connections, and catching exceptions. Higher-level code only needs to focus on using the Connection.
 

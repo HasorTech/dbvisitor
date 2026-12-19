@@ -2,7 +2,8 @@
 id: dynamic_sql
 sidebar_position: 4
 title: Dynamic SQL
-description: dbVisitor offers MyBatis-style Dynamic SQL via XML.
+description: "dbVisitor offers MyBatis-style Dynamic SQL via XML. Mapper XML supports Dynamic SQL via if, choose, foreach, etc., using the familiar MyBatis style."
+keywords: ["dbVisitor", "Dynamic SQL", "Mapper Files", "IN", "if tag", "Attributes", "where tag (example 1)"]
 ---
 import TagRed from '@site/src/components/tags/TagRed';
 import TagGray from '@site/src/components/tags/TagGray';
@@ -41,7 +42,7 @@ Mapper XML supports Dynamic SQL via `if`, `choose`, `foreach`, etc., using the f
 - See [AND rule](../../rules/dynamic_rule#and)
 :::
 
-### Attributes
+### Attributes {#attributes}
 
 | Property | Description                                                                                       |
 |----------|---------------------------------------------------------------------------------------------------|
@@ -63,7 +64,7 @@ Renders the first matching `<when>` branch; if none match, `<otherwise>` is used
 </select>
 ```
 
-### Attributes
+### Attributes {#attributes-1}
 
 `<choose>` and `<otherwise>` have no attributes. `<when>` attributes:
 
@@ -94,7 +95,7 @@ where
 
 That is invalid SQL; `<where>` fixes this.
 
-### where tag (example 1)
+### where tag (example 1) {#where-tag-example-1}
 
 When `<if>` produces content, `<where>` automatically adds the `where` keyword.
 
@@ -114,7 +115,7 @@ select * from users;
 select * from users where age = ?
 ```
 
-### where tag (example 2)
+### where tag (example 2) {#where-tag-example-2}
 
 With multiple conditions, `<where>` also trims leading `and`/`or`.
 
@@ -132,7 +133,7 @@ With multiple conditions, `<where>` also trims leading `and`/`or`.
 </select>
 ```
 
-### set tag
+### set tag {#set-tag}
 
 Use `<set>` for dynamic UPDATE columns:
 
@@ -149,7 +150,7 @@ Use `<set>` for dynamic UPDATE columns:
 
 `<set>` only trims separators; it does not supply missing update columns. Reject the update before calling the mapper if all fields are null.
 
-### trim tag
+### trim tag {#trim-tag}
 
 `<trim>` can replace `<where>` or `<set>` for special cases.
 

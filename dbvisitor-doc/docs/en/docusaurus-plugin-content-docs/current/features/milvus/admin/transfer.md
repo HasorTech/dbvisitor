@@ -2,6 +2,8 @@
 id: transfer
 sidebar_position: 6
 title: TRANSFER NODES / REPLICAS
+description: "dbVisitor — Milvus / TRANSFER NODES / REPLICAS. These commands call SDK transferNode and transferReplica respectively."
+keywords: ["dbVisitor", "TRANSFER NODES / REPLICAS", "Milvus", "transferNode", "transferReplica", "Node and replica transfers", "SDK"]
 ---
 
 :::info[Note]

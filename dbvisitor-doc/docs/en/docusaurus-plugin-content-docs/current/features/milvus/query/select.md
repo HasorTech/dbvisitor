@@ -3,13 +3,15 @@ id: select
 slug: /features/milvus/sql/select
 sidebar_position: 1
 title: SELECT
+description: "dbVisitor — Milvus / SELECT. Clauses follow the order shown. The driver does not read all entities to compute similarity in Java."
+keywords: ["dbVisitor", "SELECT", "Milvus", "queryIterator", "searchIteratorV2", "Constant Queries", "Scalar Query (Query)"]
 ---
 
 :::info[Note]
 SDK methods: `query`, `queryIterator`, `search`, `searchIteratorV2`.
 :::
 
-## Syntax
+## Syntax {#syntax}
 
 ```text
 SELECT { * | field_name [, ...] }
@@ -28,7 +30,7 @@ Clauses follow the order shown. Without distance ordering or a vector-range cond
 This adapter unifies scalar queries (Query) and vector similarity searches (Search) using `SELECT` syntax.
 
 
-## Constant Queries
+## Constant Queries {#constant-queries}
 
 Starting with 6.8.1, omit `FROM` to select a single string, number, boolean, `NULL`, or bound parameter:
 
@@ -40,7 +42,7 @@ SELECT ?;
 
 This returns one row and one column without accessing the server. Multiple columns, functions, and arithmetic expressions are not supported. Use `PING` to probe server connectivity: success returns `PONG`, while failure raises an exception.
 
-## Scalar Query (Query)
+## Scalar Query (Query) {#scalar-query-query}
 
 Used for exact matching or range filtering.
 ```sql
@@ -78,7 +80,7 @@ WITH parameters bind after WHERE and LIMIT/OFFSET, in SQL order. Do not supply b
 `timezone` only enters the SDK request. It does not change the JVM/JDBC timezone or the storage type of a VARCHAR field. Rewriting SELECT to COUNT with `overwrite_find_as_count` retains these two scalar options. Hybrid rejects both as outer options; configure its timezone per candidate as described in [Hybrid Search](hybrid.md#hybrid). API references: [Query](https://milvus.io/api-reference/java/v2.6.x/v2/Vector/query.md), [QueryIterator](https://milvus.io/api-reference/java/v2.6.x/v2/Vector/queryIterator.md).
 
 
-## Vector Search (Search)
+## Vector Search (Search) {#vector-search-search}
 
 Use the specific `<->` operator or `vector_range` function to represent vector distance calculation.
 
@@ -98,7 +100,7 @@ SELECT * FROM table_name WHERE vector_col <-> [0.1, 0.2] < 0.8 LIMIT 5;
 ```
 
 
-## Metrics and Range Constraints
+## Metrics and Range Constraints {#metrics-and-range-constraints}
 
 | Distance operator | Milvus metric | Result ordering |
 | --- | --- | --- |
@@ -130,7 +132,7 @@ One vector range may be combined with scalar predicates using AND. Vector ranges
 Iterator parameters: [QueryIterator](https://milvus.io/api-reference/java/v2.6.x/v2/Vector/queryIterator.md), [SearchIterator](https://milvus.io/api-reference/java/v2.6.x/v2/Vector/searchIterator.md).
 
 
-## Advanced Search Parameters (WITH Clause)
+## Advanced Search Parameters (WITH Clause) {#advanced-search-parameters-with-clause}
 
 This section describes vector SELECT search parameters. Scalar SELECT/COUNT only accept [query-level options](#query-options), not index-search or grouping parameters.
 
@@ -189,6 +191,6 @@ SELECT id,category,score FROM books ORDER BY HYBRID (
 Grouping availability depends on the server-supported combination of vector type, index, field and reranker. See the [official grouping guide](https://blog.milvus.io/docs/v2.6.x/grouping-search.md) for parameter semantics.
 
 
-## JDBC Result Metadata
+## JDBC Result Metadata {#jdbc-result-metadata}
 
 Column order follows SELECT, including metadata for empty results. Int8/16/32/64 map to TINYINT/SMALLINT/INTEGER/BIGINT; Float/Double/Bool/VarChar to corresponding types. JSON is OTHER (JsonElement), FloatVector/Array is ARRAY (List/getArray), Binary/FP16/BF16/Int8Vector is VARBINARY (byte[]/getBytes), Sparse is OTHER (SPARSE_FLOAT_VECTOR, SortedMap&lt;Long,Float>). Array element type, isNullable and isAutoIncrement follow schema. Vector score is Float and is never requested as a stored field; vector SELECT * or explicit score projections include it. Scalar SELECT has no score.

@@ -2,11 +2,13 @@
 id: shopping-cart
 sidebar_position: 3
 title: Shopping Cart
+description: "dbVisitor — Redis / Shopping Cart. Use one Hash per user: each field name is a product ID and its value is the quantity."
+keywords: ["dbVisitor", "Shopping Cart", "Redis", "Data Structure", "Mapping", "Mapper", "HGETALL"]
 ---
 
 Use one Hash per user: each field name is a product ID and its value is the quantity.
 
-## Data Structure
+## Data Structure {#data-structure}
 
 Key `demo:cart:u1001`, with Hash entries:
 
@@ -15,7 +17,7 @@ Key `demo:cart:u1001`, with Hash entries:
 | p1001 | 3 |
 | p1002 | 1 |
 
-## Mapping
+## Mapping {#mapping}
 
 HGETALL returns FIELD and VALUE columns per entry. Each result row maps to one CartItem, with quantity converted from String to Integer. The whole Hash is not automatically mapped to a single cart bean.
 
@@ -48,7 +50,7 @@ public class CartItem {
 }
 ```
 
-## Mapper
+## Mapper {#mapper}
 
 ```java title="ShoppingCartMapper.java"
 package com.example.redis;
@@ -73,7 +75,7 @@ public interface ShoppingCartMapper {
 }
 ```
 
-## Calling the Mapper
+## Calling the Mapper {#calling-the-mapper}
 
 Run inside the [Session created above](about.md#create-a-session):
 
@@ -90,7 +92,7 @@ int removed = mapper.remove(key, "p1002");
 
 Starting from an empty cart, `first = 2`, `second = 3` and `other = 1`. items contains p1001 with quantity 3 and p1002 with quantity 1, in no guaranteed order; `removed = 1`.
 
-## Notes
+## Notes {#notes}
 
 - HINCRBY mutates data but returns the new quantity in a ResultSet, so add uses @Query.
 - This example passes positive quantities to add. Removing zero-quantity fields or validating stock requires separate business rules.

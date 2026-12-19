@@ -2,6 +2,8 @@
 id: drop-partition
 sidebar_position: 12
 title: DROP PARTITION
+description: "dbVisitor Milvus DROP PARTITION。对象名使用 SQL 标识符，不能用值参数代替。"
+keywords: ["dbVisitor", "DROP PARTITION", "Milvus", "dropPartition", "SQL", "PARTITION"]
 ---
 
 :::info[说明]

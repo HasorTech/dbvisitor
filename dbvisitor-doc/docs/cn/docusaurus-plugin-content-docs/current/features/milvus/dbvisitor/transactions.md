@@ -3,6 +3,8 @@ id: transactions
 slug: /features/milvus/transactions
 sidebar_position: 100
 title: 事务支持
+description: "dbVisitor Milvus 事务支持。JDBC Milvus 没有提供数据库事务提交与回滚。"
+keywords: ["dbVisitor", "事务支持", "Milvus", "SUPPORTS", "NEVER", "注解式事务", "模板事务"]
 ---
 
 JDBC Milvus 没有提供数据库事务提交与回滚。事务 API 和传播配置不会让多条写入具备全部成功或全部回滚的效果。

@@ -2,6 +2,8 @@
 id: insert
 sidebar_position: 1
 title: Insert Documents
+description: "dbVisitor — MongoDB / Insert Documents. insert accepts a document or a document array."
+keywords: ["dbVisitor", "Insert Documents", "MongoDB", "insertOne", "insertMany", "JDBC"]
 ---
 
 :::info[Note]

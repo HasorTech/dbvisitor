@@ -2,11 +2,13 @@
 id: results
 sidebar_position: 5
 title: 读取结果
+description: "dbVisitor Milvus JDBC 读取结果。已知命令返回结果集时使用 executeQuery()，返回更新计数时使用 executeUpdate()。"
+keywords: ["dbVisitor", "读取结果", "Milvus JDBC", "executeQuery", "executeUpdate", "多语句与多结果集"]
 ---
 
 已知命令返回结果集时使用 `executeQuery()`，返回更新计数时使用 `executeUpdate()`。不确定返回类型或执行多条语句时使用 `execute()`。具体返回列见对应语句文档。
 
-## 多语句与多结果集
+## 多语句与多结果集 {#multiple-statements-and-results}
 
 以下片段使用已经打开的 `conn` 和[入门程序](execution.mdx)建立的 `books_demo`，每个结果集都是一条 SQL 的返回，不是一个 SELECT 中多查询向量的结果组：
 

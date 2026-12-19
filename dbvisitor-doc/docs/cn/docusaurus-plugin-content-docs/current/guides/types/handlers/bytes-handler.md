@@ -2,16 +2,17 @@
 id: bytes-handler
 sidebar_position: 6
 title: 字节数组类型
-description: dbVisitor 处理字节数组类型的类型处理器。
+description: "dbVisitor 处理字节数组类型的类型处理器。字节数组类型处理器位于 net.hasor.dbvisitor.types.handler.bytes 包中。"
+keywords: ["dbVisitor", "字节数组类型", "基础类型处理器", "BytesTypeHandler", "BytesAsBytesWrapTypeHandler", "处理器列表"]
 ---
 
-<span id="字节数组类型处理器" />
+<span id="byte-array-type-handlers" />
 
 # 字节数组类型
 
 字节数组类型处理器位于 `net.hasor.dbvisitor.types.handler.bytes` 包中。
 
-## 处理器列表
+## 处理器列表 {#handler-list}
 
 | 类型处理器 | Java 类型 | 作用 |
 |---|---|---|

@@ -3,6 +3,8 @@ id: results
 slug: /features/redis/jdbc
 sidebar_position: 90
 title: Result Reading
+description: "dbVisitor — Redis / Result Reading. BLPOP and BRPOP return two ELEMENT rows: the list key first, then the item."
+keywords: ["dbVisitor", "Result Reading", "Redis", "RowMapper", "RowCallbackHandler", "Read Key-Value Pairs", "Read a Popped List Item"]
 ---
 
 # Result Reading
@@ -17,7 +19,7 @@ Choose the result method by the command's returned columns:
 | HGETALL | FIELD, VALUE | queryForPairs |
 | MGET | KEY, VALUE | queryForPairs |
 
-## Read Key-Value Pairs
+## Read Key-Value Pairs {#read-key-value-pairs}
 
 ```java
 Map<String, String> values = jdbc.queryForPairs(
@@ -25,7 +27,7 @@ Map<String, String> values = jdbc.queryForPairs(
         new Object[] { "user:1001:name", "user:1002:name" });
 ```
 
-## Read a Popped List Item
+## Read a Popped List Item {#read-a-popped-list-item}
 
 BLPOP and BRPOP return two ELEMENT rows: the list key first, then the item. Do not use a scalar method, which reads only the first row:
 

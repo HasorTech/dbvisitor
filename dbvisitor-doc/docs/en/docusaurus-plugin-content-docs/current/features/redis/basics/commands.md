@@ -2,6 +2,8 @@
 id: commands
 sidebar_position: 1
 title: Command Format and Parameters
+description: "dbVisitor — Redis / Command Format and Parameters. Use Redis command names and arguments without converting them to SQL."
+keywords: ["dbVisitor", "Command Format and Parameters", "Redis", "SQL", "DEL"]
 ---
 
 Use Redis command names and arguments without converting them to SQL. Separate multiple commands with newlines.

@@ -2,6 +2,8 @@
 id: compaction
 sidebar_position: 10
 title: SHOW COMPACTION
+description: "dbVisitor — Milvus / SHOW COMPACTION. STATE is the SDK state name; the last three columns are BIGINT plan counts, not percentages or affected-row counts."
+keywords: ["dbVisitor", "SHOW COMPACTION", "Milvus", "getCompactionState", "getCompactionPlans", "COMPACTION", "setLong"]
 ---
 
 :::info[Note]

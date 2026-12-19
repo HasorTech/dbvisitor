@@ -2,6 +2,8 @@
 id: flush
 sidebar_position: 7
 title: SHOW FLUSH ALL
+description: "dbVisitor Milvus SHOW FLUSH ALL。时间戳接受非负 BIGINT 或 setLong() 参数，应保留 SDK 返回的原始整数，不能转换成 Java 日期或浮点数；状态查询不触发落盘、不自动等待。"
+keywords: ["dbVisitor", "SHOW FLUSH ALL", "Milvus", "getFlushAllState", "FLUSH_ALL_TS", "FLUSH", "FLUSHED"]
 ---
 
 :::info[说明]

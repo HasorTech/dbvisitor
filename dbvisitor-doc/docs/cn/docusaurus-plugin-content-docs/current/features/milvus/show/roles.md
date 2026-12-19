@@ -2,6 +2,8 @@
 id: roles
 sidebar_position: 21
 title: SHOW ROLES / ROLE
+description: "dbVisitor Milvus SHOW ROLES / ROLE。SHOW ROLE 调用 SDK describeRole，返回一行 ROLE、DESCRIPTION、GRANTS，均为 VARCHAR。"
+keywords: ["dbVisitor", "SHOW ROLES / ROLE", "Milvus", "listRoles", "describeRole", "ROLE", "SDK"]
 ---
 
 :::info[说明]

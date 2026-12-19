@@ -3,14 +3,15 @@ id: types
 slug: /features/redis/types
 sidebar_position: 80
 title: Type Support
-description: Redis type support
+description: "dbVisitor — Redis / Type Support. Redis organizes data as keys and native structures. The table lists Java types for common command results."
+keywords: ["dbVisitor", "Type Support", "Redis", "ARRAY", "Type Mappings", "Basic Types", "Time Types"]
 ---
 
 # Type Support
 
 Redis organizes data as keys and native structures. The table lists Java types for common command results. See [Java/JDBC types](../../../guides/types/java-jdbc.md).
 
-## Type Mappings
+## Type Mappings {#type-mappings}
 
 | Redis data type | Java type | Description |
 | --- | --- | --- |
@@ -61,7 +62,7 @@ byte[] loaded = jdbc.queryForObject("GET ?",
 
 GET with a String key continues to return text. SET uses binary writes when its key or value is byte[]; SET ... GET also returns the previous value as raw bytes.
 
-## Limits
+## Limits {#limits}
 
 - Use SET/GET for exact decimals, not floating-point increment commands.
 - Redis List / Set are native structures, not JDBC `ARRAY` values.

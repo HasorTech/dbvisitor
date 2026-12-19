@@ -3,13 +3,15 @@ id: functions
 slug: /features/milvus/sql/functions
 sidebar_position: 16
 title: FUNCTION Definitions
+description: "dbVisitor — Milvus / FUNCTION Definitions. FUNCTION is a definition clause inside CREATE TABLE or ALTER TABLE, not a standalone statement."
+keywords: ["dbVisitor", "FUNCTION Definitions", "Milvus", "createCollection", "BM25 / TextEmbedding schema functions", "FUNCTION", "ANALYZE"]
 ---
 
 :::info[Note]
 SDK methods: `createCollection`.
 :::
 
-## Syntax
+## Syntax {#syntax}
 
 ```text
 FUNCTION function_name USING { BM25 | TEXTEMBEDDING }

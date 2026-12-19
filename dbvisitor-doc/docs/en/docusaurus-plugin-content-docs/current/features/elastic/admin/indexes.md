@@ -2,11 +2,13 @@
 id: indexes
 sidebar_position: 1
 title: Indexes and Mappings
+description: "dbVisitor — Elasticsearch / Indexes and Mappings. Manage indexes through REST requests; entity annotations do not create them automatically."
+keywords: ["dbVisitor", "Indexes and Mappings", "Elasticsearch", "Create Indexes and Fields", "REST"]
 ---
 
 Manage indexes through REST requests; entity annotations do not create them automatically.
 
-## Create Indexes and Fields
+## Create Indexes and Fields {#create-indexes-and-fields}
 
 ```text
 PUT /user_info {"mappings":{"properties":{"uid":{"type":"keyword"},"name":{"type":"keyword"}}}}
@@ -16,7 +18,7 @@ PUT /user_info/_mapping {"properties":{"age":{"type":"integer"}}}
 
 These are ES 7 typeless mappings. ES 6 requires its corresponding type paths and mapping structure.
 
-## Settings, Aliases and Refresh
+## Settings, Aliases and Refresh {#settings-aliases-and-refresh}
 
 ```text
 GET /user_info/_settings
@@ -25,7 +27,7 @@ POST /_aliases {"actions":[{"add":{"index":"user_info","alias":"users"}}]}
 POST /user_info/_refresh
 ```
 
-## Close, Open and Drop
+## Close, Open and Drop {#close-open-and-drop}
 
 ```text
 POST /user_info/_close

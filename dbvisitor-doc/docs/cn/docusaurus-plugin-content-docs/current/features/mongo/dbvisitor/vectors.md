@@ -3,6 +3,8 @@ id: vectors
 slug: /features/mongo/vectors
 sidebar_position: 50
 title: 向量操作
+description: "dbVisitor MongoDB 向量操作。向量保存为数值型 BSON 数组，通过数组映射读写。"
+keywords: ["dbVisitor", "向量操作", "MongoDB", "向量类型映射", "向量检索", "BSON", "API"]
 ---
 
 ## 向量类型映射 {#vector-mapping}

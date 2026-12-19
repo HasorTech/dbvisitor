@@ -3,14 +3,15 @@ id: types
 slug: /features/milvus/types
 sidebar_position: 80
 title: Type Support
-description: Milvus type support
+description: "dbVisitor — Milvus / Type Support. The table recommends Java property types for Milvus fields. Vector types and dimensions follow the collection schema."
+keywords: ["dbVisitor", "Type Support", "Milvus", "max_length", "getObject", "Type Mappings", "Vector Types"]
 ---
 
 # Type Support
 
 The table recommends Java property types for Milvus fields. Vector types and dimensions follow the collection schema. See [Java/JDBC types](../../../guides/types/java-jdbc.md).
 
-## Type Mappings
+## Type Mappings {#type-mappings}
 
 Vector field usage is described under [Vector Types](#vector-types).
 
@@ -54,7 +55,7 @@ Array fields accept populated and empty arrays. Declaring the field `NULL` also 
 
 Individual array elements cannot be `null`, so `new Integer[] { 1, null }` cannot be written to an `ARRAY<INT32>` field.
 
-## Example: Array, JSON and Float Vector
+## Example: Array, JSON and Float Vector {#example-array-json-and-float-vector}
 
 ```sql
 CREATE TABLE type_example (
@@ -106,7 +107,7 @@ try (PreparedStatement ps = conn.prepareStatement(
 
 Vector representation and dimension restrictions are detailed in [SQL types](../types/fields.md). BinaryVector is not a general BLOB column.
 
-## Reading a Year and Month from Date Text
+## Reading a Year and Month from Date Text {#reading-a-year-and-month-from-date-text}
 
 When a `VARCHAR` stores a complete date such as `2024-03-01`, explicitly select the conversion to `YearMonth`. A complete date is not year-month text in the `2024-03` format.
 
@@ -123,13 +124,13 @@ YearMonth month = jdbcTemplate.queryForObject(
 
 For property mapping configuration, see [Basic Type Handlers](../../../guides/types/handlers/about.md).
 
-## Limits
+## Limits {#limits}
 
 - Writing `BigDecimal` to `DOUBLE` loses precision; `INT64` covers only signed 64-bit integers.
 - Dates and times use `VARCHAR` or `INT64`; Milvus has no native date type.
 - Milvus has no general `BLOB` or `VARBINARY`; `BinaryVector` stores only fixed-dimension bit vectors.
 
-## Entity Mapping
+## Entity Mapping {#entity-mapping}
 
 An entity must match an existing collection, including its single primary key. Field renaming and type conversion do not create fields or change their Milvus types.
 

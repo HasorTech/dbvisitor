@@ -3,7 +3,8 @@ id: about
 sidebar_position: 0
 hide_table_of_contents: true
 title: MySQL
-description: MySQL 在 dbVisitor 中的使用方式。
+description: "MySQL 在 dbVisitor 中的使用方式。MySQL 可使用 JdbcTemplate、方法注解、Mapper 文件和构造器 API。"
+keywords: ["dbVisitor", "MySQL", "JdbcTemplate", "API"]
 ---
 
 # MySQL

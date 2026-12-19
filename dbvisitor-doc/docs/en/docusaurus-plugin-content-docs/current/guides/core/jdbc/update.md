@@ -2,14 +2,15 @@
 id: update
 sidebar_position: 3
 title: Updates
-description: Execute SQL statements with no result set, such as INSERT, UPDATE, DELETE, or DDL.
+description: "Execute SQL statements with no result set, such as INSERT, UPDATE, DELETE, or DDL. JdbcTemplate executes SQL through PreparedStatement or Statement."
+keywords: ["dbVisitor", "Updates", "Programmatic API", "executeUpdate", "JdbcTemplate", "Start by Scenario", "Execute INSERT"]
 ---
 
 # Updates
 
 `executeUpdate` executes SQL statements with no result set, such as INSERT, UPDATE, DELETE, or DDL.
 
-## Start by Scenario
+## Start by Scenario {#start-by-scenario}
 
 | Goal | Entry |
 | --- | --- |
@@ -19,7 +20,7 @@ description: Execute SQL statements with no result set, such as INSERT, UPDATE, 
 | Execute SQL files or multiple scripts | [Scripts](./execute) |
 | Need advanced argument binding | [Arguments](../../args/about) |
 
-## Execute INSERT
+## Execute INSERT {#execute-insert}
 
 ```java title='No arguments'
 int res = jdbc.executeUpdate("insert into users (id, name) values(2, 'Alice')");
@@ -38,7 +39,7 @@ args.put("name", "Alice");
 int res = jdbc.executeUpdate("insert into users (id, name) values(:id, :name)", args);
 ```
 
-## Execute UPDATE
+## Execute UPDATE {#execute-update}
 
 ```java title='Positional arguments'
 Object[] args = new Object[] { "Alice", 2 };
@@ -50,13 +51,13 @@ Map<String, Object> args = CollectionUtils.asMap("id", 2, "name", "Alice");
 int res = jdbc.executeUpdate("update users set name = :name where id = :id", args);
 ```
 
-## Execute DELETE
+## Execute DELETE {#execute-delete}
 
 ```java title='Positional arguments'
 int res = jdbc.executeUpdate("delete from users where id = ?", new Object[] { 2 });
 ```
 
-## Execute DDL
+## Execute DDL {#execute-ddl}
 
 ```java
 int res = jdbc.executeUpdate("create table user_back(id bigint, name varchar(120));");
@@ -66,11 +67,11 @@ int res = jdbc.executeUpdate("create table user_back(id bigint, name varchar(120
 For SQL files, multiple scripts, or script resources that do not need arguments, read [Scripts](./execute).
 :::
 
-## Arguments
+## Arguments {#arguments}
 
 `executeUpdate` supports no arguments, positional arguments, named arguments, and custom argument-setting logic. The following examples cover common usage; see [Arguments](../../args/about) for the full feature set.
 
-## Return Value
+## Return Value {#return-value}
 
 `JdbcTemplate` executes SQL through `PreparedStatement` or `Statement`. The SQL must be DML or a statement with no result set.
 
@@ -81,7 +82,7 @@ For SQL files, multiple scripts, or script resources that do not need arguments,
 Although JDBC specifies the behavior above, actual drivers may behave differently. Refer to your JDBC driver documentation for exact semantics.
 :::
 
-## Related
+## Related {#related}
 
 - [Batches](./batch): batch writes with many argument sets or SQL statements.
 - [Scripts](./execute): execute SQL script files or multiple scripts.

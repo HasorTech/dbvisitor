@@ -3,7 +3,8 @@ id: with_guice
 sidebar_position: 6
 hide_table_of_contents: true
 title: 3.6 Guice Integration
-description: Integration of dbVisitor ORM tool and Guice.
+description: "Set up dbvisitor-guice with a HikariCP data source, configure Mapper scanning and load DbVisitorModule in a Guice injector to access your Mappers."
+keywords: ["dbVisitor", "Guice", "dbvisitor-guice", "DbVisitorModule", "HikariCP", "dbvisitor.mapper-packages", "dependency injection", "Mapper scanning"]
 ---
 import TagRed from '@site/src/components/tags/TagRed';
 import TagGray from '@site/src/components/tags/TagGray';
@@ -15,20 +16,20 @@ export const Highlight = ({children, color}) => (
 
 # 3.6 Guice Integration
 
-## What is Guice
+## What is Guice {#what-is-guice}
 
 Guice is Google's lightweight dependency injection framework, suitable for projects that need a DI container without a full application framework.
 
 - Guice Project URL: https://github.com/google/guice
 
-## Features
+## Features {#features}
 
 - Auto-configure Datasource
 - Annotation-based Transaction Control
 - Mapper Interface Injection
 - Multi-datasource Support
 
-## How to Use
+## How to Use {#how-to-use}
 
 First, add the dependency, latest stable version: <Highlight color="rgb(227 17 108)">{Vars.lastReleaseVer}</Highlight>
 
@@ -112,7 +113,7 @@ ServiceTest service = injector.getInstance(ServiceTest.class);
 - net.hasor.dbvisitor.session.Session
 - net.hasor.dbvisitor.mapper.BaseMapper
 
-## Configuration Items
+## Configuration Items {#configuration-items}
 
 | Property Name | Description |
 |---|---|

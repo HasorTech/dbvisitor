@@ -2,6 +2,8 @@
 id: spop
 sidebar_position: 12
 title: SPOP
+description: "通过 dbVisitor 执行 Redis SPOP，随机弹出并删除集合元素。语法为 SPOP key [count]。结果集，ELEMENT 字段，STRING 类型。"
+keywords: ["dbVisitor", "SPOP", "Redis", "集合", "结果集", "JDBC"]
 ---
 
 :::info[说明]
@@ -10,7 +12,7 @@ title: SPOP
 
 随机弹出并删除集合元素。
 
-## 语法
+## 语法 {#syntax}
 
 ```text
 SPOP key [count]
@@ -18,13 +20,13 @@ SPOP key [count]
 
 省略 `count` 时弹出一个元素；指定时最多弹出 `count` 个不同元素。
 
-## 返回结果
+## 返回结果 {#results}
 
 | 返回形式 | 行数 | 内容 |
 | --- | --- | --- |
 | 结果集 | 多行 | ELEMENT 字段，STRING 类型 |
 
-## 示例
+## 示例 {#example}
 
 ```text
 SADD demo:tags java jdbc

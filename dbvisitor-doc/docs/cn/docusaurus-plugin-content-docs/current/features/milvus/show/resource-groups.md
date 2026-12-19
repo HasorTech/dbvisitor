@@ -2,6 +2,8 @@
 id: resource-groups
 sidebar_position: 9
 title: SHOW RESOURCE GROUPS / GROUP
+description: "dbVisitor Milvus SHOW RESOURCE GROUPS / GROUP。这两个命令读取原生集群级资源组信息，不按当前 JDBC database 过滤，也不修改资源配置或迁移节点。"
+keywords: ["dbVisitor", "SHOW RESOURCE GROUPS / GROUP", "Milvus", "listResourceGroups", "describeResourceGroup", "资源组查询", "JDBC"]
 ---
 
 :::info[说明]

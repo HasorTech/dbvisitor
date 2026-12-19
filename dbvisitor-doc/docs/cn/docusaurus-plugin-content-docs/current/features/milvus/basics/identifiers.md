@@ -2,6 +2,8 @@
 id: identifiers
 sidebar_position: 2
 title: 标识符
+description: "dbVisitor Milvus 标识符。SQL 关键字不区分大小写；名称是否区分大小写由 Milvus 决定。"
+keywords: ["dbVisitor", "标识符", "Milvus", "database.collection", "名称敏感性", "SQL"]
 ---
 
 ## 名称敏感性 {#identifier-handling}

@@ -3,7 +3,8 @@ id: overview
 sidebar_position: 1
 hide_table_of_contents: true
 title: 1. Introduction
-description: dbVisitor's One Access vision and two-layer adapter architecture bring a shared API or consistent programming style to relational, document, key-value, search and vector data sources.
+description: "Choose a dbVisitor Java API for SQL, documents, key-value data, search or vectors. Learn how JDBC drivers connect these data sources to your application."
+keywords: ["dbVisitor", "Java", "JDBC", "JdbcTemplate", "LambdaTemplate", "BaseMapper", "database dialects", "data sources"]
 ---
 import {projectVars as Vars} from '@site/plugins/projectVars';
 
@@ -15,9 +16,11 @@ import {projectVars as Vars} from '@site/plugins/projectVars';
 
 **dbVisitor provides a unified API for accessing different types of databases from Java.** Built on JDBC, it follows the One Access idea, expressed in the vision “One APIs Access Any DataBase”. Applications can use a consistent programming style across relational, document, key-value, search and vector databases to store and retrieve structured, semi-structured and unstructured data.
 
+New to dbVisitor? [Look up orders in H2 using plain Java](./yourproject/with_java.mdx) before choosing an API for your project.
+
 For example, one application can keep business records in MySQL, documents in MongoDB and cached values in Redis, search content with Elasticsearch and retrieve similar vectors with Milvus while reusing parameter binding, result mapping, Mappers and connection access patterns. One Access aims to reduce the learning and maintenance cost of different data source categories and let new sources fit existing data access patterns.
 
-## Two-layer adapter architecture
+## Two-layer adapter architecture {#two-layer-adapter-architecture}
 
 | Layer | Responsibility | Implementation |
 | --- | --- | --- |
@@ -28,7 +31,7 @@ JDBC connects the layers: business code uses an application API, that API calls 
 
 To integrate a new data source, implement a [custom JDBC adapter](../drivers/dev/about.md) using `dbvisitor-driver` and reuse the application access patterns. Add a matching database dialect when builder support is needed.
 
-## Data models and use cases
+## Data models and use cases {#data-models-and-use-cases}
 
 | Data model or use case | Representative data source | Driver and capability reference |
 | --- | --- | --- |
@@ -40,7 +43,7 @@ To integrate a new data source, implement a [custom JDBC adapter](../drivers/dev
 
 One Access recognizes and manages differences: it unifies calling patterns, parameter binding and result handling while preserving native data source capabilities. Consult [data source differences](../features/overview.md) for supported commands, builders, transactions, batches and pagination. For example, Redis uses `JdbcTemplate` or Mappers for commands and currently has no builder dialect.
 
-## Choose an API by task
+## Choose an API by task {#choose-an-api-by-task}
 
 | Requirement | Entry point | Read next |
 | --- | --- | --- |
@@ -52,24 +55,29 @@ One Access recognizes and manages differences: it unifies calling patterns, para
 
 `Configuration` creates a `Session`, which creates Mapper interface instances. Templates, Mappers and builders can be combined within one application; choose a shared builder or native commands according to the target data source capabilities.
 
-## Choose dependencies and runtime
+## Choose dependencies and runtime {#choose-dependencies-and-runtime}
 
 To use both layers, add `net.hasor:dbvisitor` and the target JDBC driver: a vendor driver for a relational database or a matching `jdbc-*` adapter for NoSQL or vector databases. To keep an existing access stack such as Spring JDBC or MyBatis, use a [driver adapter](../drivers/about) independently, following its supported commands and JDBC capabilities.
 
-dbVisitor embeds directly in ordinary Java applications and provides framework integrations: `dbvisitor-spring-starter` for Spring Boot, `dbvisitor-spring` for ordinary Spring, `dbvisitor-hasor` for Hasor, `dbvisitor-solon-plugin` for Solon, or `dbvisitor-guice` for Guice. All these published modules use groupId `net.hasor`.
+All integration modules use the Maven `groupId` `net.hasor`.
 
-## Complete a first call
+| Project | Module |
+| --- | --- |
+| Spring Boot | [dbvisitor-spring-starter](./yourproject/with_spring.mdx#configuration-method) |
+| Spring Framework | [dbvisitor-spring](./yourproject/with_spring.mdx#configuration-method) |
+| Solon | [dbvisitor-solon-plugin](./yourproject/with_solon.mdx#configuration-method) |
+| Hasor | [dbvisitor-hasor](./yourproject/with_hasor.mdx#how-to-use) |
+| Guice | [dbvisitor-guice](./yourproject/with_guice.mdx#how-to-use) |
 
-1. Identify the data model and target data source, choose the driver and runtime dependencies, and prepare a `DataSource` or `Connection` plus target resources such as tables, collections or indexes.
-2. Where the dialect supports it, use `new LambdaTemplate(dataSource)` to reuse condition builders. For existing SQL/DSL or commands, use `new JdbcTemplate(dataSource)`. For Mapper interfaces, obtain a Session through `new Configuration().newSession(dataSource)`.
-3. Select an overload for a single row, multiple rows, a scalar or a Map. Bind input values and handle results and exceptions.
-4. Establish connection and transaction ownership. Standalone applications close their resources; framework applications use integration-managed objects and transactions instead of creating a separate connection environment.
+## Complete a first call {#complete-a-first-call}
 
-Start with [ordinary Java](./yourproject/with_java.mdx), or follow the matching [Spring](./yourproject/with_spring.mdx), [Hasor](./yourproject/with_hasor.mdx), [Solon](./yourproject/with_solon.mdx) or [Guice](./yourproject/with_guice.mdx) integration guide.
+Run the [H2 example](./yourproject/with_java.mdx#dependencies). On one connection, `JdbcTemplate` creates a table, inserts order 1 and looks up orders 1 and 2. Once you see `1 -> PAID` and `2 -> NOT FOUND`, change the order IDs to see how [parameter binding](./args/position.md#usage) affects the results.
+
+To query your own database, pass an existing `DataSource` or `Connection` to `JdbcTemplate`. Close connections you open yourself. When a framework manages connections and transactions, use the instances it provides.
 
 {/* llms:end */}
 
-## Why use it?
+## Why use it? {#why-use-it}
 
 In the past, when relational databases were dominant, data access methods had become diverse and a large number of mature JDBC-based tools emerged.
 However, with the rise of NoSQL databases, data storage forms became more diverse and access APIs became more complex.
@@ -81,45 +89,35 @@ The core breakthrough of dbVisitor lies in the seamless integration of access mo
 
 In terms of API design, dbVisitor provides APIs with a style similar to Spring JdbcTemplate, MyBatis. This design allows developers to avoid accepting a large number of new concepts and knowledge, thereby reducing learning costs and usage difficulty.
 
-## Using dbVisitor
+## Using dbVisitor {#using-dbvisitor}
 
 - dbVisitor uses the commercially friendly [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0.html) license.
 - The dbVisitor core module only has one dependency, [Cobble](https://gitee.com/hasortech/cobble) (cobble is a toolkit similar to Apache Commons or Guava).
 - Published modules are available on [Maven Central](https://central.sonatype.com/search?q=dbvisitor).
 
-## Getting Started
+## Getting Started {#getting-started}
 
-- dbVisitor uses the [Programmatic API](./api/jdbc) to execute SQL, DSL or native commands supported by the target driver.
-- dbVisitor supports accessing the database using the [Declarative API](./api/mapper) by marking interfaces with annotations.
-- dbVisitor uses the same [Builder API](./api/lambda) across data sources with the required dialect capabilities.
-- dbVisitor supports [Map Query Mode](./core/map_query/about) for Map-based data, either reusing object mapping or using table and column names directly.
-- dbVisitor supports [Vector Query](./core/vector_query/about) for KNN ordering and vector range filtering.
-- dbVisitor supports organizing DAOs as Java interfaces through the [Mapper API](./api/mapper), including annotations, BaseMapper CRUD methods, and Mapper files.
-- dbVisitor supports unified management of SQL statements using [Mapper XML](./api/file_mapper) files.
-- dbVisitor provides multiple ways to handle [Arguments](./args/about), believing that a suitable way can always be found to handle them in various special scenarios.
-- dbVisitor provides a more flexible and efficient [Rule](./rules/about) mechanism, which makes maintaining application SQL more concise.
-- dbVisitor has built-in multiple [Type Handlers](./types/about), which can conveniently handle most database types.
-- dbVisitor supports using [Transactions](./transaction/about) between multiple different method calls.
-- dbVisitor provides shared APIs or consistent programming patterns for [Redis](../features/redis/about), [MongoDB](../features/mongo/about), [Elasticsearch](../features/elastic/about) and [Milvus](../features/milvus/about).
+- [Choose an API](./api/about.md#quick-decision) for writing SQL, building conditions or organizing queries in Mapper interfaces.
+- [Bind input parameters](./args/about.md) and use [type handlers](./types/about.md) to convert between database and Java types.
+- Keep long SQL statements in [Mapper XML](./api/file_mapper.mdx) and use [rules](./rules/about.md) for dynamic conditions.
+- Use [transactions](./transaction/about.md) to commit or roll back multiple writes together.
 
-## Integration
+## Integration {#integration}
 
-- [dbvisitor-spring](./yourproject/with_spring): Supports automatic configuration and injection of dbVisitor configured Mappers and instances in [Spring 4.x](https://spring.io/projects/spring-framework) and [Spring Boot 2, Spring Boot 3](https://spring.io/projects/spring-boot).
-- [dbvisitor-solon](./yourproject/with_solon): Supports automatic configuration and injection of dbVisitor configured Mappers and instances in applications using [Solon](https://solon.noear.org/) as the application development framework.
-- [dbvisitor-hasor](./yourproject/with_hasor): Supports automatic configuration and injection of dbVisitor configured Mappers and instances in applications using [Hasor](https://www.hasor.net/) as the application development framework.
-- [dbvisitor-guice](./yourproject/with_guice): Supports automatic configuration and injection of dbVisitor configured Mappers and instances in applications using [Google Guice](https://github.com/google/guice) dependency injection.
-- [jdbc-redis](../drivers/redis/about): A JDBC driver adapter for Redis, allowing developers to operate the database using standard JDBC interfaces and Redis commands.
-- [jdbc-mongo](../drivers/mongo/about): A JDBC driver adapter for MongoDB, allowing developers to operate the database using standard JDBC interfaces and MongoDB commands.
-- [jdbc-elastic](../drivers/elastic/about): A JDBC driver adapter for ElasticSearch, allowing developers to operate the database using standard JDBC interfaces and ElasticSearch QueryDSL.
+After [choosing a module](#choose-dependencies-and-runtime), configure Mapper injection and transaction management for your framework.
 
-## Version Events
+- In Spring Boot and Spring Framework, scan interfaces with [`@MapperScan`](./yourproject/with_spring.mdx#mapperscan-annotation-attributes) and use [Spring transactions](./yourproject/with_spring.mdx#tran).
+- For Solon, see [injectable types](./yourproject/with_solon.mdx#inject) and [transaction configuration](./yourproject/with_solon.mdx#tran).
+- Check the types registered by [Hasor](./yourproject/with_hasor.mdx#inject) or [Guice](./yourproject/with_guice.mdx#inject).
+
+## Version Events {#version-events}
 
 - Latest release: v{Vars.lastReleaseVer}
 - `6.x` version is a brand new upgrade. While inheriting the functions of 5.x, it has made major improvements to the implementation of different style APIs to keep usage and behavior unified in all aspects.
 - `5.x` version: dbVisitor was officially separated from the Hasor framework and provides three different styles of APIs — Programmatic API, Declarative API, and Builder API — to access the database.
 - `4.x` and earlier versions did not have their own independent versions, and their release followed the [Hasor](https://www.hasor.net/) framework release.
 
-## Contact Author
+## Contact Author {#contact-author}
 
 - Code Repository: [Gitee](https://gitee.com/hasortech/dbvisitor), [Github](https://github.com/HasorTech/dbvisitor)
 - Issue: [Gitee](https://gitee.com/hasortech/dbvisitor/issues/)

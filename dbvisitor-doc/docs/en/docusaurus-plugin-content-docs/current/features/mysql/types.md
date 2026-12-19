@@ -2,14 +2,15 @@
 id: types
 sidebar_position: 80
 title: Type Support
-description: MySQL type support
+description: "dbVisitor — MySQL / Type Support. The table recommends Java property types for common columns. Use wrapper types for nullable fields."
+keywords: ["dbVisitor", "Type Support", "MySQL", "Byte", "getObject", "Type Mappings", "Read TINYINT(1) as a Number"]
 ---
 
 # Type Support
 
 The table recommends Java property types for common columns. Use wrapper types for nullable fields. See [Java/JDBC types](../../guides/types/java-jdbc.md) and [enum mapping](../../guides/types/enum-handler.md).
 
-## Type Mappings
+## Type Mappings {#type-mappings}
 
 | Database field type | Java type | Description |
 | --- | --- | --- |
@@ -33,7 +34,7 @@ The table recommends Java property types for common columns. Use wrapper types f
 | VARCHAR(2000) | Map / List / Bean | When storing JSON text, see [JSON Field Mapping](../../guides/core/mapping/json-field.md). |
 | JSON | Map / List / Bean | See [JSON Field Mapping](../../guides/core/mapping/json-field.md) for entity-property configuration. |
 
-## Read TINYINT(1) as a Number
+## Read TINYINT(1) as a Number {#read-tinyint-1-as-a-number}
 
 - **Flags**: use `Boolean` for `true/false`.
 - **Numeric status codes**: use `Byte` or `Integer` and set `tinyInt1isBit=false` in the connection URL:

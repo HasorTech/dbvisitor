@@ -3,14 +3,15 @@ id: types
 slug: /features/mongo/types
 sidebar_position: 80
 title: Type Support
-description: MongoDB type support
+description: "dbVisitor — MongoDB / Type Support. The table recommends Java property types for common BSON types."
+keywords: ["dbVisitor", "Type Support", "MongoDB", "java.sql.Date", "Timestamp", "Type Mappings", "Vector Types"]
 ---
 
 # Type Support
 
 The table recommends Java property types for common BSON types. See [Java/JDBC types](../../../guides/types/java-jdbc.md).
 
-## Type Mappings
+## Type Mappings {#type-mappings}
 
 Vector field usage is described under [Vector Types](#vector-types).
 
@@ -34,7 +35,7 @@ A BSON date stores an instant; a `java.sql.Date` target represents only the date
 
 See [Vector Operations](vectors.md#vector-mapping) for field mapping and reads/writes.
 
-## Example: Bind a Boolean and Read Its Field
+## Example: Bind a Boolean and Read Its Field {#example-bind-a-boolean-and-read-its-field}
 
 ```java
 jdbcTemplate.execute("use test");
@@ -46,7 +47,7 @@ Boolean enabled = jdbcTemplate.queryForObject(
         new Object[] { 1 }, (rs, rowNum) -> rs.getBoolean("enabled"));
 ```
 
-## Limits
+## Limits {#limits}
 
 - Default mapping does not preserve `BigInteger` or exact decimals losslessly.
 - The first column is document metadata; read business fields by name, `RowMapper`, or entity.

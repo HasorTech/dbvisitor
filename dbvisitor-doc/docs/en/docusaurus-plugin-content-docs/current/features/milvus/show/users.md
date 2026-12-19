@@ -3,6 +3,8 @@ id: users
 slug: /features/milvus/sql/security
 sidebar_position: 20
 title: SHOW USERS / USER
+description: "dbVisitor — Milvus / SHOW USERS / USER. SHOW USER returns one row with VARCHAR columns USER, ROLES, and DESCRIPTION."
+keywords: ["dbVisitor", "SHOW USERS / USER", "Milvus", "listUsers", "describeUser", "USER", "ROLES"]
 ---
 
 :::info[Note]

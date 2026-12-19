@@ -2,9 +2,11 @@
 id: operators
 sidebar_position: 4
 title: Operators
+description: "dbVisitor — Milvus / Operators. Keep spaces around arithmetic operators so a hyphen is not absorbed into an identifier."
+keywords: ["dbVisitor", "Operators", "Milvus", "rangeNotBetween", "rangeNotOpenClosed", "Scalar Expressions", "Milvus 2.6.2 Parameter Restrictions"]
 ---
 
-## Scalar Expressions
+## Scalar Expressions {#scalar-expressions}
 
 | Expression | Execution semantics |
 | --- | --- |

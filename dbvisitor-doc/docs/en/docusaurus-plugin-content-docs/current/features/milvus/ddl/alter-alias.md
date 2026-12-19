@@ -2,6 +2,8 @@
 id: alter-alias
 sidebar_position: 14
 title: ALTER ALIAS
+description: "dbVisitor — Milvus / ALTER ALIAS. Milvus changes alias targets without copying entities. Object names are SQL identifiers, not value parameters."
+keywords: ["dbVisitor", "ALTER ALIAS", "Milvus", "alterAlias", "ResultSets", "SQL", "ALIAS"]
 ---
 
 :::info[Note]

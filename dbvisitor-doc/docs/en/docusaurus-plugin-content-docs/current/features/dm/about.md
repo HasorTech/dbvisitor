@@ -3,7 +3,8 @@ id: about
 sidebar_position: 0
 hide_table_of_contents: true
 title: DM
-description: DM usage with dbVisitor.
+description: "dbVisitor — DM. Use JdbcTemplate, method annotations, Mapper files, or the Builder API with DM. Pagination: Page queries and total counts."
+keywords: ["dbVisitor", "DM", "JdbcTemplate", "API", "IDs"]
 ---
 
 # DM

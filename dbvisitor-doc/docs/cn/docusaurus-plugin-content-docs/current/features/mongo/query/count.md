@@ -2,6 +2,8 @@
 id: count
 sidebar_position: 2
 title: 计数与去重
+description: "dbVisitor MongoDB 计数与去重。计数调用 SDK countDocuments；去重调用 distinct。"
+keywords: ["dbVisitor", "计数与去重", "MongoDB", "countDocuments", "executeUpdate", "SDK"]
 ---
 
 计数调用 SDK `countDocuments`；去重调用 `distinct`。

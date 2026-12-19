@@ -3,7 +3,8 @@ id: about
 sidebar_position: 1
 hide_table_of_contents: true
 title: 4.1 API 选择指南
-description: 从是否手写 SQL、是否使用 Mapper 接口、是否需要对象映射三个角度选择 dbVisitor API。
+description: "从是否手写 SQL、是否使用 Mapper 接口、是否需要对象映射三个角度选择 dbVisitor API。"
+keywords: ["dbVisitor", "API 选择指南", "JdbcTemplate", "LambdaTemplate", "先看结论", "是否需要对象映射", "API 之间的关系"]
 ---
 
 # 4.1 API 选择指南
@@ -14,7 +15,7 @@ dbVisitor 的 API 可以按三个问题来选择：
 2. 是否希望用 Java 接口组织 DAO？
 3. 是否愿意建立对象映射，让 dbVisitor 自动生成 SQL？
 
-## 先看结论
+## 先看结论 {#quick-decision}
 
 | 你的情况 | 建议入口 | 说明 |
 |---------|---------|------|
@@ -28,7 +29,7 @@ dbVisitor 的 API 可以按三个问题来选择：
 
 所有 API 可以在同一个 DAO 中混合使用。例如一个 Mapper 接口可以同时用方法注解写短 SQL、继承 BaseMapper 做单表 CRUD、通过 Mapper 文件维护长 SQL。
 
-## 是否需要对象映射
+## 是否需要对象映射 {#object-mapping-requirement}
 
 | API | 是否需要对象映射 | 说明 |
 |-----|:---:|------|
@@ -41,7 +42,7 @@ dbVisitor 的 API 可以按三个问题来选择：
 | 向量查询 | 通常需要 | 需要映射向量字段并配置 TypeHandler；排序/过滤能力取决于数据源方言 |
 | Map 查询模式（自由 Map） | 不需要 | 直接使用表名、列名和 Map 操作 |
 
-## API 之间的关系
+## API 之间的关系 {#how-they-relate}
 
 | 层次 | API | 职责 |
 |-----|-----|------|
@@ -53,7 +54,7 @@ dbVisitor 的 API 可以按三个问题来选择：
 
 这几种 API 不是互斥关系。`JdbcTemplate` 更像底层执行工具，`Mapper API` 更像 DAO 组织方式，`LambdaTemplate` 更像 SQL 构造器。
 
-## 最小起步方式
+## 最小起步方式 {#minimal-getting-started}
 
 ```java title='已有 DataSource'
 DataSource dataSource = ...;
@@ -77,7 +78,7 @@ Session session = config.newSession(conn);
 
 拿到入口对象后，再根据场景选择具体 API：直接写 SQL 用 `JdbcTemplate`，链式构造用 `LambdaTemplate`，需要 Mapper 接口时通过 `Session` 创建。
 
-## 容易混淆的边界
+## 容易混淆的边界 {#common-confusions}
 
 - Mapper API 不是只指方法注解；它是接口化访问方式。方法注解、BaseMapper、Mapper 文件都可以和 Mapper 接口配合。
 - BaseMapper 是 Mapper API 的一部分，提供通用 CRUD 能力。不适合表达复杂查询时可切换到构造器 API，复杂 SQL 可以放到注解或 Mapper 文件。
@@ -86,6 +87,6 @@ Session session = config.newSession(conn);
 - 向量查询是构造器 API 之上的专题能力，是否可用取决于数据库方言和驱动是否支持向量/KNN。
 - 对象映射是 BaseMapper 和 LambdaTemplate Entity 模式的前置能力；如果只使用 JdbcTemplate 执行原生 SQL，可以不建立对象映射。
 
-## 下一步阅读
+## 下一步阅读 {#next-step}
 
 首次接入时，建议先阅读 [在项目中使用](../yourproject/buildtools)，确认如何创建 `Session`、`JdbcTemplate` 或 `LambdaTemplate`；再选择具体 API 入口。

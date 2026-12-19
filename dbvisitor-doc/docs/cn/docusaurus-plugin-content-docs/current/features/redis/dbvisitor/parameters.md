@@ -3,6 +3,8 @@ id: parameters
 slug: /features/redis/parameters
 sidebar_position: 70
 title: 参数与规则
+description: "dbVisitor Redis 参数与规则。位置参数可以绑定非空值，但 Redis 的 String、Hash 值不能保存 SQL NULL。"
+keywords: ["dbVisitor", "参数与规则", "Redis", "IN", "空值参数", "参数复用", "通用规则"]
 ---
 
 ## 空值参数 {#null-values}

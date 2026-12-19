@@ -2,7 +2,8 @@
 id: procedure
 sidebar_position: 5
 title: Stored Procedure Calls
-description: dbVisitor supports stored procedures with IN/OUT arguments. Here are common scenarios.
+description: "dbVisitor supports stored procedures with IN/OUT arguments. Here are common scenarios. Each section is an independent example; do not create same-named procedures twice."
+keywords: ["dbVisitor", "Stored Procedure Calls", "Programmatic API", "proc_select_table", "UserDTO", "Execute a Stored Procedure", "Named Arguments"]
 ---
 import TOCInline from '@theme/TOCInline';
 
@@ -47,7 +48,7 @@ List<UserDTO> result = (List<UserDTO>)res.get("res");
 If the procedure emits multiple result sets, add more **[RESULT rules](../../rules/result_rule#result-set)** to handle each one.
 :::
 
-## Named Arguments
+## Named Arguments {#named-arguments}
 
 ```java title='Execute with named argument'
 JdbcTemplate jdbc = ...

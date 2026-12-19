@@ -2,19 +2,21 @@
 id: article-likes
 sidebar_position: 5
 title: 用户点赞
+description: "dbVisitor Redis 用户点赞。每篇文章使用一个 Set 保存点赞用户编号，让同一用户重复点赞不增加数量。"
+keywords: ["dbVisitor", "用户点赞", "Redis", "数据结构", "数据映射", "Mapper", "SISMEMBER"]
 ---
 
 每篇文章使用一个 Set 保存点赞用户编号，让同一用户重复点赞不增加数量。
 
-## 数据结构
+## 数据结构 {#data-structure}
 
 键 `demo:likes:article:a1001`，Set 成员示例：`u1001`、`u1002`。
 
-## 数据映射
+## 数据映射 {#mapping}
 
 成员直接读取为 `List<String>`，不需要实体。Set 不保证顺序；SISMEMBER 返回的 RESULT 为 0 或 1。
 
-## Mapper
+## Mapper {#mapper}
 
 ```java title="ArticleLikeMapper.java"
 package com.example.redis;
@@ -45,9 +47,9 @@ public interface ArticleLikeMapper {
 }
 ```
 
-## 调用示例
+## 调用示例 {#calling-the-mapper}
 
-在[已创建的 Session](about.md#创建-session) 中执行：
+在[已创建的 Session](about.md#create-a-session) 中执行：
 
 ```java
 ArticleLikeMapper mapper = session.createMapper(ArticleLikeMapper.class);
@@ -64,7 +66,7 @@ int removed = mapper.unlike(key, "u1001");
 
 从空集合开始，`first = 1`、`repeated = 0`、`count = 2`、`liked = 1`、`removed = 1`。users 包含 u1001、u1002，不保证先后顺序。
 
-## 注意事项
+## 注意事项 {#notes}
 
 - 重复点赞返回 0，不是失败；取消不存在的点赞也返回 0。
 - 用户很多时不要为展示数量读取全部成员，使用 count。

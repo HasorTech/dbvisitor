@@ -2,13 +2,15 @@
 id: upsert
 sidebar_position: 2
 title: UPSERT
+description: "dbVisitor — Milvus / UPSERT. INSERT calls native insert; UPSERT calls native upsert without a preliminary existence query."
+keywords: ["dbVisitor", "UPSERT", "Milvus", "partial_update", "UpsertReq.partialUpdate", "Upsert (Insert or Replace)", "SDK"]
 ---
 
 :::info[Note]
 SDK methods: `upsert`.
 :::
 
-## Syntax
+## Syntax {#syntax}
 
 ```text
 UPSERT INTO collection_name

@@ -2,6 +2,8 @@
 id: hints
 sidebar_position: 6
 title: Hint Support
+description: "dbVisitor — Elasticsearch / Hint Support. Hints must appear at the beginning of the command text. Format: /*+ name=value */."
+keywords: ["dbVisitor", "Hint Support", "Elasticsearch", "overwrite_find_limit", "overwrite_find_skip"]
 ---
 
 Hints must appear at the beginning of the command text. Format: `/*+ name=value */`.

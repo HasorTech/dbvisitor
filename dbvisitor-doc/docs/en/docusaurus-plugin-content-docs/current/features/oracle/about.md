@@ -3,14 +3,15 @@ id: about
 sidebar_position: 0
 hide_table_of_contents: true
 title: Oracle
-description: Oracle dialect capabilities, primary key backfill, IDENTITY, sequences, and MERGE conflict strategy in dbVisitor.
+description: "Oracle dialect capabilities, primary key backfill, IDENTITY, sequences, and MERGE conflict strategy in dbVisitor."
+keywords: ["dbVisitor", "Oracle", "IDENTITY", "ROWNUM", "API Support and Boundaries", "Quick Overview of Differences", "Key Generation"]
 ---
 
 # Oracle
 
 Oracle supports JdbcTemplate, annotation/XML Mapper, Lambda, BaseMapper, object mapping and JDBC transactions. Handwritten SQL retains Oracle semantics. Builders generate SQL through the Oracle dialect, but not every general interface applies.
 
-## API Support and Boundaries
+## API Support and Boundaries {#api-support-and-boundaries}
 
 | Capability | Boundary |
 | --- | --- |
@@ -22,7 +23,7 @@ Oracle supports JdbcTemplate, annotation/XML Mapper, Lambda, BaseMapper, object 
 | Transactions | Supports commit and rollback; isolation levels and savepoint release depend on Oracle JDBC, so not every database transaction option is portable |
 | Arrays, cursors and specialized types | Use the corresponding Oracle JDBC registration, retrieval, and type-handling conventions |
 
-## Quick Overview of Differences
+## Quick Overview of Differences {#quick-overview-of-differences}
 
 | Concern | Oracle Behavior |
 |--------|------------|
@@ -33,7 +34,7 @@ Oracle supports JdbcTemplate, annotation/XML Mapper, Lambda, BaseMapper, object 
 | Stored Procedures | Supported |
 | Sequences | Supports `seq.NEXTVAL` |
 
-## Key Generation
+## Key Generation {#key-generation}
 
 Oracle 12c+ `IDENTITY` columns are backfilled via JDBC generated keys. **Critical configuration**: `keyColumn` must be explicitly specified, otherwise the Oracle JDBC driver only returns `ROWID` instead of the business primary key column.
 
@@ -50,7 +51,7 @@ Mapper files can use `selectKey` to obtain a sequence value before INSERT:
 
 The Builder API supports `KeyType.Sequence` + `@KeySeq` for automatic sequence assignment. See [Key Generation](./generated-keys.mdx).
 
-## Special Topics
+## Special Topics {#special-topics}
 
 - [Programmatic API](/docs/features/oracle/programmatic): queries, writes, multiple results, and stored routine differences.
 - [Mapper API](mapper.md): annotations, Mapper reads and writes, and execution differences.
@@ -63,6 +64,6 @@ The Builder API supports `KeyType.Sequence` + `@KeySeq` for automatic sequence a
 - [Type Support](./types.md): Java values, storage choices and readback boundaries.
 - [Transaction Support](./transactions.mdx): handling partial failures with transactions.
 
-## Related Documentation
+## Related Documentation {#related-documentation}
 
 For common usage, see [Core API](../../guides/overview).

@@ -2,6 +2,8 @@
 id: grants
 sidebar_position: 22
 title: SHOW GRANTS
+description: "dbVisitor — Milvus / SHOW GRANTS. Returns the role's direct grants within the requested scope. It does not expand all effective permissions of a user."
+keywords: ["dbVisitor", "SHOW GRANTS", "Milvus", "describeRole", "ROLE", "OBJECT", "PRIVILEGE"]
 ---
 
 :::info[Note]

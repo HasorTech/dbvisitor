@@ -2,13 +2,14 @@
 id: annotation_call
 sidebar_position: 8
 title: "@Call"
-description: Call 注解用来标记在接口方法上，执行存储过程调用。
+description: "Call 注解用来标记在接口方法上，执行存储过程调用。入参通过方法参数传递，出参和结果集通过返回值 Map 接收。"
+keywords: ["dbVisitor", "@Call", "Mapper API", "CallableStatement", "属性清单", "SQL", "SimpleMapper"]
 ---
 
 import TagRed from '@site/src/components/tags/TagRed';
 import TagGray from '@site/src/components/tags/TagGray';
 
-<span id="call-注解" />
+<span id="call-annotation" />
 
 # @Call
 
@@ -42,7 +43,7 @@ res2.get("abc"); // 获取 out 参数
 - 返回值须为 `Map<String, Object>`
 - SQL 写法详见 [存储过程调用](../jdbc/procedure)
 
-## 属性清单
+## 属性清单 {#properties}
 
 | 属性名 | 描述 |
 |---|---|

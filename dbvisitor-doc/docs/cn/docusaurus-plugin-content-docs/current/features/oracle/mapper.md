@@ -2,6 +2,8 @@
 id: mapper
 sidebar_position: 20
 title: Mapper API
+description: "dbVisitor Oracle Mapper API。支持手工赋值、IDENTITY、序列和复合主键。"
+keywords: ["dbVisitor", "Mapper API", "Oracle", "keyProperty", "keyColumn", "主键策略", "分页查询"]
 ---
 
 ## 主键策略 {#keys}

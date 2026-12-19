@@ -2,7 +2,8 @@
 id: search
 sidebar_position: 2
 title: 2. Quick Lookup
-description: This page skips the API overview and organizes links by usage scenarios for quick lookup.
+description: "This page skips the API overview and organizes links by usage scenarios for quick lookup. Use raw SQL Statements."
+keywords: ["dbVisitor", "Quick Lookup", "keyType", "TransactionHelper.support", "Basic Query", "Arguments", "Pagination"]
 ---
 
 <span id="quick-lookup" />
@@ -13,7 +14,7 @@ description: This page skips the API overview and organizes links by usage scena
 This page skips the API overview and organizes links by usage scenarios for quick lookup.
 :::
 
-### Insert,Delete,Update
+### Insert,Delete,Update {#insert-delete-update}
 - Use raw [SQL Statements](core/jdbc/update).
 - Use annotations [@Insert](core/mapper/annotation_insert), [@Delete](core/mapper/annotation_delete), [@Update](core/mapper/annotation_update).
 - Use the Builder API to [Insert](core/lambda/insert), [Delete](core/lambda/delete), [Update](core/lambda/update).
@@ -22,7 +23,7 @@ This page skips the API overview and organizes links by usage scenarios for quic
 - In a Mapper file, use [&lt;selectKey&gt;](core/file/statements#selectKey) to handle auto-increment IDs during insert.
 - In a Mapper file, use [&lt;update&gt; / &lt;delete&gt;](core/file/statements#update_delete) to update or delete data.
 
-### Basic Query
+### Basic Query {#basic-query}
 - Use SQL statements to [Query Result Set](core/jdbc/query#list), [Query Object](core/jdbc/query#one), [Query Key-Value Pairs](core/jdbc/query#pairs), [Query Value/List](core/jdbc/query#value), [Stream Query](core/jdbc/query#stream)
 - Execute statements and [Multiple ResultSet](core/jdbc/multiple_results).
 - Define queries on interfaces with [@Query](core/mapper/annotation_query).
@@ -30,21 +31,21 @@ This page skips the API overview and organizes links by usage scenarios for quic
 - Use the Builder API for [Group by](core/lambda/group_by) and [Order by](core/lambda/order_by).
 - In a Mapper file, use [&lt;select&gt;](core/file/statements#select) to query and [&lt;sql&gt;](core/file/statements#sql) to define fragments.
 
-### Arguments
+### Arguments {#arguments}
 - In dynamic SQL, pass parameters via [SQL text substitution](args/inject) (assess injection risks yourself).
 - Pass parameters by [Positional](args/position) or using [Named positional](args/position#pos_named).
 - Pass parameters by [Named](args/named) and further access values with [OGNL](args/named#ognl).
 - Use [SqlArgSource](args/interface#source) or [PreparedStatement](args/interface#pset) for parameters.
 - Use [Rules](args/rule) to make parameters dynamic in SQL.
 
-### Pagination
+### Pagination {#pagination}
 - Use [pagination](core/lambda/query#page) in the Builder API.
 - In Mapper interfaces, add paging params to @Query methods for [pagination](core/mapper/annotation_query#pagination).
 - Paginate via the [Common Mapper](core/mapper/about#base-mapper) (includes sorting and null ordering).
 - Use Session [queryStatement / pageStatement](core/mapper/file_statement#page) overloads for pagination.
 - After binding Mapper interfaces to XML, use a [Page object](core/file/paging) for pagination.
 
-### Dynamic SQL
+### Dynamic SQL {#dynamic-sql}
 - Rules Manual: [Dynamic SQL Rules](rules/dynamic_rule), [Nested Rules](rules/nested_rule), [Result Processing](rules/result_rule), etc.
 - Inject predefined SQL fragments via [MACRO rules](rules/dynamic_rule#macro) in SQL statements (assess SQL injection security risks yourself).
 - Build SQL text via [IFTEXT rules](rules/dynamic_rule#if) or [`${...}`](args/inject) syntax in SQL statements (assess SQL injection security risks yourself).
@@ -57,8 +58,9 @@ This page skips the API overview and organizes links by usage scenarios for quic
 - Use [&lt;trim&gt;, &lt;where&gt;, &lt;set&gt;](core/file/dynamic_sql#trim) tags in Mapper File to enhance specific SQL statement generation.
 - Use [&lt;foreach&gt;](core/file/dynamic_sql#foreach) tag in Mapper File to handle loop requirements.
 
-### Object mapping
+### Object mapping {#object-mapping}
 - Use [@Table and @Column](core/mapping/table) annotations for mapping.
+- Use [dynamic table names](core/mapping/dynamic_table) to select a table by tenant or shard.
 - Use [camel case](core/mapping/camel_case) to auto-map properties to columns.
 - Handle [case sensitivity and keyword columns](core/mapping/name_sensitivity).
 - Control column participation via [write policy](core/mapping/write_policy) (insert/update).
@@ -68,19 +70,19 @@ This page skips the API overview and organizes links by usage scenarios for quic
 - Use [auto-mapping](core/file/auto_mapping) to simplify configuration.
 - With the builder, [Statement Templates](core/mapping/statement_template) decide generated SQL elements.
 
-### Stored procedures
+### Stored procedures {#stored-procedures}
 - Use SQL to [Stored Procedures Call](core/jdbc/procedure#exec).
 - Set parameter mode to [OUT](core/jdbc/procedure#outp).
 - Use mode `cursor` to read [cursor arguments](core/jdbc/procedure#outcur).
 - Use [@Call](core/mapper/annotation_call) to execute procedures.
 
-### Executing SQL
+### Executing SQL {#executing-sql}
 - [Batches](core/jdbc/batch) SQL statements.
 - Load a [Scripts](core/jdbc/execute) file.
 - Execute any statement with [@Execute](core/mapper/annotation_execute).
 - In Mapper files, use [&lt;execute&gt;](core/file/statements#execute) for arbitrary SQL.
 
-### Results
+### Results {#results}
 - Use [List/Map](result/for_map) across APIs to collect query results.
 - Use [RowMapper](result/for_mapper) to map each row:
   - [ColumnMapRowMapper](result/for_mapper#inner) converts rows to Map and returns List/Map.
@@ -92,7 +94,7 @@ This page skips the API overview and organizes links by usage scenarios for quic
 - Use [RowCallbackHandler](result/row_callback) to process rows without collecting them.
   - Example: [MySQL streaming large tables](https://www.hasor.net/en/blog/dbvisitor/mysql_stream_read/).
 
-### Type Handler
+### Type Handler {#type-handler}
 - Specify a type handler via the [TypeHandler option](args/options#normal) in SQL parameters.
 - Use the @Column [TypeHandler option](core/mapping/type_mapping) for abstract types, enums, JSON serialization.
 - dbVisitor provides many handlers; check built-ins first:
@@ -102,7 +104,7 @@ This page skips the API overview and organizes links by usage scenarios for quic
 - With JTS on the classpath, dbVisitor can handle [WKB/WKT](types/gis-handler) geospatial data.
 - dbVisitor also supports [InputStream/Reader](types/stream-handler) and [Array](types/array-handler) types.
 
-### Redis support
+### Redis support {#redis-support}
 - See the 140+ Redis commands supported by dbVisitor: [Commands](../features/redis/about).
 - Learn how dbVisitor handles Redis data types ([String](../features/redis/string/about.md), [Hash](../features/redis/hash/about.md),
   [List](../features/redis/list/about.md), [Set](../features/redis/set/about.md), [Sorted Set](../features/redis/sorted-set/about.md)).
@@ -110,7 +112,7 @@ This page skips the API overview and organizes links by usage scenarios for quic
 - Use @Insert, @Update, @Delete on Mapper interfaces for [Annotation-driven](../features/redis/dbvisitor/write.mdx#write-apis) Redis operations.
 - Configure commands via tags in [Mapper File](../features/redis/dbvisitor/query.mdx#query-apis).
 
-### MongoDB support
+### MongoDB support {#mongodb-support}
 - See MongoDB commands supported by dbVisitor: [Commands](../features/mongo/about).
 - Use JdbcTemplate to [Query Operations](../features/mongo/dbvisitor/query.mdx#exec-command) or [Data Writes](../features/mongo/dbvisitor/write.mdx#exec-command).
 - Use [Builder API](../features/mongo/dbvisitor/query.mdx#query-apis).
@@ -118,7 +120,7 @@ This page skips the API overview and organizes links by usage scenarios for quic
 - On Mapper interfaces, use @Insert, @Update, @Delete for [Annotation-driven](../features/mongo/dbvisitor/write.mdx#write-apis) operations.
 - Configure commands via tags in [Mapper File](../features/mongo/dbvisitor/query.mdx#query-apis).
 
-### ElasticSearch support
+### ElasticSearch support {#elasticsearch-support}
 - See ElasticSearch commands supported by dbVisitor: [Commands](../features/elastic/about).
 - Use JdbcTemplate to [Query Operations](../features/elastic/dbvisitor/query.mdx#exec-command) or [Data Writes](../features/elastic/dbvisitor/write.mdx#exec-command).
 - Use [Builder API](../features/elastic/dbvisitor/query.mdx#query-apis).
@@ -126,7 +128,7 @@ This page skips the API overview and organizes links by usage scenarios for quic
 - On Mapper interfaces, use @Insert, @Update, @Delete for [Annotation-driven](../features/elastic/dbvisitor/write.mdx#write-apis) operations.
 - Configure commands via tags in [Mapper File](../features/elastic/dbvisitor/query.mdx#query-apis).
 
-### Database transactions
+### Database transactions {#database-transactions}
 - Spring projects: use [Spring Annotations](yourproject/with_spring#tran).
 - Solon projects: use [Solon Annotations](yourproject/with_solon#tran).
 - Guice and Hasor: use dbVisitor [@Transactional](transaction/annotation).
@@ -134,8 +136,9 @@ This page skips the API overview and organizes links by usage scenarios for quic
 - To wrap a local code block, use [transaction templates](transaction/template).
 - To control `begin/commit/rollBack` manually, use [programmatic transactions](transaction/program).
 
-### Framework integrations
-- Use [dbvisitor-guice](yourproject/with_guice) with Google Guice.
-- Use [dbvisitor-spring](yourproject/with_spring) with Spring / Spring Boot.
-- Use [dbvisitor-solon](yourproject/with_solon) with Solon.
-- Use [dbvisitor-hasor](yourproject/with_hasor) with Hasor.
+### Framework integrations {#framework-integrations}
+- For Spring Boot, use [dbvisitor-spring-starter](./yourproject/with_spring.mdx#configuration-method).
+- For Spring Framework, use [dbvisitor-spring](./yourproject/with_spring.mdx#configuration-method).
+- For Solon, use [dbvisitor-solon-plugin](./yourproject/with_solon.mdx#configuration-method).
+- For Hasor, use [dbvisitor-hasor](./yourproject/with_hasor.mdx#how-to-use).
+- For Google Guice, use [dbvisitor-guice](./yourproject/with_guice.mdx#how-to-use).

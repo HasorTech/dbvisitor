@@ -2,13 +2,15 @@
 id: databases
 sidebar_position: 1
 title: SHOW DATABASES / DATABASE
+description: "dbVisitor — Milvus / SHOW DATABASES / DATABASE. SHOW DATABASES returns database names. SHOW DATABASE returns one row with DATABASE and PROPERTIES."
+keywords: ["dbVisitor", "SHOW DATABASES / DATABASE", "Milvus", "listDatabases", "describeDatabase", "Show Databases", "DATABASES"]
 ---
 
 :::info[Note]
 SDK methods: `listDatabases`, `describeDatabase`.
 :::
 
-## Show Databases
+## Show Databases {#show-databases}
 
 ```sql
 SHOW DATABASES;

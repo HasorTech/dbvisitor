@@ -2,10 +2,11 @@
 id: page_object
 sidebar_position: 5
 title: 9.5 分页
-description: PageObject 分页对象的创建方式、PageResult 结果读取，以及在各 API 中的使用入口。
+description: "PageObject 分页对象的创建方式、PageResult 结果读取，以及在各 API 中的使用入口。"
+keywords: ["dbVisitor", "分页", "结果接收", "PageObject", "PageResult", "入：创建分页请求", "出：读取分页结果"]
 ---
 
-<span id="分页" />
+<span id="pagination" />
 
 # 9.5 分页
 
@@ -68,7 +69,7 @@ long position = result.getFirstRecordPosition(); // 第一条记录位置
 - [注解方式分页](../core/mapper/annotation_query)
 - [Mapper 文件分页](../core/file/paging)
 
-## 数据源差异
+## 数据源差异 {#data-source-differences}
 
 分页对象的用法不随数据库变化，但分页 SQL、总数 SQL 和执行边界由数据源决定：
 

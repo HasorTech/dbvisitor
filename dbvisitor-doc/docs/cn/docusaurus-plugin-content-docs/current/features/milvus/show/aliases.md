@@ -2,6 +2,8 @@
 id: aliases
 sidebar_position: 6
 title: SHOW ALIASES / ALIAS
+description: "dbVisitor Milvus SHOW ALIASES / ALIAS。SHOW ALIASES 列出指定集合的别名，每行返回 ALIAS、TABLE（VARCHAR）；无别名时返回保留列元数据的空结果集。"
+keywords: ["dbVisitor", "SHOW ALIASES / ALIAS", "Milvus", "listAliases", "describeAlias", "ALIASES", "ALIAS"]
 ---
 
 :::info[说明]

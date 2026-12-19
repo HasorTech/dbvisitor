@@ -2,6 +2,8 @@
 id: transactions
 sidebar_position: 10
 title: 10. Database Transactions
+description: "Check dbVisitor support for shared transactions, seven propagation modes and isolation settings, including limits of each database and JDBC driver."
+keywords: ["dbVisitor", "JdbcTemplate", "Session", "JDBC", "REQUIRES_NEW", "NESTED", "transaction propagation", "isolation levels"]
 hide_table_of_contents: true
 ---
 

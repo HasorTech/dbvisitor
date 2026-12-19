@@ -2,6 +2,8 @@
 id: replicas
 sidebar_position: 8
 title: SHOW REPLICAS
+description: "dbVisitor Milvus SHOW REPLICAS。通过 executeQuery() 返回当前连接 database 中指定集合的副本快照，每个副本一行；TABLE 可省略。"
+keywords: ["dbVisitor", "SHOW REPLICAS", "Milvus", "describeReplicas", "executeQuery", "副本与分片状态"]
 ---
 
 :::info[说明]

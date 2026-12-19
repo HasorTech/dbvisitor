@@ -2,14 +2,15 @@
 id: type_alias
 sidebar_position: 9
 title: 类型别名
-description: 以下是内置的类型短名称及其应对关系。
+description: "在 dbVisitor Mapper 文件中使用类型别名。按内置别名查询对应的 Java 类型，核对映射文件中的类型声明。"
+keywords: ["dbVisitor", "类型别名", "Mapper 文件", "Mapper", "Java", "内置别名表"]
 ---
 
 # 类型别名
 
 以下是内置的类型短名称及其应对关系。
 
-## 内置别名表
+## 内置别名表 {#built-in-aliases}
 
 | 短名称                | 具体类型                                          |
 |--------------------|-----------------------------------------------|

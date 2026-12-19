@@ -2,6 +2,8 @@
 id: results
 sidebar_position: 2
 title: Command Results
+description: "dbVisitor — Redis / Command Results. On command pages, “update count” and “result set” describe the JDBC return format, not whether a command reads or writes data."
+keywords: ["dbVisitor", "Command Results", "Redis", "executeUpdate", "DEL", "JDBC", "INCR"]
 ---
 
 On command pages, “update count” and “result set” describe the JDBC return format, not whether a command reads or writes data.

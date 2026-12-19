@@ -2,6 +2,8 @@
 id: parameters
 sidebar_position: 7
 title: 7. Parameters and Rules
+description: "Compare positional and named parameters, explicit types and statement reuse in dbVisitor. Check support for conditional commands and dynamic SQL fragments."
+keywords: ["dbVisitor", "SqlArg", "PreparedStatement", "TypeHandler", "named parameters", "dynamic SQL"]
 hide_table_of_contents: true
 ---
 

@@ -2,19 +2,20 @@
 id: about
 sidebar_position: 1
 title: Introduction
-description: Milvus JDBC driver setup, connections and usage.
+description: "Milvus JDBC driver setup, connections and usage. jdbc-milvus is an independent JDBC driver. Command reference · Query Operations · Data Writes."
+keywords: ["dbVisitor", "Introduction", "Milvus JDBC", "jdbc-milvus", "Connection", "Features", "Metadata Queries"]
 ---
 
 `jdbc-milvus` is an independent JDBC driver. Access Milvus with SQL-style commands for data reads and writes, vector searches, collection management and import jobs. Use `Connection`, `PreparedStatement` and `ResultSet` directly; dbVisitor APIs are optional.
 
-## Features
+## Features {#features}
 
 - Manage collections, indexes, partitions, aliases and access permissions.
 - Use parameterized reads and writes, generated keys, paged reads and vector searches.
 - Use Hybrid Search, reranking, BM25 and Import tasks, subject to server version and configuration requirements.
 - Connect with TLS, mutual certificate authentication or Zilliz Cloud credentials.
 
-## Metadata Queries
+## Metadata Queries {#metadata-queries}
 
 Query through `connection.getMetaData()`:
 
@@ -26,7 +27,7 @@ Query through `connection.getMetaData()`:
 | `getSchemas()` | Empty result |
 | `getTableTypes()` | `TABLE` |
 
-## Get Connected
+## Get Connected {#get-connected}
 
 1. [Add dependencies](./dependencies.mdx): Maven or Gradle configuration.
 2. [Connect to the database](./connection.mdx): JDBC URL, credentials and connection examples.
@@ -36,7 +37,7 @@ Query through `connection.getMetaData()`:
 6. [Read Results](results.md): Read result sets, update counts and multiple results.
 7. [Usage limitations](./limitations.md): JDBC support and database-specific restrictions.
 
-## Before You Connect
+## Before You Connect {#before-you-connect}
 
 - Commands must use the syntax supported by this driver; arbitrary relational SQL is not translated.
 - JDBC batch and transactions are not supported. Check the [shared JDBC limitations](../limited.md) before integrating a connection pool, ORM or other JDBC tool.

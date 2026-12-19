@@ -2,7 +2,8 @@
 id: stream-handler
 sidebar_position: 7
 title: 8.7 Stream Type Handler
-description: Type handlers for stream types in dbVisitor.
+description: "Map BLOB, CLOB and SQLXML to InputStream or Reader in dbVisitor. Check which JDBC handlers use streams and which copy bytes or text into memory."
+keywords: ["dbVisitor", "InputStream", "Reader", "BLOB", "CLOB", "SQLXML", "BlobAsInputStreamTypeHandler", "stream type handlers"]
 ---
 
 <span id="stream-type-handlers" />
@@ -11,7 +12,7 @@ description: Type handlers for stream types in dbVisitor.
 
 Stream type handlers are located in the `net.hasor.dbvisitor.types.handler.io` package.
 
-## InputStream Handlers
+## InputStream Handlers {#inputstream-handlers}
 
 | Handler | Purpose |
 |---|---|
@@ -19,7 +20,7 @@ Stream type handlers are located in the `net.hasor.dbvisitor.types.handler.io` p
 | `BytesAsInputStreamTypeHandler` | Copies stream data to memory for reading/writing via getBytes/setBytes |
 | `SqlXmlAsInputStreamTypeHandler` | Reads/writes data via getSQLXML/setSQLXML using binaryStream |
 
-## Reader Handlers
+## Reader Handlers {#reader-handlers}
 
 | Handler | Purpose |
 |---|---|

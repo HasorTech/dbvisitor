@@ -2,26 +2,27 @@
 id: write
 sidebar_position: 4
 title: Map 写入、更新和删除
-description: 使用 MapInsert、MapUpdate 和 MapDelete 完成 Map 数据的写入、更新和删除。
+description: "使用 MapInsert、MapUpdate 和 MapDelete 完成 Map 数据的写入、更新和删除。"
+keywords: ["dbVisitor", "Map 写入、更新和删除", "Map 查询模式", "MapInsert", "MapUpdate", "适合场景", "不适合场景"]
 ---
 
 # Map 写入、更新和删除
 
 Map 写入和变更操作由 `MapInsert`、`MapUpdate`、`MapDelete` 提供。映射 Map 模式和自由 Map 模式使用同一组 API，但字段解释规则不同。
 
-## 适合场景
+## 适合场景 {#suitable-for}
 
 - 数据已经是 `Map<String, Object>`，需要直接写入或更新数据库。
 - 需要批量导入、任务同步或动态字段写入。
 - 需要在更新、删除时保留构造器 API 的条件能力和危险操作保护。
 
-## 不适合场景
+## 不适合场景 {#not-suitable-for}
 
 - 字段固定且希望使用编译期检查；应使用 Entity 模式。
 - SQL 变更逻辑很复杂，需要多表更新、子查询或数据库专有语法；可使用 [编程式 API](../jdbc/about) 或 [Mapper 文件](../file/about)。
 - 只是按主键做实体 CRUD；优先看 [BaseMapper](../mapper/about#base-mapper)。
 
-## 操作模式
+## 操作模式 {#operation-modes}
 
 | 操作 | 映射 Map 模式 | 自由 Map 模式 |
 | --- | --- | --- |
@@ -37,7 +38,7 @@ Map key -> 对象映射过滤和转换 -> 数据库列
 Map key -> 按列名处理 -> 数据库列
 ```
 
-## 写入 Map
+## 写入 Map {#insert-maps}
 
 ```java title='映射 Map 写入'
 Map<String, Object> data = new HashMap<>();
@@ -64,7 +65,7 @@ int rows = lambda.insertFreedom("users")
 
 映射 Map 模式会根据对象映射过滤和转换字段；自由 Map 模式直接按调用方提供的列名生成 SQL。
 
-## 更新 Map
+## 更新 Map {#update-maps}
 
 映射模式下，`updateToSample` 只更新样本中非空且可更新的字段。自由模式会处理传入的 key，包括 null 值；需要跳过 null 时应先过滤 Map。
 
@@ -94,7 +95,7 @@ int rows = lambda.updateFreedom("users")
         .doUpdate();
 ```
 
-## 选择更新方法
+## 选择更新方法 {#choose-an-update-method}
 
 | 方法 | 语义 | 常见用途 |
 | --- | --- | --- |
@@ -104,7 +105,7 @@ int rows = lambda.updateFreedom("users")
 
 没有任何更新字段时会报 `there nothing to update.`。没有 WHERE 的更新默认会被拦截，需要显式 `allowEmptyWhere()`。
 
-## 删除 Map
+## 删除 Map {#delete-maps}
 
 Map 删除不需要提供行数据，只需要构造删除条件。
 
@@ -123,7 +124,7 @@ int rows = lambda.deleteFreedom("users")
 
 没有 WHERE 的删除默认会被拦截，需要显式 `allowEmptyWhere()`。
 
-## 批量写入
+## 批量写入 {#batch-insert}
 
 批量写入适合导入任务和同步任务。
 
@@ -138,7 +139,7 @@ int total = lambda.insert(User.class)
 
 批量数据中的字段集合应保持一致。映射 Map 模式会按对象映射过滤字段；自由 Map 模式会按 Map key 生成列。
 
-## 深入阅读
+## 深入阅读 {#further-reading}
 
 - [映射 Map 模式](./mapped) — 复用对象映射的 Map 操作。
 - [自由 Map 模式](./freedom) — 不依赖对象映射的 Map 操作。

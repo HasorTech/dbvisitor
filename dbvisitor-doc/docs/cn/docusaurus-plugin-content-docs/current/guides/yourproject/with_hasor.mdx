@@ -3,7 +3,8 @@ id: with_hasor
 sidebar_position: 5
 hide_table_of_contents: true
 title: 3.5 Hasor 整合
-description: dbVisitor ORM 工具和 Hasor 整合使用。
+description: "在 Hasor 项目中用 dbvisitor-hasor 集成数据库访问，从 jdbc.properties 加载 HikariCP 与 Mapper 扫描配置，并通过 AppContext 获取服务。"
+keywords: ["dbVisitor", "Hasor", "dbvisitor-hasor", "AppContext", "HikariCP", "jdbc.properties", "dbvisitor.mapper-packages", "Mapper 扫描"]
 ---
 import TagRed from '@site/src/components/tags/TagRed';
 import TagGray from '@site/src/components/tags/TagGray';
@@ -15,20 +16,20 @@ export const Highlight = ({children, color}) => (
 
 # 3.5 Hasor 整合
 
-## 什么是 Hasor
+## 什么是 Hasor {#what-is-hasor}
 
 Hasor 是一个轻量级 Java 应用框架，提供 IoC、AOP、Web 开发和模块化扩展能力。
 
 - Hasor 项目地址：https://www.hasor.net/
 
-## 特性
+## 特性 {#features}
 
 - 自动配置数据源
 - 注解化事务控制
 - Mapper 接口注入
 - 支持多数据源
 
-## 如何使用
+## 如何使用 {#how-to-use}
 
 首先引入依赖包，最新正式版：<Highlight color="rgb(227 17 108)">{Vars.lastReleaseVer}</Highlight>
 
@@ -109,7 +110,7 @@ ServiceTest service = appContext.getInstance(ServiceTest.class);
 - net.hasor.dbvisitor.session.Session
 - net.hasor.dbvisitor.mapper.BaseMapper
 
-## 配置项说明
+## 配置项说明 {#configuration-items}
 
 | 属性名                                 | 描述                                    |
 |-------------------------------------|------------------------------------------|

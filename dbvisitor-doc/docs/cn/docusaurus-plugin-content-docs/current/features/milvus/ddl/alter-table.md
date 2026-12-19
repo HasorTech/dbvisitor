@@ -2,6 +2,8 @@
 id: alter-table
 sidebar_position: 5
 title: ALTER TABLE
+description: "dbVisitor Milvus ALTER TABLE。源数据库始终取当前 JDBC 连接，不改变 Connection.getCatalog()，后续语句仍在原数据库执行。"
+keywords: ["dbVisitor", "ALTER TABLE", "Milvus", "renameCollection", "addCollectionField", "重命名表", "在线字段与属性变更"]
 ---
 
 :::info[说明]
@@ -27,7 +29,7 @@ ALTER TABLE books RENAME TO archived_books IN DATABASE archive;
 权限继承、别名关联及加载状态要求由目标服务端决定；重命名前应确认这些对象的使用方式。
 
 
-## 在线字段与属性变更
+## 在线字段与属性变更 {#online-field-and-property-changes}
 
 ```text
 ALTER TABLE table_name ADD [COLUMN] field_definition;

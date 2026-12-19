@@ -2,6 +2,8 @@
 id: collections
 sidebar_position: 1
 title: Collections and Views
+description: "dbVisitor — MongoDB / Collections and Views. Use database methods to create collections or views, and collection methods to rename or drop them."
+keywords: ["dbVisitor", "Collections and Views", "MongoDB", "createView", "viewOn", "createCollection"]
 ---
 
 Use database methods to create collections or views, and collection methods to rename or drop them.

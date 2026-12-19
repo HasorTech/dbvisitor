@@ -3,7 +3,8 @@ id: limited
 sidebar_position: 1
 hide_table_of_contents: true
 title: 3. 适配器限制
-description: 基于 dbvisitor-driver 的 JDBC 适配器在 JDBC 接口支持上的使用限制。
+description: "dbVisitor 驱动适配 适配器限制。基于 dbvisitor-driver 的 JDBC 适配器在 JDBC 接口支持上的使用限制。"
+keywords: ["dbVisitor", "适配器限制", "驱动适配", "元信息接口约定", "JDBC", "DatabaseMetaData", "ORM"]
 ---
 
 基于 dbvisitor-driver 的 JDBC 适配器在 JDBC 接口支持上有如下使用限制：
@@ -25,7 +26,7 @@ description: 基于 dbvisitor-driver 的 JDBC 适配器在 JDBC 接口支持上�
 - 不支持 savepoint 操作
 - Array、Blob、Clob、NClob 类型的数据会预先读进内存，请注意数据大小
 
-## 元信息接口约定
+## 元信息接口约定 {#metadata-interface-conventions}
 
 支持查询哪些对象，由具体驱动决定，详见各驱动的介绍页。空结果仍保留标准 JDBC 列结构。
 

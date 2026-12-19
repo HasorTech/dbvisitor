@@ -3,11 +3,13 @@ id: about
 sidebar_position: 0
 hide_table_of_contents: true
 title: Elasticsearch
+description: "dbVisitor Elasticsearch。使用 JdbcTemplate 或 Mapper 执行 REST 请求。"
+keywords: ["dbVisitor", "Elasticsearch", "dbVisitor 使用", "语法基础", "查询命令", "JdbcTemplate", "REST"]
 ---
 
 使用 JdbcTemplate 或 Mapper 执行 REST 请求。构造器 API 也可完成基础文档操作。连接配置见 [JDBC Elasticsearch](../../drivers/elastic/connection.mdx)。
 
-## dbVisitor 使用
+## dbVisitor 使用 {#using-dbvisitor}
 
 - [编程式 API](/docs/features/elastic/programmatic)：查询、写入、多结果及存储过程与函数差异。
 - [Mapper API](dbvisitor/mapper.md)：方法注解、Mapper 读写及执行差异。
@@ -23,18 +25,18 @@ title: Elasticsearch
 - [结果读取](dbvisitor/results.mdx)：读取结果列，映射返回的数据。
 - [事务支持](dbvisitor/transactions.md)：事务 API 行为及隔离级别设置。
 
-## 语法基础
+## 语法基础 {#command-basics}
 
 [请求格式与参数](basics/requests.md) · [Hint 支持](basics/hints.md) · [命令返回结果](basics/results.md)
 
-## 查询命令
+## 查询命令 {#query-commands}
 
 [搜索与计数](query/search.md) · [多路搜索与多文档读取](query/multiple.md) · [读取文档与查询解释](query/document.md)
 
-## 写入命令
+## 写入命令 {#write-commands}
 
 [文档写入与删除](write/documents.md) · [按条件更新与删除](write/by-query.md) · [写入结果](write/results.md)
 
-## 管理命令
+## 管理命令 {#management-commands}
 
 [索引与映射](admin/indexes.md) · [集群信息](admin/cluster.md)

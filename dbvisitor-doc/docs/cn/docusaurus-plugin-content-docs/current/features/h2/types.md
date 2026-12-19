@@ -2,14 +2,15 @@
 id: types
 sidebar_position: 80
 title: 类型支持
-description: H2 类型支持
+description: "dbVisitor H2 类型支持。Java/JDBC 类型见 Java/JDBC 类型关系；枚举见枚举映射。"
+keywords: ["dbVisitor", "类型支持", "H2", "java.sql.Date", "TIMESTAMP", "类型映射", "数组类型"]
 ---
 
 # 类型支持
 
 下表给出常用字段的 Java 属性类型建议；可空字段使用包装类型。Java/JDBC 类型见 [Java/JDBC 类型关系](../../guides/types/java-jdbc.md)；枚举见[枚举映射](../../guides/types/enum-handler.md)。
 
-## 类型映射
+## 类型映射 {#type-mappings}
 
 | 数据库字段类型 | Java 类型 | 说明 |
 | --- | --- | --- |
@@ -71,6 +72,6 @@ LocalDate date = jdbcTemplate.queryForObject(
 // date 为 1900-01-01
 ```
 
-## 使用限制
+## 使用限制 {#limits}
 
 - `TIMESTAMP` 不保留时区；时间精度以字段定义和 JDBC 驱动实际返回值为准。

@@ -3,7 +3,8 @@ id: lambda
 sidebar_position: 5
 hide_table_of_contents: true
 title: 4.5 Builder API
-description: The Builder API uses LambdaTemplate and dialects to generate SQL or target commands through shared chained methods for supported relational, document, search and vector data sources.
+description: "Build queries and writes with dbVisitor LambdaTemplate. See how dialects translate chained calls into SQL, MongoDB commands or Elasticsearch Query DSL."
+keywords: ["dbVisitor", "LambdaTemplate", "SQL", "MongoDB", "Elasticsearch", "Query DSL", "Builder API", "database dialects"]
 ---
 
 # 4.5 Builder API
@@ -12,14 +13,14 @@ The Builder API uses [LambdaTemplate](../core/lambda/about) to describe INSERT, 
 
 For example, the same condition builder pattern can produce SQL through a relational dialect, document commands through the MongoDB dialect, or Query DSL through an Elasticsearch dialect. Supported operations and conditions are listed in the [builder capabilities by data source](../../features/differences/builder.md).
 
-## Best For
+## Best For {#best-for}
 
 - You want to reduce handwritten SQL or data source-specific commands.
 - Query conditions have many combinations and you don't want to manually concatenate WHERE clauses.
 - You want the same API to adapt across different database dialects.
 - You need to express more complex conditions beyond BaseMapper's pre-built CRUD.
 
-## Not Best For
+## Not Best For {#not-best-for}
 
 - SQL or DSL is already fixed and complex enough that maintaining the commands directly is clearer.
 - You need lots of database-specific syntax, window functions, or complex JOINs.
@@ -27,7 +28,7 @@ For example, the same condition builder pattern can produce SQL through a relati
 
 For those scenarios, use [JdbcTemplate](./jdbc) or [File Mapper](./file_mapper).
 
-## Three Modes
+## Three Modes {#three-modes}
 
 | Mode | Requires object mapping | Best for |
 | --- | --- | --- |
@@ -35,7 +36,7 @@ For those scenarios, use [JdbcTemplate](./jdbc) or [File Mapper](./file_mapper).
 | Map mode | Yes | Table mapping exists, but the data carrier is `Map`. |
 | Freedom mode | No | No entity mapping; directly uses table names and string column names. |
 
-## Minimal Example
+## Minimal Example {#minimal-example}
 
 ```java title='With DataSource'
 DataSource dataSource = ...;
@@ -63,7 +64,7 @@ Map<String, Object> row = lambda.queryFreedom("users")
         .queryForObject();
 ```
 
-## Learn More
+## Learn More {#learn-more}
 
 - [LambdaTemplate](../core/lambda/about): complete guide to the Builder API.
 - [Condition Builder](../core/lambda/where_builder): WHERE condition construction capabilities.

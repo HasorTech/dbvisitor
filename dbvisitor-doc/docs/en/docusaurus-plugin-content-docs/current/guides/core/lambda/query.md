@@ -2,7 +2,8 @@
 id: query
 sidebar_position: 5
 title: Query
-description: Use LambdaTemplate to query data and fetch results in multiple ways.
+description: "Use LambdaTemplate to query data and fetch results in multiple ways. Run a query and map results to a list."
+keywords: ["dbVisitor", "Query", "Builder API", "RowCallbackHandler", "ResultSetExtractor", "Query list", "Query a single object"]
 ---
 
 # Query

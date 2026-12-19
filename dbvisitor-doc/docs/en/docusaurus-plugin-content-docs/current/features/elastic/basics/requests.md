@@ -2,6 +2,8 @@
 id: requests
 sidebar_position: 1
 title: Request Format and Parameters
+description: "dbVisitor — Elasticsearch / Request Format and Parameters. A command contains an HTTP method, a path and an optional JSON body."
+keywords: ["dbVisitor", "Request Format and Parameters", "Elasticsearch", "STATUS", "REST", "SQL", "HEAD"]
 ---
 
 A command contains an HTTP method, a path and an optional JSON body. Use REST requests, not Elasticsearch SQL.

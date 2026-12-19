@@ -2,13 +2,15 @@
 id: roles
 sidebar_position: 9
 title: Role Statements
+description: "dbVisitor — Milvus / Role Statements. force_drop is a non-NULL boolean, bindable with setBoolean()."
+keywords: ["dbVisitor", "Role Statements", "Milvus", "createRole", "alterRole", "Role Management", "setBoolean"]
 ---
 
 :::info[Note]
 SDK methods: `createRole`, `alterRole`, `dropRole`.
 :::
 
-## Role Management
+## Role Management {#role-management}
 
 ```text
 CREATE ROLE [IF NOT EXISTS] role_name [WITH (description='...')];

@@ -2,6 +2,8 @@
 id: msetnx
 sidebar_position: 14
 title: MSETNX
+description: "通过 dbVisitor 执行 Redis MSETNX，仅在所有目标键都不存在时写入全部键值对。语法为 MSETNX key value [key value ...]。"
+keywords: ["dbVisitor", "MSETNX", "Redis", "字符串", "更新计数", "JDBC"]
 ---
 
 :::info[说明]
@@ -10,19 +12,19 @@ title: MSETNX
 
 仅在所有目标键都不存在时写入全部键值对。
 
-## 语法
+## 语法 {#syntax}
 
 ```text
 MSETNX key value [key value ...]
 ```
 
-## 返回结果
+## 返回结果 {#results}
 
 | 返回形式 | 行数 | 内容 |
 | --- | --- | --- |
 | 更新计数 | -- | 如果没有设置任何键（至少有一个键已存在），则返回 0；如果所有键都已设置，则返回键数量。 |
 
-## 示例
+## 示例 {#example}
 
 ```text
 MSETNX demo:new-name mali demo:new-city Shanghai

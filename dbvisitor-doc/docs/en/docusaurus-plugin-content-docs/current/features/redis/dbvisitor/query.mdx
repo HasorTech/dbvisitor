@@ -3,6 +3,8 @@ id: query
 slug: /features/redis/query
 sidebar_position: 31
 title: Query Operations
+description: "dbVisitor — Redis / Query Operations. Redis commands and SQL use the same execution APIs. Pass commands such as GET and HGETALL directly."
+keywords: ["dbVisitor", "Query Operations", "Redis", "HGETALL", "FIELD", "Executing Query Commands", "Querying Through Mappers"]
 ---
 
 import Tabs from '@theme/Tabs';
@@ -62,7 +64,7 @@ NameMapper mapper = session.createMapper(NameMapper.class);
 String name = mapper.load("user:1001:name");
 ```
 
-## Read a Hash as a Map
+## Read a Hash as a Map {#read-a-hash-as-a-map}
 
 ```java
 Map<String, String> fields = jdbc.queryForPairs(

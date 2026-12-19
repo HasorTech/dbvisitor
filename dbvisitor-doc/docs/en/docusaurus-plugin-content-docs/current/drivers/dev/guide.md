@@ -4,14 +4,15 @@ sidebar_label: 2. Custom Drivers
 toc_max_heading_level: 3
 sidebar_position: 1
 title: 2. Custom Drivers
-description: Implement a dbVisitor adapter using NewDB as an example.
+description: "dbVisitor — Driver Adapters / Custom Drivers. Implement a dbVisitor adapter using NewDB as an example."
+keywords: ["dbVisitor", "Custom Drivers", "Driver Adapters", "NewDBClient", "NewDBResult", "Step 1: Create a Gradle Module", "Step 2: Define Configuration Key Constants"]
 ---
 
 This guide uses a fictional data source, **NewDB**, to explain adapter components and implementation steps. `NewDBClient` and `NewDBResult` are illustrative types showing where SDK calls belong; replace them with the target database API. Imports are omitted, and the snippets are not a complete runnable project.
 
 Before starting, read [Architecture](./about) for the core components and execution model.
 
-## Step 1: Create a Gradle Module
+## Step 1: Create a Gradle Module {#step-1-create-a-gradle-module}
 
 Create a `jdbc-newdb` module under `dbvisitor-adapter/` in the dbVisitor repository and register the project and directory in the root `settings.gradle`. Depend on the shared JDBC driver layer in the module's `build.gradle`:
 
@@ -26,7 +27,7 @@ An independent project can also depend on `net.hasor:dbvisitor-driver` through M
 
 Suggested package: `net.hasor.dbvisitor.adapter.newdb`
 
-## Step 2: Define Configuration Key Constants
+## Step 2: Define Configuration Key Constants {#step-2-define-configuration-key-constants}
 
 Centralize the names of all JDBC URL parameters and accepted Properties entries:
 
@@ -46,7 +47,7 @@ public final class NewDBKeys {
 }
 ```
 
-## Step 3: Implement AdapterFactory
+## Step 3: Implement AdapterFactory {#step-3-implement-adapterfactory}
 
 The factory parses the URL, creates the underlying SDK client and constructs the connection:
 
@@ -108,7 +109,7 @@ public class NewDBConnFactory implements AdapterFactory {
 If `createConnection` fails, close any underlying resources already created before propagating the exception.
 :::
 
-## Step 4: Implement AdapterConnection
+## Step 4: Implement AdapterConnection {#step-4-implement-adapterconnection}
 
 The connection is the adapter's core, managing lifecycle and request execution:
 
@@ -207,7 +208,7 @@ public class NewDBConn extends AdapterConnection {
 }
 ```
 
-### Key Implementation Details
+### Key Implementation Details {#key-implementation-details}
 
 The example shows synchronous execution only. For parameter binding, read parameters from `AdapterRequest` and prefer SDK parameter APIs; do not concatenate untreated values into commands. For cancellation, associate each request with its SDK call and prefer overriding `cancelRequest(AdapterRequest)` to avoid cancelling another statement on the same connection. Setting a flag that execution never checks does not implement cancellation.
 
@@ -227,7 +228,7 @@ Choose the callback according to the operation:
 | Execution failure | `receive.responseFailed(request, exception)` |
 | Execution complete | `receive.responseFinish(request)` **(required)** |
 
-## Step 5: Implement AdapterRequest
+## Step 5: Implement AdapterRequest {#step-5-implement-adapterrequest}
 
 Wrap the command body and parameters:
 
@@ -245,7 +246,7 @@ public class NewDBRequest extends AdapterRequest {
 }
 ```
 
-## Step 6: Build a Result Set (AdapterCursor)
+## Step 6: Build a Result Set (AdapterCursor) {#step-6-build-a-result-set-adaptercursor}
 
 `AdapterCursor` is the result-set abstraction in dbvisitor-driver. Convert SDK results into rows and columns:
 
@@ -278,7 +279,7 @@ private AdapterCursor buildCursor(AdapterRequest request, NewDBResult result) th
 
 `AdapterCursor` is an interface; `AdapterResultCursor` buffers rows. The example suits small results. For large results, implement on-demand paging in an `AdapterCursor` and release the SDK cursor in `close()`. Supply column metadata even for empty results. `pushFinish()` ends data production, whereas `responseFinish()` ends the request.
 
-## Step 7: Add a DSL Parser (Optional)
+## Step 7: Add a DSL Parser (Optional) {#step-7-add-a-dsl-parser-optional}
 
 To accept NewDB's native query syntax, consider ANTLR4:
 
@@ -297,7 +298,7 @@ Traverse the parsed AST using visitors and dispatch to command executors. The fo
 - **Elasticsearch**：JSON style — `GET /index/_search { "query": {...} }`
 - **Milvus**：SQL-like style — `SELECT * FROM collection WHERE ...`
 
-## Step 8: Register Through SPI
+## Step 8: Register Through SPI {#step-8-register-through-spi}
 
 Create a file under `src/main/resources/META-INF/services/`:
 
@@ -321,7 +322,7 @@ try (Connection conn = DriverManager.getConnection(
 
 SPI registration integrates the JDBC driver. To generate commands through LambdaTemplate or BaseMapper, also implement and register a database dialect.
 
-## Step 9: Test the Adapter
+## Step 9: Test the Adapter {#step-9-test-the-adapter}
 
 Command parsing, parameter binding, SDK request construction and JDBC result access can be tested with command interceptors and SDK mocks. Database behavior also needs tests against a real service. The integration test below assumes the service is running and NewDB supports `SELECT 1`:
 
@@ -339,7 +340,7 @@ public class NewDBAdapterTest {
 }
 ```
 
-## Add Optional Capabilities
+## Add Optional Capabilities {#add-optional-capabilities}
 
 Complete basic command execution first, then add capabilities supported by the underlying SDK. The following fragments extend the preceding example.
 
@@ -352,7 +353,7 @@ Complete basic command execution first, then add capabilities supported by the u
 
 Transactions and metadata require no additional SPI registration. Applications can obtain installed capabilities with `connection.unwrap(TransactionSupport.class)`, `connection.unwrap(TypeSupport.class)` or `connection.unwrap(MetadataSupport.class)`. Unavailable capabilities cannot be unwrapped. Most applications should use standard JDBC methods instead.
 
-### TransactionSupport
+### TransactionSupport {#transactionsupport}
 
 This interface connects JDBC transaction methods to real database transactions. Implement it only when commands on the connection can share the same native transaction.
 
@@ -404,7 +405,7 @@ try (Statement statement = connection.createStatement()) {
 - Without this interface, only auto-commit and `TRANSACTION_NONE` are allowed. Disabling auto-commit, committing or rolling back is unsupported.
 :::
 
-### TypeSupport
+### TypeSupport {#typesupport}
 
 Describes adapter type names for JDBC type information, parameter type identification and result conversion. Prefer extending `AdapterTypeSupport` to retain its standard mappings.
 
@@ -456,7 +457,7 @@ public TypeSupport createTypeSupport(Properties properties) {
 
 Set the cursor's `JdbcColumn.type` to `uuid` as well. Applications then read with `resultSet.getObject("id", UUID.class)`. When customization is unnecessary, return `new AdapterTypeSupport(properties)`; a `null` factory result also selects this default.
 
-### TypeConvert
+### TypeConvert {#typeconvert}
 
 Converts one result value. It does not execute commands or describe types. The lambda in the UUID example implements:
 
@@ -475,7 +476,7 @@ For `ResultSet.getObject(column, UUID.class)`, JDBC selects a converter using th
 
 Do not register `TypeConvert` directly on a connection. It is separate from dbVisitor entity-field `TypeHandler` mapping. Serialization of UUID, JSON or vector write parameters into SDK values remains the command implementation's responsibility.
 
-### MetadataSupport
+### MetadataSupport {#metadatasupport}
 
 Implement the interface on the connection for automatic JDBC discovery and reuse. Delegate native queries to a separate `NewDBMetadata` object:
 
@@ -499,7 +500,7 @@ public class NewDBConn extends AdapterConnection implements MetadataSupport {
 
 This is an integration fragment. `NewDBMetadata` implements `MetadataSupport` using the real SDK. Connections without metadata support need not implement this interface; JDBC metadata methods return standard empty results.
 
-#### Declare Supported Object Types
+#### Declare Supported Object Types {#declare-supported-object-types}
 
 `supportedTypes()` declares available object kinds, not existing objects. For a database with catalogs, tables and columns:
 
@@ -512,7 +513,7 @@ public Set<MetadataType> supportedTypes() {
 
 Return the same declaration for an empty database. Do not invent schema or table levels. The default is an empty set, so override this method when providing metadata.
 
-#### Query by Path
+#### Query by Path {#query-by-path}
 
 `MetadataPath` contains the target type and named parents. This example queries columns of `app.users`:
 
@@ -530,7 +531,7 @@ Dispatch on `path.type()`. Read parent names through `path.name(MetadataType.CAT
 
 A root `CATALOG` query lists databases; a `TABLE` query beneath a catalog lists tables; a `COLUMN` query beneath a table lists fields. Datasources without catalogs can list tables directly at the root.
 
-#### Return Nodes and JDBC Results
+#### Return Nodes and JDBC Results {#return-nodes-and-jdbc-results}
 
 For example, a non-nullable BIGINT column:
 
@@ -574,7 +575,7 @@ SqlDialectRegister.registerDialectAlias(JdbcHelper.MYSQL, MyDialect.class);
 
 An explicitly configured dialect takes precedence. Otherwise, dbVisitor looks up the dialect using the JDBC URL, driver name and database version from connection metadata, falling back to the default dialect if no match is found. Configuration accepts a dialect alias or a fully qualified class name.
 
-## Best Practices
+## Best Practices {#best-practices}
 
 | Practice | Description |
 | ------ | ------ |
@@ -584,7 +585,7 @@ An explicitly configured dialect takes precedence. Otherwise, dbVisitor looks up
 | **Resource safety** | Prevent connection leaks on failure in createConnection and doClose |
 | **Naming** | Follow the XxxConnFactory / XxxConn / XxxCmd / XxxRequest / XxxKeys convention |
 
-## File Checklist
+## File Checklist {#file-checklist}
 
 A minimal adapter module needs these files:
 

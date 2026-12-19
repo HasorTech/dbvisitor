@@ -3,6 +3,8 @@ id: mapper
 slug: /features/redis/mapper
 sidebar_position: 20
 title: Mapper API
+description: "dbVisitor Redis Mapper API。@Query、@Insert、@Update、@Delete 和 @Execute 可以直接写 Redis 命令，不要求写成 SQL。"
+keywords: ["dbVisitor", "Mapper API", "Redis", "@Query", "@Insert", "方法注解", "Mapper 读写"]
 ---
 
 ## 方法注解 {#annotations}

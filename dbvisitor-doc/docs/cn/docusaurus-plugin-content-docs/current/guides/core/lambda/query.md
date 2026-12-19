@@ -2,7 +2,8 @@
 id: query
 sidebar_position: 5
 title: 查询操作
-description: 在 dbVisitor 中使用 LambdaTemplate 查询数据可以有多种方式获取返回结果。
+description: "在 dbVisitor 中使用 LambdaTemplate 查询数据可以有多种方式获取返回结果。"
+keywords: ["dbVisitor", "查询操作", "构造器 API", "ResultSet", "java.sql.ResultSet", "查询列表", "查询单个对象"]
 ---
 
 # 查询操作

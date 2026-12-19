@@ -2,6 +2,8 @@
 id: zremrangebyscore
 sidebar_position: 29
 title: ZREMRANGEBYSCORE
+description: "dbVisitor Redis ZREMRANGEBYSCORE. Remove members in a score range. Syntax — ZREMRANGEBYSCORE key min max."
+keywords: ["dbVisitor", "ZREMRANGEBYSCORE", "Redis", "sorted set", "Update count", "JDBC"]
 ---
 
 :::info[Note]
@@ -10,7 +12,7 @@ Official reference: [ZREMRANGEBYSCORE](https://redis.io/docs/latest/commands/zre
 
 Remove members in a score range.
 
-## Syntax
+## Syntax {#syntax}
 
 ```text
 ZREMRANGEBYSCORE key min max
@@ -18,13 +20,13 @@ ZREMRANGEBYSCORE key min max
 
 Numeric bounds are inclusive; `(10` excludes 10. `-inf/+inf` mean no lower/upper bound.
 
-## Results
+## Results {#results}
 
 | Return | Rows | Content |
 | --- | --- | --- |
 | Update count | -- | Number of members removed from the sorted set, not including non-existing members. |
 
-## Example
+## Example {#example}
 
 ```text
 ZADD demo:ranking 10 alice 20 bob

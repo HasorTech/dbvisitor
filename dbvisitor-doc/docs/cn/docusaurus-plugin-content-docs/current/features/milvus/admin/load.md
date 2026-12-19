@@ -3,6 +3,8 @@ id: load
 slug: /features/milvus/sql/maintenance
 sidebar_position: 2
 title: LOAD
+description: "dbVisitor Milvus LOAD。Milvus 要求在搜索前将 Collection 加载到内存。"
+keywords: ["dbVisitor", "LOAD", "Milvus", "loadCollection", "loadPartitions", "SDK", "RELEASE"]
 ---
 
 :::info[说明]

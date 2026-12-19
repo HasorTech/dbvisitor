@@ -2,6 +2,8 @@
 id: select
 sidebar_position: 6
 title: SELECT
+description: "通过 dbVisitor 执行 Redis SELECT，切换当前连接的逻辑数据库。语法为 SELECT database。更新计数，操作成功返回 1，否则抛出异常。"
+keywords: ["dbVisitor", "SELECT", "Redis", "服务器管理", "更新计数", "JDBC"]
 ---
 
 :::info[说明]
@@ -10,7 +12,7 @@ title: SELECT
 
 切换当前连接的逻辑数据库。
 
-## 语法
+## 语法 {#syntax}
 
 ```text
 SELECT database
@@ -18,13 +20,13 @@ SELECT database
 
 逻辑数据库编号从 0 开始；Redis Cluster 不支持切换多个逻辑数据库。
 
-## 返回结果
+## 返回结果 {#results}
 
 | 返回形式 | 行数 | 内容 |
 | --- | --- | --- |
 | 更新计数 | -- | 操作成功返回 1，否则抛出异常 |
 
-## 示例
+## 示例 {#example}
 
 ```text
 SELECT 1

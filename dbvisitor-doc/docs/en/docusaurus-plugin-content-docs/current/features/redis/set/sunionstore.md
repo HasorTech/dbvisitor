@@ -2,6 +2,8 @@
 id: sunionstore
 sidebar_position: 17
 title: SUNIONSTORE
+description: "dbVisitor Redis SUNIONSTORE. Store a set union at the destination. Syntax — SUNIONSTORE destination key [key ...]. Update count — Number of elements in the resulting set."
+keywords: ["dbVisitor", "SUNIONSTORE", "Redis", "set", "Update count", "JDBC"]
 ---
 
 :::info[Note]
@@ -10,7 +12,7 @@ Official reference: [SUNIONSTORE](https://redis.io/docs/latest/commands/sunionst
 
 Store a set union at the destination.
 
-## Syntax
+## Syntax {#syntax}
 
 ```text
 SUNIONSTORE destination key [key ...]
@@ -18,13 +20,13 @@ SUNIONSTORE destination key [key ...]
 
 The result overwrites `destination`; an empty result removes the destination key.
 
-## Results
+## Results {#results}
 
 | Return | Rows | Content |
 | --- | --- | --- |
 | Update count | -- | Number of elements in the resulting set. |
 
-## Example
+## Example {#example}
 
 ```text
 SADD demo:tags java jdbc

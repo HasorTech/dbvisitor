@@ -2,7 +2,8 @@
 id: row_callback
 sidebar_position: 3
 title: 9.3 RowCallbackHandler
-description: RowCallbackHandler processes each record in the result set without collecting them—streaming retrieval also depends on JDBC driver configuration.
+description: "RowCallbackHandler processes each record in the result set without collecting them—streaming retrieval also depends on JDBC driver configuration."
+keywords: ["dbVisitor", "RowCallbackHandler", "Result Handling", "processRow", "How to Use", "Built-ins", "RowMapper"]
 ---
 
 <span id="rowcallbackhandler" />
@@ -32,7 +33,7 @@ public class UserRowCallbackHandler implements RowCallbackHandler {
 }
 ```
 
-## How to Use
+## How to Use {#how-to-use}
 
 :::caution[Note]
 RowCallbackHandler uses the `query()` method (returns `void`), **not** `queryForList()`. Data consumption happens inside `processRow`.

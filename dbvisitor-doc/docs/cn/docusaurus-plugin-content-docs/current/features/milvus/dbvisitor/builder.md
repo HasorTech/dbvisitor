@@ -3,6 +3,8 @@ id: builder
 slug: /features/milvus/builder
 sidebar_position: 30
 title: 构造器 API
+description: "dbVisitor Milvus 构造器 API。新增使用 Insert，更新使用原生 Partial Update；不再读回完整实体后覆盖未修改的字段。"
+keywords: ["dbVisitor", "构造器 API", "Milvus", "Into", "Ignore", "写入操作", "写入冲突"]
 ---
 
 ## 写入操作 {#writes}

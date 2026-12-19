@@ -3,14 +3,15 @@ id: types
 slug: /features/redis/types
 sidebar_position: 80
 title: 类型支持
-description: Redis 类型支持
+description: "dbVisitor Redis 类型支持。Redis 按键和原生数据结构组织数据。Java/JDBC 类型见 Java/JDBC 类型关系。"
+keywords: ["dbVisitor", "类型支持", "Redis", "ARRAY", "类型映射", "基础类型", "时间类型"]
 ---
 
 # 类型支持
 
 Redis 按键和原生数据结构组织数据。下表列出常用命令结果对应的 Java 类型。Java/JDBC 类型见 [Java/JDBC 类型关系](../../../guides/types/java-jdbc.md)。
 
-## 类型映射
+## 类型映射 {#type-mappings}
 
 | Redis 数据类型 | Java 类型 | 说明 |
 | --- | --- | --- |
@@ -61,7 +62,7 @@ byte[] loaded = jdbc.queryForObject("GET ?",
 
 普通字符串键的 GET 保持文本结果；SET 的键或值为 byte[] 时使用二进制写入，SET ... GET 同时返回旧值的原始字节。
 
-## 使用限制
+## 使用限制 {#limits}
 
 - 精确小数使用 SET／GET 存取，不通过浮点数增量命令计算。
 - Redis List／Set 是原生结构，不是 JDBC `ARRAY`。

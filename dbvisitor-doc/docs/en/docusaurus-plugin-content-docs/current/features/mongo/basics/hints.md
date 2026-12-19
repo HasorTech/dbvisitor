@@ -2,6 +2,8 @@
 id: hints
 sidebar_position: 6
 title: Hint Support
+description: "dbVisitor — MongoDB / Hint Support. Hints must appear at the beginning of the command text. Format: /*+ name=value */."
+keywords: ["dbVisitor", "Hint Support", "MongoDB", "overwrite_find_limit", "findOne"]
 ---
 
 Hints must appear at the beginning of the command text. Format: `/*+ name=value */`. Multiple hint blocks are allowed.

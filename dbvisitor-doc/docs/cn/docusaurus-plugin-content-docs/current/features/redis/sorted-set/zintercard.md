@@ -2,6 +2,8 @@
 id: zintercard
 sidebar_position: 14
 title: ZINTERCARD
+description: "通过 dbVisitor 执行 Redis ZINTERCARD，统计交集成员数量，可设置计数上限。结果集，RESULT 字段，LONG 类型。"
+keywords: ["dbVisitor", "ZINTERCARD", "Redis", "有序集合", "结果集", "JDBC", "LIMIT"]
 ---
 
 :::info[说明]
@@ -10,7 +12,7 @@ title: ZINTERCARD
 
 统计交集成员数量，可设置计数上限。
 
-## 语法
+## 语法 {#syntax}
 
 ```text
 ZINTERCARD numkeys key [key ...] [LIMIT limit]
@@ -20,13 +22,13 @@ ZINTERCARD numkeys key [key ...] [LIMIT limit]
 
 `LIMIT` 是计数上限，`0` 表示不限制。
 
-## 返回结果
+## 返回结果 {#results}
 
 | 返回形式 | 行数 | 内容 |
 | --- | --- | --- |
 | 结果集 | 1 | RESULT 字段，LONG 类型 |
 
-## 示例
+## 示例 {#example}
 
 ```text
 ZADD demo:ranking 10 alice 20 bob

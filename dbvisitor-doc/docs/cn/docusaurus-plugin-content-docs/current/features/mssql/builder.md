@@ -2,6 +2,8 @@
 id: builder
 sidebar_position: 30
 title: 构造器 API
+description: "dbVisitor SQL Server 构造器 API。Ignore 和 Update 使用 MERGE，按映射的主键列判断匹配。"
+keywords: ["dbVisitor", "构造器 API", "SQL Server", "Ignore", "Update", "写入冲突", "分页查询"]
 ---
 
 ## 写入冲突 {#conflicts}

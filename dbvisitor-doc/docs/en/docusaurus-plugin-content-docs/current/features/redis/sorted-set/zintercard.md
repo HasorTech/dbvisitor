@@ -2,6 +2,8 @@
 id: zintercard
 sidebar_position: 14
 title: ZINTERCARD
+description: "dbVisitor Redis ZINTERCARD. Count intersection members, optionally up to a limit. Syntax — ZINTERCARD numkeys key [key ...] [LIMIT limit]."
+keywords: ["dbVisitor", "ZINTERCARD", "Redis", "sorted set", "ResultSet", "JDBC", "LIMIT"]
 ---
 
 :::info[Note]
@@ -10,7 +12,7 @@ Official reference: [ZINTERCARD](https://redis.io/docs/latest/commands/zintercar
 
 Count intersection members, optionally up to a limit.
 
-## Syntax
+## Syntax {#syntax}
 
 ```text
 ZINTERCARD numkeys key [key ...] [LIMIT limit]
@@ -20,13 +22,13 @@ ZINTERCARD numkeys key [key ...] [LIMIT limit]
 
 `LIMIT` caps the count; zero means no limit.
 
-## Results
+## Results {#results}
 
 | Return | Rows | Content |
 | --- | --- | --- |
 | ResultSet | 1 | RESULT field, LONG type |
 
-## Example
+## Example {#example}
 
 ```text
 ZADD demo:ranking 10 alice 20 bob

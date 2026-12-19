@@ -2,9 +2,11 @@
 id: binding
 sidebar_position: 5
 title: JSON, ARRAY and Vector Binding
+description: "dbVisitor — Milvus / JSON, ARRAY and Vector Binding. For Java input types and a binding example, see Parameter Binding."
+keywords: ["dbVisitor", "JSON, ARRAY and Vector Binding", "Milvus", "Type binding and schema", "ByteBuffer", "FP16", "BF16"]
 ---
 
-## Type binding and schema
+## Type binding and schema {#type-binding-and-schema}
 
 For Java input types and a binding example, see [Parameter Binding](../../../drivers/milvus/parameters.mdx#typed-values). Binary accepts byte[], ByteBuffer or byte Lists. FP16/BF16 numeric inputs use official Float16Utils; packed byte[]/ByteBuffer uses little endian. Sparse accepts nonempty Map&lt;Number,Number>, integer indices in [0,4294967295), and finite weights. ByteBuffer uses remaining without changing position. The target field schema determines the meaning of the same byte[]: FloatVector converts signed values element by element, Binary/FP16/BF16 interpret packed encodings, and Int8Vector uses one signed byte per dimension.
 

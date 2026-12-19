@@ -2,6 +2,8 @@
 id: builder
 sidebar_position: 30
 title: 构造器 API
+description: "dbVisitor MySQL 构造器 API。冲突由表上的主键或唯一约束判断，不只取决于实体中标记的主键。"
+keywords: ["dbVisitor", "构造器 API", "MySQL", "Ignore", "Update", "写入冲突", "分页查询"]
 ---
 
 ## 写入冲突 {#conflicts}

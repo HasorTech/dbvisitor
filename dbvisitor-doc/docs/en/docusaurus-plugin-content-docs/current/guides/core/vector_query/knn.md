@@ -2,26 +2,27 @@
 id: knn
 sidebar_position: 3
 title: KNN Ordering
-description: Use orderByL2, orderByCosine, orderByIP, and orderByMetric to query the N most similar records.
+description: "Use orderByL2, orderByCosine, orderByIP, and orderByMetric to query the N most similar records."
+keywords: ["dbVisitor", "KNN Ordering", "Vector Query", "initPage", "PgVectorTypeHandler", "Suitable For", "Not Suitable For"]
 ---
 
 # KNN Ordering
 
 KNN ordering answers "find the N most similar records". dbVisitor uses `orderBy*` to generate vector-distance ordering, usually combined with `initPage` to limit the result count.
 
-## Suitable For
+## Suitable For {#suitable-for}
 
 - Search the N most similar articles, products, images, or knowledge chunks.
 - The result count is fixed, such as Top 5 or Top 10.
 - Scalar predicates narrow the candidates before vector-distance ordering.
 
-## Not Suitable For
+## Not Suitable For {#not-suitable-for}
 
 - The query needs all records below a distance threshold; use [Distance Range Filtering](./range).
 - Complex reranking from multiple retrieval scores is required; use [JdbcTemplate](../jdbc/about).
 - The data source does not support vector ordering SQL.
 
-## KNN Query Pattern
+## KNN Query Pattern {#knn-query-pattern}
 
 ```text title='KNN query'
 All records or candidate records
@@ -37,7 +38,7 @@ Return the N most similar records
 
 `orderBy*` is emitted in the SQL `ORDER BY` part. It does not decide the candidate set; ordinary `WHERE` predicates decide that.
 
-## Build Query Vector
+## Build Query Vector {#build-query-vector}
 
 `orderBy*` converts vector arguments with the field mapping TypeHandler. After a PostgreSQL entity field is configured with `PgVectorTypeHandler`, pass `List<Float>` directly.
 
@@ -45,7 +46,7 @@ Return the N most similar records
 List<Float> target = List.of(0.1f, 0.2f, 0.3f);
 ```
 
-## Query Top N
+## Query Top N {#query-top-n}
 
 ```java title='Top-K query'
 List<ProductVector> rows = lambda.query(ProductVector.class)
@@ -64,7 +65,7 @@ LIMIT 5
 
 `initPage(5, 0)` returns only the first 5 results. On PostgreSQL, omitting LIMIT sorts matching records without bounding their count. Milvus uses a search iterator to read ordinary KNN results on demand when LIMIT is omitted; this is not a fixed Top-K query. Hybrid Search requires an explicit LIMIT.
 
-## Choose A Metric
+## Choose A Metric {#choose-a-metric}
 
 | Goal | Method | Notes |
 | --- | --- | --- |
@@ -86,7 +87,7 @@ List<ProductVector> rows = lambda.query(ProductVector.class)
 pgvector's `<#>` operator returns the negative inner product. With `orderByIP` ascending order, records with larger inner product rank first.
 :::
 
-## Compose With Scalar Predicates
+## Compose With Scalar Predicates {#compose-with-scalar-predicates}
 
 KNN query commonly narrows candidates with business fields before vector ordering.
 
@@ -107,17 +108,17 @@ ORDER BY embedding <=> ? ASC
 LIMIT 10
 ```
 
-## Common Questions
+## Common Questions {#common-questions}
 
-### How to bind vectors without entity mapping
+### How to bind vectors without entity mapping {#how-to-bind-vectors-without-entity-mapping}
 
 `queryFreedom`, Map mode, and fields without a vector TypeHandler have no field conversion rule to reuse. Use `SqlArg` to specify a TypeHandler explicitly, or pass a vector object recognized by the database driver.
 
-### When initPage is needed
+### When initPage is needed {#when-initpage-is-needed}
 
 KNN usually expects a fixed number of nearest-neighbor results. Without `initPage`, PostgreSQL has no Top-K bound; Milvus also allows unbounded ordinary KNN iteration. Explicitly set the number of neighbors required by the application.
 
-## Further Reading
+## Further Reading {#further-reading}
 
 - [Vector Type Mapping](./mapping), vector fields and TypeHandler setup.
 - [Combined Queries](./combined), scalar predicates with vector ordering.

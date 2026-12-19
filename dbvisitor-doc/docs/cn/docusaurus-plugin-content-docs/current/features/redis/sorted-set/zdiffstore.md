@@ -2,6 +2,8 @@
 id: zdiffstore
 sidebar_position: 11
 title: ZDIFFSTORE
+description: "通过 dbVisitor 执行 Redis ZDIFFSTORE，将有序集合差集保存到目标键。语法为 ZDIFFSTORE destination numkeys key [key ...]。更新计数，结果有序集合中的元素数量。"
+keywords: ["dbVisitor", "ZDIFFSTORE", "Redis", "有序集合", "更新计数", "JDBC"]
 ---
 
 :::info[说明]
@@ -10,7 +12,7 @@ title: ZDIFFSTORE
 
 将有序集合差集保存到目标键。
 
-## 语法
+## 语法 {#syntax}
 
 ```text
 ZDIFFSTORE destination numkeys key [key ...]
@@ -20,13 +22,13 @@ ZDIFFSTORE destination numkeys key [key ...]
 
 目标键会被结果覆盖；结果为空时移除目标键。
 
-## 返回结果
+## 返回结果 {#results}
 
 | 返回形式 | 行数 | 内容 |
 | --- | --- | --- |
 | 更新计数 | -- | 结果有序集合中的元素数量。 |
 
-## 示例
+## 示例 {#example}
 
 ```text
 ZADD demo:ranking 10 alice 20 bob

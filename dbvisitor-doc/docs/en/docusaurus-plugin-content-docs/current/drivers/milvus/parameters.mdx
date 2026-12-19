@@ -2,6 +2,8 @@
 id: parameters
 sidebar_position: 4
 title: Parameter Binding
+description: "dbVisitor — Milvus JDBC / Parameter Binding. Use PreparedStatement to bind values to ?. Parameter indexes start at 1."
+keywords: ["dbVisitor", "Parameter Binding", "Milvus JDBC", "PreparedStatement", "setBoolean", "Scalar Parameters", "Vector and Array Parameters"]
 ---
 
 Use `PreparedStatement` to bind values to `?`. Parameter indexes start at 1. Write collection and field names directly in the command.
@@ -38,7 +40,7 @@ Numeric primitive arrays are `byte[] / short[] / int[] / long[] / float[] / doub
 For FLOAT16_VECTOR and BFLOAT16_VECTOR, `byte[]` contains little-endian encoded data, with two bytes per dimension, not individual numeric values. The driver encodes `float[]` inputs for you. A `ByteBuffer` is read from position to limit without changing its position.
 :::
 
-## Binding Example
+## Binding Example {#binding-example}
 
 This fragment uses an open `conn` and assumes that `items` has fields `id INT64`, `tags ARRAY<VARCHAR(30)>(8)`, and `embedding FLOAT_VECTOR(2)`.
 

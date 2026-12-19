@@ -3,6 +3,8 @@ id: generated-keys
 slug: /features/mongo/generated-keys
 sidebar_position: 62
 title: Key Generation
+description: "dbVisitor — MongoDB / Key Generation. If an inserted document omits _id, MongoDB's insert operation generates it."
+keywords: ["dbVisitor", "Key Generation", "MongoDB", "_ID", "useGeneratedKeys", "Key Strategies", "Use a Generated ID"]
 ---
 
 import Tabs from '@theme/Tabs';
@@ -55,7 +57,7 @@ After mapper.insert(item), read item.getId(). These examples pass one entity arg
 The generated-key result column is `_ID`. To select it explicitly, set `keyColumn = "_ID"`. Use `_id` when querying the primary-key field in a document.
 :::
 
-## Use an Assigned ID
+## Use an Assigned ID {#use-an-assigned-id}
 
 An ObjectId and a string containing its hexadecimal text are different values. To query an existing ObjectId, wrap the bound text:
 

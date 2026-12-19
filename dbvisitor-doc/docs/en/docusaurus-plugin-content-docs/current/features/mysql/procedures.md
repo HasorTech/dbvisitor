@@ -2,6 +2,8 @@
 id: procedures
 sidebar_position: 11
 title: Procedures and functions
+description: "dbVisitor — MySQL / Procedures and functions. Use IN/OUT/INOUT parameters for scalar values. Send the complete definition as one statement."
+keywords: ["dbVisitor", "Procedures and functions", "MySQL", "Passing and receiving parameters", "Reading a function value", "OUT", "INOUT"]
 ---
 
 ## Passing and receiving parameters {#parameters}

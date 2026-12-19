@@ -3,13 +3,15 @@ id: results
 slug: /features/mongo/jdbc
 sidebar_position: 90
 title: Result Reading
+description: "dbVisitor — MongoDB / Result Reading. With the default preRead=true, find / findOne expand document fields for entity mapping."
+keywords: ["dbVisitor", "Result Reading", "MongoDB", "findOne", "_ID", "Read Projected Fields", "Read a Field by Name"]
 ---
 
 # Result Reading
 
 With the default `preRead=true`, `find` / `findOne` expand document fields for entity mapping. Without a projection, `_ID` and `_JSON` document columns are also available.
 
-## Read Projected Fields
+## Read Projected Fields {#read-projected-fields}
 
 A projection returns only the projected fields, without synthetic `_ID` or `_JSON` columns. Inclusion projections preserve the declared column order. MongoDB includes `_id` by default, so exclude it explicitly when reading a single business field:
 
@@ -40,7 +42,7 @@ List<String> documents = jdbc.queryForList(
 
 Without an output projection, read `aggregate` documents from `_JSON`. To map group results or computed fields to properties, add `$project` at the end of the pipeline; the default `preRead=true` exposes those fields as result columns. `_ID` exposes ObjectId values only; read numeric or string `_id` from the document field.
 
-## Limit the Returned Data
+## Limit the Returned Data {#limit-the-returned-data}
 
 Specify limit on find or $limit in aggregate. Disabling preRead does not make ResultSet.next() fetch one server page at a time.
 

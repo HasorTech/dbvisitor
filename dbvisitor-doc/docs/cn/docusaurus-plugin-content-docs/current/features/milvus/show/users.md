@@ -3,6 +3,8 @@ id: users
 slug: /features/milvus/sql/security
 sidebar_position: 20
 title: SHOW USERS / USER
+description: "dbVisitor Milvus SHOW USERS / USER。SHOW USER 返回一行 USER、ROLES、DESCRIPTION，均为 VARCHAR；ROLES 为 JSON 角色名称数组，无角色时是 []。"
+keywords: ["dbVisitor", "SHOW USERS / USER", "Milvus", "listUsers", "describeUser", "USER", "ROLES"]
 ---
 
 :::info[说明]

@@ -3,7 +3,8 @@ id: about
 sidebar_position: 0
 hide_table_of_contents: true
 title: ClickHouse
-description: ClickHouse usage with dbVisitor.
+description: "dbVisitor — ClickHouse. Use JdbcTemplate, Mapper, or the Builder API to query and insert ClickHouse data."
+keywords: ["dbVisitor", "ClickHouse", "JdbcTemplate", "API"]
 ---
 
 # ClickHouse

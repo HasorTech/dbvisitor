@@ -3,6 +3,8 @@ id: jdbc
 slug: /features/elastic/programmatic
 sidebar_position: 10
 title: Programmatic API
+description: "dbVisitor — Elasticsearch / Programmatic API. Query with _search and Query DSL. JdbcTemplate reads beans, Maps, scalars, or lists from the driver's result columns."
+keywords: ["dbVisitor", "Programmatic API", "Elasticsearch", "executeUpdate", "_search", "Updates", "Queries"]
 ---
 
 ## Updates {#updates}

@@ -2,6 +2,8 @@
 id: parameters
 sidebar_position: 7
 title: 7. 参数传递与规则
+description: "按数据源比较 dbVisitor 的位置参数、命名参数、类型指定和预编译语句复用，区分原生命令条件选择与动态 SQL 片段生成。"
+keywords: ["dbVisitor", "SqlArg", "PreparedStatement", "TypeHandler", "命名参数", "动态 SQL"]
 hide_table_of_contents: true
 ---
 

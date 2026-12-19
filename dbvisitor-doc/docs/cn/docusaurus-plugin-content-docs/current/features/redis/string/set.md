@@ -2,6 +2,8 @@
 id: set
 sidebar_position: 1
 title: SET
+description: "通过 dbVisitor 执行 Redis SET，写入字符串，可按键是否存在决定是否覆盖。NX 仅新增，XX 仅覆盖；GET 返回旧值。"
+keywords: ["dbVisitor", "SET", "Redis", "字符串", "更新计数/结果集", "JDBC", "NX"]
 ---
 
 :::info[说明]
@@ -10,7 +12,7 @@ title: SET
 
 写入字符串，可按键是否存在决定是否覆盖。
 
-## 语法
+## 语法 {#syntax}
 
 ```text
 SET key value [NX | XX] [GET] [EX seconds | PX milliseconds | EXAT unix-seconds | PXAT unix-milliseconds | KEEPTTL]
@@ -20,7 +22,7 @@ SET key value [NX | XX] [GET] [EX seconds | PX milliseconds | EXAT unix-seconds 
 
 过期参数支持 64 位整数，可使用字面值或绑定 Java `long`；`PXAT` 可直接传入 Unix 毫秒时间戳。
 
-## 返回结果
+## 返回结果 {#results}
 
 | 返回形式 | 行数 | 内容 |
 | --- | --- | --- |
@@ -28,7 +30,7 @@ SET key value [NX | XX] [GET] [EX seconds | PX milliseconds | EXAT unix-seconds 
 
 key 或 value 参数绑定 `byte[]` 时，使用二进制 SET；带 `GET` 时，`VALUE` 为 `byte[]`，可用 `getBytes()` 读取。
 
-## 示例
+## 示例 {#example}
 
 ```text
 SET demo:message hello EX 60

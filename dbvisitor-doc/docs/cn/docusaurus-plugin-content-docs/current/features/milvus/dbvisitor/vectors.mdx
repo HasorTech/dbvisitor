@@ -3,6 +3,8 @@ id: vectors
 slug: /features/milvus/vectors
 sidebar_position: 50
 title: 向量操作
+description: "dbVisitor Milvus 向量操作。JDBC 驱动根据集合字段定义转换向量参数。FLOAT_VECTOR(n) 接受数值列表或一维数值基本类型数组，读取为 List<Float>，长度必须为 n。"
+keywords: ["dbVisitor", "向量操作", "Milvus", "vectorByCosine", "vectorByIP", "向量类型映射", "KNN 近邻排序"]
 ---
 
 ## 向量类型映射 {#vector-mapping}
@@ -58,7 +60,7 @@ List<BookVector> rows = lambda.query(BookVector.class)
 
 一个向量范围可通过 AND 组合标量条件，不与 OR、NOT、另一个向量范围或向量 ORDER BY 同用。
 
-## 多路向量检索
+## 多路向量检索 {#multiple-search-paths}
 
 标量过滤加单路向量检索不是多路融合。需要合并多路候选时，使用 HYBRID 命令选择各检索路径和重排方式：
 

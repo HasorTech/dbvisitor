@@ -3,6 +3,8 @@ id: mapper
 slug: /features/elastic/mapper
 sidebar_position: 20
 title: Mapper API
+description: "dbVisitor — Elasticsearch / Mapper API. Annotations contain an Elasticsearch request method, path, and JSON body."
+keywords: ["dbVisitor", "Mapper API", "Elasticsearch", "_id", "FORWARD_ONLY", "Method Annotations", "Mapper Reads and Writes"]
 ---
 
 ## Method Annotations {#annotations}

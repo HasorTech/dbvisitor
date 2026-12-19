@@ -2,6 +2,8 @@
 id: results
 sidebar_position: 3
 title: Command Results
+description: "dbVisitor — Elasticsearch / Command Results. Do not choose a return type solely from GET/POST. If uncertain, use execute() and inspect the result set or update count."
+keywords: ["dbVisitor", "Command Results", "Elasticsearch", "_search", "_mget"]
 ---
 
 | Request | Return format |

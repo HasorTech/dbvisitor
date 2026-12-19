@@ -2,13 +2,15 @@
 id: alter-index
 sidebar_position: 9
 title: ALTER INDEX
+description: "dbVisitor — Milvus / ALTER INDEX. SET property values can be bound with ?; property names cannot. DROP PROPERTIES removes only the listed properties, not the index."
+keywords: ["dbVisitor", "ALTER INDEX", "Milvus", "alterIndexProperties", "dropIndexProperties", "Alter Index Properties", "PROPERTIES"]
 ---
 
 :::info[Note]
 SDK methods: `alterIndexProperties`, `dropIndexProperties`.
 :::
 
-## Alter Index Properties
+## Alter Index Properties {#alter-index-properties}
 
 ```text
 ALTER INDEX index_name ON [TABLE] table_name

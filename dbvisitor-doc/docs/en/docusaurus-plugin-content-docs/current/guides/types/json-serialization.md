@@ -2,7 +2,8 @@
 id: json-serialization
 sidebar_position: 5
 title: 8.5 JSON Serialization Handler
-description: Configure JSON libraries, property-level handlers and SQL parameter handlers.
+description: "Configure JSON libraries, property-level handlers and SQL parameter handlers. JsonTypeHandler converts between Java values and JSON text."
+keywords: ["dbVisitor", "JSON Serialization Handler", "Type Handlers", "JsonTypeHandler", "typeHandler", "Choose a Configuration", "JSON Libraries"]
 ---
 
 <span id="json-serialization-handler" />
@@ -11,7 +12,7 @@ description: Configure JSON libraries, property-level handlers and SQL parameter
 
 `JsonTypeHandler` converts between Java values and JSON text. This page covers handler implementations, JSON libraries and explicit configuration for types that cannot carry a type annotation. For the recommended business-object mapping and a complete entity read/write example, see [JSON Field Mapping](../core/mapping/json-field.md).
 
-## Choose a Configuration
+## Choose a Configuration {#choose-a-configuration}
 
 | Use case | Configuration |
 | --- | --- |
@@ -20,7 +21,7 @@ description: Configure JSON libraries, property-level handlers and SQL parameter
 | Parameter in Mapper SQL | Specify `typeHandler` in the `#{...}` parameter |
 | Raw JSON text only | Use `String` without a JSON handler |
 
-## JSON Libraries
+## JSON Libraries {#json-libraries}
 
 At least one supported JSON library must be available before using a JSON handler. `JsonTypeHandler` selects the first available implementation in this order:
 
@@ -31,7 +32,7 @@ At least one supported JSON library must be available before using a JSON handle
 
 Available dependencies include `com.fasterxml.jackson.core:jackson-databind`, `com.google.code.gson:gson`, `com.alibaba:fastjson` and `com.alibaba.fastjson2:fastjson2`. Let the application manage dependency versions consistently.
 
-## Map and List Properties
+## Map and List Properties {#map-and-list-properties}
 
 `Map` and `List` cannot carry `@BindTypeHandler`, so specify the handler on the entity property. `specialJavaType` selects the concrete implementation used for deserialization:
 
@@ -49,7 +50,7 @@ private Map<String, Object> preferences;
 
 See [JSON Field Mapping](../core/mapping/json-field.md) for the complete entity mapping and read/write behavior.
 
-## Use in Mapper SQL
+## Use in Mapper SQL {#use-in-mapper-sql}
 
 A `#{...}` parameter expression can specify a handler for one parameter:
 
@@ -61,15 +62,15 @@ WHERE id = #{arg0}
 
 The fully qualified class name is required here because this is Mapper statement configuration, not Java source code with an `import`.
 
-## Choose a Database Field
+## Choose a Database Field {#choose-a-database-field}
 
 The JSON handler converts values; it does not change the database field type. A text column must be large enough for the serialized value. Native JSON types also require the database's parameter-binding and query syntax.
 
 For field types and limits, see [MySQL](../../features/mysql/types.md), [PostgreSQL](../../features/postgresql/types.md), [Oracle](../../features/oracle/types.md), [SQL Server](../../features/mssql/types.md), [DB2](../../features/db2/types.md), [H2](../../features/h2/types.md) and [ClickHouse](../../features/clickhouse/types.md).
 
-## Built-in Implementations
+## Built-in Implementations {#built-in-implementations}
 
-### JSON
+### JSON {#json}
 
 | Handler | Description |
 | --- | --- |
@@ -79,7 +80,7 @@ For field types and limits, see [MySQL](../../features/mysql/types.md), [Postgre
 | `JsonUseForFastjsonTypeHandler` | Always uses Fastjson |
 | `JsonUseForFastjson2TypeHandler` | Always uses Fastjson2 |
 
-### BSON
+### BSON {#bson}
 
 | Handler | Description |
 | --- | --- |

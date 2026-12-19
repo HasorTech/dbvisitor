@@ -2,7 +2,8 @@
 id: for_mapper
 sidebar_position: 1
 title: 9.1 RowMapper
-description: RowMapper 在 ResultSet 读取每一行时进行映射操作，无需关心 ResultSet 的遍历过程，只需专注每行数据的转换。
+description: "RowMapper 在 ResultSet 读取每一行时进行映射操作，无需关心 ResultSet 的遍历过程，只需专注每行数据的转换。"
+keywords: ["dbVisitor", "RowMapper", "结果接收", "内置实现", "ResultSet"]
 ---
 
 <span id="rowmapper" />
@@ -29,7 +30,7 @@ public class UserRowMapper implements RowMapper<User> {
 }
 ```
 
-## 如何使用
+## 如何使用 {#how-to-use}
 
 ```java title='例：编程式 API'
 UserRowMapper userRowMapper = new UserRowMapper();

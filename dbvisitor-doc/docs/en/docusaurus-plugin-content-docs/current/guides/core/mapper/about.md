@@ -2,14 +2,15 @@
 id: about
 sidebar_position: 1
 title: 5.2 Mapper API
-description: Mapper API organizes DAO layers through Java interfaces, ideal for binding SQL calls to business interfaces.
+description: "Mapper API organizes DAO layers through Java interfaces, ideal for binding SQL calls to business interfaces."
+keywords: ["dbVisitor", "Mapper API", "Core API", "@Param", "@RefMapper", "Choose a Style First", "Minimal Example"]
 ---
 
 # 5.2 Mapper API
 
 Mapper API organizes data access layers using Java interfaces. SQL can be written in method annotations or placed in Mapper XML files.
 
-## Choose a Style First
+## Choose a Style First {#choose-a-style-first}
 
 | Your Goal | Recommended Style | Entry |
 | --- | --- | --- |
@@ -22,7 +23,7 @@ Mapper API organizes data access layers using Java interfaces. SQL can be writte
 For single-table CRUD, prefer [BaseMapper](#base-mapper). Mapper API binds interface methods to annotation SQL, XML SQL, BaseMapper, or Fluent capabilities.
 :::
 
-## Minimal Example
+## Minimal Example {#minimal-example}
 
 ```java title='UserMapper.java'
 @SimpleMapper
@@ -61,7 +62,7 @@ List<User> users = mapper.listByCondition("alice", 18);
 How to obtain a Session depends on your project architecture. See [Framework Integration](../../yourproject/buildtools#integration).
 :::
 
-## Relationship to Other Core APIs
+## Relationship to Other Core APIs {#relationship-to-other-core-apis}
 
 | Capability | How It Appears in Mapper API |
 | --- | --- |
@@ -171,7 +172,7 @@ BaseMapper<User> baseMapper = session.createBaseMapper(User.class);
 
 Close sessions created by the application after use; leave framework-managed sessions to the integration framework. For transactions, see [Cross-API Transactions](../../transaction/manager.md).
 
-## Further Reading
+## Further Reading {#further-reading}
 
 - [Method Annotations](#method-annotations) — Using `@Query`, `@Insert`, `@Update`, `@Delete`, etc. to declare SQL on interface methods.
 - [Call File Mapper](./file_statement) — How Mapper methods call SQL in XML files.

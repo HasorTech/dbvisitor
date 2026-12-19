@@ -2,10 +2,11 @@
 id: propagation
 sidebar_position: 5
 title: 10.5 传播行为
-description: dbVisitor 事务传播行为详解。
+description: "在 dbVisitor 中使用 REQUIRED 加入当前事务、REQUIRES_NEW 独立提交或 NESTED 创建保存点，比较嵌套调用的提交与回滚范围。"
+keywords: ["dbVisitor", "REQUIRED", "REQUIRES_NEW", "NESTED", "@Transactional", "事务传播", "保存点", "回滚"]
 ---
 
-<span id="事务传播行为" />
+<span id="transaction-propagation" />
 
 # 10.5 传播行为
 
@@ -31,7 +32,7 @@ txTemplate.execute(tranStatus -> {
 TransactionStatus tran = txManager.begin(Propagation.REQUIRED);
 ```
 
-## 如何选择
+## 如何选择 {#how-to-choose}
 
 | 想达到的效果 | 推荐传播行为 |
 |---|---|
@@ -43,7 +44,7 @@ TransactionStatus tran = txManager.begin(Propagation.REQUIRED);
 | 明确禁止在事务中运行 | `NEVER` |
 | 必须由外层事务包住，否则就是调用错误 | `MANDATORY` |
 
-## 加入已有事务 (REQUIRED)
+## 加入已有事务 (REQUIRED) {#join-existing-transaction-required}
 
 尝试加入已经存在的事务中，如果没有则开启一个新的事务。
 - 常量 `Propagation.REQUIRED`
@@ -68,7 +69,7 @@ public void createOrder(long orderId) {
 | T6 | insert data3 | | |
 | T7 | commit/rollback | | 提交/回滚事务 A |
 
-## 独立事务 (REQUIRES_NEW)
+## 独立事务 (REQUIRES_NEW) {#independent-transaction-requires-new}
 
 挂起当前已存在的事务（如果有），开启一个全新的独立事务，新事务与旧事务彼此无关。
 - 常量 `Propagation.REQUIRES_NEW`
@@ -122,7 +123,7 @@ txTemplate.execute(tranStatus -> {
 | T6 | insert data3 | | |
 | T7 | commit/rollback | | 提交/回滚事务 A |
 
-## 跟随环境 (SUPPORTS)
+## 跟随环境 (SUPPORTS) {#follow-current-context-supports}
 
 如果当前没有事务，以非事务方式执行；如果有事务，则加入当前事务（效果等同 REQUIRED）。
 - 常量 `Propagation.SUPPORTS`
@@ -138,7 +139,7 @@ public OrderInfo queryOrder(long orderId) {
 SUPPORTS 的本质是**不作为** — 不会主动开启也不会阻止事务。
 :::
 
-## 非事务方式 (NOT_SUPPORTED)
+## 非事务方式 (NOT_SUPPORTED) {#non-transactional-not-supported}
 
 如果当前没有事务，以非事务方式执行；如果有事务，则将当前事务**挂起**后以非事务方式执行。
 - 常量 `Propagation.NOT_SUPPORTED`
@@ -160,7 +161,7 @@ public List<OrderReport> queryReport() {
 | T6 | insert data3 | | |
 | T7 | commit/rollback | | 提交/回滚事务 A |
 
-## 排除事务 (NEVER)
+## 排除事务 (NEVER) {#exclude-transactions-never}
 
 如果当前没有事务，以非事务方式执行；如果有事务，直接**抛出异常**。
 - 常量 `Propagation.NEVER`
@@ -172,7 +173,7 @@ public void rebuildSearchIndex() {
 }
 ```
 
-## 要求事务 (MANDATORY)
+## 要求事务 (MANDATORY) {#require-a-transaction-mandatory}
 
 如果当前有事务，加入当前事务；如果没有事务，直接**抛出异常**。
 - 常量 `Propagation.MANDATORY`
@@ -184,7 +185,7 @@ public void insertOrderItem(long orderId, long skuId) {
 }
 ```
 
-## 传播行为对比
+## 传播行为对比 {#propagation-comparison}
 
 | 传播行为 | 无事务时 | 有事务时 |
 |---|---|---|
@@ -196,8 +197,9 @@ public void insertOrderItem(long orderId, long skuId) {
 | `NEVER` | 非事务执行 | 抛出异常 |
 | `MANDATORY` | 抛出异常 | 加入已有事务 |
 
-## 深入阅读
+## 深入阅读 {#further-reading}
 
+- [事务隔离级别](./isolation.md#how-to-choose)决定并发事务能读到哪些更改。
 - [注解式事务](./annotation)：在 `@Transactional` 上指定传播行为。
 - [模板事务](./template)：在 `execute` 的第二个参数中指定传播行为。
 - [跨 API 事务](./manager)：了解不同 API 调用如何复用或切换事务连接。

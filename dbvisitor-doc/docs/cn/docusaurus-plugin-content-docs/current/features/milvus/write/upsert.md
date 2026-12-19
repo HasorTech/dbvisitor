@@ -2,13 +2,15 @@
 id: upsert
 sidebar_position: 2
 title: UPSERT
+description: "dbVisitor Milvus UPSERT。INSERT 调用原生 insert；UPSERT 调用原生 upsert，不通过预查询判断主键是否存在。"
+keywords: ["dbVisitor", "UPSERT", "Milvus", "partial_update", "UpsertReq.partialUpdate", "Upsert (插入或覆盖)", "SDK"]
 ---
 
 :::info[说明]
 对应 SDK 方法：`upsert`。
 :::
 
-## 语法
+## 语法 {#syntax}
 
 ```text
 UPSERT INTO collection_name

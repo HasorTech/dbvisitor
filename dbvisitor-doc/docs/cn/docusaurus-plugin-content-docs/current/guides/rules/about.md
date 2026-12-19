@@ -3,17 +3,18 @@ id: about
 sidebar_position: 1
 hide_table_of_contents: true
 title: 规则系统简介
-description: dbVisitor 规则系统旨在通过简练的内嵌语法解决复杂的动态 SQL 拼接问题。
+description: "dbVisitor 规则系统旨在通过简练的内嵌语法解决复杂的动态 SQL 拼接问题。它的出现旨在替代繁琐的 XML 标签（如 <if>、<where>），让开发者能以更接近原生 SQL 的方式编写动态查询。"
+keywords: ["dbVisitor", "规则系统简介", "@Query", "@Insert", "适用范围", "使用限制", "工作原理"]
 ---
 
-<span id="规则系统" />
+<span id="rules-system" />
 
 # 规则系统简介
 
 在 dbVisitor 中，**规则 (Rules)** 是一套嵌入在 SQL 中的轻量级 DSL（领域特定语言），通过 `@{...}` 语法调用。
 它的出现旨在替代繁琐的 XML 标签（如 `<if>`、`<where>`），让开发者能以更接近原生 SQL 的方式编写动态查询。
 
-## 适用范围
+## 适用范围 {#scope-of-application}
 
 由于规则解析是 dbVisitor 执行引擎的底层核心能力，因此您可以在任何定义 SQL 的地方使用它：
 
@@ -25,7 +26,7 @@ description: dbVisitor 规则系统旨在通过简练的内嵌语法解决复杂
 规则名不区分大小写，`@{AND}`、`@{And}`、`@{and}` 等价。
 :::
 
-## 使用限制
+## 使用限制 {#usage-restrictions}
 
 **请勿在 SQL 字符串字面量中使用规则**。
 
@@ -47,7 +48,7 @@ SELECT * FROM users WHERE name = 'user_@{uuid32}'
 SELECT * FROM users WHERE name = concat('user_', @{uuid32})
 ```
 
-## 工作原理
+## 工作原理 {#how-it-works}
 
 当 dbVisitor 接收到一条带有 `@{...}` 的 SQL 时，会经历以下步骤：
 
@@ -55,7 +56,7 @@ SELECT * FROM users WHERE name = concat('user_', @{uuid32})
 2.  **求值**：根据传入的参数上下文，计算规则中的 **条件表达式**（如果有）。
 3.  **转换**：根据规则的类型和参数，生成对应的 SQL 片段。
 
-## 语法结构
+## 语法结构 {#syntax-structure}
 
 规则的解析结构如下，具体参数含义由各规则决定。只有 `if`、`ifand` 等条件规则会把第二项作为 OGNL 条件；`and`、`in` 等普通规则把它作为 SQL 内容：
 
@@ -69,7 +70,7 @@ SELECT * FROM users WHERE name = concat('user_', @{uuid32})
 | **条件表达式** | ❌ 否 | 在条件规则中是 OGNL 布尔表达式；普通规则中的这一项通常属于 SQL 内容。 | `age > 18`, `name != null` |
 | **规则内容** | ❌ 否 | 规则要操作的 SQL 片段或参数。部分规则（如 UUID）不需要此部分。 | `age = :age`, `order by id` |
 
-### 常见变体
+### 常见变体 {#common-variations}
 
 1.  **无参调用**：仅调用规则生成数据。
     ```sql
@@ -89,7 +90,7 @@ SELECT * FROM users WHERE name = concat('user_', @{uuid32})
     @{ifand, age > 18, age = :age}
     ```
 
-## 使用指引
+## 使用指引 {#user-guide}
 
 dbVisitor 提供了丰富的内置规则，满足不同场景的需求：
 

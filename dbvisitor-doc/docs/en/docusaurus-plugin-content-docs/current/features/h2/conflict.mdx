@@ -2,7 +2,8 @@
 id: conflict
 sidebar_position: 35
 title: Insert Conflicts
-description: H2 insert-conflict strategies, dbVisitor usage, and limitations.
+description: "H2 insert-conflict strategies, dbVisitor usage, and limitations. It is an INSERT execution strategy, not a separate ordinary UPDATE."
+keywords: ["dbVisitor", "Insert Conflicts", "H2", "Update", "Ignore", "Strategies", "MERGE"]
 ---
 
 # Insert Conflicts
@@ -19,7 +20,7 @@ Conflict handling decides whether an insert matching an existing row should fail
 
 Ignore and Update both use mapped primary-key columns for matching, and H2 executes the complete statement.
 
-## Usage
+## Usage {#usage}
 
 Assume `UserInfo` maps to this table, with `id` marked as the entity primary key. Alice already exists:
 
@@ -50,7 +51,7 @@ With `Update`, row 1001 becomes Bob, age 20. With `Ignore`, Alice remains unchan
 
 Use `Ignore` to preserve matched rows. Omitting the strategy or selecting `Into` produces a regular INSERT. See [Insert Operations](../../guides/core/lambda/insert.md#conflict) for the common API.
 
-## Notes
+## Notes {#notes}
 
 - Ignore and Update require an entity primary-key mapping; dbVisitor does not select another business field.
 - Ignore does not suppress every error. Validation and connection failures still fail.

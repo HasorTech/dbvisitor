@@ -2,13 +2,15 @@
 id: defaults
 sidebar_position: 3
 title: 字段约束
+description: "dbVisitor Milvus 字段约束。字段默认 NOT NULL，显式声明 NULL 开启可空。"
+keywords: ["dbVisitor", "字段约束", "Milvus", "DEFAULT", "BOOL", "DEFAULT 默认值", "COMMENT"]
 ---
 
-## PRIMARY KEY、AUTO_ID 与 NULL
+## PRIMARY KEY、AUTO_ID 与 NULL {#primary-key-auto-id-and-null}
 
 字段默认 NOT NULL，显式声明 NULL 开启可空。主键不能为 NULL。PRIMARY KEY 指定主键，AUTO_ID 启用服务端生成主键。冲突的约束会被拒绝；`COMMENT 'text'` 设置字段说明。
 
-## DEFAULT 默认值
+## DEFAULT 默认值 {#default-values}
 
 支持非主键标量字段的 `DEFAULT`：`BOOL`、`INT8/INT16/INT32/INT64`、`FLOAT/DOUBLE`、`VARCHAR`。数值允许正负号；整数默认值必须精确落在字段范围内，浮点值必须有限，字符串不能超过声明的 UTF-8 字节长度。非法值、重复 DEFAULT，以及主键、JSON、Array、向量字段的 DEFAULT 会在发送建表请求前被拒绝。
 

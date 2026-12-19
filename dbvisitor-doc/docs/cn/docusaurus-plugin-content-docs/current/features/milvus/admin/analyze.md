@@ -2,6 +2,8 @@
 id: analyze
 sidebar_position: 1
 title: ANALYZE
+description: "dbVisitor Milvus ANALYZE。ANALYZE 调用官方 SDK runAnalyzer，不扫描集合，也不在 Java 中分词。"
+keywords: ["dbVisitor", "ANALYZE", "Milvus", "runAnalyzer", "setString", "验证分词结果", "SDK"]
 ---
 
 :::info[说明]

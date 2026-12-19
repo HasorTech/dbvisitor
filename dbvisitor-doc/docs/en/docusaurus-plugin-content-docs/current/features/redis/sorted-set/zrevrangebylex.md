@@ -2,6 +2,8 @@
 id: zrevrangebylex
 sidebar_position: 31
 title: ZREVRANGEBYLEX
+description: "dbVisitor Redis ZREVRANGEBYLEX. Read a lexicographical range in descending order. Syntax — ZREVRANGEBYLEX key max min [LIMIT offset count]."
+keywords: ["dbVisitor", "ZREVRANGEBYLEX", "Redis", "sorted set", "ResultSet", "JDBC", "ZRANGE"]
 ---
 
 :::info[Note]
@@ -10,7 +12,7 @@ Official reference: [ZREVRANGEBYLEX](https://redis.io/docs/latest/commands/zrevr
 
 Read a lexicographical range in descending order.
 
-## Syntax
+## Syntax {#syntax}
 
 ```text
 ZREVRANGEBYLEX key max min [LIMIT offset count]
@@ -22,13 +24,13 @@ Bounds are ordered `max min`. `LIMIT offset count` skips offset matching members
 
 [ZRANGE ... BYLEX REV](zrange.md) is also available.
 
-## Results
+## Results {#results}
 
 | Return | Rows | Content |
 | --- | --- | --- |
 | ResultSet | multiple | ELEMENT field, STRING type |
 
-## Example
+## Example {#example}
 
 ```text
 ZADD demo:letters 0 alice 0 bob

@@ -2,7 +2,8 @@
 id: type_alias
 sidebar_position: 9
 title: Type Aliases
-description: Built-in short names and their target types.
+description: "Find the Java types behind built-in dbVisitor aliases and use the short names when declaring types in Mapper files."
+keywords: ["dbVisitor", "Type Aliases", "Mapper Files", "Mapper", "Java", "Built-in Aliases"]
 ---
 
 <span id="type-aliases" />
@@ -11,7 +12,7 @@ description: Built-in short names and their target types.
 
 Built-in short names and their corresponding types:
 
-## Built-in Aliases
+## Built-in Aliases {#built-in-aliases}
 
 | Alias                | Type                                           |
 |--------------------|-----------------------------------------------|

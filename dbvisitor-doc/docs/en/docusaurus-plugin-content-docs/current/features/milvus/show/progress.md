@@ -2,13 +2,15 @@
 id: progress
 sidebar_position: 11
 title: SHOW PROGRESS
+description: "dbVisitor — Milvus / SHOW PROGRESS. Loading progress observes the current load state; it does not initiate LOAD or identify an independent refresh task."
+keywords: ["dbVisitor", "SHOW PROGRESS", "Milvus", "getLoadStateV2", "describeIndex", "Check Loading Progress", "Check Index Building Progress"]
 ---
 
 :::info[Note]
 SDK methods: `getLoadStateV2`, `describeIndex`.
 :::
 
-## Check Loading Progress
+## Check Loading Progress {#check-loading-progress}
 
 ```sql
 SHOW PROGRESS OF LOADING ON TABLE table_name;
@@ -16,7 +18,7 @@ SHOW PROGRESS OF LOADING ON TABLE table_name PARTITION partition_name;
 ```
 
 
-## Check Index Building Progress
+## Check Index Building Progress {#check-index-building-progress}
 
 ```sql
 SHOW PROGRESS OF INDEX ON TABLE table_name;

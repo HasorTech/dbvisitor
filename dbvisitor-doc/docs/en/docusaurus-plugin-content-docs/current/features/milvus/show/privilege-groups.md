@@ -2,6 +2,8 @@
 id: privilege-groups
 sidebar_position: 23
 title: SHOW PRIVILEGE GROUPS
+description: "dbVisitor — Milvus / SHOW PRIVILEGE GROUPS. SHOW returns VARCHAR columns PRIVILEGE_GROUP and PRIVILEGES, with one row per group."
+keywords: ["dbVisitor", "SHOW PRIVILEGE GROUPS", "Milvus", "listPrivilegeGroups", "setMaxRows", "PRIVILEGES", "SDK"]
 ---
 
 :::info[Note]

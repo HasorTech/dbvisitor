@@ -2,6 +2,8 @@
 id: hints
 sidebar_position: 5
 title: Hint 支持
+description: "dbVisitor Milvus Hint 支持。普通 Query/Search 请求的一致性使用连接参数 consistencyLevel，consistency_level 不是已实现的查询 Hint。"
+keywords: ["dbVisitor", "Hint 支持", "Milvus", "overwrite_find_limit", "overwrite_find_skip", "查询提示 (Hints)", "consistencyLevel"]
 ---
 
 ## 查询提示 (Hints) {#hint}

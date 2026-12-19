@@ -3,6 +3,8 @@ id: transactions
 slug: /features/clickhouse/transactions
 sidebar_position: 100
 title: 事务支持
+description: "dbVisitor ClickHouse 事务支持。ClickHouse JDBC 的事务行为取决于驱动版本、连接配置和服务端能力。"
+keywords: ["dbVisitor", "事务支持", "ClickHouse", "SUPPORTS", "NEVER", "注解式事务", "模板事务"]
 ---
 
 ClickHouse JDBC 的事务行为取决于驱动版本、连接配置和服务端能力。未提供真实事务的连接上，框架的事务 API 不能保证提交与回滚。

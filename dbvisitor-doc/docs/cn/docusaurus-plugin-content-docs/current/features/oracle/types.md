@@ -2,14 +2,15 @@
 id: types
 sidebar_position: 80
 title: 类型支持
-description: Oracle 类型支持
+description: "dbVisitor Oracle 类型支持。Java/JDBC 类型见 Java/JDBC 类型关系；枚举见枚举映射。"
+keywords: ["dbVisitor", "类型支持", "Oracle", "@Column", "VARCHAR2", "类型映射", "示例：根据表字段声明实体属性"]
 ---
 
 # 类型支持
 
 下表给出常用字段的 Java 属性类型建议；可空字段使用包装类型。Java/JDBC 类型见 [Java/JDBC 类型关系](../../guides/types/java-jdbc.md)；枚举见[枚举映射](../../guides/types/enum-handler.md)。
 
-## 类型映射
+## 类型映射 {#type-mappings}
 
 | 数据库字段类型 | Java 类型 | 说明 |
 | --- | --- | --- |
@@ -33,7 +34,7 @@ description: Oracle 类型支持
 | VARCHAR2(2000) | Map / List / Bean | 保存 JSON 文本时，实体属性配置见[JSON 字段映射](../../guides/core/mapping/json-field.md)。 |
 | CLOB | Map / List / Bean | 保存 JSON 文本时，实体属性配置见 [JSON 字段映射](../../guides/core/mapping/json-field.md)。 |
 
-## 示例：根据表字段声明实体属性
+## 示例：根据表字段声明实体属性 {#example-declare-entity-properties-for-table-fields}
 
 下面是实体中的字段声明，列名通过 `@Column` 指定。处理器根据属性类型及映射配置选择，不需要为这些普通数值属性单独指定 JDBC 类型。
 

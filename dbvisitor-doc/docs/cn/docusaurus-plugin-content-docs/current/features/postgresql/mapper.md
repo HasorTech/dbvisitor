@@ -2,6 +2,8 @@
 id: mapper
 sidebar_position: 20
 title: Mapper API
+description: "dbVisitor PostgreSQL Mapper API。支持手工赋值、IDENTITY / SERIAL 主键回填和复合主键。"
+keywords: ["dbVisitor", "Mapper API", "PostgreSQL", "useGeneratedKeys", "keyProperty", "主键策略", "分页查询"]
 ---
 
 ## 主键策略 {#keys}

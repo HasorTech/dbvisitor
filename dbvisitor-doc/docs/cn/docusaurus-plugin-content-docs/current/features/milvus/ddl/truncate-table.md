@@ -2,6 +2,8 @@
 id: truncate-table
 sidebar_position: 7
 title: TRUNCATE TABLE
+description: "dbVisitor Milvus TRUNCATE TABLE。此操作清空指定集合的全部数据。没有 WHERE、LIMIT、分区或通配范围，fetchSize、setMaxRows 和查询 Hint 不限制清空行数。"
+keywords: ["dbVisitor", "TRUNCATE TABLE", "Milvus", "truncateCollection", "fetchSize", "清空集合", "setMaxRows"]
 ---
 
 :::info[说明]

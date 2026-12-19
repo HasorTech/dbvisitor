@@ -2,7 +2,8 @@
 id: about
 sidebar_position: 0
 title: 数据库事务
-description: dbVisitor 内置本地事务能力，支持注解式、模板式、编程式事务，以及传播行为和隔离级别控制。
+description: "dbVisitor 内置本地事务能力，支持注解式、模板式、编程式事务，以及传播行为和隔离级别控制。"
+keywords: ["dbVisitor", "数据库事务", "TransactionManager", "DataSource", "先选使用方式", "一个完整效果", "代码结构"]
 ---
 
 # 数据库事务
@@ -15,7 +16,7 @@ dbVisitor 提供一套轻量的本地事务能力，用来把多次数据库操�
 事务需要 JDBC 驱动和数据库支持，不能用于不支持事务的适配器。dbVisitor 管理的是本地事务，不是分布式事务。多个 `DataSource` 可以分别绑定事务拦截器，但不同数据库之间不会自动具备两阶段提交能力。
 :::
 
-## 先选使用方式
+## 先选使用方式 {#choose-an-api}
 
 | 使用方式 | 适合 | 不适合 | 入口 |
 |---|---|---|---|
@@ -28,7 +29,7 @@ dbVisitor 提供一套轻量的本地事务能力，用来把多次数据库操�
 - 在普通 Java 程序、脚本式任务、局部事务代码里，优先用模板事务。
 - 只有确实需要手动控制事务状态时，再使用编程式事务。
 
-## 一个完整效果
+## 一个完整效果 {#a-complete-effect}
 
 下面以支持序列及本地事务的数据库（例如 H2）为例，表和序列需预先创建，并通过 [事务代理](./annotation) 调用方法。示例希望达成一个效果：创建订单和订单明细必须同时成功；任意一步失败，都要一起回滚。
 
@@ -69,7 +70,7 @@ public class OrderService {
 
 如果 `order_item` 插入成功后，扣库存 SQL 抛出异常，事务拦截器会把当前事务标记为回滚，最后执行回滚。最终效果是：订单、明细、库存都不会留下半成品数据。
 
-## 代码结构
+## 代码结构 {#code-structure}
 
 事务相关代码都在 `net.hasor.dbvisitor.transaction` 包下：
 
@@ -98,7 +99,7 @@ LocalTransactionManager  -- begin/commit/rollBack --> TransactionStatus
   +-- TransactionInterceptor --> @Transactional
 ```
 
-## 深入阅读
+## 深入阅读 {#learn-more}
 
 - [注解式事务](./annotation)：最常用的事务写法。
 - [模板事务](./template)：在一段代码块里使用事务。

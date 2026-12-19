@@ -2,7 +2,8 @@
 id: name_sensitivity
 sidebar_position: 4
 title: Name Sensitivity
-description: Handle case sensitivity and reserved identifiers when mapping with dbVisitor ORM.
+description: "Handle case sensitivity and reserved identifiers when mapping with dbVisitor ORM. Neither changes the database's case rules."
+keywords: ["dbVisitor", "Name Sensitivity", "Object Mapping", "USERS", "caseInsensitive", "Result Column Case", "Reserved words"]
 ---
 
 # Name Sensitivity
@@ -33,7 +34,7 @@ public class Users {
 }
 ```
 
-## Reserved words
+## Reserved words {#reserved-words}
 
 Set `useDelimited` to add delimiters when the [Builder API](../lambda/about) generates SQL, avoiding conflicts with reserved words.
 

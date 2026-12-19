@@ -2,6 +2,8 @@
 id: hpersist
 sidebar_position: 18
 title: HPERSIST
+description: "通过 dbVisitor 执行 Redis HPERSIST，移除字段的过期时间。结果集，RESULT 字段，LONG 类型。"
+keywords: ["dbVisitor", "HPERSIST", "Redis", "哈希表", "结果集", "JDBC", "RESULT"]
 ---
 
 :::info[说明]
@@ -10,7 +12,7 @@ title: HPERSIST
 
 移除字段的过期时间。
 
-## 语法
+## 语法 {#syntax}
 
 ```text
 HPERSIST key FIELDS numfields field [field ...]
@@ -20,13 +22,13 @@ HPERSIST key FIELDS numfields field [field ...]
 
 `1` 表示已移除过期时间，`-1` 表示字段本来没有过期时间，`-2` 表示字段不存在。
 
-## 返回结果
+## 返回结果 {#results}
 
 | 返回形式 | 行数 | 内容 |
 | --- | --- | --- |
 | 结果集 | 多行 | RESULT 字段，LONG 类型 |
 
-## 示例
+## 示例 {#example}
 
 ```text
 HSET demo:user name mali

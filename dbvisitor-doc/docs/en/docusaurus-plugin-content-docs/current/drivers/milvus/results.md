@@ -2,11 +2,13 @@
 id: results
 sidebar_position: 5
 title: Read Results
+description: "dbVisitor — Milvus JDBC / Read Results. Use executeQuery() for a known result-set command and executeUpdate() for a known update-count command."
+keywords: ["dbVisitor", "Read Results", "Milvus JDBC", "executeQuery", "executeUpdate", "Multiple Statements and Results"]
 ---
 
 Use `executeQuery()` for a known result-set command and `executeUpdate()` for a known update-count command. Use `execute()` if the result kind is not known in advance or when executing multiple statements. Returned columns are documented with each statement.
 
-## Multiple Statements and Results
+## Multiple Statements and Results {#multiple-statements-and-results}
 
 This fragment uses an open `conn` and `books_demo` from the [getting-started program](execution.mdx). Each ResultSet belongs to a SQL statement, not to a group of query vectors inside one SELECT.
 

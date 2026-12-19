@@ -3,6 +3,8 @@ id: pagination
 slug: /features/redis/pagination
 sidebar_position: 34
 title: 分页查询
+description: "dbVisitor Redis 分页查询。Redis 没有通用的页码查询。不要传 Page 参数：Redis 没有 dbVisitor 分页方言。"
+keywords: ["dbVisitor", "分页查询", "Redis", "dbVisitor 用法", "LRANGE", "LLEN"]
 ---
 
 # 分页查询
@@ -14,7 +16,7 @@ LRANGE article:recent 10 19
 LLEN article:recent
 ```
 
-## dbVisitor 用法
+## dbVisitor 用法 {#dbvisitor-usage}
 
 ```java
 int pageNumber = 1;
@@ -29,7 +31,7 @@ Long total = jdbc.queryForLong("LLEN ?", "article:recent");
 
 这里直接从 Redis 读取第二页，不在客户端截取全部数据。不要传 Page 参数：Redis 没有 dbVisitor 分页方言。有序集合可用 ZRANGE 按排名取范围，ZCARD 查询总数。
 
-## 注意事项
+## 注意事项 {#notes}
 
 并发增删列表会改变元素位置，总数和范围读取也不是同一次操作。SCAN 是游标遍历，不是页码分页；COUNT 不能保证每批条数。
 

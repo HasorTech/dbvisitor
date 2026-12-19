@@ -3,13 +3,15 @@ id: results
 slug: /features/elastic/jdbc
 sidebar_position: 90
 title: 结果读取
+description: "dbVisitor Elasticsearch 结果读取。未指定字段投影的文档查询通过 _DOC 返回原始文档。"
+keywords: ["dbVisitor", "结果读取", "Elasticsearch", "_DOC", "_source", "读取指定字段", "按名称读取字段"]
 ---
 
 # 结果读取
 
 未指定字段投影的文档查询通过 `_DOC` 返回原始文档。默认 `preRead=true` 时，还会展开字段，供实体映射使用。
 
-## 读取指定字段
+## 读取指定字段 {#read-selected-fields}
 
 `_source` 指定明确字段名时，结果只包含这些字段，顺序与列表一致；可直接使用标量、列表或 Pairs 读取方法。此方式也适用于 `preRead=false`。
 
@@ -47,7 +49,7 @@ List<String> documents = jdbc.queryForList(
 
 读取嵌套对象和数组时，`getString()` 返回 JSON；显式字段投影的 `getObject()` 返回 `Map` 或 `List`。实体使用对象属性时可配置 JSON 映射。
 
-## 限制读取量
+## 限制读取量 {#limit-the-returned-data}
 
 驱动只读取当前 REST 响应。使用 size 或[分页查询](pagination.mdx)限制范围；queryForList 不会自动取完全部搜索页。
 

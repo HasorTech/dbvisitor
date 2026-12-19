@@ -3,13 +3,15 @@ id: update
 slug: /features/milvus/sql/mutations
 sidebar_position: 3
 title: UPDATE
+description: "dbVisitor Milvus UPDATE。驱动分页查询主键，每页只发送主键及 SET 字段，不回写未修改字段，不会将整个选择集合一次性积攒到内存。"
+keywords: ["dbVisitor", "UPDATE", "Milvus", "queryIterator", "searchIteratorV2", "更新数据 (UPDATE)", "基础更新 (标量过滤)"]
 ---
 
 :::info[说明]
 对应 SDK 方法：`query`、`queryIterator`、`search`、`searchIteratorV2`、`upsert`。
 :::
 
-## 语法
+## 语法 {#syntax}
 
 ```text
 UPDATE collection_name [PARTITION partition_name]
@@ -19,11 +21,11 @@ UPDATE collection_name [PARTITION partition_name]
     [LIMIT row_count];
 ```
 
-## 更新数据 (UPDATE)
+## 更新数据 (UPDATE) {#update-data}
 
 > **注意**：UPDATE 使用 Milvus 2.6.2+ 的原生 Partial Update。驱动分页查询主键，每页只发送主键及 SET 字段，不回写未修改字段，不会将整个选择集合一次性积攒到内存。跨页不提供事务或整体回滚；同一 SET 字段的并发修改仍由 Milvus 的写入语义决定。
 
-### 1. 基础更新 (标量过滤)
+### 1. 基础更新 (标量过滤) {#basic-update-scalar-filtering}
 
 使用本手册的标量 WHERE 语法过滤。省略 WHERE 且无向量条件时会更新整个集合；按需求明确条件或 LIMIT。不能修改主键。SET 是值赋值，支持常量/参数，不支持 `age = age + 1` 这种逐行计算。
 
@@ -35,7 +37,7 @@ UPDATE table_name SET age = 20 WHERE id = 1;
 UPDATE table_name SET status = 'active' WHERE age > 18;
 ```
 
-### 2. 最近邻更新 (KNN Update)
+### 2. 最近邻更新 (KNN Update) {#knn-update-nearest-neighbor-update}
 
 更新距离目标向量最近的 K 条记录。
 底层机制：按距离迭代选取主键 -> 逐页 Partial Upsert。
@@ -45,7 +47,7 @@ UPDATE table_name SET status = 'active' WHERE age > 18;
 UPDATE table_name SET status = 1 ORDER BY vector_col <-> [0.1, 0.2] LIMIT 1;
 ```
 
-### 3. 范围更新 (Range Update)
+### 3. 范围更新 (Range Update) {#range-update}
 
 更新所有落在目标向量指定距离（半径）内的记录。
 可以使用 `vector_range` 函数或 `<->` 比较表达式。
@@ -60,7 +62,7 @@ UPDATE table_name SET tag = 'A' WHERE vector_col <-> [0.1, 0.2] < 0.5;
 ```
 
 
-## 分页写入、取消和重试
+## 分页写入、取消和重试 {#paged-writes-cancellation-and-retries}
 
 - UPDATE/DELETE 的 LIMIT 来自 SQL 本身，SELECT 的 overwrite_find_limit/skip Hint 和 JDBC maxRows 不限制 DML 写入量。向量 UPDATE/DELETE 的显式 LIMIT 当前至多 Integer.MAX_VALUE，标量 LIMIT 使用 long；无 LIMIT 仍表示无主动总量截断。
 - UPDATE、带 LIMIT 的标量 DELETE、KNN/范围 DELETE 使用迭代器分页。无 LIMIT 不设置任意固定总条数；无 LIMIT 的标量 DELETE 直接使用服务端过滤删除。

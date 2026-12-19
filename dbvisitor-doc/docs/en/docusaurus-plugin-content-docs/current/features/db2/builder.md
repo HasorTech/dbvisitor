@@ -2,6 +2,8 @@
 id: builder
 sidebar_position: 30
 title: Builder API
+description: "dbVisitor — DB2 / Builder API. Both Ignore and Update generate MERGE, matching the primary-key columns in the entity mapping."
+keywords: ["dbVisitor", "Builder API", "DB2", "Ignore", "Update", "Write Conflicts", "Pagination"]
 ---
 
 ## Write Conflicts {#conflicts}

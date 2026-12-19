@@ -2,7 +2,8 @@
 id: custom-rule
 sidebar_position: 5
 title: 7.4 Custom Rules
-description: When dbVisitor built-in rules cannot meet your needs, you can extend the required rules through custom methods.
+description: "When dbVisitor built-in rules cannot meet your needs, you can extend the required rules through custom methods."
+keywords: ["dbVisitor", "Custom Rules", "SqlRule", "sqlBuilder", "Implementation Steps", "Interface Description", "ruleName"]
 ---
 <span id="custom-rules" />
 
@@ -10,7 +11,7 @@ description: When dbVisitor built-in rules cannot meet your needs, you can exten
 
 When dbVisitor built-in rules cannot meet your needs, you can extend with custom rules by implementing the `SqlRule` interface.
 
-## Implementation Steps
+## Implementation Steps {#implementation-steps}
 
 ```java title='1. Implement the SqlRule interface'
 import net.hasor.dbvisitor.dynamic.QueryContext;
@@ -51,7 +52,7 @@ RuleRegistry.DEFAULT.register("myrule", new MyRule());
 select * from users where id = @{myrule, true, xxxx}
 ```
 
-## Interface Description
+## Interface Description {#interface-description}
 
 The `SqlRule` interface defines two methods:
 

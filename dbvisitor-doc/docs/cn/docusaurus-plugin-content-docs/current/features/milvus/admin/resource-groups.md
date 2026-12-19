@@ -2,6 +2,8 @@
 id: resource-groups
 sidebar_position: 5
 title: 资源组语句
+description: "dbVisitor Milvus 资源组语句。创建时 CONFIG 可省略，保留 SDK 的默认创建行为。"
+keywords: ["dbVisitor", "资源组语句", "Milvus", "createResourceGroup", "updateResourceGroups", "资源组配置", "CONFIG"]
 ---
 
 :::info[说明]

@@ -2,7 +2,8 @@
 id: string-handler
 sidebar_position: 4
 title: String/Char Types
-description: Type handlers for string and character types in dbVisitor.
+description: "Type handlers for string and character types in dbVisitor. String/char type handlers are located in the net.hasor.dbvisitor.types.handler.string package."
+keywords: ["dbVisitor", "String/Char Types", "Basic Type Handlers", "StringTypeHandler", "java.lang.String", "Common Handlers", "Character Types"]
 ---
 
 <span id="stringchar-type-handlers" />
@@ -11,7 +12,7 @@ description: Type handlers for string and character types in dbVisitor.
 
 String/char type handlers are located in the `net.hasor.dbvisitor.types.handler.string` package.
 
-## Common Handlers
+## Common Handlers {#common-handlers}
 
 | Handler | Java Type | Purpose |
 |---|---|---|
@@ -20,21 +21,21 @@ String/char type handlers are located in the `net.hasor.dbvisitor.types.handler.
 | `NStringTypeHandler` | `java.lang.String` | Reads/writes string data via getNString/setNString |
 | `NClobAsStringTypeHandler` | `java.lang.String` | Reads/writes string data via getNClob/setNClob |
 
-## Character Types
+## Character Types {#character-types}
 
 | Handler | Java Type | Purpose |
 |---|---|---|
 | `StringAsCharTypeHandler` | `java.lang.Character` | Reads/writes via getString/setString, only recognizes the first character |
 | `NStringAsCharTypeHandler` | `java.lang.Character` | Reads/writes via getNString/setNString, only recognizes the first character |
 
-## Type Conversions
+## Type Conversions {#type-conversions}
 
 | Handler | Java Type | Purpose |
 |---|---|---|
 | `StringAsUrlTypeHandler` | `java.net.URL` | Reads/writes URL type data |
 | `StringAsUriTypeHandler` | `java.net.URI` | Reads/writes URI type data |
 
-## Special Support
+## Special Support {#special-support}
 
 | Handler | Java Type | Purpose |
 |---|---|---|

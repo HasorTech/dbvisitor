@@ -2,6 +2,8 @@
 id: import
 sidebar_position: 13
 title: SHOW IMPORT / IMPORTS
+description: "dbVisitor — Milvus / SHOW IMPORT / IMPORTS. Returns JOB_ID (VARCHAR), STATE (VARCHAR), PROGRESS, TOTAL_ROWS, IMPORTED_ROWS (BIGINT), REASON (VARCHAR), and DETAILS (JSON)."
+keywords: ["dbVisitor", "SHOW IMPORT / IMPORTS", "Milvus", "STATE", "PROGRESS", "REASON"]
 ---
 
 :::info[Note]

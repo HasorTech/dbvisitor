@@ -2,14 +2,15 @@
 id: order_by
 sidebar_position: 8
 title: Order By
-description: Build ordered queries with LambdaTemplate.
+description: "Sort by multiple columns with dbVisitor LambdaTemplate. Control null placement separately from sort direction and inspect the SQL generated for MySQL."
+keywords: ["dbVisitor", "LambdaTemplate", "ORDER BY", "OrderType", "OrderNullsStrategy", "MySQL", "multi-column sorting", "null ordering"]
 ---
 
 # Order By
 
-Build ordered queries with `LambdaTemplate` as follows.
+`LambdaTemplate` applies `orderBy` calls in sequence. Start with the primary sort column, then add columns to break ties. [OrderNullsStrategy](#null-ordering) controls where null values appear.
 
-## Basic Ordering
+## Basic Ordering {#basic-ordering}
 
 ```java title='Ordering basics'
 LambdaTemplate lambda = ...
@@ -26,7 +27,7 @@ result = lambda.query(User.class)
 //   select * from users where id >= 100 order by name;
 ```
 
-## Multiple Columns
+## Multiple Columns {#multiple-columns}
 
 ```java title='Multiple sort columns'
 LambdaTemplate lambda = ...

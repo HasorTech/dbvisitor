@@ -2,7 +2,8 @@
 id: type_mapping
 sidebar_position: 6
 title: Type Mapping and Handlers
-description: Map field types and jdbcType with dbVisitor ORM.
+description: "Map field types and jdbcType with dbVisitor ORM. Configure typeHandler explicitly when using a special storage format."
+keywords: ["dbVisitor", "Type Mapping and Handlers", "Object Mapping", "Handle abstract types", "Handle enums", "Use a custom TypeHandler", "TypeHandler"]
 ---
 
 # Type Mapping and Handlers
@@ -18,7 +19,7 @@ private Integer age;
 
 Configure typeHandler explicitly when using a special storage format. Use specialJavaType for a concrete Java type and jdbcType when controlling the underlying binding type; ordinary properties generally do not need these settings.
 
-### Handle abstract types
+### Handle abstract types {#handle-abstract-types}
 
 ```java
 @Table
@@ -28,7 +29,7 @@ public class Users {
 }
 ```
 
-### Handle enums
+### Handle enums {#handle-enums}
 
 ```java
 @Table
@@ -40,7 +41,7 @@ public class Users {
 
 - For more on enum mapping, see [Enum type handler](../../types/enum-handler).
 
-### Use a custom TypeHandler
+### Use a custom TypeHandler {#use-a-custom-typehandler}
 
 ```java
 public class User {

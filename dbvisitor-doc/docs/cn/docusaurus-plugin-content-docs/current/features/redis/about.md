@@ -3,11 +3,13 @@ id: about
 sidebar_position: 0
 hide_table_of_contents: true
 title: Redis
+description: "dbVisitor Redis。使用 JdbcTemplate 或 Mapper 执行 Redis 命令。"
+keywords: ["dbVisitor", "Redis", "dbVisitor 使用", "业务场景", "语法基础", "JdbcTemplate", "JDBC"]
 ---
 
 使用 JdbcTemplate 或 Mapper 执行 Redis 命令。连接配置见 [JDBC Redis](../../drivers/redis/connection.mdx)。
 
-## dbVisitor 使用
+## dbVisitor 使用 {#using-dbvisitor}
 
 - [编程式 API](/docs/features/redis/programmatic)：查询、写入、多结果及存储过程与函数差异。
 - [Mapper API](dbvisitor/mapper.md)：方法注解、Mapper 读写及执行差异。
@@ -22,16 +24,16 @@ title: Redis
 - [结果接收](dbvisitor/result-handling.md)：查看三个结果处理接口在各 API 上的支持情况。
 - [事务支持](dbvisitor/transactions.md)：事务 API 行为及隔离级别设置。
 
-## 业务场景
+## 业务场景 {#business-scenarios}
 
 [商品缓存](scenarios/product-cache.md) · [登录状态](scenarios/login-state.md) · [购物车](scenarios/shopping-cart.md)<br />
 [浏览计数](scenarios/view-counter.md) · [用户点赞](scenarios/article-likes.md) · [积分排行榜](scenarios/points-ranking.md)
 
-## 语法基础
+## 语法基础 {#command-basics}
 
 [命令格式与参数](basics/commands.md) · [命令返回结果](basics/results.md)
 
-## 命令语法
+## 命令语法 {#command-reference}
 
 [String 字符串](string/about.md) · [Hash 散列](hash/about.md) · [List 列表](list/about.md) · [Set 集合](set/about.md) · [Sorted Set 有序集合](sorted-set/about.md)<br />
 [键管理](keys/about.md) · [服务器命令](server/about.md)

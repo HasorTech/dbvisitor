@@ -2,6 +2,8 @@
 id: hpexpireat
 sidebar_position: 7
 title: HPEXPIREAT
+description: "通过 dbVisitor 执行 Redis HPEXPIREAT，用 Unix 毫秒时间戳设置字段过期时刻。结果集，RESULT 字段，LONG 类型。"
+keywords: ["dbVisitor", "HPEXPIREAT", "Redis", "哈希表", "结果集", "JDBC", "RESULT"]
 ---
 
 :::info[说明]
@@ -10,7 +12,7 @@ title: HPEXPIREAT
 
 用 Unix 毫秒时间戳设置字段过期时刻。
 
-## 语法
+## 语法 {#syntax}
 
 ```text
 HPEXPIREAT key unix-milliseconds [NX | XX | GT | LT] FIELDS numfields field [field ...]
@@ -20,13 +22,13 @@ HPEXPIREAT key unix-milliseconds [NX | XX | GT | LT] FIELDS numfields field [fie
 
 `NX` 仅为没有过期时间的字段设置；`XX` 仅修改已有过期时间；`GT/LT` 仅延长/缩短。结果 `1` 为设置成功，`0` 为条件不符，`-2` 为字段不存在，`2` 为立即删除。
 
-## 返回结果
+## 返回结果 {#results}
 
 | 返回形式 | 行数 | 内容 |
 | --- | --- | --- |
 | 结果集 | 多行 | RESULT 字段，LONG 类型 |
 
-## 示例
+## 示例 {#example}
 
 ```text
 HSET demo:user name mali

@@ -2,7 +2,8 @@
 id: delete
 sidebar_position: 4
 title: Delete
-description: Delete data with LambdaTemplate in dbVisitor.
+description: "dbVisitor — Builder API / Delete. Deleting without any condition is dangerous and is blocked by default."
+keywords: ["dbVisitor", "Delete", "Builder API", "LambdaTemplate", "allowEmptyWhere", "Empty conditions", "getId"]
 ---
 
 # Delete
@@ -21,7 +22,7 @@ int result = lambda.delete(User.class)
 // result is affected row count
 ```
 
-## Empty conditions
+## Empty conditions {#empty-conditions}
 
 Deleting without any condition is dangerous and is blocked by default. To delete an entire table intentionally, call `allowEmptyWhere` for that operation.
 

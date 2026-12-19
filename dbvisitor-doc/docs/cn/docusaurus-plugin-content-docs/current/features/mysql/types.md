@@ -2,14 +2,15 @@
 id: types
 sidebar_position: 80
 title: 类型支持
-description: MySQL 类型支持
+description: "dbVisitor MySQL 类型支持。Java/JDBC 类型见 Java/JDBC 类型关系；枚举见枚举映射。"
+keywords: ["dbVisitor", "类型支持", "MySQL", "Byte", "getObject", "类型映射", "将 TINYINT(1) 作为数字读取"]
 ---
 
 # 类型支持
 
 下表给出常用字段的 Java 属性类型建议；可空字段使用包装类型。Java/JDBC 类型见 [Java/JDBC 类型关系](../../guides/types/java-jdbc.md)；枚举见[枚举映射](../../guides/types/enum-handler.md)。
 
-## 类型映射
+## 类型映射 {#type-mappings}
 
 | 数据库字段类型 | Java 类型 | 说明 |
 | --- | --- | --- |
@@ -33,7 +34,7 @@ description: MySQL 类型支持
 | VARCHAR(2000) | Map / List / Bean | 保存 JSON 文本时，实体属性配置见[JSON 字段映射](../../guides/core/mapping/json-field.md)。 |
 | JSON | Map / List / Bean | 实体属性配置见 [JSON 字段映射](../../guides/core/mapping/json-field.md)。 |
 
-## 将 TINYINT(1) 作为数字读取
+## 将 TINYINT(1) 作为数字读取 {#read-tinyint-1-as-a-number}
 
 - **保存开关**：使用 `Boolean`，对应 `true/false`。
 - **保存数字状态码**：使用 `Byte` 或 `Integer`，连接 URL 加上 `tinyInt1isBit=false`：

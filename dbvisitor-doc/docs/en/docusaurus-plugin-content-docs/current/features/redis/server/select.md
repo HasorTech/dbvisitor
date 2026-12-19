@@ -2,6 +2,8 @@
 id: select
 sidebar_position: 6
 title: SELECT
+description: "dbVisitor Redis SELECT. Switch the logical database of the current connection. Syntax — SELECT database. Update count — Returns 1 on success; throws exception otherwise."
+keywords: ["dbVisitor", "SELECT", "Redis", "server", "Update count", "JDBC"]
 ---
 
 :::info[Note]
@@ -10,7 +12,7 @@ Official reference: [SELECT](https://redis.io/docs/latest/commands/select/).
 
 Switch the logical database of the current connection.
 
-## Syntax
+## Syntax {#syntax}
 
 ```text
 SELECT database
@@ -18,13 +20,13 @@ SELECT database
 
 Logical database numbers start at zero. Redis Cluster does not support switching between logical databases.
 
-## Results
+## Results {#results}
 
 | Return | Rows | Content |
 | --- | --- | --- |
 | Update count | -- | Returns 1 on success; throws exception otherwise |
 
-## Example
+## Example {#example}
 
 ```text
 SELECT 1

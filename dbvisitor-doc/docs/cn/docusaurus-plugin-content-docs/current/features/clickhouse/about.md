@@ -3,7 +3,8 @@ id: about
 sidebar_position: 0
 hide_table_of_contents: true
 title: ClickHouse
-description: ClickHouse 在 dbVisitor 中的使用方式。
+description: "ClickHouse 在 dbVisitor 中的使用方式。可通过 JdbcTemplate、Mapper 和构造器 API 查询、插入 ClickHouse 数据。"
+keywords: ["dbVisitor", "ClickHouse", "JdbcTemplate", "API"]
 ---
 
 # ClickHouse

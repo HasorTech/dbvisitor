@@ -2,6 +2,8 @@
 id: resource-groups
 sidebar_position: 9
 title: SHOW RESOURCE GROUPS / GROUP
+description: "dbVisitor — Milvus / SHOW RESOURCE GROUPS / GROUP. These commands read native cluster-level resource-group information."
+keywords: ["dbVisitor", "SHOW RESOURCE GROUPS / GROUP", "Milvus", "listResourceGroups", "describeResourceGroup", "Resource-group queries", "JDBC"]
 ---
 
 :::info[Note]

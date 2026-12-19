@@ -2,6 +2,8 @@
 id: eval
 sidebar_position: 8
 title: EVAL
+description: "dbVisitor — Redis / EVAL. Execute a Lua script on Redis. numkeys counts the following key arguments, exposed as KEYS in Lua."
+keywords: ["dbVisitor", "EVAL", "Redis", "KEYS", "ARGV", "getObject", "SDK"]
 ---
 
 :::info[Note]
@@ -10,7 +12,7 @@ Official reference: [EVAL](https://redis.io/docs/latest/commands/eval/).
 
 Execute a Lua script on Redis.
 
-## Syntax
+## Syntax {#syntax}
 
 ```text
 EVAL script numkeys [key ...] [arg ...]
@@ -18,13 +20,13 @@ EVAL script numkeys [key ...] [arg ...]
 
 `numkeys` counts the following key arguments, exposed as `KEYS` in Lua. Remaining arguments are available as `ARGV`. Declare every accessed key explicitly.
 
-## Results
+## Results {#results}
 
 One row with a `VALUE` column. `getObject()` preserves the SDK reply: numbers, strings, null, or lists. Nested lists are not expanded into table columns.
 
 Binding a script, key or argument as `byte[]` uses the binary API. Binary string replies remain `byte[]` and can be read with `getBytes()`.
 
-## Example
+## Example {#example}
 
 ```java
 Integer sum = jdbc.queryForObject(

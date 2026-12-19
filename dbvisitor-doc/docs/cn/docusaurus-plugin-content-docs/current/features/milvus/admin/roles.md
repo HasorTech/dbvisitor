@@ -2,13 +2,15 @@
 id: roles
 sidebar_position: 9
 title: 角色语句
+description: "dbVisitor Milvus 角色语句。force_drop 是非 NULL 布尔值，可用 setBoolean() 绑定；省略时保持 SDK 的 false。"
+keywords: ["dbVisitor", "角色语句", "Milvus", "createRole", "alterRole", "角色管理", "setBoolean"]
 ---
 
 :::info[说明]
 对应 SDK 方法：`createRole`、`alterRole`、`dropRole`。
 :::
 
-## 角色管理
+## 角色管理 {#role-management}
 
 ```text
 CREATE ROLE [IF NOT EXISTS] role_name [WITH (description='...')];

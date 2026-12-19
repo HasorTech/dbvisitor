@@ -3,7 +3,8 @@ id: about
 sidebar_position: 0
 hide_table_of_contents: true
 title: SQL Server
-description: SQL Server usage with dbVisitor.
+description: "dbVisitor — SQL Server. Use JdbcTemplate, method annotations, Mapper files, or the Builder API with SQL Server."
+keywords: ["dbVisitor", "SQL Server", "JdbcTemplate", "API", "SQL"]
 ---
 
 # SQL Server

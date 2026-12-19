@@ -2,14 +2,15 @@
 id: about
 sidebar_position: 1
 title: 5.7 Object Mapping
-description: dbVisitor only does Object Mapping, mapping Java objects to database tables via @Table/@Column annotations.
+description: "dbVisitor only does Object Mapping, mapping Java objects to database tables via @Table/@Column annotations."
+keywords: ["dbVisitor", "Object Mapping", "Core API", "Minimal Example", "Find Your Use Case", "BaseMapper", "LambdaTemplate"]
 ---
 
 # 5.7 Object Mapping
 
 dbVisitor maps Java entities to a database with @Table and @Column: an entity usually represents one row and its properties represent columns. A property can also be an entire object stored in one column; this is not a related-table or one-to-many relationship mapping.
 
-## Minimal Example
+## Minimal Example {#minimal-example}
 
 ```java
 import net.hasor.dbvisitor.mapping.Column;
@@ -31,11 +32,12 @@ User maps to the users table, id to the primary-key column and name to user_name
 
 BaseMapper and LambdaTemplate entity mode use these mappings to generate CRUD statements. Executing native commands directly with JdbcTemplate does not require an entity.
 
-## Find Your Use Case
+## Find Your Use Case {#find-your-use-case}
 
 | What you need | Read |
 | --- | --- |
 | Specify table and column names, or ignore properties | [Map a Table](./table) |
+| Select a table by tenant or shard | [Dynamic Table Names](./dynamic_table) |
 | Define mappings without annotating Java classes | [File-Based Entity Mapping](../file/entity_map) |
 | Match names such as user_name and userName | [Camel Case](./camel_case) |
 | Handle case-sensitive or keyword names | [Name Sensitivity](./name_sensitivity) |

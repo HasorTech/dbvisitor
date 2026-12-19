@@ -2,14 +2,15 @@
 id: types
 sidebar_position: 80
 title: Type Support
-description: PostgreSQL type support
+description: "dbVisitor — PostgreSQL / Type Support. The table recommends Java property types for common columns."
+keywords: ["dbVisitor", "Type Support", "PostgreSQL", "BIT", "BOOLEAN", "Type Mappings", "Array Types"]
 ---
 
 # Type Support
 
 The table recommends Java property types for common columns. Use wrapper types for nullable fields. See [Java/JDBC types](../../guides/types/java-jdbc.md) and [enum mapping](../../guides/types/enum-handler.md).
 
-## Type Mappings
+## Type Mappings {#type-mappings}
 
 | Database field type | Java type | Description |
 | --- | --- | --- |

@@ -2,6 +2,8 @@
 id: zrank
 sidebar_position: 24
 title: ZRANK
+description: "通过 dbVisitor 执行 Redis ZRANK，读取成员的升序排名。语法为 ZRANK key member [WITHSCORE]。"
+keywords: ["dbVisitor", "ZRANK", "Redis", "有序集合", "结果集", "JDBC", "WITHSCORE"]
 ---
 
 :::info[说明]
@@ -10,7 +12,7 @@ title: ZRANK
 
 读取成员的升序排名。
 
-## 语法
+## 语法 {#syntax}
 
 ```text
 ZRANK key member [WITHSCORE]
@@ -18,7 +20,7 @@ ZRANK key member [WITHSCORE]
 
 排名从 0 开始；`WITHSCORE` 同时返回分数（需要 Redis 7.2+）。
 
-## 返回结果
+## 返回结果 {#results}
 
 | 返回形式 | 行数 | 内容 |
 | --- | --- | --- |
@@ -28,7 +30,7 @@ ZRANK key member [WITHSCORE]
 当前带 `WITHSCORE` 且成员不存在时可能报错。只需排名时可省略此选项，缺失成员的 `RANK` 为 null。
 :::
 
-## 示例
+## 示例 {#example}
 
 ```text
 ZADD demo:ranking 10 alice 20 bob

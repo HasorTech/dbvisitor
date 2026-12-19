@@ -2,6 +2,8 @@
 id: name-sensitivity
 sidebar_position: 61
 title: 名称敏感性
+description: "dbVisitor SQL Server 名称敏感性。SQL Server 的名称大小写规则由排序规则决定。"
+keywords: ["dbVisitor", "名称敏感性", "SQL Server", "user_info", "表名与列名", "结果列大小写", "SQL"]
 ---
 
 ## 表名与列名 {#database-names}

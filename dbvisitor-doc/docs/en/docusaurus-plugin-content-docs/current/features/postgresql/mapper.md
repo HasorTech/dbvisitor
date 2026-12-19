@@ -2,6 +2,8 @@
 id: mapper
 sidebar_position: 20
 title: Mapper API
+description: "dbVisitor — PostgreSQL / Mapper API. Assigned keys, IDENTITY / SERIAL key retrieval, and composite keys are supported."
+keywords: ["dbVisitor", "Mapper API", "PostgreSQL", "useGeneratedKeys", "keyProperty", "Key Strategies", "Pagination"]
 ---
 
 ## Key Strategies {#keys}

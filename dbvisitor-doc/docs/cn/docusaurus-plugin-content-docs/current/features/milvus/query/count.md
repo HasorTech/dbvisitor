@@ -2,13 +2,15 @@
 id: count
 sidebar_position: 2
 title: COUNT / SELECT COUNT(*)
+description: "dbVisitor Milvus COUNT / SELECT COUNT(*)。结果是一行 COUNT（BIGINT），用 rs.getLong(\"COUNT\") 获取；空匹配返回 0。"
+keywords: ["dbVisitor", "COUNT / SELECT COUNT(*)", "Milvus", "COUNT", "queryForCount", "统计总数 (Count)", "聚合与去重限制"]
 ---
 
 :::info[说明]
 对应 SDK 方法：`query`。
 :::
 
-## 语法
+## 语法 {#syntax}
 
 ```text
 { COUNT | SELECT COUNT(*) } FROM collection_name
@@ -16,7 +18,7 @@ title: COUNT / SELECT COUNT(*)
     [WITH (option = value [, ...])];
 ```
 
-## 统计总数 (Count)
+## 统计总数 (Count) {#count-statistics}
 
 使用 `COUNT FROM ...` 或 `SELECT COUNT(*) FROM ...` 查询集合或分区的记录总数，两者映射同一个 Milvus 原生计数请求，不遍历客户端结果来计数。
 结果是一行 `COUNT`（BIGINT），用 `rs.getLong("COUNT")` 获取；空匹配返回 0。可在末尾用 WITH 指定[查询级选项](select.md#query-options)，`ignore_growing=true` 计数同样排除 growing segments。

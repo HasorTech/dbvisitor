@@ -3,7 +3,8 @@ id: about
 sidebar_position: 0
 hide_table_of_contents: true
 title: 达梦
-description: 达梦 在 dbVisitor 中的使用方式。
+description: "dbVisitor 达梦。达梦 可使用 JdbcTemplate、方法注解、Mapper 文件和构造器 API。"
+keywords: ["dbVisitor", "达梦", "JdbcTemplate", "API"]
 ---
 
 # 达梦

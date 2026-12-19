@@ -2,6 +2,8 @@
 id: srandmember
 sidebar_position: 13
 title: SRANDMEMBER
+description: "dbVisitor Redis SRANDMEMBER. Read random set members without removing them. Syntax — SRANDMEMBER key [count]. ResultSet — ELEMENT field, STRING type."
+keywords: ["dbVisitor", "SRANDMEMBER", "Redis", "set", "ResultSet", "JDBC"]
 ---
 
 :::info[Note]
@@ -10,7 +12,7 @@ Official reference: [SRANDMEMBER](https://redis.io/docs/latest/commands/srandmem
 
 Read random set members without removing them.
 
-## Syntax
+## Syntax {#syntax}
 
 ```text
 SRANDMEMBER key [count]
@@ -18,13 +20,13 @@ SRANDMEMBER key [count]
 
 Positive `count` returns distinct members; negative counts allow repeats. Omit it for one member.
 
-## Results
+## Results {#results}
 
 | Return | Rows | Content |
 | --- | --- | --- |
 | ResultSet | multiple | ELEMENT field, STRING type |
 
-## Example
+## Example {#example}
 
 ```text
 SADD demo:tags java jdbc

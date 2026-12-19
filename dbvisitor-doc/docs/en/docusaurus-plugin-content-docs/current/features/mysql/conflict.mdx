@@ -2,7 +2,8 @@
 id: conflict
 sidebar_position: 35
 title: Insert Conflicts
-description: MySQL insert-conflict strategies, dbVisitor usage, and limitations.
+description: "MySQL insert-conflict strategies, dbVisitor usage, and limitations. MySQL performs detection and writing in one statement; a preliminary query is unnecessary."
+keywords: ["dbVisitor", "Insert Conflicts", "MySQL", "Update", "Ignore", "Strategies", "SQL"]
 ---
 
 # Insert Conflicts
@@ -19,7 +20,7 @@ Conflict handling decides whether an INSERT encountering a primary-key or unique
 
 MySQL detects conflicts from the table's primary and unique constraints. Ignore and Update do not require dbVisitor primary-key mapping to select a conflict target.
 
-## Usage
+## Usage {#usage}
 
 Assume `UserInfo` maps to this table, with `id` marked as the entity primary key. Alice already exists:
 
@@ -50,7 +51,7 @@ With `Update`, row 1001 becomes Bob, age 20. With `Ignore`, Alice remains unchan
 
 Use `Ignore` to skip conflicting rows. Omitting the strategy or selecting `Into` produces a regular INSERT. To control exactly which columns are updated, write complete SQL with Mapper or JdbcTemplate. See [Insert Operations](../../guides/core/lambda/insert.md#conflict) for the common API.
 
-## Notes
+## Notes {#notes}
 
 - Ignore may turn some data errors into warnings; it is not limited to duplicate keys.
 - Update assigns every column in the current INSERT, potentially including the primary key. It does not protect business fields automatically.

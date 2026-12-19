@@ -3,6 +3,8 @@ id: about
 sidebar_position: 0
 hide_table_of_contents: true
 title: 业务场景
+description: "dbVisitor Redis 业务场景。这些场景使用方法注解 Mapper 执行 Redis 命令。"
+keywords: ["dbVisitor", "业务场景", "Redis", "com.example.redis", "创建 Session", "JDBC", "dataSource"]
 ---
 
 这些场景使用方法注解 Mapper 执行 Redis 命令。按业务选择数据结构，再决定是读取一个值、一个 JSON 对象，还是多行结果。
@@ -16,7 +18,7 @@ title: 业务场景
 | [用户点赞](article-likes.md) | Set | List&lt;String&gt; |
 | [积分排行榜](points-ranking.md) | Sorted Set | List&lt;RankEntry&gt; |
 
-## 创建 Session
+## 创建 Session {#create-a-session}
 
 先按 [JDBC Redis](../../../drivers/redis/connection.mdx) 配置 dataSource。各页的调用代码放在同一个 Session 中执行：
 

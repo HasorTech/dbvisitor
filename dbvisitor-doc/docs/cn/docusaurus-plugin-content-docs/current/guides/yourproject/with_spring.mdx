@@ -3,7 +3,8 @@ id: with_spring
 sidebar_position: 3
 hide_table_of_contents: true
 title: 3.3 Spring 整合
-description: dbVisitor ORM 工具和 Spring Boot 整合使用。
+description: "dbVisitor ORM 工具和 Spring Boot 整合使用。Spring 是一个广泛使用的 Java 应用框架，提供 IoC 容器、事务管理和 Spring Boot 自动配置等能力。"
+keywords: ["dbVisitor", "Spring 整合", "在项目中使用", "MapperScannerConfigurer", "dbvisitor.mapper-packages", "什么是 Spring", "特性"]
 ---
 import TagRed from '@site/src/components/tags/TagRed';
 import TagGray from '@site/src/components/tags/TagGray';
@@ -17,13 +18,13 @@ export const Highlight = ({children, color}) => (
 
 # 3.3 Spring 整合
 
-## 什么是 Spring
+## 什么是 Spring {#what-is-spring}
 
 Spring 是一个广泛使用的 Java 应用框架，提供 IoC 容器、事务管理和 Spring Boot 自动配置等能力。
 
 - Spring 项目地址：https://spring.io/
 
-## 特性
+## 特性 {#features}
 
 - 广泛的版本支持
     - SpringBoot 2/3
@@ -33,7 +34,7 @@ Spring 是一个广泛使用的 Java 应用框架，提供 IoC 容器、事务�
     - 注解化
     - Spring XML 方式配置
 
-## 配置方法
+## 配置方法 {#configuration-method}
 
 首先引入依赖包，最新正式版：<Highlight color="rgb(227 17 108)">{Vars.lastReleaseVer}</Highlight>
 
@@ -186,7 +187,7 @@ public class TxExample {
 }
 ```
 
-## 相关的类
+## 相关的类 {#relevant-classes}
 - net.hasor.dbvisitor.jdbc.JdbcOperations
 - net.hasor.dbvisitor.jdbc.core.JdbcTemplate
 - net.hasor.dbvisitor.lambda.LambdaOperations
@@ -204,9 +205,9 @@ public class TxExample {
 - [基于 XML 配置并使用 MapperScannerConfigurer 扫描器案例](https://gitee.com/hasortech/dbvisitor/tree/main/dbvisitor-example/spring-xml2/)
 :::
 
-## 配置项说明
+## 配置项说明 {#configuration-items}
 
-### application.properties 配置项
+### application.properties 配置项 {#application-properties-configuration}
 
 | 属性名                                 | 描述                                       |
 |-------------------------------------|---------------------------------------------|
@@ -227,7 +228,7 @@ public class TxExample {
 | dbvisitor.ignore-nonexist-statement | <TagGray/> 在 Mapper 接口方法映射到 XML 过程中是否忽略缺失的映射。默认是 false，遇到缺失会报错。 |
 | dbvisitor.dialect                   | <TagGray/> 默认使用的 **[数据库方言](../../features/differences/builder)** |
 
-### @MapperScan 注解属性详解
+### @MapperScan 注解属性详解 {#mapperscan-annotation-attributes}
 
 | 属性名                                   | 描述                                    |
 |---------------------------------------|---------------------------------------|
@@ -246,7 +247,7 @@ public class TxExample {
 注解配置优先级高于配置文件（推荐 application.properties，配置更简单）
 :::
 
-### ConfigurationBean 属性详解
+### ConfigurationBean 属性详解 {#configurationbean-attributes}
 
 | 属性名                     | 描述                                                                      |
 |-------------------------|-------------------------------------------------------------------------|
@@ -264,7 +265,7 @@ public class TxExample {
 | dialectName             | 参考 dbvisitor.dialect                                                    |
 | ignoreNonExistStatement | 参考 dbvisitor.ignore-nonexist-statement                                  |
 
-### SessionBean 属性详解
+### SessionBean 属性详解 {#sessionbean-attributes}
 
 | 属性名            | 描述                                                        |
 |----------------|-----------------------------------------------------------|
@@ -274,14 +275,14 @@ public class TxExample {
 | dsAdapterClass | dsAdapter 类型名，Class 类型。于 dsAdapterName 属性等价               |
 | dsAdapterName  | dsAdapter 类型名，String 类型。于 dsAdapterClass 属性等价             |
 
-### MapperBean 属性详解
+### MapperBean 属性详解 {#mapperbean-attributes}
 
 | 属性名             | 描述                                  |
 |-----------------|-------------------------------------|
 | session         | MapperBean 创建 Mapper 对象所使用的 Session |
 | mapperInterface | MapperBean 创建的具体 Mapper             |
 
-### MapperScannerConfigurer 属性详解
+### MapperScannerConfigurer 属性详解 {#mapperscannerconfigurer-attributes}
 
 | 属性名                        | 描述                                        |
 |----------------------------|-------------------------------------------|

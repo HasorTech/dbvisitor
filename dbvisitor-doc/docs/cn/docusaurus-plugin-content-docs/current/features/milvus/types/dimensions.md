@@ -2,9 +2,11 @@
 id: dimensions
 sidebar_position: 2
 title: 长度、容量与维度
+description: "dbVisitor Milvus 长度、容量与维度。VARCHAR(n) 的 n 是 UTF-8 字节上限，不是 Java 字符数；包含中文或其他多字节字符时尤其需要按编码长度规划。"
+keywords: ["dbVisitor", "长度、容量与维度", "Milvus", "ARRAY", "FloatVector", "FP16"]
 ---
 
-## 长度、容量与维度
+## 长度、容量与维度 {#length-capacity-and-dimensions}
 
 `VARCHAR(n)` 的 n 是 UTF-8 字节上限，不是 Java 字符数；包含中文或其他多字节字符时尤其需要按编码长度规划。`ARRAY<element_type>(max_capacity)` 限制元素个数，不是字节数，也不表示每个数组必须填满容量。
 

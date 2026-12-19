@@ -2,11 +2,13 @@
 id: product-cache
 sidebar_position: 1
 title: Product Cache
+description: "dbVisitor — Redis / Product Cache. Cache a product summary as JSON. A cache hit returns a product object; a miss falls back to the application database."
+keywords: ["dbVisitor", "Product Cache", "Redis", "@BindTypeHandler", "Data Structure", "Mapping", "Mapper"]
 ---
 
 Cache a product summary as JSON. A cache hit returns a product object; a miss falls back to the application database.
 
-## Data Structure
+## Data Structure {#data-structure}
 
 Key `demo:cache:product:p1001` stores JSON in a String with a 300-second lifetime.
 
@@ -14,7 +16,7 @@ Key `demo:cache:product:p1001` stores JSON in a String with a 300-second lifetim
 {"productId":"p1001","name":"USB-C Hub","priceCents":12900}
 ```
 
-## Mapping
+## Mapping {#mapping}
 
 `@BindTypeHandler` reads and writes ProductCache as one JSON value; its properties are not separate Redis fields.
 
@@ -56,7 +58,7 @@ public class ProductCache {
 }
 ```
 
-## Mapper
+## Mapper {#mapper}
 
 ```java title="ProductCacheMapper.java"
 package com.example.redis;
@@ -81,7 +83,7 @@ public interface ProductCacheMapper {
 }
 ```
 
-## Calling the Mapper
+## Calling the Mapper {#calling-the-mapper}
 
 Run inside the [Session created above](about.md#create-a-session):
 
@@ -102,7 +104,7 @@ ProductCache missing = mapper.load(key);
 
 `saved` and `removed` are `1`. All three properties of `cached` match the written object; `missing` is `null`.
 
-## Notes
+## Notes {#notes}
 
 - On a miss, query the application database before calling save; the cache is not the sole source of product data.
 - Invalidate the cache when the database product changes. save replaces the entire JSON value and resets its lifetime.

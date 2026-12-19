@@ -3,6 +3,8 @@ id: pagination
 slug: /features/elastic/pagination
 sidebar_position: 34
 title: 分页查询
+description: "dbVisitor Elasticsearch 分页查询。Elasticsearch 搜索使用 from 和 size 取页；查询总数使用 _count。"
+keywords: ["dbVisitor", "分页查询", "Elasticsearch", "_count", "after_key", "dbVisitor 用法"]
 ---
 
 # 分页查询
@@ -14,7 +16,7 @@ POST /user_info/_count {"query":{"match_all":{}}}
 ```
 `uid` 应为可排序的 keyword 字段，并由应用保证值唯一。
 
-## dbVisitor 用法
+## dbVisitor 用法 {#dbvisitor-usage}
 
 在 Mapper 方法中增加 Page 参数。实体映射见[实体映射](query.mdx#entity-mapping)。
 
@@ -33,9 +35,9 @@ List<UserInfo> rows = mapper.findPage(page);
 
 页码从 0 开始。普通搜索中，Page 覆盖 from/size，需要总数时另发 `_count`。
 
-`composite` 聚合按结果桶分页，通过 `after_key` 继续读取；Page 的总数是桶数，不是文档数。精确统计需要遍历全部桶，见[聚合](../query/search.md#聚合)。
+`composite` 聚合按结果桶分页，通过 `after_key` 继续读取；Page 的总数是桶数，不是文档数。精确统计需要遍历全部桶，见[聚合](../query/search.md#aggregations)。
 
-## 注意事项
+## 注意事项 {#notes}
 
 普通搜索的深分页受服务端结果窗口限制；驱动不会自动改用 search_after 或 scroll。`queryForList` 只读取本次搜索响应，不会遍历整个索引。
 

@@ -3,6 +3,8 @@ id: create-partition
 slug: /features/milvus/sql/partitions
 sidebar_position: 11
 title: CREATE PARTITION
+description: "dbVisitor Milvus CREATE PARTITION。对象名使用 SQL 标识符，不能用值参数代替。"
+keywords: ["dbVisitor", "CREATE PARTITION", "Milvus", "createPartition", "SQL", "PARTITION"]
 ---
 
 :::info[说明]

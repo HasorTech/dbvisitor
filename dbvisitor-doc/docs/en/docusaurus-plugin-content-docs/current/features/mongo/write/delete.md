@@ -2,6 +2,8 @@
 id: delete
 sidebar_position: 3
 title: Delete Documents
+description: "dbVisitor — MongoDB / Delete Documents. deleteOne removes one matching document; deleteMany removes all matches."
+keywords: ["dbVisitor", "Delete Documents", "MongoDB", "deleteOne", "deleteMany"]
 ---
 
 :::info[Note]

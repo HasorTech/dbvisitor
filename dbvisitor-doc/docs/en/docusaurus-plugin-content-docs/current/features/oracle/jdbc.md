@@ -3,6 +3,8 @@ id: jdbc
 slug: /features/oracle/programmatic
 sidebar_position: 10
 title: Programmatic API
+description: "dbVisitor — Oracle / Programmatic API. call can collect the result set returned by a single SELECT."
+keywords: ["dbVisitor", "Programmatic API", "Oracle", "multipleExecute", "Multiple Results", "RETURNING", "OUT"]
 ---
 
 ## Multiple Results {#multiple-results}

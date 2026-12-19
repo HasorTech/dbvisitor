@@ -3,6 +3,8 @@ id: jdbc
 slug: /features/oracle/programmatic
 sidebar_position: 10
 title: 编程式 API
+description: "dbVisitor Oracle 编程式 API。call 可以收集单条 SELECT 返回的结果集。"
+keywords: ["dbVisitor", "编程式 API", "Oracle", "multipleExecute", "多结果", "RETURNING", "OUT"]
 ---
 
 ## 多结果 {#multiple-results}

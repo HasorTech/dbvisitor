@@ -3,14 +3,15 @@ id: about
 sidebar_position: 0
 hide_table_of_contents: true
 title: Type Handlers
-description: A type handler reads or writes a database column using a Java type, for example String for a VARCHAR column.
+description: "A type handler reads or writes a database column using a Java type, for example String for a VARCHAR column."
+keywords: ["dbVisitor", "Type Handlers", "UnknownTypeHandler", "java.lang.String", "Type Handler Selection Priority", "Usage Guide", "JDBC"]
 ---
 
 A Type Handler converts between Java types and database column types for reading and writing. For example, using `String` to read and write a `VARCHAR` column.
 
 Type Handlers can effectively handle special database types such as [geospatial types](./gis-handler), currency types, timezone-aware times, [enums](./enum-handler), and [serialization](./json-serialization).
 
-## Type Handler Selection Priority
+## Type Handler Selection Priority {#type-handler-selection-priority}
 
 When no Type Handler is explicitly specified, dbVisitor automatically selects one in the following priority order:
 
@@ -38,7 +39,7 @@ select * from users where name = #{name, jdbcType=varchar, javaType=java.lang.St
 
 If the built-in Type Handlers do not meet your needs, you can create a [custom Type Handler](./custom-handler) to handle special cases.
 
-## Usage Guide
+## Usage Guide {#usage-guide}
 
 - [Basic Type Handlers](./handlers/about): learn about the rich set of built-in Type Handlers in dbVisitor.
 - [Enum Type Handling](./enum-handler): enum types automatically use `EnumTypeHandler`, with support for custom mapping.

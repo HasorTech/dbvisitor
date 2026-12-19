@@ -2,26 +2,27 @@
 id: write
 sidebar_position: 4
 title: Map Insert, Update, And Delete
-description: Use MapInsert, MapUpdate, and MapDelete to write, update, and delete Map data.
+description: "Use MapInsert, MapUpdate, and MapDelete to write, update, and delete Map data. Map write and mutation operations are provided by MapInsert, MapUpdate, and MapDelete."
+keywords: ["dbVisitor", "Map Insert, Update, And Delete", "Map Query", "MapInsert", "MapUpdate", "Suitable For", "Not Suitable For"]
 ---
 
 # Map Insert, Update, And Delete
 
 Map write and mutation operations are provided by `MapInsert`, `MapUpdate`, and `MapDelete`. Mapped Map Mode and Freedom Map Mode use the same API set, but interpret fields differently.
 
-## Suitable For
+## Suitable For {#suitable-for}
 
 - Data is already `Map<String, Object>` and should be written or updated directly.
 - Batch imports, sync tasks, or dynamic field writes are required.
 - Update and delete operations should keep builder conditions and unsafe-operation protection.
 
-## Not Suitable For
+## Not Suitable For {#not-suitable-for}
 
 - Fields are fixed and compile-time checks are preferred. Use Entity Mode.
 - Mutation SQL is complex and requires multi-table update, subqueries, or database-specific syntax. Use [JdbcTemplate](../jdbc/about) or [Mapper Files](../file/about).
 - Entity CRUD by primary key is enough. Start with [BaseMapper](../mapper/about#base-mapper).
 
-## Operation Modes
+## Operation Modes {#operation-modes}
 
 | Operation | Mapped Map Mode | Freedom Map Mode |
 | --- | --- | --- |
@@ -37,7 +38,7 @@ Freedom Map Mode
 Map key -> treated as column name -> database column
 ```
 
-## Insert Maps
+## Insert Maps {#insert-maps}
 
 ```java title='Mapped Map insert'
 Map<String, Object> data = new HashMap<>();
@@ -64,7 +65,7 @@ int rows = lambda.insertFreedom("users")
 
 Mapped Map Mode filters and converts fields through object mapping; Freedom Map Mode generates SQL from caller-provided column names.
 
-## Update Maps
+## Update Maps {#update-maps}
 
 In mapped mode, `updateToSample` updates non-null, updatable fields. Freedom mode processes supplied keys including null values; filter the Map yourself to skip nulls.
 
@@ -94,7 +95,7 @@ int rows = lambda.updateFreedom("users")
         .doUpdate();
 ```
 
-## Choose An Update Method
+## Choose An Update Method {#choose-an-update-method}
 
 | Method | Semantics | Common Use |
 | --- | --- | --- |
@@ -104,7 +105,7 @@ int rows = lambda.updateFreedom("users")
 
 If there is nothing to update, `there nothing to update.` is raised. UPDATE without WHERE is blocked unless `allowEmptyWhere()` is explicit.
 
-## Delete Maps
+## Delete Maps {#delete-maps}
 
 Map delete does not require row data. It only needs delete conditions.
 
@@ -123,7 +124,7 @@ int rows = lambda.deleteFreedom("users")
 
 DELETE without WHERE is blocked unless `allowEmptyWhere()` is explicit.
 
-## Batch Insert
+## Batch Insert {#batch-insert}
 
 Batch insert fits import and sync tasks.
 
@@ -138,7 +139,7 @@ int total = lambda.insert(User.class)
 
 The field set in batch data should stay consistent. Mapped Map Mode filters fields through object mapping; Freedom Map Mode generates columns from Map keys.
 
-## Further Reading
+## Further Reading {#further-reading}
 
 - [Mapped Map Mode](./mapped), Map operations that reuse object mapping.
 - [Freedom Map Mode](./freedom), Map operations without object mapping.

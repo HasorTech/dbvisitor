@@ -3,6 +3,8 @@ id: pagination
 slug: /features/redis/pagination
 sidebar_position: 34
 title: Pagination
+description: "dbVisitor — Redis / Pagination. Redis has no general page-number query. This fetches the second page directly from Redis."
+keywords: ["dbVisitor", "Pagination", "Redis", "dbVisitor Usage", "LRANGE", "LLEN"]
 ---
 
 # Pagination
@@ -14,7 +16,7 @@ LRANGE article:recent 10 19
 LLEN article:recent
 ```
 
-## dbVisitor Usage
+## dbVisitor Usage {#dbvisitor-usage}
 
 ```java
 int pageNumber = 1;
@@ -29,7 +31,7 @@ Long total = jdbc.queryForLong("LLEN ?", "article:recent");
 
 This fetches the second page directly from Redis. Do not pass a Page argument: Redis has no dbVisitor pagination dialect. For a sorted set, use ZRANGE with rank bounds and ZCARD for the total.
 
-## Notes
+## Notes {#notes}
 
 Concurrent list changes can shift positions; the total and range are separate reads. SCAN is cursor traversal, not page-number pagination, and COUNT does not guarantee a batch size.
 

@@ -2,6 +2,8 @@
 id: compaction
 sidebar_position: 10
 title: SHOW COMPACTION
+description: "dbVisitor Milvus SHOW COMPACTION。STATE 是 SDK 状态名称，后三列为 BIGINT 计划数量，不是百分比或受影响行数。"
+keywords: ["dbVisitor", "SHOW COMPACTION", "Milvus", "getCompactionState", "getCompactionPlans", "COMPACTION", "setLong"]
 ---
 
 :::info[说明]

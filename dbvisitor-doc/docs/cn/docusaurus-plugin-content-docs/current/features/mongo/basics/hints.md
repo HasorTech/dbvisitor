@@ -2,6 +2,8 @@
 id: hints
 sidebar_position: 6
 title: Hint 支持
+description: "dbVisitor MongoDB Hint 支持。Hint 必须位于命令开头，格式为 /*+ name=value */，支持多个 Hint 块。"
+keywords: ["dbVisitor", "Hint 支持", "MongoDB", "overwrite_find_limit", "findOne"]
 ---
 
 Hint 必须位于命令开头，格式为 `/*+ name=value */`，支持多个 Hint 块。

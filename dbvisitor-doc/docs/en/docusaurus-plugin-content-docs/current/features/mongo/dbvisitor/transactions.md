@@ -3,6 +3,8 @@ id: transactions
 slug: /features/mongo/transactions
 sidebar_position: 100
 title: Transaction Support
+description: "dbVisitor — MongoDB / Transaction Support. MongoDB supports server-side transactions, but the current JDBC Mongo adapter does not integrate them."
+keywords: ["dbVisitor", "Transaction Support", "MongoDB", "SUPPORTS", "NEVER", "Transaction annotations", "Transaction templates"]
 ---
 
 MongoDB supports server-side transactions, but the current JDBC Mongo adapter does not integrate them. Framework transaction settings do not add that integration.

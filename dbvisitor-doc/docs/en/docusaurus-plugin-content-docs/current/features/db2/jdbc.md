@@ -3,6 +3,8 @@ id: jdbc
 slug: /features/db2/programmatic
 sidebar_position: 10
 title: Programmatic API
+description: "dbVisitor — DB2 / Programmatic API. Scalar IN / OUT / INOUT procedure parameters, scalar function queries, and table function queries are supported."
+keywords: ["dbVisitor", "Programmatic API", "DB2", "multipleExecute", "Multiple Results", "Stored Procedures and Functions", "CLIENT"]
 ---
 
 ## Multiple Results {#multiple-results}

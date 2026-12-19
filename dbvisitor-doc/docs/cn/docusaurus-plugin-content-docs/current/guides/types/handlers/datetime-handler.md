@@ -2,16 +2,17 @@
 id: datetime-handler
 sidebar_position: 5
 title: 时间类型
-description: dbVisitor 处理时间类型的类型处理器。
+description: "选择 dbVisitor 的日期与时间处理器，将 JDBC 日期时间映射到 java.util.Date 或 java.time 类型，并了解哪些处理器会自动转换到 UTC。"
+keywords: ["dbVisitor", "java.util.Date", "java.time", "LocalDateTime", "OffsetDateTime", "UTC", "JDBC", "时区转换"]
 ---
 
-<span id="时间类型处理器" />
+<span id="datetime-type-handlers" />
 
 # 时间类型
 
 时间类型处理器位于 `net.hasor.dbvisitor.types.handler.time` 包中。
 
-## 常见处理器
+## 常见处理器 {#common-handlers}
 
 | 类型处理器 | Java 类型 | 作用 |
 |---|---|---|
@@ -23,7 +24,7 @@ description: dbVisitor 处理时间类型的类型处理器。
 | `SqlTimestampTypeHandler` | `java.sql.Timestamp` | 以 getObject/setObject 方式处理 Timestamp 数据 |
 | `SqlTimeTypeHandler` | `java.sql.Time` | 以 getObject/setObject 方式处理 Time 数据 |
 
-## 使用 java.util.Date 类型
+## 使用 java.util.Date 类型 {#using-java-util-date}
 
 | 类型处理器 | Java 类型 | 作用 |
 |---|---|---|
@@ -31,7 +32,7 @@ description: dbVisitor 处理时间类型的类型处理器。
 | `SqlTimeAsDateTypeHandler` | `java.util.Date` | 以 getTime/setTime 方式处理 java.util.Date 数据（日期部分会被丢弃） |
 | `SqlTimestampAsDateTypeHandler` | `java.util.Date` | 以 getTimestamp/setTimestamp 方式处理 java.util.Date 数据 |
 
-## 使用 java.time.Year 类型
+## 使用 java.time.Year 类型 {#using-java-time-year}
 
 | 类型处理器 | Java 类型 | 作用 |
 |---|---|---|
@@ -39,7 +40,7 @@ description: dbVisitor 处理时间类型的类型处理器。
 | `StringAsYearTypeHandler` | `java.time.Year` | 读写一个字符串形式的数字表示年份 |
 | `SqlTimestampAsYearTypeHandler` | `java.time.Year` | 以 getTimestamp/setTimestamp 方式处理 Year 数据（月份/日期/时间在读写时会被丢弃） |
 
-## 使用 java.time.YearMonth 类型
+## 使用 java.time.YearMonth 类型 {#using-java-time-yearmonth}
 
 | 类型处理器 | Java 类型 | 作用 |
 |---|---|---|
@@ -47,7 +48,7 @@ description: dbVisitor 处理时间类型的类型处理器。
 | `StringAsYearMonthTypeHandler` | `java.time.YearMonth` | 格式为 `yyyy-MM` 的字符串 |
 | `SqlTimestampAsYearMonthTypeHandler` | `java.time.YearMonth` | 以 getTimestamp/setTimestamp 方式处理 YearMonth 数据（日期/时间在读写时会被丢弃） |
 
-## 使用 java.time.Month 类型
+## 使用 java.time.Month 类型 {#using-java-time-month}
 
 | 类型处理器 | Java 类型 | 作用 |
 |---|---|---|
@@ -55,7 +56,7 @@ description: dbVisitor 处理时间类型的类型处理器。
 | `StringAsMonthTypeHandler` | `java.time.Month` | 字符串形式的数字表示月份，值范围为 1 ~ 12 |
 | `SqlTimestampAsMonthTypeHandler` | `java.time.Month` | 以 getTimestamp/setTimestamp 方式处理 Month 数据（年份/日期/时间在读写时会被丢弃） |
 
-## 使用 java.time.MonthDay 类型
+## 使用 java.time.MonthDay 类型 {#using-java-time-monthday}
 
 | 类型处理器 | Java 类型 | 作用 |
 |---|---|---|
@@ -63,7 +64,7 @@ description: dbVisitor 处理时间类型的类型处理器。
 | `StringAsMonthDayTypeHandler` | `java.time.MonthDay` | 格式为 `MM-dd` 的字符串（如 `01-03`） |
 | `SqlTimestampAsMonthDayTypeHandler` | `java.time.MonthDay` | 以 getTimestamp/setTimestamp 方式处理 MonthDay 数据（年份/时间在读写时会被丢弃） |
 
-## 类型转换
+## 类型转换 {#type-conversions}
 
 | 类型处理器 | Java 类型 | 作用 |
 |---|---|---|
@@ -76,7 +77,7 @@ description: dbVisitor 处理时间类型的类型处理器。
 | `OffsetDateTimeAsZonedDateTimeTypeHandler` | `java.time.ZonedDateTime` | 以 getObject/setObject 方式处理 OffsetDateTime 数据，自动转换为 ZonedDateTime |
 | `SqlTimestampAsInstantTypeHandler` | `java.time.Instant` | 以 getTimestamp/setTimestamp 方式处理 Instant 数据 |
 
-### 自动时区转换
+### 自动时区转换 {#automatic-timezone-conversion}
 
 自动时区转换，时区的写入和读取会转换为 UTC。
 
@@ -85,20 +86,20 @@ description: dbVisitor 处理时间类型的类型处理器。
 | `SqlTimestampAsUTCOffsetDateTimeTypeHandler` | `java.time.OffsetDateTime` | 自动时区转换，使用 OffsetDateTime 类型读写 Timestamp 数据 |
 | `SqlTimestampAsUTCOffsetTimeTypeHandler` | `java.time.OffsetTime` | 自动时区转换，使用 OffsetTime 类型读写 Timestamp 数据 |
 
-## 特殊支持
+## 特殊支持 {#special-support}
 
 | 类型处理器 | Java 类型 | 作用 |
 |---|---|---|
 | `JulianDayTypeHandler` | `java.time.LocalDate` | 使用儒略日数（Julian Day Number）存储日期，支持公元前日期。数据库存储为 BIGINT 类型 |
 | `PgDateTypeHandler` | `java.time.LocalDate` | PostgreSQL DATE 类型专用，支持公元前日期（BC 后缀格式）。标注了 `@NoCache` |
 
-### JulianDayTypeHandler
+### JulianDayTypeHandler {#juliandaytypehandler}
 
 儒略日数是天文学中常用的日期表示方法，从公元前 4713 年 1 月 1 日开始连续计数。在数据库中以 `BIGINT` 类型存储，避免了不同历法系统间的转换问题。
 
 适用于需要把业务日期存为整数的场景。处理器使用整数转换算法，不保证覆盖 LocalDate 的全部年份范围；应限定业务范围并验证往返转换。
 
-### PgDateTypeHandler
+### PgDateTypeHandler {#pgdatetypehandler}
 
 PostgreSQL 支持使用 BC 后缀表示公元前日期（如 `0100-01-01 BC` 表示公元前 100 年）。Java `LocalDate` 使用 ISO 8601 年份表示法：
 
