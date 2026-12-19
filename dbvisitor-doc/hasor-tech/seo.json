@@ -1,0 +1,18 @@
+{
+  "name": "dbVisitor",
+  "source": "https://gitee.com/hasortech/dbvisitor",
+  "zh-cn": [
+    "Java 数据访问、ORM 与 JDBC 驱动",
+    "用 dbVisitor 访问关系型、NoSQL 和向量数据库。按项目需要选用 JdbcTemplate、Mapper、注解或构造器，查阅不同数据库的 SQL、分页与事务用法。"
+  ],
+  "en": [
+    "Java data access, ORM and JDBC drivers",
+    "Use dbVisitor with SQL, NoSQL and vector databases. Compare JdbcTemplate, Mapper, annotations and builders, with database-specific pagination and transaction guides."
+  ],
+  "databases": {
+    "mongo": "MongoDB",
+    "elastic": "Elasticsearch",
+    "milvus": "Milvus",
+    "redis": "Redis"
+  }
+}

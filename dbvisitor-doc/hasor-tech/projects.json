@@ -5,5 +5,6 @@
   {"id":"dataql","name":"DataQL","site":"dataql","icon":"/img/projects/dataql.svg","docs":"/docs/overview","source":"https://gitee.com/hasortech/dataql"},
   {"id":"meteor","name":"Meteor","site":"meteor","icon":"/img/projects/meteor.svg","docs":"/docs/guides/start/quick-start/","source":"https://gitee.com/hasortech/meteor"},
   {"id":"neta","name":"Neta","site":"neta","icon":"/img/projects/neta.svg","docs":"/docs/guides/overview","source":"https://gitee.com/hasortech/neta","releases":false},
-  {"id":"cobble","name":"Cobble","site":"cobble","icon":"/img/projects/cobble.svg","docs":"/docs/guides/overview","source":"https://gitee.com/hasortech/cobble","releases":false}
+  {"id":"cobble","name":"Cobble","site":"cobble","icon":"/img/projects/cobble.svg","thumbnail":"/img/projects/cobble-mobile.webp","docs":"/docs/guides/overview","source":"https://gitee.com/hasortech/cobble","releases":false},
+  {"id":"nhttp","name":"nHTTP","site":"nhttp","icon":"/img/projects/nhttp.svg","docs":"/docs/guides/overview","source":"https://gitee.com/hasortech/nhttp","releases":false}
 ]

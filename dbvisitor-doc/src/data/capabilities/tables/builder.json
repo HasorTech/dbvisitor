@@ -8,10 +8,7 @@
         "zh-cn": "新增、更新与删除",
         "en": "Inserts, updates, and deletes"
       },
-      "anchor": {
-        "zh-cn": "新增更新与删除",
-        "en": "inserts-updates-and-deletes"
-      },
+      "anchor": "inserts-updates-and-deletes",
       "columns": [
         {
           "id": "writes",
@@ -37,10 +34,7 @@
         "zh-cn": "查询操作",
         "en": "Queries"
       },
-      "anchor": {
-        "zh-cn": "查询操作",
-        "en": "queries"
-      },
+      "anchor": "queries",
       "columns": [
         {
           "id": "query",
@@ -71,10 +65,7 @@
         "zh-cn": "分页与迭代",
         "en": "Pagination and iteration"
       },
-      "anchor": {
-        "zh-cn": "分页与迭代",
-        "en": "pagination-and-iteration"
-      },
+      "anchor": "pagination-and-iteration",
       "columns": [
         {
           "id": "pagination",
@@ -92,10 +83,7 @@
         "zh-cn": "条件构造器",
         "en": "Condition builders"
       },
-      "anchor": {
-        "zh-cn": "条件构造器",
-        "en": "condition-builders"
-      },
+      "anchor": "condition-builders",
       "columns": [
         {
           "id": "predicates",
@@ -113,10 +101,7 @@
         "zh-cn": "条件参数",
         "en": "Condition values"
       },
-      "anchor": {
-        "zh-cn": "条件参数",
-        "en": "condition-values"
-      },
+      "anchor": "condition-values",
       "columns": [
         {
           "id": "parameter-values",
@@ -134,10 +119,7 @@
         "zh-cn": "分组与排序",
         "en": "Grouping and ordering"
       },
-      "anchor": {
-        "zh-cn": "分组与排序",
-        "en": "grouping-and-ordering"
-      },
+      "anchor": "grouping-and-ordering",
       "columns": [
         {
           "id": "grouping",

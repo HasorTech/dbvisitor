@@ -8,10 +8,7 @@
         "zh-cn": "事务使用方式",
         "en": "Transaction APIs"
       },
-      "anchor": {
-        "zh-cn": "事务使用方式",
-        "en": "transaction-apis"
-      },
+      "anchor": "transaction-apis",
       "columns": [
         {
           "id": "annotations",
@@ -57,10 +54,7 @@
         "zh-cn": "事务传播",
         "en": "Transaction Propagation"
       },
-      "anchor": {
-        "zh-cn": "事务传播",
-        "en": "transaction-propagation"
-      },
+      "anchor": "transaction-propagation",
       "columns": [
         {
           "id": "propagation",
@@ -88,10 +82,7 @@
         "zh-cn": "隔离级别",
         "en": "Isolation Levels"
       },
-      "anchor": {
-        "zh-cn": "隔离级别",
-        "en": "isolation-levels"
-      },
+      "anchor": "isolation-levels",
       "columns": [
         {
           "id": "isolation",

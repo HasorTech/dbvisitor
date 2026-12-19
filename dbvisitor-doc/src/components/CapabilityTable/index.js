@@ -31,13 +31,12 @@ export default function CapabilityTable({matrix, showCounts = true}) {
     const columns = matrix.groups.flatMap(group => group.columns.map((column, index) => ({
         ...column,
         key: `${matrix.id}/${group.id}/${column.id}`,
-        anchor: index === 0 && group.anchor ? localized(group.anchor, locale) : undefined,
+        anchor: index === 0 ? group.anchor : undefined,
     })));
 
-    // Keep existing section links on each group's first capability column.
     for (const group of matrix.groups) {
         if (group.anchor) {
-            brokenLinks.collectAnchor(localized(group.anchor, locale));
+            brokenLinks.collectAnchor(group.anchor);
         }
     }
 

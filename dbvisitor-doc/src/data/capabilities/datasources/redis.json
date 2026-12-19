@@ -135,7 +135,7 @@
       "passed": 0,
       "total": 7,
       "href": {
-        "zh-cn": "/docs/features/redis/pagination#dbvisitor-用法",
+        "zh-cn": "/docs/features/redis/pagination#dbvisitor-usage",
         "en": "/docs/features/redis/pagination#dbvisitor-usage"
       }
     },

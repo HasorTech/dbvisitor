@@ -8,10 +8,7 @@
         "zh-cn": "映射表",
         "en": "Table Mapping"
       },
-      "anchor": {
-        "zh-cn": "映射表",
-        "en": "table-mapping"
-      },
+      "anchor": "table-mapping",
       "columns": [
         {
           "id": "fields",
@@ -29,10 +26,7 @@
         "zh-cn": "命名与名称敏感性",
         "en": "Naming and Case Sensitivity"
       },
-      "anchor": {
-        "zh-cn": "命名与名称敏感性",
-        "en": "naming-and-case-sensitivity"
-      },
+      "anchor": "naming-and-case-sensitivity",
       "columns": [
         {
           "id": "name-conversion",
@@ -66,10 +60,7 @@
         "zh-cn": "写入策略",
         "en": "Write Policies"
       },
-      "anchor": {
-        "zh-cn": "写入策略",
-        "en": "write-policies"
-      },
+      "anchor": "write-policies",
       "columns": [
         {
           "id": "fields",
@@ -87,10 +78,7 @@
         "zh-cn": "字段类型与语句模板",
         "en": "Field Types and Statement Templates"
       },
-      "anchor": {
-        "zh-cn": "字段类型与语句模板",
-        "en": "field-types-and-statement-templates"
-      },
+      "anchor": "field-types-and-statement-templates",
       "columns": [
         {
           "id": "json-fields",
@@ -116,10 +104,7 @@
         "zh-cn": "主键生成器",
         "en": "Key Generators"
       },
-      "anchor": {
-        "zh-cn": "主键生成器",
-        "en": "key-generators"
-      },
+      "anchor": "key-generators",
       "columns": [
         {
           "id": "strategies",

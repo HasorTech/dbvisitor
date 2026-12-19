@@ -8,10 +8,7 @@
         "zh-cn": "位置参数与名称参数",
         "en": "Positional and Named Parameters"
       },
-      "anchor": {
-        "zh-cn": "位置参数与名称参数",
-        "en": "positional-and-named-parameters"
-      },
+      "anchor": "positional-and-named-parameters",
       "columns": [
         {
           "id": "positional",
@@ -37,10 +34,7 @@
         "zh-cn": "SQL 文本替换",
         "en": "SQL Text Substitution"
       },
-      "anchor": {
-        "zh-cn": "sql-文本替换",
-        "en": "sql-text-substitution"
-      },
+      "anchor": "sql-text-substitution",
       "columns": [
         {
           "id": "text-replacement",
@@ -58,10 +52,7 @@
         "zh-cn": "接口方式与参数选项",
         "en": "Parameter Interfaces and Options"
       },
-      "anchor": {
-        "zh-cn": "接口方式与参数选项",
-        "en": "parameter-interfaces-and-options"
-      },
+      "anchor": "parameter-interfaces-and-options",
       "columns": [
         {
           "id": "statement-setter",
@@ -95,10 +86,7 @@
         "zh-cn": "原生 JDBC 参数",
         "en": "Native JDBC Parameters"
       },
-      "anchor": {
-        "zh-cn": "原生-jdbc-参数",
-        "en": "native-jdbc-parameters"
-      },
+      "anchor": "native-jdbc-parameters",
       "columns": [
         {
           "id": "binding-and-reuse",
@@ -116,10 +104,7 @@
         "zh-cn": "命令规则",
         "en": "Command rules"
       },
-      "anchor": {
-        "zh-cn": "命令规则",
-        "en": "command-rules"
-      },
+      "anchor": "command-rules",
       "columns": [
         {
           "id": "conditional-command",

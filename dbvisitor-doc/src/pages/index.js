@@ -94,7 +94,7 @@ function HeroSection() {
                         </Link>
                     </div>
                 </div>
-                <img className={styles.heroCrab} src={crab} alt="" width="216" height="216"/>
+                <img className={styles.heroCrab} src={crab} alt="dbVisitor" width="216" height="216"/>
             </div>
         </header>
     );
@@ -161,12 +161,18 @@ function ArchitectureSection() {
                     <Translate id="dbv.arch.title">双层适配架构</Translate>
                 </h2>
                 <figure className={styles.archDiagram}>
-                    <img
-                        src={diagramUrl}
-                        alt="Dual-Layer Adapter Architecture"
-                        className={styles.archImage}
-                        loading="lazy"
-                    />
+                    <picture>
+                        <source media="(max-width: 600px)" srcSet={diagramUrl.replace('double.png', 'double-mobile.webp')} />
+                        <img
+                            src={diagramUrl}
+                            alt={translate({id: 'dbv.arch.alt', message: 'dbVisitor 通过应用层和协议层适配不同的 Java 接口和数据库'})}
+                            width="641" height="483"
+                            decoding="async"
+                            fetchpriority="low"
+                            className={styles.archImage}
+                            loading="lazy"
+                        />
+                    </picture>
                     <figcaption className={styles.archCaption}>
                         <div>
                             <strong><Translate id="dbv.arch.application.title">应用层</Translate></strong>

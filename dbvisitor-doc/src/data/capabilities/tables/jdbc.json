@@ -4,10 +4,7 @@
   "groups": [
     {
       "id": "updates",
-      "anchor": {
-        "zh-cn": "更新",
-        "en": "updates"
-      },
+      "anchor": "updates",
       "columns": [
         {
           "id": "updates",
@@ -21,10 +18,7 @@
     },
     {
       "id": "queries",
-      "anchor": {
-        "zh-cn": "查询",
-        "en": "queries"
-      },
+      "anchor": "queries",
       "columns": [
         {
           "id": "queries",
@@ -46,10 +40,7 @@
     },
     {
       "id": "batch-operations",
-      "anchor": {
-        "zh-cn": "批量化",
-        "en": "batch-operations"
-      },
+      "anchor": "batch-operations",
       "columns": [
         {
           "id": "batch",
@@ -63,10 +54,7 @@
     },
     {
       "id": "multiple-results",
-      "anchor": {
-        "zh-cn": "多结果",
-        "en": "multiple-results"
-      },
+      "anchor": "multiple-results",
       "columns": [
         {
           "id": "multiple-results",
@@ -80,10 +68,7 @@
     },
     {
       "id": "stored-routines",
-      "anchor": {
-        "zh-cn": "存储过程调用",
-        "en": "stored-routines"
-      },
+      "anchor": "stored-routines",
       "columns": [
         {
           "id": "routines",

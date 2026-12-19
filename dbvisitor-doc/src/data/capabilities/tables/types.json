@@ -8,10 +8,7 @@
         "zh-cn": "基础类型",
         "en": "Basic types"
       },
-      "anchor": {
-        "zh-cn": "基础类型",
-        "en": "basic-types"
-      },
+      "anchor": "basic-types",
       "columns": [
         {
           "id": "values",
@@ -29,10 +26,7 @@
         "zh-cn": "二进制类型",
         "en": "Binary types"
       },
-      "anchor": {
-        "zh-cn": "二进制类型",
-        "en": "characters-and-byte-arrays"
-      },
+      "anchor": "characters-and-byte-arrays",
       "columns": [
         {
           "id": "binary",
@@ -50,10 +44,7 @@
         "zh-cn": "时间类型",
         "en": "Time types"
       },
-      "anchor": {
-        "zh-cn": "时间类型",
-        "en": "dates-and-times"
-      },
+      "anchor": "dates-and-times",
       "columns": [
         {
           "id": "values",
@@ -71,10 +62,7 @@
         "zh-cn": "枚举类型",
         "en": "Enum types"
       },
-      "anchor": {
-        "zh-cn": "枚举类型",
-        "en": "enum-handlers"
-      },
+      "anchor": "enum-handlers",
       "columns": [
         {
           "id": "enums",
@@ -92,10 +80,7 @@
         "zh-cn": "JSON 序列化",
         "en": "JSON serialization"
       },
-      "anchor": {
-        "zh-cn": "json",
-        "en": "json"
-      },
+      "anchor": "json",
       "columns": [
         {
           "id": "conversion",
@@ -113,10 +98,7 @@
         "zh-cn": "数组类型",
         "en": "Array types"
       },
-      "anchor": {
-        "zh-cn": "数组类型",
-        "en": "array-handlers"
-      },
+      "anchor": "array-handlers",
       "columns": [
         {
           "id": "arrays",
@@ -134,10 +116,7 @@
         "zh-cn": "自定义处理器",
         "en": "Custom handlers"
       },
-      "anchor": {
-        "zh-cn": "自定义处理器",
-        "en": "custom-type-handlers"
-      },
+      "anchor": "custom-type-handlers",
       "columns": [
         {
           "id": "entity-fields",

@@ -77,34 +77,6 @@ const config = require('./hasor-tech/config')({
             copyright: `Copyright © ${new Date().getFullYear()} dbVisitor. Built with Docusaurus.`,
         },
     },
-    plugins: [
-        [
-            require.resolve('./plugins/llms.js'),
-            {
-                siteTitle: 'dbVisitor',
-                overview: 'guides/overview.mdx',
-                descriptions: {
-                    'zh-cn': `dbVisitor ${projectVars.lastReleaseVer} 文档：Java 数据库 API、数据源特性、JDBC 驱动和实战教程。`,
-                    en: `dbVisitor ${projectVars.lastReleaseVer} documentation: Java database APIs, data source capabilities, JDBC drivers, and tutorials.`,
-                },
-                depth: 2,
-                logLevel: 0, // Route exclusions below are expected.
-                onRouteError: 'throw',
-                content: {
-                    enableMarkdownFiles: false,
-                    enableLlmsFullTxt: false,
-                    includeDocs: true,
-                    includeBlog: false,
-                    includePages: false,
-                    includeGeneratedIndex: false,
-                    excludeRoutes: [
-                        '**/tags{,/**}', '**/search', '**/404.html',
-                    ],
-                    contentSelectors: ['.theme-doc-markdown', 'article'],
-                },
-            },
-        ],
-    ],
     themes: [
         // ... Your other themes.
         [
