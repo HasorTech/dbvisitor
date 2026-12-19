@@ -1,9 +1,9 @@
 ---
-id: about
-sidebar_position: 0
+sidebar_position: 5
 title: Introduction
 description: "dbVisitor — Redis JDBC / Introduction. jdbc-redis is an independent JDBC driver. Access Redis strings, hashes, lists, sets and sorted sets using native commands."
 keywords: ["dbVisitor", "Introduction", "Redis JDBC", "jdbc-redis", "Connection", "Features", "Metadata Queries"]
+sidebar_label: "JDBC Redis"
 ---
 
 `jdbc-redis` is an independent JDBC driver. Access Redis strings, hashes, lists, sets and sorted sets using native commands. Use `Connection`, `PreparedStatement` and `ResultSet` directly; dbVisitor APIs are optional.
@@ -38,7 +38,7 @@ After a successful database change, `getCatalogs()` returns the new database num
 ## Before You Connect {#before-you-connect}
 
 - Commands must use the syntax supported by this driver; arbitrary relational SQL is not translated.
-- JDBC batch and transactions are not supported. Check the [shared JDBC limitations](../limited.md) before integrating a connection pool, ORM or other JDBC tool.
+- JDBC batch and transactions are not supported. Check the [shared JDBC limitations](../dev/limited.md) before integrating a connection pool, ORM or other JDBC tool.
 - The JDBC URL prefix is `jdbc:dbvisitor:jedis://`, not `redis://`.
 
 [Command reference](../../features/redis/about.md) · [Query Operations](../../features/redis/dbvisitor/query.mdx) · [Data Writes](../../features/redis/dbvisitor/write.mdx)

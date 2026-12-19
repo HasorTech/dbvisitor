@@ -1,6 +1,6 @@
 ---
 id: results
-sidebar_position: 5
+sidebar_position: 7
 title: 读取结果
 description: "dbVisitor Milvus JDBC 读取结果。已知命令返回结果集时使用 executeQuery()，返回更新计数时使用 executeUpdate()。"
 keywords: ["dbVisitor", "读取结果", "Milvus JDBC", "executeQuery", "executeUpdate", "多语句与多结果集"]

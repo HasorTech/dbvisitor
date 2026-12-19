@@ -1,9 +1,9 @@
 ---
-id: about
-sidebar_position: 1
+sidebar_position: 3
 title: Introduction
 description: "Milvus JDBC driver setup, connections and usage. jdbc-milvus is an independent JDBC driver. Command reference · Query Operations · Data Writes."
 keywords: ["dbVisitor", "Introduction", "Milvus JDBC", "jdbc-milvus", "Connection", "Features", "Metadata Queries"]
+sidebar_label: "JDBC Milvus"
 ---
 
 `jdbc-milvus` is an independent JDBC driver. Access Milvus with SQL-style commands for data reads and writes, vector searches, collection management and import jobs. Use `Connection`, `PreparedStatement` and `ResultSet` directly; dbVisitor APIs are optional.
@@ -40,7 +40,7 @@ Query through `connection.getMetaData()`:
 ## Before You Connect {#before-you-connect}
 
 - Commands must use the syntax supported by this driver; arbitrary relational SQL is not translated.
-- JDBC batch and transactions are not supported. Check the [shared JDBC limitations](../limited.md) before integrating a connection pool, ORM or other JDBC tool.
+- JDBC batch and transactions are not supported. Check the [shared JDBC limitations](../dev/limited.md) before integrating a connection pool, ORM or other JDBC tool.
 - Requires Milvus 2.6.2 or later within the documented support range; some features require newer versions. See [Versions and Supported Scope](../../features/milvus/compatibility.md). For TLS/mTLS and Zilliz Cloud, use the [secure connection examples](./connection.mdx#tls).
 
 [Command reference](../../features/milvus/about.md) · [Query Operations](../../features/milvus/dbvisitor/query.mdx) · [Data Writes](../../features/milvus/dbvisitor/write.mdx)

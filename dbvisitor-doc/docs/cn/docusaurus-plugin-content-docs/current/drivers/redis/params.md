@@ -1,7 +1,7 @@
 ---
 id: params
 hide_table_of_contents: true
-sidebar_position: 3
+sidebar_position: 4
 title: 参数配置
 description: "配置 dbVisitor 的 Redis JDBC 连接，查阅各参数的取值、默认值和使用限制，核对连接地址、认证信息与客户端选项。"
 keywords: ["dbVisitor", "参数配置", "Redis JDBC", "JDBC URL", "Properties", "连接配置", "connectTimeout"]

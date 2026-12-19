@@ -1,9 +1,9 @@
 ---
-id: about
-sidebar_position: 1
+sidebar_position: 3
 title: 介绍
 description: "Milvus JDBC 驱动的接入、连接和使用。jdbc-milvus 是可独立使用的 JDBC 驱动，使用 SQL 风格命令访问 Milvus，支持数据读写、向量搜索、集合管理和导入任务。"
 keywords: ["dbVisitor", "介绍", "Milvus JDBC", "jdbc-milvus", "Connection", "主要能力", "元信息查询"]
+sidebar_label: "JDBC Milvus"
 ---
 
 `jdbc-milvus` 是可独立使用的 JDBC 驱动，使用 SQL 风格命令访问 Milvus，支持数据读写、向量搜索、集合管理和导入任务。可以直接使用 `Connection`、`PreparedStatement` 和 `ResultSet`，不要求使用 dbVisitor API。
@@ -40,7 +40,7 @@ keywords: ["dbVisitor", "介绍", "Milvus JDBC", "jdbc-milvus", "Connection", "�
 ## 使用前须知 {#before-you-connect}
 
 - 命令必须使用驱动支持的语法，不会自动转换任意关系型 SQL。
-- 不支持 JDBC Batch 和事务。使用连接池、ORM 或其他 JDBC 工具前，请核对[驱动适配器限制](../limited.md)。
+- 不支持 JDBC Batch 和事务。使用连接池、ORM 或其他 JDBC 工具前，请核对[驱动适配器限制](../dev/limited.md)。
 - Milvus 服务端最低要求 2.6.2，部分功能要求更高版本，具体见[版本与支持范围](../../features/milvus/compatibility.md)。TLS/mTLS 和 Zilliz Cloud 接入见[安全连接示例](./connection.mdx#tls)。
 
 [命令参考](../../features/milvus/about.md) · [查询操作](../../features/milvus/dbvisitor/query.mdx) · [数据写入](../../features/milvus/dbvisitor/write.mdx)

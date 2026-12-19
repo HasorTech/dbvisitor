@@ -1,6 +1,6 @@
 ---
 id: about
-sidebar_position: 0
+sidebar_position: 1
 title: 1. Architecture
 sidebar_label: 1. Architecture
 description: "dbVisitor — Driver Adapters / Architecture. Driver adapter layers, component responsibilities and execution flow."

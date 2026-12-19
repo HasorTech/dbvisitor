@@ -1,9 +1,9 @@
 ---
-id: about
-sidebar_position: 1
+sidebar_position: 2
 title: 介绍
 description: "Elasticsearch JDBC 驱动的接入、连接和使用。jdbc-elastic 是可独立使用的 JDBC 驱动，使用 REST 风格命令访问 Elasticsearch，支持文档读写、搜索和索引管理。"
 keywords: ["dbVisitor", "介绍", "Elasticsearch JDBC", "jdbc-elastic", "Connection", "主要能力", "元信息查询"]
+sidebar_label: "JDBC Elastic"
 ---
 
 `jdbc-elastic` 是可独立使用的 JDBC 驱动，使用 REST 风格命令访问 Elasticsearch，支持文档读写、搜索和索引管理。可以直接使用 `Connection`、`PreparedStatement` 和 `ResultSet`，不要求使用 dbVisitor API。
@@ -36,7 +36,7 @@ keywords: ["dbVisitor", "介绍", "Elasticsearch JDBC", "jdbc-elastic", "Connect
 ## 使用前须知 {#before-you-connect}
 
 - 命令必须使用驱动支持的语法，不会自动转换任意关系型 SQL。
-- 不支持 JDBC Batch 和事务。使用连接池、ORM 或其他 JDBC 工具前，请核对[驱动适配器限制](../limited.md)。
+- 不支持 JDBC Batch 和事务。使用连接池、ORM 或其他 JDBC 工具前，请核对[驱动适配器限制](../dev/limited.md)。
 
 配合 dbVisitor API 使用时，可使用 Elastic6、Elastic7 方言。
 

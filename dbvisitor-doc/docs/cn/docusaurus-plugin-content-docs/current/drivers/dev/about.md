@@ -1,6 +1,6 @@
 ---
 id: about
-sidebar_position: 0
+sidebar_position: 1
 title: 1. 架构设计
 sidebar_label: 1. 架构设计
 description: "JDBC 驱动适配器的分层结构、组件职责与执行流程。驱动适配器把数据库的原生命令和 SDK 结果接入标准 JDBC。"

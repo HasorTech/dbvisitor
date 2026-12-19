@@ -1,9 +1,9 @@
 ---
-id: about
-sidebar_position: 1
+sidebar_position: 2
 title: Introduction
 description: "Elasticsearch JDBC driver setup, connections and usage. jdbc-elastic is an independent JDBC driver."
 keywords: ["dbVisitor", "Introduction", "Elasticsearch JDBC", "jdbc-elastic", "Connection", "Features", "Metadata Queries"]
+sidebar_label: "JDBC Elastic"
 ---
 
 `jdbc-elastic` is an independent JDBC driver. Access Elasticsearch with REST-style commands for document reads and writes, searches and index management. Use `Connection`, `PreparedStatement` and `ResultSet` directly; dbVisitor APIs are optional.
@@ -36,7 +36,7 @@ Query through `connection.getMetaData()`:
 ## Before You Connect {#before-you-connect}
 
 - Commands must use the syntax supported by this driver; arbitrary relational SQL is not translated.
-- JDBC batch and transactions are not supported. Check the [shared JDBC limitations](../limited.md) before integrating a connection pool, ORM or other JDBC tool.
+- JDBC batch and transactions are not supported. Check the [shared JDBC limitations](../dev/limited.md) before integrating a connection pool, ORM or other JDBC tool.
 
 When using dbVisitor APIs, Elastic6 and Elastic7 dialects are available.
 

@@ -57,7 +57,7 @@ One Access 遵循“承认差异、管理差异”的原则：统一调用方式
 
 ## 选择依赖和运行环境 {#choose-dependencies-and-runtime}
 
-使用完整双层架构时，引入 `net.hasor:dbvisitor` 和目标 JDBC 驱动：关系型数据库选择厂商驱动，NoSQL 或向量数据库选择对应的 `jdbc-*` 适配器。需要保留现有 Spring JDBC、MyBatis 等访问方式时，也可单独使用[驱动适配器](../drivers/about)，按该驱动支持的命令与 JDBC 能力接入。
+使用完整双层架构时，引入 `net.hasor:dbvisitor` 和目标 JDBC 驱动：关系型数据库选择厂商驱动，NoSQL 或向量数据库选择对应的 `jdbc-*` 适配器。需要保留现有 Spring JDBC、MyBatis 等访问方式时，也可单独使用[驱动适配器](../drivers/dev/index.md)，按该驱动支持的命令与 JDBC 能力接入。
 
 框架集成模块的 Maven `groupId` 均为 `net.hasor`。
 

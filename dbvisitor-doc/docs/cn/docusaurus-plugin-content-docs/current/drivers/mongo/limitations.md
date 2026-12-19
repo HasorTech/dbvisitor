@@ -1,6 +1,6 @@
 ---
 id: limitations
-sidebar_position: 4
+sidebar_position: 5
 title: 使用限制
 description: "dbVisitor MongoDB JDBC 使用限制。不支持 JDBC Batch、事务、保存点和可更新 ResultSet。"
 keywords: ["dbVisitor", "使用限制", "MongoDB JDBC", "customMongo", "connectTimeout", "JDBC 接口", "数据源限制"]
@@ -8,7 +8,7 @@ keywords: ["dbVisitor", "使用限制", "MongoDB JDBC", "customMongo", "connectT
 
 ## JDBC 接口 {#jdbc-interfaces}
 
-不支持 JDBC Batch、事务、保存点和可更新 ResultSet。JdbcTemplate 的批量操作可逐条执行，但不等于 JDBC Batch，也不构成事务。其他接口见[驱动适配器限制](../limited.md)。
+不支持 JDBC Batch、事务、保存点和可更新 ResultSet。JdbcTemplate 的批量操作可逐条执行，但不等于 JDBC Batch，也不构成事务。其他接口见[驱动适配器限制](../dev/limited.md)。
 
 ## 数据源限制 {#database-specific-restrictions}
 

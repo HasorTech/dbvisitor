@@ -1,6 +1,6 @@
 ---
 id: results
-sidebar_position: 5
+sidebar_position: 7
 title: Read Results
 description: "dbVisitor — Milvus JDBC / Read Results. Use executeQuery() for a known result-set command and executeUpdate() for a known update-count command."
 keywords: ["dbVisitor", "Read Results", "Milvus JDBC", "executeQuery", "executeUpdate", "Multiple Statements and Results"]

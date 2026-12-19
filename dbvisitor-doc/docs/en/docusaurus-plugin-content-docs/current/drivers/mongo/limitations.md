@@ -1,6 +1,6 @@
 ---
 id: limitations
-sidebar_position: 4
+sidebar_position: 5
 title: Usage Limitations
 description: "dbVisitor — MongoDB JDBC / Usage Limitations. JDBC Batch, transactions, savepoints and updatable ResultSets are not supported."
 keywords: ["dbVisitor", "Usage Limitations", "MongoDB JDBC", "customMongo", "connectTimeout", "JDBC Interfaces", "Database-Specific Restrictions"]
@@ -8,7 +8,7 @@ keywords: ["dbVisitor", "Usage Limitations", "MongoDB JDBC", "customMongo", "con
 
 ## JDBC Interfaces {#jdbc-interfaces}
 
-JDBC Batch, transactions, savepoints and updatable ResultSets are not supported. JdbcTemplate batch operations can execute commands individually; this is neither JDBC Batch nor a transaction. See the [shared JDBC interface limitations](../limited.md) for other interfaces.
+JDBC Batch, transactions, savepoints and updatable ResultSets are not supported. JdbcTemplate batch operations can execute commands individually; this is neither JDBC Batch nor a transaction. See the [shared JDBC interface limitations](../dev/limited.md) for other interfaces.
 
 ## Database-Specific Restrictions {#database-specific-restrictions}
 

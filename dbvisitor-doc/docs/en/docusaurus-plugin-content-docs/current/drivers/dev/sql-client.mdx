@@ -1,8 +1,8 @@
 ---
-id: sql-client
 title: SQL Client Support
 description: "dbVisitor — Driver Adapters / SQL Client Support. Keep-alive queries, property discovery, URL templates and query compatibility for JDBC adapters in DataGrip and DBeaver."
 keywords: ["dbVisitor", "SQL Client Support", "Driver Adapters", "AdapterFactory", "PING", "Driver Loading", "Keep-Alive and Validation"]
+sidebar_position: 4
 ---
 
 import Tabs from '@theme/Tabs';
@@ -27,7 +27,7 @@ The following screenshots show the Milvus driver in use:
 </Tabs>
 </div>
 
-For installation and connection settings, see [Milvus](./milvus/sql-client.mdx), [Elasticsearch](./elastic/sql-client.mdx), [MongoDB](./mongo/sql-client.mdx) and [Redis](./redis/sql-client.mdx). The sections below cover implementation and validation requirements for custom adapters.
+For installation and connection settings, see [Milvus](../milvus/sql-client.mdx), [Elasticsearch](../elastic/sql-client.mdx), [MongoDB](../mongo/sql-client.mdx) and [Redis](../redis/sql-client.mdx). The sections below cover implementation and validation requirements for custom adapters.
 
 ## Driver Loading {#driver-loading}
 
@@ -130,7 +130,7 @@ Validate table aliases, result aliases, identifier quoting, pagination and filte
 - Keep capability declarations consistent with implementation. Use auto-commit when transactions are unavailable; do not advertise commit or rollback support.
 - Release resources when result sets, statements and connections are closed. Define clear outcomes for timeouts, cancellation and disconnection.
 
-See [Adapter Limitations](./limited.md) for common-layer boundaries and [Architecture](./dev/about.md) for extension points.
+See [Adapter Limitations](limited.md) for common-layer boundaries and [Architecture](about.md) for extension points.
 
 ## Validation Checklist {#validation-checklist}
 

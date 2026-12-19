@@ -1,6 +1,6 @@
 ---
 id: guide
-sidebar_position: 1
+sidebar_position: 2
 title: 2. 自定义驱动
 sidebar_label: 2. 自定义驱动
 toc_max_heading_level: 3

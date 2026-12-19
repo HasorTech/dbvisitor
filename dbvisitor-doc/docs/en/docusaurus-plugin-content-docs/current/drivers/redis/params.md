@@ -1,7 +1,7 @@
 ---
 id: params
 hide_table_of_contents: true
-sidebar_position: 3
+sidebar_position: 4
 title: Parameter Configuration
 description: "Configure a dbVisitor Redis JDBC connection. Check accepted values, defaults and constraints for connection addresses, credentials and client options."
 keywords: ["dbVisitor", "Parameter Configuration", "Redis JDBC", "JDBC URL", "Properties", "connection properties", "connectTimeout"]

@@ -1,6 +1,6 @@
 ---
 id: limitations
-sidebar_position: 4
+sidebar_position: 8
 title: Usage Limitations
 description: "dbVisitor — Milvus JDBC / Usage Limitations. JDBC Batch, transactions, savepoints and updatable ResultSets are not supported."
 keywords: ["dbVisitor", "Usage Limitations", "Milvus JDBC", "JDBC Interfaces", "Database-Specific Restrictions", "JDBC", "ResultSets"]
@@ -8,7 +8,7 @@ keywords: ["dbVisitor", "Usage Limitations", "Milvus JDBC", "JDBC Interfaces", "
 
 ## JDBC Interfaces {#jdbc-interfaces}
 
-JDBC Batch, transactions, savepoints and updatable ResultSets are not supported. Multiple commands and multi-row writes are not JDBC Batch. Metadata is partial; check the [shared JDBC interface limitations](../limited.md) before integrating an ORM, connection pool or migration tool.
+JDBC Batch, transactions, savepoints and updatable ResultSets are not supported. Multiple commands and multi-row writes are not JDBC Batch. Metadata is partial; check the [shared JDBC interface limitations](../dev/limited.md) before integrating an ORM, connection pool or migration tool.
 
 ## Database-Specific Restrictions {#database-specific-restrictions}
 

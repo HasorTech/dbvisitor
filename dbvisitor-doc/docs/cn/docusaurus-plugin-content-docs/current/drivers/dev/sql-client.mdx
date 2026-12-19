@@ -1,8 +1,8 @@
 ---
-id: sql-client
 title: SQL Client 支持
 description: "dbVisitor 驱动适配 SQL Client 支持。JDBC 适配器接入 DataGrip、DBeaver 时的保活、参数发现、URL 模板和查询兼容要求。"
 keywords: ["dbVisitor", "SQL Client 支持", "驱动适配", "AdapterFactory", "PING", "驱动加载", "保活与连接检测"]
+sidebar_position: 4
 ---
 
 import Tabs from '@theme/Tabs';
@@ -27,7 +27,7 @@ dbVisitor 的 JDBC 驱动适配器可以加载到 DataGrip、DBeaver 等 SQL Cli
 </Tabs>
 </div>
 
-已有驱动的安装与连接配置见 [Milvus](./milvus/sql-client.mdx)、[Elasticsearch](./elastic/sql-client.mdx)、[MongoDB](./mongo/sql-client.mdx)、[Redis](./redis/sql-client.mdx)。以下说明自定义适配器需要实现和验证的内容。
+已有驱动的安装与连接配置见 [Milvus](../milvus/sql-client.mdx)、[Elasticsearch](../elastic/sql-client.mdx)、[MongoDB](../mongo/sql-client.mdx)、[Redis](../redis/sql-client.mdx)。以下说明自定义适配器需要实现和验证的内容。
 
 ## 驱动加载 {#driver-loading}
 
@@ -130,7 +130,7 @@ SELECT * FROM intro_articles;
 - 数据库能力声明与实现保持一致。不支持事务时使用自动提交，不向客户端宣告可提交、回滚。
 - 关闭结果集、语句或连接时释放对应资源，查询超时、取消和断线要有明确结果。
 
-公共层的接口边界见[适配器限制](./limited.md)，扩展方式见[架构设计](./dev/about.md)。
+公共层的接口边界见[适配器限制](limited.md)，扩展方式见[架构设计](about.md)。
 
 ## 验证清单 {#validation-checklist}
 

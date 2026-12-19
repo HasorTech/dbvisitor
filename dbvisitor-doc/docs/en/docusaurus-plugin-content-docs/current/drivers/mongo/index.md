@@ -1,9 +1,9 @@
 ---
-id: about
-sidebar_position: 1
+sidebar_position: 4
 title: Introduction
 description: "MongoDB JDBC driver setup, connections and usage. jdbc-mongo is an independent JDBC driver. Command reference · Query Operations · Data Writes."
 keywords: ["dbVisitor", "Introduction", "MongoDB JDBC", "jdbc-mongo", "Connection", "Features", "Metadata Queries"]
+sidebar_label: "JDBC Mongo"
 ---
 
 `jdbc-mongo` is an independent JDBC driver. Access MongoDB collections with commands for document reads and writes, aggregation and index management. Use `Connection`, `PreparedStatement` and `ResultSet` directly; dbVisitor APIs are optional.
@@ -36,6 +36,6 @@ Query through `connection.getMetaData()`:
 ## Before You Connect {#before-you-connect}
 
 - Commands must use the syntax supported by this driver; arbitrary relational SQL is not translated.
-- JDBC batch and transactions are not supported. Check the [shared JDBC limitations](../limited.md) before integrating a connection pool, ORM or other JDBC tool.
+- JDBC batch and transactions are not supported. Check the [shared JDBC limitations](../dev/limited.md) before integrating a connection pool, ORM or other JDBC tool.
 
 [Command reference](../../features/mongo/about.md) · [Query Operations](../../features/mongo/dbvisitor/query.mdx) · [Data Writes](../../features/mongo/dbvisitor/write.mdx)

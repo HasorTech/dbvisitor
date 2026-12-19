@@ -2,7 +2,7 @@
 id: guide
 sidebar_label: 2. Custom Drivers
 toc_max_heading_level: 3
-sidebar_position: 1
+sidebar_position: 2
 title: 2. Custom Drivers
 description: "dbVisitor — Driver Adapters / Custom Drivers. Implement a dbVisitor adapter using NewDB as an example."
 keywords: ["dbVisitor", "Custom Drivers", "Driver Adapters", "NewDBClient", "NewDBResult", "Step 1: Create a Gradle Module", "Step 2: Define Configuration Key Constants"]
