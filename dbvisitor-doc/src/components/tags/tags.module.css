@@ -1,0 +1,24 @@
+.gray,
+.red,
+.yellow {
+    padding: .12rem .35rem;
+    border-radius: var(--ifm-global-radius);
+    font-size: .85em;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.gray {
+    color: #475c79;
+    background: #edf2f9;
+}
+
+.red {
+    color: #9f3030;
+    background: #ffebeb;
+}
+
+.yellow {
+    color: #805009;
+    background: #fff2d9;
+}

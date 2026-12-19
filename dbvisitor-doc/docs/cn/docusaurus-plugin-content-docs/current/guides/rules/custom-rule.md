@@ -4,6 +4,10 @@ sidebar_position: 5
 title: 7.4 自定义规则
 description: "当 dbVisitor 内置规则无法满足需要时。可以通过自定义方式拓展所需规则。当 dbVisitor 内置规则无法满足需要时，可以通过实现 SqlRule 接口来拓展自定义规则。"
 keywords: ["dbVisitor", "自定义规则", "SQL 规则", "SqlRule", "sqlBuilder", "实现步骤", "接口说明"]
+related:
+  - project: cobble
+    path: /docs/category/strings
+    title: "字符串工具"
 ---
 
 <span id="custom-rules" />

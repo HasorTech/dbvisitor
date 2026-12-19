@@ -1,61 +1,19 @@
 @import '../../hasor-tech/chrome.css';
 @import '../../hasor-tech/markdown.css';
-/**
- * Any CSS included here will be global. The classic template
- * bundles Infima by default. Infima is a CSS framework designed to
- * work well for content-centric websites.
- */
 
-/* You can override the default Infima variables here. */
 :root {
-    --ifm-color-primary: #3578e5;
-    --ifm-color-primary-dark: #1d68e1;
-    --ifm-color-primary-darker: #1b62d4;
-    --ifm-color-primary-darkest: #1751af;
-    --ifm-color-primary-light: #4e89e8;
-    --ifm-color-primary-lighter: #5a91ea;
-    --ifm-color-primary-lightest: #80aaef;
-    --ifm-color-secondary: #ffffff;
-    --ifm-font-size-base: 85%;
-    --ifm-font-weight-bold: 500;
-    --ifm-code-font-size: 75%;
-    --ifm-line-height-base: 22px;
-    --ifm-pre-padding: 0.3rem;
-    --ifm-tabs-padding-vertical: 0.2rem;
-    --ifm-container-width-xl: auto;
-}
-
-:where(:root) {
-    --docusaurus-highlighted-code-line-bg: rgb(218 218 218) !important;
-}
-
-.docusaurus-highlight-code-line {
-    background-color: rgba(0, 0, 0, 0.1);
-    display: block;
-    margin: 0 calc(-1 * var(--ifm-pre-padding));
-    padding: 0 var(--ifm-pre-padding);
-}
-
-html[data-theme='dark'] .docusaurus-highlight-code-line {
-    background-color: rgba(0, 0, 0, 0.3);
-}
-
-.button-padding {
-    padding-top: 10px;
-    padding-left: 5px;
-    padding-right: 5px;
-}
-
-h1 {
-    font-size: 28px;
-}
-
-h2 {
-    font-size: 20px;
-}
-
-h3 {
-    font-size: 16px;
+    --ifm-color-primary: #284fba;
+    --ifm-color-primary-dark: #2346a5;
+    --ifm-color-primary-darker: #203f97;
+    --ifm-color-primary-darkest: #193378;
+    --ifm-color-primary-light: #345ecc;
+    --ifm-color-primary-lighter: #416cd7;
+    --ifm-color-primary-lightest: #6087e3;
+    --ifm-menu-color-background-active: #e5edfc;
+    --ifm-menu-color-background-hover: #f2f6ff;
+    --search-local-highlight-color: var(--ifm-color-primary);
+    --project-home-background: #f4f8fc;
+    --project-home-border: #d8e4f0;
 }
 
 /* Keep SQL client screenshots readable without growing with wide article layouts. */
@@ -102,16 +60,4 @@ h3 {
 .markdown a:focus-visible .support-status {
     outline: 2px solid currentColor;
     outline-offset: 3px;
-}
-
-[data-theme='dark'] .support-status--yes {
-    color: #79d99d;
-}
-
-[data-theme='dark'] .support-status--no {
-    color: #ff9999;
-}
-
-[data-theme='dark'] .support-status--partial {
-    color: #f0c36a;
 }

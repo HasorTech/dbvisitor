@@ -35,7 +35,7 @@ module.exports = function ecosystem(config, site) {
         if (site === 'dbvisitor') {
             items.push(
                 {to: '/docs/features/overview', label: '数据源', activeBaseRegex: '/docs/features/', position: 'left'},
-                {to: '/docs/drivers/about', label: 'JDBC 驱动', activeBaseRegex: '/docs/drivers/', position: 'left'},
+                {to: '/docs/drivers/dev', label: 'JDBC 驱动', activeBaseRegex: '/docs/drivers/', position: 'left'},
             );
         }
     }

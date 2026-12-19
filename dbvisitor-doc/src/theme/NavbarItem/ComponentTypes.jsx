@@ -68,7 +68,7 @@ function Projects({mobile, ...props}) {
         const destination = project.site === site
             ? {to: site === 'dataql' ? '/' + project.id + '/' : '/'}
             : {href: ecosystemUrl(projectHomeUrl(project, english), origins), target: '_self'};
-        const icon = withBaseUrl(project.thumbnail ?? project.icon);
+        const icon = withBaseUrl(project.icon);
         return {id, name: project.name, icon, description: english ? englishDescription : description, destination};
     });
     const [open, setOpen] = useState(false);

@@ -1,7 +1,7 @@
 // Licensed under the Apache License, Version 2.0. See LICENSE.txt.
 const path = require('node:path');
 const {cp, mkdir, readFile, readdir, rename, writeFile} = require('node:fs/promises');
-const {languagePreferenceKey, siteBaseUrl} = require('./routes');
+const {languagePreferenceKey, siteBaseUrl, portalUrl} = require('./routes');
 
 function entryHtml(chinese, english) {
     const {name} = require('./seo.json');
@@ -106,7 +106,8 @@ module.exports = function languageEntry(context, {site, mount, mode}) {
                     `- [${locale.label}](${new URL(locale.baseUrl + 'llms.txt', siteConfig.url).href})`), ''];
                 const tools = new URL(mount + 'knowledge/', siteConfig.url);
                 guides.push('## Tools', '', `- [Project catalog](${new URL('manifest.json', tools)})`);
-                guides.push(`- [Local MCP adapter for Node.js (stdio)](${new URL('hasor-mcp.mjs', tools)})`, '');
+                const adapter = site === 'www' ? new URL('hasor-mcp.mjs', tools) : portalUrl + '/knowledge/hasor-mcp.mjs';
+                guides.push(`- [Unified MCP adapter for Node.js (stdio)](${adapter})`, '');
                 await writeFile(path.join(output, 'llms.txt'), guides.join('\n'));
             }
             if (site === 'www') {

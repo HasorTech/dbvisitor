@@ -4,6 +4,10 @@ sidebar_position: 5
 title: 7.4 Custom Rules
 description: "When dbVisitor built-in rules cannot meet your needs, you can extend the required rules through custom methods."
 keywords: ["dbVisitor", "Custom Rules", "SqlRule", "sqlBuilder", "Implementation Steps", "Interface Description", "ruleName"]
+related:
+  - project: cobble
+    path: /docs/category/strings
+    title: "String utilities"
 ---
 <span id="custom-rules" />
 

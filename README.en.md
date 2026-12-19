@@ -75,7 +75,7 @@ dbVisitor provides multi-level API abstraction, allowing for free switching betw
   - [Generic Mapper](https://www.hasor.net/en/dbvisitor/docs/guides/api/mapper): Generic Mapper makes your program more refined at the data access layer.
   - [Builder API](https://www.hasor.net/en/dbvisitor/docs/guides/api/lambda): Construct query conditions via chain calls, avoiding the tediousness of handwritten SQL.
   - [File Mapper](https://www.hasor.net/en/dbvisitor/docs/guides/api/file_mapper): Write SQL or DSL via files, completely separating SQL logic from code.
-  - [JDBC Adapter](https://www.hasor.net/en/dbvisitor/docs/drivers/about): Provides standard encapsulation of JDBC, supporting access to various non-relational databases.
+  - [JDBC Adapter](https://www.hasor.net/en/dbvisitor/docs/drivers/dev): Provides standard encapsulation of JDBC, supporting access to various non-relational databases.
 - **Object Mapping**:
     - [One API](https://www.hasor.net/en/dbvisitor/docs/guides/core/mapping/about) handles different types of data sources with a smooth learning curve and no need to master complex concepts.
     - Supports intelligent result set mapping, automatically handling [Camel Case Conversion](https://www.hasor.net/en/dbvisitor/docs/guides/core/mapping/camel_case) and property filling.
@@ -122,9 +122,9 @@ dbVisitor provides multi-level API abstraction, allowing for free switching betw
 - **Driver Adapter**:
   - Can transform into an independent JDBC Driver, allowing MyBatis/Hibernate to also operate on NoSQL.
   - Supports connecting to various databases via standard JDBC URLs.
-  - Adapted and supports [Redis](https://www.hasor.net/en/dbvisitor/docs/drivers/redis/about),
-    [MongoDB](https://www.hasor.net/en/dbvisitor/docs/drivers/mongo/about),
-    [ElasticSearch](https://www.hasor.net/en/dbvisitor/docs/drivers/elastic/about), etc.
+  - Adapted and supports [Redis](https://www.hasor.net/en/dbvisitor/docs/drivers/redis),
+    [MongoDB](https://www.hasor.net/en/dbvisitor/docs/drivers/mongo),
+    [ElasticSearch](https://www.hasor.net/en/dbvisitor/docs/drivers/elastic), etc.
 
 ## 💡 Why dbVisitor?
 

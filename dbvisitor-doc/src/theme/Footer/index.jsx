@@ -63,7 +63,7 @@ function FooterNavigation() {
         {id: 'products', title: english ? 'Products' : '产品', links: products},
         {id: 'projects', title: english ? 'Frameworks' : '开源框架', links: projects.map(project => ({
             label: project.name,
-            icon: withBaseUrl(project.thumbnail ?? project.icon),
+            icon: withBaseUrl(project.icon),
             ...(project.site === ecosystemSite
                 ? {to: ecosystemSite === 'dataql' ? '/' + project.id + '/' : '/'}
                 : {href: ecosystemUrl(projectHomeUrl(project, english), ecosystemOrigins)}),

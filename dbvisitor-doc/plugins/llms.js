@@ -34,7 +34,7 @@ async function readOverview({siteDir, siteConfig, i18n}, overview, markdown, bas
                 node.url = new URL(node.url, siteConfig.url).href;
             } else {
                 const target = new URL(node.url, 'https://docs.invalid/' + overview);
-                const documentPath = target.pathname.slice(1).replace(/\.(md|mdx)$/, '');
+                const documentPath = target.pathname.slice(1).replace(/\.mdx?$/, '').replace(/\/index$/, '/');
                 node.url = new URL('docs/' + documentPath, base).href + target.search + target.hash;
             }
         }
