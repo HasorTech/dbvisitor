@@ -18,31 +18,39 @@
 
 .heroBanner {
     border-bottom: 1px solid #d5dfef;
-    --stream-width: min(100vw, 1640px);
-    --waterline: clamp(66px, 5.4vw, 88px);
+    --stream-center: max(50%, min(59%, 850px));
+    --stream-width: clamp(min(120vw, 1700px), 100vw, 3840px);
+    --waterline: clamp(66px, 4.95vw, 190px);
     position: relative;
     isolation: isolate;
     overflow: hidden;
     background: #fdfaf8;
 }
 
-/* The ripple centre is at (68.6%, 69.3%) in the landscape. */
+/* The ripple centre is at (59%, 72%) in the landscape. */
 .heroBanner::before {
     content: '';
     position: absolute;
     z-index: -1;
     width: var(--stream-width);
-    aspect-ratio: 2022 / 778;
-    left: 50%;
+    aspect-ratio: 1774 / 295;
+    left: var(--stream-center);
     bottom: var(--waterline);
-    transform: translate(-50%, 30.7%);
+    transform: translate(-50%, 28%);
     background: url('./dbvisitor-stream.webp') center / contain no-repeat;
     mix-blend-mode: multiply;
 }
 
-.heroLayout {
+@media (max-width: 2350px) {
+    .heroBanner::before {
+        mask-image: linear-gradient(to right, transparent 18%, black 34%);
+    }
+}
+
+.heroLayout:global(.container) {
+    max-width: clamp(1180px, 44vw, 1640px);
     display: grid;
-    grid-template-columns: minmax(0, 48%);
+    grid-template-columns: minmax(0, min(48%, 590px));
     align-items: center;
     padding-block: clamp(2.25rem, 4vw, 3.5rem) var(--waterline);
 }
@@ -122,10 +130,10 @@
 
 .heroCrab {
     position: absolute;
-    left: calc(50% + var(--stream-width) * .186);
+    left: calc(var(--stream-center) + var(--stream-width) * .09);
     bottom: var(--waterline);
     transform: translateX(-50%);
-    width: min(15vw, 220px);
+    width: min(14vw, 196px);
     height: auto;
 }
 
@@ -450,20 +458,11 @@ a.dbItem .dbLabel { color: var(--dbv-blue-dark); }
 }
 
 @media (max-width: 820px) {
-    .heroBanner {
-        --stream-width: min(184vw, 1120px);
-        --waterline: clamp(44px, 9vw, 72px);
-    }
-    .heroBanner::before { transform: translate(-68.6%, 30.7%); }
-    .heroLayout {
+    .heroBanner::before,
+    .heroCrab { display: none; }
+    .heroLayout:global(.container) {
         grid-template-columns: minmax(0, 1fr);
-        gap: 1.25rem;
-    }
-    .heroCrab {
-        position: static;
-        transform: none;
-        justify-self: center;
-        width: min(40%, 170px);
+        padding-block: 2.25rem;
     }
     .apiShowcase { grid-template-columns: minmax(0, 1fr); }
     .apiTabs { flex-wrap: wrap; }
