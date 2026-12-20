@@ -48,9 +48,8 @@
 }
 
 .heroLayout:global(.container) {
-    max-width: clamp(1180px, 44vw, 1640px);
     display: grid;
-    grid-template-columns: minmax(0, min(48%, 590px));
+    grid-template-columns: minmax(0, 48%);
     align-items: center;
     padding-block: clamp(2.25rem, 4vw, 3.5rem) var(--waterline);
 }

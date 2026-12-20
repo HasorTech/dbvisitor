@@ -1,7 +1,7 @@
 {
   "name": "dbvisitor-doc",
-  "version": "6.8.3",
-  "lastReleaseTime": "2026-11-27",
+  "version": "6.9.0",
+  "lastReleaseTime": "2026-12-21",
   "private": true,
   "description": "dbVisitor documentation website",
   "scripts": {
