@@ -39,10 +39,6 @@
     "message": "PostgreSQL",
     "description": "The label for category 'PostgreSQL' in sidebar 'features'"
   },
-  "sidebar.features.category.数据源": {
-    "message": "Data Sources",
-    "description": "The label for category '数据源' in sidebar 'features'"
-  },
   "sidebar.features.category.Elasticsearch": {
     "message": "Elasticsearch",
     "description": "The label for category 'Elasticsearch' in sidebar 'features'"

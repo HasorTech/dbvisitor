@@ -10,7 +10,7 @@ import AnnotationTagIcon from '@site/static/img/api-styles/tag.svg';
 import TableOperationsIcon from '@site/static/img/api-styles/table-options.svg';
 import FilterIcon from '@site/static/img/api-styles/filter.svg';
 import CodeFileIcon from '@site/static/img/api-styles/file-code.svg';
-import LicenseBadge from '@site/static/img/labels/license.svg';
+import LicenseBadge from '@site/static/img/projects/icons/license.svg';
 import styles from './index.module.css';
 
 /* ==================== Static Data ==================== */
