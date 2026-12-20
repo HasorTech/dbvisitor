@@ -129,3 +129,6 @@ subprojects {
         }
     }
 }
+
+ext.javaApiDocDir = file('dbvisitor-doc')
+apply from: 'gradle/java-api.gradle'

@@ -1,7 +1,6 @@
 // Licensed under the Apache License, Version 2.0. See LICENSE.txt.
 const {online: onlineOrigins} = require('./origins.json');
 const portalUrl = onlineOrigins.www;
-const dataqlProjectsPath = '/dataql/projects/';
 const projects = require('./projects.json');
 const languagePreferenceKey = 'hasor-tech-language';
 const languagePaths = {'zh-cn': 'cn', en: 'en'};
@@ -13,7 +12,7 @@ function siteBaseUrl(site, english = false) {
 
 function localeBaseUrl(site, locale, baseUrl, mode) {
     const mount = baseUrl.replace(/\/$/, '');
-    const project = mode === 'portal' && site !== 'www' && site !== 'dataql' ? site + '/' : '';
+    const project = mode === 'portal' && site !== 'www' ? site + '/' : '';
     return mount + '/' + languagePaths[locale] + '/' + project;
 }
 
@@ -26,7 +25,7 @@ function projectHomeUrl(project, english = false) {
 }
 
 function localDocsPath(project) {
-    return project.site === 'dataql' ? '/' + project.id + project.docs : project.docs;
+    return project.docs;
 }
 
 function ecosystemUrl(href, origins) {
@@ -39,5 +38,5 @@ function ecosystemUrl(href, origins) {
     return (origins[site] || onlineOrigins[site]) + url.pathname + url.search + url.hash;
 }
 
-module.exports = {portalUrl, onlineOrigins, dataqlProjectsPath, languagePreferenceKey, languagePaths,
+module.exports = {portalUrl, onlineOrigins, languagePreferenceKey, languagePaths,
     localeBaseUrl, siteBaseUrl, projectUrl, projectHomeUrl, localDocsPath, ecosystemUrl};

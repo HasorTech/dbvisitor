@@ -14,7 +14,7 @@ description: 在 Hasor 系列项目新增、修改、翻译、重写或审校技
 | 仓库 | 相对仓库根目录的站点目录 |
 | --- | --- |
 | cobble | `cobble-doc` |
-| dataql | `document/dataql` 与 `document/dataway`，分别构建、分别归属 |
+| dataql | `document` 统一构建。语言文档在 `docs/dataql/`，MCP 统一使用 `dataway`，文档、示例和 Java API 共用 Dataway 索引 |
 | dbvisitor | `dbvisitor-doc` |
 | hasor | `document` |
 | meteor | `meteor-doc` |
@@ -38,12 +38,12 @@ description: 在 Hasor 系列项目新增、修改、翻译、重写或审校技
 
 - **单篇与翻译。** 在受影响的站点运行 `npm run build:portal`，独立部署用 `npm run build:alone`。遵守项目另有的构建约定。使用本轮完整双语产物，检查实际 HTML、站内跳转和文章对应的 Markdown、`knowledge/documents.json`。核对摘要、章节 ID、引用地址和代码范围。若只检出子站，按本地可用产物验证并注明门户未测。
 - **有 www 工作区时。** 在 www 目录将 `siteBuild` 设为本轮产物的绝对路径，执行 `npm run check:seo -- "$siteBuild"` 与 `npm run check:knowledge -- "$siteBuild"`。检查 canonical、双向 hreflang、Open Graph、结构化数据与 sitemap。JSON-LD 的软件实体、作者、日期、面包屑应与页面一致。FAQ 只标注页面真实展示的问题和答案。
-- **共享模板或跨站改动。** 保持纯静态托管。先检查 `www/scripts/sync-seo.mjs` 的覆盖范围与子站本地差异。共享实现从 www 维护，涉及对应副本时运行 `npm run sync:seo` 并比对。各站 `hasor-tech/seo.json` 独立维护。先构建八个产品站，再用本地产物构建 www。按 `www/README.md` 的九站目录数组运行 `check:publication`、`check:content`、`check:seo`、`check:knowledge`。区分孤立页与超过四次点击的页面。资源改动用 `check:performance` 在相同浏览器、视口和路径下对比字节、LCP 与 CLS。
+- **共享模板或跨站改动。** 保持纯静态托管。先检查 `www/scripts/sync-seo.mjs` 的覆盖范围与子站本地差异。共享实现从 www 维护，涉及对应副本时运行 `npm run sync:seo` 并比对。各站 `hasor-tech/seo.json` 独立维护。先构建七个产品站，再用本地产物构建 www。按 `www/README.md` 的八站目录数组运行 `check:publication`、`check:content`、`check:seo`、`check:knowledge`。区分孤立页与超过四次点击的页面。资源改动用 `check:performance` 在相同浏览器、视口和路径下对比字节、LCP 与 CLS。
 - **检索或 AI 接入改动。** 读下节，验证浏览器搜索、统一 MCP 和 WebMCP。普通文案修改按影响范围验证，无需改动共享算法。
 
 ## 检索与引用约定
 
-文档和示例共用内容。`search_docs`、`search_examples` 的参数、结果和对应静态记录均不含 `version`。构建单独核对示例依赖。用 `list_projects` 读默认与可选 API 版本，开发版来自各工程 `gradle.properties`。对比时分别用 `lookup_java_api` 查询两个确切版本的同一签名。指南示例从索引读取版本。文档引用先搜索，再用 `get_document_section` 读取原文，核对上下文并引用带英文锚点的规范 URL。
+文档和示例共用内容。`search_docs`、`search_examples` 的参数、结果和对应静态记录均不含 `version`。构建单独核对示例依赖。用 `lookup_java_api` 按模块、类名和签名核对当前源码，只有 `get_release_notes` 支持版本筛选。文档引用先搜索，再用 `get_document_section` 读取原文，核对上下文并引用带英文锚点的规范 URL。
 
 从分词、词形、标识符、上下文、标题及正文证据解释排名。禁止按题目、目标 URL、预期锚点或题库编号写特判。新旧算法用同一批文档和题目对照，独立题与回归题分开。分别统计中英文首位、前三、前五和准确章节命中，章节分母只含指定锚点的题。保留未命中与退步记录。
 

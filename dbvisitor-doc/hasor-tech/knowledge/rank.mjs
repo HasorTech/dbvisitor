@@ -1,6 +1,6 @@
 // Licensed under the Apache License, Version 2.0. See LICENSE.txt.
 // No browser or Node dependencies. The site and the local MCP client share this code.
-const projectIds = new Set(['hasor', 'dbvisitor', 'dataql', 'dataway', 'meteor', 'neta', 'cobble', 'nhttp']);
+const projectIds = new Set(['hasor', 'dbvisitor', 'dataway', 'meteor', 'neta', 'cobble', 'nhttp']);
 const headingWeights = {exact: 10, alias: 9, contains: 7};
 const pageWeights = {title: 6, heading: 22, keyword: 22, description: 13, body: 8, symbol: 22, call: 34};
 const sectionWeights = {prose: 2, code: 1, symbol: 10, action: 6, phrase: 6};
@@ -56,7 +56,7 @@ function normalizeQuery(query) {
 
 export function detectProjects(query) {
     const words = normalizeQuery(query).replace(/\bnet\.hasor\./g, '').match(/[a-z0-9_]+/g) ?? [];
-    return [...new Set(words.filter(word => projectIds.has(word)))];
+    return [...new Set(words.map(word => word === 'dataql' ? 'dataway' : word).filter(word => projectIds.has(word)))];
 }
 
 function termMatcher(term, forms, call = false, symbol = false) {
@@ -275,6 +275,13 @@ function scoreRecord(record, question) {
                     description.includes(phrase) && question.text.includes(phrase)));
             });
             if (qualified) score += pageWeights.heading;
+        }
+        // In comparisons, a product-specific qualifier can precede a short
+        // topic in the question, even if the page title adds a suffix.
+        if (sameProject && projects.length > 1 && titleHits && matchers.some(({term}) =>
+            keywords.includes(term) && matchers.some(m => m.term !== term && title.startsWith(m.term) &&
+                question.text.includes(term + ' ' + m.term) && description.includes(term + ' ' + m.term)))) {
+            score += pageWeights.heading;
         }
         if (titleHits > 1) score += 24 * titleHits;
         // A verb such as "query" can be incidental to a command lookup.

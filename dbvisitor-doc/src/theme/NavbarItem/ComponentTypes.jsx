@@ -17,7 +17,7 @@ import IconLanguage from '@theme/Icon/Language';
 import GiteeIcon from '@site/static/img/projects/icons/gitee.svg';
 import GitHubIcon from '@site/static/img/projects/icons/github.svg';
 import projects from '@site/hasor-tech/projects.json';
-import {portalUrl, dataqlProjectsPath, siteBaseUrl, languagePreferenceKey, projectHomeUrl, localDocsPath, ecosystemUrl} from '@site/hasor-tech/routes';
+import {portalUrl, siteBaseUrl, languagePreferenceKey, projectHomeUrl, localDocsPath, ecosystemUrl} from '@site/hasor-tech/routes';
 
 export const ArticleProject = createContext(null);
 
@@ -27,7 +27,6 @@ const frameworks = [
     ['meteor', '跨语言、跨协议的 RPC 框架', 'An RPC framework that spans languages and protocols'],
     ['cobble', '工具库、涵盖常用工具类', 'A library of commonly used Java utility classes'],
     ['dataway', '配置化 API 发布平台', 'A platform for publishing APIs through configuration'],
-    ['dataql', '专为数据查询而生的语言', 'A language built for data queries'],
     ['nhttp', '基于 Neta 的 Java HTTP 客户端与服务端', 'Java HTTP client and server built on Neta'],
     ['neta', 'Java AIO 高性能网络开发框架', 'A high-performance networking framework built on Java AIO'],
 ];
@@ -39,12 +38,10 @@ export function useSite() {
     const route = pathname.slice(siteConfig.baseUrl.length - 1).replace(/\/?$/, '/');
     const site = siteConfig.customFields.ecosystemSite;
     const localProjects = projects.filter(project => project.site === site);
-    const sharedHome = site === 'dataql' && route === dataqlProjectsPath;
     const project = articleProject || (site === 'www' ? /^\/blog\/([^/]+)/.exec(route)?.[1]
-        : localProjects.length === 1 ? localProjects[0].id : /^\/(dataway|dataql)(?:\/|$)/.exec(route)?.[1]);
-    const active = sharedHome ? undefined : projects.find(item => item.id === project);
-    const frameworkHome = route === '/' || sharedHome ||
-        (site === 'dataql' && active && route === '/' + active.id + '/');
+        : localProjects[0]?.id);
+    const active = projects.find(item => item.id === project);
+    const frameworkHome = route === '/';
     return {site, active, localProjects, frameworkHome, origins: siteConfig.customFields.ecosystemOrigins,
         english: i18n.currentLocale === 'en'};
 }
@@ -61,12 +58,12 @@ export function usePortalBlogUrl(project) {
 function Projects({mobile, ...props}) {
     const {site, active, frameworkHome, english, origins} = useSite();
     const sectionLabel = english ? 'Frameworks' : '开源框架';
-    const label = site === 'www' ? sectionLabel : active?.name ?? 'Dataway / DataQL';
+    const label = site === 'www' ? sectionLabel : active?.name ?? sectionLabel;
     const {withBaseUrl} = useBaseUrlUtils();
     const links = frameworks.map(([id, description, englishDescription]) => {
         const project = projects.find(item => item.id === id);
         const destination = project.site === site
-            ? {to: site === 'dataql' ? '/' + project.id + '/' : '/'}
+            ? {to: '/'}
             : {href: ecosystemUrl(projectHomeUrl(project, english), origins), target: '_self'};
         const icon = withBaseUrl(project.icon);
         return {id, name: project.name, icon, description: english ? englishDescription : description, destination};
@@ -120,7 +117,7 @@ function Projects({mobile, ...props}) {
             }}>
             <button ref={trigger} type="button"
                 className={`navbar__link ecosystem-project-button${frameworkHome ? ' navbar__link--active' : ''}`}
-                data-wide-label={(site === 'www' && english) || (site === 'dataql' && !active) || undefined}
+                data-wide-label={(site === 'www' && english) || undefined}
                 aria-current={frameworkHome || undefined}
                 aria-expanded={open} aria-controls="ecosystem-project-menu"
                 onClick={event => setOpen(event.detail === 0 ? !open : true)}>
