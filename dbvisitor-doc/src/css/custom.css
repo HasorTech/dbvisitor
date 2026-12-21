@@ -61,3 +61,15 @@
     outline: 2px solid currentColor;
     outline-offset: 3px;
 }
+
+/* Leave room for the English Data Sources and JDBC Drivers links. */
+@media (min-width: 997px) {
+    html:lang(en) .navbar {
+        --ifm-navbar-item-padding-horizontal: 5px;
+    }
+}
+@media (min-width: 1281px) {
+    html:lang(en) .navbar {
+        --ecosystem-nav-control-size: 16px;
+    }
+}

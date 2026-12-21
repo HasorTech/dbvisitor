@@ -10,8 +10,5 @@
   "item.label.数据源": {
     "message": "Data Sources",
     "description": "Navbar item with label 数据源"
-  },
-  "item.label.发布版本": {
-    "message": "Releases"
   }
 }
