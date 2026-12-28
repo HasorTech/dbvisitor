@@ -6,11 +6,9 @@
  * https://www.apache.org/licenses/LICENSE-2.0
  */
 package net.hasor.dbvisitor.lambda.support.freedom;
-import java.lang.reflect.Field;
-import java.util.Map;
 import java.util.WeakHashMap;
+import net.hasor.cobble.BeanUtils;
 import net.hasor.cobble.StringUtils;
-import net.hasor.cobble.function.Property;
 import net.hasor.dbvisitor.mapping.def.ColumnDef;
 import net.hasor.dbvisitor.mapping.def.ColumnMapping;
 import net.hasor.dbvisitor.types.TypeHandler;
@@ -28,35 +26,7 @@ class FreedomUtils {
             if (toCamelCase) {
                 colName = StringUtils.humpToLine(mapKey);
             }
-            return new ColumnDef(colName, s, DEFAULT_JDBC_TYPE, DEFAULT_JAVA_TYPE, DEFAULT_TYPE_HANDLER, new FreedomProperty(s));
+            return new ColumnDef(colName, s, DEFAULT_JDBC_TYPE, DEFAULT_JAVA_TYPE, DEFAULT_TYPE_HANDLER, BeanUtils.createMapPropertyFunc(s));
         });
-    }
-
-    private static class FreedomProperty implements Property {
-        private final String name;
-
-        FreedomProperty(String name) {
-            this.name = name;
-        }
-
-        @Override
-        public boolean isReadOnly() {
-            return false;
-        }
-
-        @Override
-        public Field getField() {
-            return null;
-        }
-
-        @Override
-        public Object get(Object instance) {
-            return ((Map) instance).get(this.name);
-        }
-
-        @Override
-        public void set(Object instance, Object value) {
-            ((Map) instance).put(this.name, value);
-        }
     }
 }
