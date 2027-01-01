@@ -7,6 +7,7 @@
  */
 package com.example.demo;
 import net.hasor.boot.Boot;
+import net.hasor.boot.BootApplication;
 import net.hasor.core.ApiBinder;
 import net.hasor.core.Module;
 import net.hasor.dbvisitor.hasor.autoconfig.AutoConfigModule;
@@ -14,7 +15,9 @@ import net.hasor.dbvisitor.hasor.autoconfig.AutoConfigModule;
 public class DemoApplication implements Module {
     public static void main(String[] args) throws Exception {
         String configFile = args.length == 0 ? "single-ds.properties" : args[0];
-        new Boot().sources(DemoApplication.class).hconfigFile(configFile).arguments(args).start().join();
+        try (BootApplication application = Boot.create(args, DemoApplication.class).hconfigFile(configFile).start()) {
+            application.join();
+        }
     }
 
     @Override

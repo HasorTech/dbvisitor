@@ -14,7 +14,6 @@ import net.hasor.core.Inject;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -26,10 +25,7 @@ public class Demo1ApplicationTests {
 
     @BeforeEach
     public void beforeTest() throws Exception {
-        Boot boot = new Boot()                  //
-                .sources(DemoApplication.class) //
-                .hconfigFile("single-ds-test.properties");
-        application = boot.start();
+        application = Boot.create(DemoApplication.class).hconfigFile("single-ds-test.properties").start();
         application.getAppContext().justInject(this);
     }
 

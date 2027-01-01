@@ -8,7 +8,7 @@
     <properties>
         <maven.compiler.release>17</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <dbvisitor.version>6.8.2</dbvisitor.version>
+        <dbvisitor.version>6.9.0</dbvisitor.version>
         <example.build.directory>${project.basedir}/target</example.build.directory>
     </properties>
     <dependencies>
